@@ -114,8 +114,9 @@ def get_dashboard():
             frappe.session.user == "Administrator"
         ),
         "can_create_followup": bool(
-            frappe.has_permission(
-                "Payment Recovery Follow-up", "create"
+            frappe.session.user == "Administrator"
+            or set(frappe.get_roles()).intersection(
+                {"System Manager", "Accounts Manager"}
             )
         ),
     }

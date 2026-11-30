@@ -346,15 +346,150 @@ frappe.pages["payment-recovery-center"].on_page_load = function(wrapper) {
 
             if (data.can_create_followup) {
                 button(actions, "Follow-up", () => {
-                    frappe.msgprint(
-                        "Follow-up entry will be enabled " +
-                        "after validation and commitment " +
-                        "logic is installed."
-                    );
+                    openFollowup(row);
                 });
             }
         });
     }
+
+
+    function openFollowup(row) {
+
+        const dialog = new frappe.ui.Dialog({
+            title: __("Record Payment Follow-up"),
+            size: "large",
+            fields: [
+                {
+                    fieldname: "customer_name",
+                    label: __("Customer"),
+                    fieldtype: "Data",
+                    default: row.customer_name,
+                    read_only: 1
+                },
+                {
+                    fieldname: "outstanding",
+                    label: __("Outstanding Balance"),
+                    fieldtype: "Currency",
+                    default: row.outstanding_balance,
+                    read_only: 1
+                },
+                {
+                    fieldname: "contact_method",
+                    label: __("Contact Method"),
+                    fieldtype: "Select",
+                    options: [
+                        "Phone Call",
+                        "WhatsApp",
+                        "Visit",
+                        "SMS",
+                        "Other"
+                    ].join("\n"),
+                    default: "Phone Call",
+                    reqd: 1
+                },
+                {
+                    fieldname: "outcome",
+                    label: __("Customer Response"),
+                    fieldtype: "Select",
+                    options: [
+                        "Promise to Pay",
+                        "No Response",
+                        "Call Again Later",
+                        "Payment Refused",
+                        "Payment Dispute",
+                        "Payment Received",
+                        "Other"
+                    ].join("\n"),
+                    default: "Promise to Pay",
+                    reqd: 1
+                },
+                {
+                    fieldname: "promised_amount",
+                    label: __("Promised Payment Amount"),
+                    fieldtype: "Currency",
+                    depends_on:
+                        "eval:doc.outcome=='Promise to Pay'"
+                },
+                {
+                    fieldname: "promised_date",
+                    label: __("Promised Payment Date"),
+                    fieldtype: "Date",
+                    default: frappe.datetime.add_days(
+                        frappe.datetime.get_today(), 1
+                    ),
+                    depends_on:
+                        "eval:doc.outcome=='Promise to Pay'",
+                    onchange: function() {
+                        const due = dialog.get_value(
+                            "promised_date"
+                        );
+                        if (due) {
+                            dialog.set_value(
+                                "next_followup_date", due
+                            );
+                        }
+                    }
+                },
+                {
+                    fieldname: "next_followup_date",
+                    label: __("Next Follow-up Date"),
+                    fieldtype: "Date",
+                    default: frappe.datetime.add_days(
+                        frappe.datetime.get_today(), 1
+                    ),
+                    reqd: 1
+                },
+                {
+                    fieldname: "remarks",
+                    label: __("Conversation Remarks"),
+                    fieldtype: "Small Text",
+                    reqd: 1
+                }
+            ],
+            primary_action_label: __("Save Follow-up"),
+
+            primary_action(values) {
+
+                frappe.call({
+                    method: "payment_recovery.followup.record_followup",
+                    type: "POST",
+                    btn: dialog.get_primary_btn(),
+                    freeze: true,
+                    freeze_message: __("Saving follow-up..."),
+
+                    args: {
+                        recovery_account: row.name,
+                        contact_method: values.contact_method,
+                        outcome: values.outcome,
+                        next_followup_date:
+                            values.next_followup_date,
+                        remarks: values.remarks,
+                        promised_amount:
+                            values.promised_amount || 0,
+                        promised_date:
+                            values.promised_date || null
+                    },
+
+                    callback: function(r) {
+
+                        if (!r.message) return;
+
+                        dialog.hide();
+
+                        frappe.show_alert({
+                            message: __("Follow-up saved successfully"),
+                            indicator: "green"
+                        });
+
+                        loadDashboard();
+                    }
+                });
+            }
+        });
+
+        dialog.show();
+    }
+
 
     function loadDashboard() {
 
