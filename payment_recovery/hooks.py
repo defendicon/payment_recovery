@@ -291,3 +291,23 @@ if "payment_recovery.scheduler.run_recovery_cycle" not in recovery_jobs:
     recovery_jobs.append(
         "payment_recovery.scheduler.run_recovery_cycle"
     )
+
+
+# Payment Recovery App Launcher
+
+add_to_apps_screen = globals().get(
+    "add_to_apps_screen", []
+)
+
+add_to_apps_screen = [
+    app for app in add_to_apps_screen
+    if app.get("name") != "payment_recovery"
+]
+
+add_to_apps_screen.append({
+    "name": "payment_recovery",
+    "logo": "/assets/payment_recovery/images/payment_recovery.svg",
+    "title": "Payment Recovery",
+    "route": "/app/payment-recovery-center",
+    "has_permission": "payment_recovery.launcher.has_app_permission",
+})
