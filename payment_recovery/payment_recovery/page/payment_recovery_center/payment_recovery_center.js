@@ -344,6 +344,10 @@ frappe.pages["payment-recovery-center"].on_page_load = function(wrapper) {
                 );
             });
 
+            button(actions, "WhatsApp", () => {
+                openWhatsApp(row);
+            });
+
             if (data.can_create_followup) {
                 button(actions, "Follow-up", () => {
                     openFollowup(row);
@@ -488,6 +492,220 @@ frappe.pages["payment-recovery-center"].on_page_load = function(wrapper) {
         });
 
         dialog.show();
+    }
+
+
+
+    function openWhatsApp(row) {
+
+        frappe.call({
+            method: "payment_recovery.whatsapp.get_whatsapp_data",
+            args: {
+                recovery_account: row.name
+            },
+            freeze: true,
+            freeze_message: __("Preparing WhatsApp reminder..."),
+
+            callback: function(r) {
+
+                const customer = r.message;
+
+                if (!customer) return;
+
+                const numbers = customer.mobile_numbers || [];
+
+                const balance = Number(
+                    customer.outstanding
+                ).toLocaleString("en-PK", {
+                    maximumFractionDigits: 2
+                });
+
+                const options = [
+                    "Polite Reminder",
+                    "Firm Reminder"
+                ];
+
+                if (customer.commitment) {
+                    options.push("Payment Promise Reminder");
+                }
+
+                function generateMessage(tone) {
+
+                    const signature =
+                        "\n\nShukriya,\n" + customer.company;
+
+                    const greeting =
+                        "Assalam o Alaikum,\n\n";
+
+                    if (tone === "Firm Reminder") {
+
+                        return greeting +
+                            "Apki taraf Rs. " + balance +
+                            "/- outstanding hain. Kindly " +
+                            "pending payment priority par " +
+                            "arrange karein aur payment ka " +
+                            "schedule confirm karein." +
+                            signature;
+                    }
+
+                    if (
+                        tone === "Payment Promise Reminder"
+                        && customer.commitment
+                    ) {
+
+                        const promise = customer.commitment;
+
+                        return greeting +
+                            "Ap ne " + promise.promised_date +
+                            " ko Rs. " +
+                            Number(promise.promised_amount)
+                                .toLocaleString("en-PK") +
+                            "/- payment ka commitment kiya tha. " +
+                            "Kindly payment ka current status " +
+                            "confirm kar dein." +
+                            signature;
+                    }
+
+                    return greeting +
+                        "Apki taraf Rs. " + balance +
+                        "/- outstanding balance hai. " +
+                        "Kindly payment arrange kar dein " +
+                        "aur expected payment date confirm " +
+                        "kar dein." +
+                        signature;
+                }
+
+                const dialog = new frappe.ui.Dialog({
+                    title: __("WhatsApp Payment Reminder"),
+                    size: "large",
+
+                    fields: [
+                        {
+                            fieldname: "customer_name",
+                            label: __("Customer"),
+                            fieldtype: "Data",
+                            default: customer.customer_name,
+                            read_only: 1
+                        },
+                        {
+                            fieldname: "outstanding",
+                            label: __("Live Outstanding"),
+                            fieldtype: "Currency",
+                            default: customer.outstanding,
+                            read_only: 1
+                        },
+                        {
+                            fieldname: "mobile",
+                            label: __("Mobile Number"),
+                            fieldtype: "Data",
+                            default: numbers[0] || "",
+                            reqd: 1,
+                            description:
+                                "Verify the WhatsApp number before sending."
+                        },
+                        {
+                            fieldname: "saved_mobile",
+                            label: __("Saved Mobile Numbers"),
+                            fieldtype: "Select",
+                            options: [""]
+                                .concat(numbers).join("\n"),
+
+                            onchange: function() {
+
+                                const selected =
+                                    dialog.get_value("saved_mobile");
+
+                                if (selected) {
+                                    dialog.set_value(
+                                        "mobile", selected
+                                    );
+                                }
+                            }
+                        },
+                        {
+                            fieldname: "reminder_type",
+                            label: __("Reminder Type"),
+                            fieldtype: "Select",
+                            options: options.join("\n"),
+                            default: options[0],
+
+                            onchange: function() {
+
+                                dialog.set_value(
+                                    "message",
+                                    generateMessage(
+                                        dialog.get_value("reminder_type")
+                                    )
+                                );
+                            }
+                        },
+                        {
+                            fieldname: "message",
+                            label: __("WhatsApp Message"),
+                            fieldtype: "Small Text",
+                            default: generateMessage(options[0]),
+                            reqd: 1
+                        }
+                    ],
+
+                    primary_action_label: __("Open WhatsApp"),
+
+                    primary_action(values) {
+
+                        let mobile = String(
+                            values.mobile || ""
+                        ).replace(/\D/g, "");
+
+                        if (mobile.startsWith("0092")) {
+                            mobile = mobile.slice(2);
+                        }
+
+                        if (
+                            mobile.startsWith("03")
+                            && mobile.length === 11
+                        ) {
+                            mobile = "92" + mobile.slice(1);
+                        }
+
+                        if (!/^923[0-9]{9}$/.test(mobile)) {
+
+                            frappe.msgprint(
+                                "Enter a valid Pakistani mobile number."
+                            );
+
+                            return;
+                        }
+
+                        const message = String(
+                            values.message || ""
+                        ).trim();
+
+                        if (!message) return;
+
+                        const url =
+                            "https://wa.me/" + mobile +
+                            "?text=" + encodeURIComponent(message);
+
+                        window.open(
+                            url,
+                            "_blank",
+                            "noopener,noreferrer"
+                        );
+
+                        dialog.hide();
+
+                        frappe.show_alert({
+                            message: __(
+                                "WhatsApp opened. Confirm and send manually."
+                            ),
+                            indicator: "blue"
+                        });
+                    }
+                });
+
+                dialog.show();
+            }
+        });
     }
 
 
