@@ -1,0 +1,125 @@
+{
+  "doctype": "DocType",
+  "name": "Payment Recovery Follow-up",
+  "module": "Payment Recovery",
+  "custom": 0,
+  "engine": "InnoDB",
+  "istable": 0,
+  "issingle": 0,
+  "track_changes": 1,
+  "field_order": [
+    "recovery_account",
+    "company",
+    "customer",
+    "followup_datetime",
+    "followup_by",
+    "contact_method",
+    "outcome",
+    "promised_amount",
+    "promised_date",
+    "next_followup_date",
+    "remarks"
+  ],
+  "fields": [
+    {
+      "fieldname": "recovery_account",
+      "label": "Recovery Account",
+      "fieldtype": "Link",
+      "options": "Customer Recovery Account",
+      "reqd": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "read_only": 1,
+      "fetch_from": "recovery_account.company"
+    },
+    {
+      "fieldname": "customer",
+      "label": "Customer",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "read_only": 1,
+      "fetch_from": "recovery_account.customer",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "followup_datetime",
+      "label": "Follow-up Date and Time",
+      "fieldtype": "Datetime",
+      "default": "Now",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "followup_by",
+      "label": "Follow-up By",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1
+    },
+    {
+      "fieldname": "contact_method",
+      "label": "Contact Method",
+      "fieldtype": "Select",
+      "options": "Phone Call\nWhatsApp\nVisit\nSMS\nOther",
+      "default": "Phone Call"
+    },
+    {
+      "fieldname": "outcome",
+      "label": "Customer Response",
+      "fieldtype": "Select",
+      "options": "Promise to Pay\nNo Response\nCall Again Later\nPayment Refused\nPayment Dispute\nPayment Received\nOther",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "promised_amount",
+      "label": "Promised Amount",
+      "fieldtype": "Currency",
+      "depends_on": "eval:doc.outcome=='Promise to Pay'",
+      "mandatory_depends_on": "eval:doc.outcome=='Promise to Pay'"
+    },
+    {
+      "fieldname": "promised_date",
+      "label": "Promised Payment Date",
+      "fieldtype": "Date",
+      "depends_on": "eval:doc.outcome=='Promise to Pay'",
+      "mandatory_depends_on": "eval:doc.outcome=='Promise to Pay'"
+    },
+    {
+      "fieldname": "next_followup_date",
+      "label": "Next Follow-up Date",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "remarks",
+      "label": "Conversation Remarks",
+      "fieldtype": "Small Text",
+      "reqd": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1,
+      "write": 0,
+      "create": 0,
+      "report": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "autoname": "hash",
+  "naming_rule": "Random"
+}

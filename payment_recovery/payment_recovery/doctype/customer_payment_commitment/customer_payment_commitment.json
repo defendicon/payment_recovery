@@ -1,0 +1,144 @@
+{
+  "doctype": "DocType",
+  "name": "Customer Payment Commitment",
+  "module": "Payment Recovery",
+  "custom": 0,
+  "engine": "InnoDB",
+  "istable": 0,
+  "issingle": 0,
+  "track_changes": 1,
+  "field_order": [
+    "recovery_account",
+    "company",
+    "customer",
+    "commitment_datetime",
+    "commitment_date",
+    "promised_date",
+    "promised_amount",
+    "received_amount",
+    "remaining_amount",
+    "commitment_status",
+    "assigned_user",
+    "source_followup",
+    "remarks",
+    "last_checked"
+  ],
+  "fields": [
+    {
+      "fieldname": "recovery_account",
+      "label": "Recovery Account",
+      "fieldtype": "Link",
+      "options": "Customer Recovery Account",
+      "reqd": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "read_only": 1,
+      "fetch_from": "recovery_account.company"
+    },
+    {
+      "fieldname": "customer",
+      "label": "Customer",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "read_only": 1,
+      "fetch_from": "recovery_account.customer",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "commitment_datetime",
+      "label": "Commitment Recorded At",
+      "fieldtype": "Datetime",
+      "default": "Now",
+      "reqd": 1
+    },
+    {
+      "fieldname": "commitment_date",
+      "label": "Payment Window Start",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "promised_date",
+      "label": "Promised Payment Date",
+      "fieldtype": "Date",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "promised_amount",
+      "label": "Promised Amount",
+      "fieldtype": "Currency",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "received_amount",
+      "label": "Received Amount",
+      "fieldtype": "Currency",
+      "read_only": 1,
+      "default": "0"
+    },
+    {
+      "fieldname": "remaining_amount",
+      "label": "Remaining Amount",
+      "fieldtype": "Currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "commitment_status",
+      "label": "Commitment Status",
+      "fieldtype": "Select",
+      "options": "Upcoming\nDue Today\nPartially Paid\nCompleted\nBroken Promise\nPartially Paid - Overdue\nCancelled\nSuperseded",
+      "default": "Upcoming",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "assigned_user",
+      "label": "Recovery Officer",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "source_followup",
+      "label": "Source Follow-up",
+      "fieldtype": "Link",
+      "options": "Payment Recovery Follow-up"
+    },
+    {
+      "fieldname": "remarks",
+      "label": "Remarks",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "last_checked",
+      "label": "Last Payment Check",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1,
+      "write": 0,
+      "create": 0,
+      "report": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "autoname": "hash",
+  "naming_rule": "Random"
+}

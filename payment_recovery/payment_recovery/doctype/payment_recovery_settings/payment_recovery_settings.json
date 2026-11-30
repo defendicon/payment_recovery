@@ -1,0 +1,172 @@
+{
+  "doctype": "DocType",
+  "name": "Payment Recovery Settings",
+  "module": "Payment Recovery",
+  "custom": 0,
+  "engine": "InnoDB",
+  "istable": 0,
+  "issingle": 1,
+  "track_changes": 1,
+  "field_order": [
+    "enabled",
+    "company",
+    "receivable_account",
+    "default_recovery_user",
+    "recovery_rules",
+    "minimum_balance",
+    "high_priority_balance",
+    "default_interval",
+    "high_priority_interval",
+    "exclude_employees",
+    "exclude_internal",
+    "excluded_customers",
+    "automation_section",
+    "enable_payment_matching",
+    "enable_notifications",
+    "enable_todo",
+    "morning_reminder",
+    "afternoon_reminder",
+    "evening_reminder",
+    "last_sync"
+  ],
+  "fields": [
+    {
+      "fieldname": "enabled",
+      "label": "Enable Recovery Automation",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1
+    },
+    {
+      "fieldname": "receivable_account",
+      "label": "Receivable Account",
+      "fieldtype": "Link",
+      "options": "Account",
+      "reqd": 1
+    },
+    {
+      "fieldname": "default_recovery_user",
+      "label": "Default Recovery Officer",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "recovery_rules",
+      "label": "Recovery Rules",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "minimum_balance",
+      "label": "Minimum Recovery Balance",
+      "fieldtype": "Currency",
+      "default": "100"
+    },
+    {
+      "fieldname": "high_priority_balance",
+      "label": "High Priority Balance",
+      "fieldtype": "Currency",
+      "default": "100000"
+    },
+    {
+      "fieldname": "default_interval",
+      "label": "Default Follow-up Days",
+      "fieldtype": "Int",
+      "default": "3"
+    },
+    {
+      "fieldname": "high_priority_interval",
+      "label": "High Priority Follow-up Days",
+      "fieldtype": "Int",
+      "default": "2"
+    },
+    {
+      "fieldname": "exclude_employees",
+      "label": "Exclude Employee Customers",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "exclude_internal",
+      "label": "Exclude Internal Customers",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "excluded_customers",
+      "label": "Additional Excluded Customer IDs",
+      "fieldtype": "Small Text",
+      "description": "One customer ID per line"
+    },
+    {
+      "fieldname": "automation_section",
+      "label": "Automation",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "enable_payment_matching",
+      "label": "Enable Automatic Payment Matching",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_notifications",
+      "label": "Enable System Notifications",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_todo",
+      "label": "Enable Automatic ToDo",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "morning_reminder",
+      "label": "Morning Reminder",
+      "fieldtype": "Time",
+      "default": "09:00:00"
+    },
+    {
+      "fieldname": "afternoon_reminder",
+      "label": "Afternoon Reminder",
+      "fieldtype": "Time",
+      "default": "12:00:00"
+    },
+    {
+      "fieldname": "evening_reminder",
+      "label": "Final Reminder",
+      "fieldtype": "Time",
+      "default": "16:00:00"
+    },
+    {
+      "fieldname": "last_sync",
+      "label": "Last Synchronization",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1,
+      "write": 0,
+      "create": 0,
+      "report": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

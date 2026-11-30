@@ -1,0 +1,188 @@
+{
+  "doctype": "DocType",
+  "name": "Customer Recovery Account",
+  "module": "Payment Recovery",
+  "custom": 0,
+  "engine": "InnoDB",
+  "istable": 0,
+  "issingle": 0,
+  "track_changes": 1,
+  "field_order": [
+    "recovery_key",
+    "company",
+    "customer",
+    "customer_name",
+    "assigned_user",
+    "recovery_status",
+    "account_position",
+    "outstanding_balance",
+    "invoice_overdue",
+    "priority",
+    "last_payment_date",
+    "last_payment_amount",
+    "followup_section",
+    "followup_interval",
+    "last_followup_date",
+    "next_followup_date",
+    "last_response",
+    "broken_promises",
+    "recovery_notes",
+    "last_sync"
+  ],
+  "fields": [
+    {
+      "fieldname": "recovery_key",
+      "label": "Recovery Key",
+      "fieldtype": "Data",
+      "unique": 1,
+      "reqd": 1,
+      "read_only": 1,
+      "hidden": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1
+    },
+    {
+      "fieldname": "customer",
+      "label": "Customer",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "customer_name",
+      "label": "Customer Name",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "fetch_from": "customer.customer_name"
+    },
+    {
+      "fieldname": "assigned_user",
+      "label": "Recovery Officer",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "recovery_status",
+      "label": "Recovery Status",
+      "fieldtype": "Select",
+      "options": "Active\nOn Hold\nSettled\nExcluded",
+      "default": "Active",
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "account_position",
+      "label": "Account Position",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "outstanding_balance",
+      "label": "Outstanding Balance",
+      "fieldtype": "Currency",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "invoice_overdue",
+      "label": "Gross Invoice Overdue",
+      "fieldtype": "Currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "priority",
+      "label": "Priority",
+      "fieldtype": "Select",
+      "options": "Normal\nHigh\nCritical",
+      "default": "Normal",
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "last_payment_date",
+      "label": "Last Payment Date",
+      "fieldtype": "Date",
+      "read_only": 1
+    },
+    {
+      "fieldname": "last_payment_amount",
+      "label": "Last Payment Amount",
+      "fieldtype": "Currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "followup_section",
+      "label": "Follow-up Management",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "followup_interval",
+      "label": "Follow-up Interval Days",
+      "fieldtype": "Int",
+      "default": "3"
+    },
+    {
+      "fieldname": "last_followup_date",
+      "label": "Last Follow-up Date",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "next_followup_date",
+      "label": "Next Follow-up Date",
+      "fieldtype": "Date",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "last_response",
+      "label": "Last Customer Response",
+      "fieldtype": "Small Text",
+      "read_only": 1
+    },
+    {
+      "fieldname": "broken_promises",
+      "label": "Broken Promises",
+      "fieldtype": "Int",
+      "default": "0",
+      "read_only": 1
+    },
+    {
+      "fieldname": "recovery_notes",
+      "label": "Recovery Notes",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "last_sync",
+      "label": "Last Synchronization",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1,
+      "write": 0,
+      "create": 0,
+      "report": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "autoname": "hash",
+  "naming_rule": "Random",
+  "title_field": "customer_name",
+  "show_title_field_in_link": 1
+}
