@@ -138,7 +138,12 @@ def refresh_balances():
         timeout=600,
         blocking_timeout=1,
     ):
-        result = sync_customer_balances(dry_run=False)
+        try:
+            result = sync_customer_balances(dry_run=False)
+            frappe.db.commit()
+        except Exception:
+            frappe.db.rollback()
+            raise
 
     return {
         key: value

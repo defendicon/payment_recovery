@@ -251,6 +251,19 @@ def sync_todo(settings, preview, dry_run=True):
         )
 
     if existing:
+
+        doc = frappe.get_doc("ToDo", existing)
+
+        if not doc.date or getdate(doc.date) != getdate(today()):
+
+            if dry_run:
+                return "WOULD UPDATE TASK DATE"
+
+            doc.date = today()
+            doc.save(ignore_permissions=True)
+
+            return "TASK DATE UPDATED"
+
         return "EXISTING TASK PRESERVED"
 
     if dry_run:
