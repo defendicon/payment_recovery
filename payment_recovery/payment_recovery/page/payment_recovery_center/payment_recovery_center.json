@@ -1,0 +1,17 @@
+{
+  "doctype": "Page",
+  "name": "payment-recovery-center",
+  "page_name": "payment-recovery-center",
+  "title": "Payment Recovery Center",
+  "module": "Payment Recovery",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {
+      "role": "System Manager"
+    },
+    {
+      "role": "Accounts Manager"
+    }
+  ]
+}

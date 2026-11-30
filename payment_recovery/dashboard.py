@@ -1,0 +1,146 @@
+import frappe
+from frappe.utils import flt, today, getdate
+from payment_recovery.recovery import (
+    get_settings,
+    sync_customer_balances,
+)
+
+
+def check_access():
+    frappe.only_for(
+        ["System Manager", "Accounts Manager"]
+    )
+
+    if not frappe.has_permission(
+        "Customer Recovery Account", "read"
+    ):
+        frappe.throw(
+            "Recovery access denied.",
+            frappe.PermissionError,
+        )
+
+
+@frappe.whitelist()
+def get_dashboard():
+
+    check_access()
+
+    settings = get_settings()
+    current_date = getdate(today())
+
+    rows = frappe.get_list(
+        "Customer Recovery Account",
+        filters={
+            "company": settings.company,
+            "recovery_status": "Active",
+            "outstanding_balance": [
+                ">=", max(0.01, flt(settings.minimum_balance))
+            ],
+        },
+        fields=[
+            "name",
+            "customer",
+            "customer_name",
+            "outstanding_balance",
+            "invoice_overdue",
+            "priority",
+            "last_payment_date",
+            "last_payment_amount",
+            "last_followup_date",
+            "next_followup_date",
+            "assigned_user",
+            "followup_interval",
+        ],
+        order_by="outstanding_balance desc",
+        limit_page_length=0,
+    )
+
+    summary = {
+        "total_outstanding": 0,
+        "active_customers": len(rows),
+        "high_priority": 0,
+        "due_today": 0,
+        "missed_followups": 0,
+        "upcoming": 0,
+        "unscheduled": 0,
+    }
+
+    for row in rows:
+
+        summary["total_outstanding"] += flt(
+            row.outstanding_balance
+        )
+
+        if row.priority in ("High", "Critical"):
+            summary["high_priority"] += 1
+
+        if not row.next_followup_date:
+
+            row.followup_status = "Unscheduled"
+            summary["unscheduled"] += 1
+
+        else:
+
+            due = getdate(row.next_followup_date)
+
+            if due < current_date:
+                row.followup_status = "Missed"
+                summary["missed_followups"] += 1
+
+            elif due == current_date:
+                row.followup_status = "Due Today"
+                summary["due_today"] += 1
+
+            else:
+                row.followup_status = "Upcoming"
+                summary["upcoming"] += 1
+
+    summary["total_outstanding"] = flt(
+        summary["total_outstanding"], 2
+    )
+
+    return {
+        "company": settings.company,
+        "currency": frappe.db.get_value(
+            "Company",
+            settings.company,
+            "default_currency",
+        ),
+        "date": today(),
+        "last_sync": settings.last_sync,
+        "summary": summary,
+        "customers": rows,
+        "can_sync": (
+            frappe.session.user == "Administrator"
+        ),
+        "can_create_followup": bool(
+            frappe.has_permission(
+                "Payment Recovery Follow-up", "create"
+            )
+        ),
+    }
+
+
+@frappe.whitelist(methods=["POST"])
+def refresh_balances():
+
+    check_access()
+
+    if frappe.session.user != "Administrator":
+        frappe.throw(
+            "Only Administrator can refresh all balances.",
+            frappe.PermissionError,
+        )
+
+    with frappe.cache.lock(
+        "payment_recovery_balance_sync",
+        timeout=600,
+        blocking_timeout=1,
+    ):
+        result = sync_customer_balances(dry_run=False)
+
+    return {
+        key: value
+        for key, value in result.items()
+        if key != "details"
+    }
