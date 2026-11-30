@@ -277,3 +277,17 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+
+# Payment Recovery Scheduler Registration
+
+scheduler_events = globals().get("scheduler_events", {})
+
+recovery_cron = scheduler_events.setdefault("cron", {})
+
+recovery_jobs = recovery_cron.setdefault("*/15 * * * *", [])
+
+if "payment_recovery.scheduler.run_recovery_cycle" not in recovery_jobs:
+    recovery_jobs.append(
+        "payment_recovery.scheduler.run_recovery_cycle"
+    )
