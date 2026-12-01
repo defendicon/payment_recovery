@@ -642,6 +642,8 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
             outstandingOnly = 0;
 
             agingState = newAgingState();
+
+            ledgerState = newLedgerState();
         }
 
         searchResults.empty();
@@ -692,7 +694,8 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
         "Follow-ups",
         "Allocations",
         "Risks",
-        "Aging"
+        "Aging",
+        "General Ledger"
     ];
 
     function renderProfile() {
@@ -850,6 +853,12 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
         } else if (currentTab === "Aging") {
 
             renderAging(content);
+
+        } else if (
+            currentTab === "General Ledger"
+        ) {
+
+            renderLedger(content);
 
         } else {
 
@@ -1977,6 +1986,996 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
                 renderProfile();
             }
         );
+    }
+
+
+
+    // PR CUSTOMER 360 GENERAL LEDGER V1
+
+    function newLedgerState() {
+
+        const end = frappe.datetime.get_today();
+
+        return {
+            from_date: frappe.datetime.add_months(
+                end, -1
+            ),
+            to_date: end,
+            voucher_type: "All",
+            opening_filter: "All",
+            search: "",
+            page: 1,
+            page_size: 25,
+            fingerprint: null
+        };
+    }
+
+
+    let ledgerState = newLedgerState();
+
+
+    function renderLedger(parent) {
+
+        const customer = selectedCustomer;
+
+        const sequence = ++sectionSequence;
+
+        function active() {
+
+            return (
+                sequence === sectionSequence
+                && customer === selectedCustomer
+                && currentTab === "General Ledger"
+            );
+        }
+
+        const section = panel(
+            parent,
+            "Customer General Ledger"
+        );
+
+        const toolbar = $("<div>")
+            .css({
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "12px",
+                alignItems: "end",
+                marginBottom: "15px"
+            })
+            .appendTo(section);
+
+
+        function field(label, width) {
+
+            const item = $("<div>")
+                .css({
+                    flex: "1 1 " + width,
+                    minWidth: width
+                })
+                .appendTo(toolbar);
+
+            $("<div>")
+                .addClass("text-muted small")
+                .css("margin-bottom", "5px")
+                .text(__(label))
+                .appendTo(item);
+
+            return item;
+        }
+
+
+        const fromInput = $("<input>")
+            .attr({
+                type: "date",
+                "aria-label": __("From date")
+            })
+            .addClass("form-control")
+            .val(ledgerState.from_date)
+            .appendTo(
+                field("From Date", "145px")
+            );
+
+
+        const toInput = $("<input>")
+            .attr({
+                type: "date",
+                max: frappe.datetime.get_today(),
+                "aria-label": __("To date")
+            })
+            .addClass("form-control")
+            .val(ledgerState.to_date)
+            .appendTo(
+                field("To Date", "145px")
+            );
+
+
+        function selectField(label, values, selected) {
+
+            const control = $("<select>")
+                .addClass("form-control")
+                .attr("aria-label", __(label))
+                .appendTo(
+                    field(label, "155px")
+                );
+
+            values.forEach(value => {
+
+                $("<option>")
+                    .val(value)
+                    .text(__(value))
+                    .appendTo(control);
+            });
+
+            control.val(selected);
+
+            return control;
+        }
+
+
+        const voucherInput = selectField(
+            "Voucher Type",
+            [
+                "All",
+                "Sales Invoice",
+                "Payment Entry",
+                "Journal Entry"
+            ],
+            ledgerState.voucher_type
+        );
+
+
+        const openingInput = selectField(
+            "Entry Type",
+            [
+                "All",
+                "Opening Entries",
+                "Regular Entries"
+            ],
+            ledgerState.opening_filter
+        );
+
+
+        const searchInput = $("<input>")
+            .attr({
+                type: "search",
+                maxlength: 140,
+                placeholder: __("Voucher number"),
+                "aria-label": __("Search voucher number")
+            })
+            .addClass("form-control")
+            .val(ledgerState.search)
+            .appendTo(
+                field("Search Voucher", "180px")
+            );
+
+
+        const sizeInput = selectField(
+            "Rows Per Page",
+            ["10", "25", "50", "100"],
+            String(ledgerState.page_size)
+        );
+
+
+        function applyFilters() {
+
+            const start = fromInput.val();
+
+            const end = toInput.val();
+
+            if (
+                !start
+                || !end
+                || start > end
+                || end > frappe.datetime.get_today()
+            ) {
+
+                frappe.msgprint(
+                    __("Please select a valid date range.")
+                );
+
+                return;
+            }
+
+            ledgerState.from_date = start;
+
+            ledgerState.to_date = end;
+
+            ledgerState.voucher_type =
+                voucherInput.val();
+
+            ledgerState.opening_filter =
+                openingInput.val();
+
+            ledgerState.search =
+                searchInput.val().trim();
+
+            ledgerState.page_size =
+                Number(sizeInput.val());
+
+            ledgerState.page = 1;
+
+            ledgerState.fingerprint = null;
+
+            renderProfile();
+        }
+
+
+        const actions = $("<div>")
+            .css({
+                display: "flex",
+                gap: "8px",
+                alignItems: "center"
+            })
+            .appendTo(toolbar);
+
+
+        $("<button>")
+            .attr("type", "button")
+            .addClass("btn btn-primary btn-sm")
+            .text(__("Apply Filters"))
+            .on("click", applyFilters)
+            .appendTo(actions);
+
+
+        $("<button>")
+            .attr("type", "button")
+            .addClass("btn btn-default btn-sm")
+            .text(__("Reset"))
+            .on("click", function() {
+
+                ledgerState = newLedgerState();
+
+                renderProfile();
+            })
+            .appendTo(actions);
+
+
+        searchInput.on(
+            "keydown",
+            function(event) {
+
+                if (event.key === "Enter") {
+
+                    event.preventDefault();
+
+                    applyFilters();
+                }
+            }
+        );
+
+
+        $("<div>")
+            .addClass("text-muted small")
+            .css("margin-bottom", "12px")
+            .text(__(
+                "Read-only accounting statement. Filters affect visible transactions only; the full-period totals and original running balances remain unchanged."
+            ))
+            .appendTo(section);
+
+
+        const body = $("<div>")
+            .appendTo(section);
+
+
+        message(
+            body,
+            "Loading verified General Ledger..."
+        );
+
+
+        function renderStatement(result) {
+
+            if (!active()) return;
+
+            body.empty();
+
+            if (
+                result.status === "STATEMENT_CHANGED"
+                || result.refresh_required
+            ) {
+
+                ledgerState.fingerprint = null;
+
+                ledgerState.page = 1;
+
+                $("<div>")
+                    .addClass("alert alert-warning")
+                    .text(__(
+                        "Accounting data changed after the statement was loaded. Refresh the statement before continuing."
+                    ))
+                    .appendTo(body);
+
+                $("<button>")
+                    .attr("type", "button")
+                    .addClass("btn btn-primary btn-sm")
+                    .text(__("Reload Statement"))
+                    .on("click", function() {
+
+                        renderProfile();
+                    })
+                    .appendTo(body);
+
+                return;
+            }
+
+            if (
+                result.status !== "SUCCESS"
+                || result.accessible === false
+                || !result.permission_coverage_verified
+                || result.customer !== customer
+            ) {
+
+                message(
+                    body,
+                    "Complete ledger verification unavailable."
+                );
+
+                return;
+            }
+
+            ledgerState.fingerprint =
+                result.statement_fingerprint;
+
+            // PR LEDGER EXPORT UI V1
+
+            const exportBar = $("<div>")
+                .css({
+                    display: "flex",
+                    flexWrap: "wrap",
+                    gap: "8px",
+                    alignItems: "center",
+                    marginBottom: "12px"
+                })
+                .appendTo(body);
+
+            function exportStatement(format) {
+
+                if (!active()) return;
+
+                const params = new URLSearchParams({
+                    customer: result.customer,
+                    from_date: result.from_date,
+                    to_date: result.to_date,
+                    expected_fingerprint:
+                        result.statement_fingerprint,
+                    export_format: format
+                });
+
+                const url =
+                    "/api/method/"
+                    + "payment_recovery.customer360."
+                    + "ledger_export.export_statement?"
+                    + params.toString();
+
+                // PR AUTHENTICATED BLOB EXPORT V1
+
+                const preview = format === "print"
+                    ? window.open("about:blank", "_blank")
+                    : null;
+
+                if (format === "print" && !preview) {
+
+                    frappe.msgprint(
+                        __("Please allow pop-ups for print preview.")
+                    );
+
+                    return;
+                }
+
+                if (preview) {
+
+                    preview.opener = null;
+
+                    preview.document.body.textContent =
+                        __("Generating statement...");
+                }
+
+                frappe.show_alert({
+                    message: __("Preparing statement..."),
+                    indicator: "blue"
+                });
+
+                fetch(url, {
+                    method: "GET",
+                    credentials: "same-origin",
+                    cache: "no-store",
+                    headers: {
+                        "Accept": format === "xlsx"
+                            ? "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                            : "application/pdf"
+                    }
+                })
+                .then(async function(response) {
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            "HTTP " + response.status
+                        );
+                    }
+
+                    const contentType = (
+                        response.headers.get(
+                            "content-type"
+                        ) || ""
+                    ).toLowerCase();
+
+                    const blob = await response.blob();
+
+                    if (!blob.size) {
+
+                        throw new Error(
+                            "Empty export response"
+                        );
+                    }
+
+                    const bytes = new Uint8Array(
+                        await blob.slice(0, 5).arrayBuffer()
+                    );
+
+                    if (format === "xlsx") {
+
+                        if (
+                            bytes[0] !== 80
+                            || bytes[1] !== 75
+                        ) {
+
+                            throw new Error(
+                                "Invalid Excel response"
+                            );
+                        }
+
+                    } else {
+
+                        const signature =
+                            String.fromCharCode(...bytes);
+
+                        if (signature !== "%PDF-") {
+
+                            throw new Error(
+                                "Invalid PDF response: "
+                                + contentType
+                            );
+                        }
+                    }
+
+                    return blob;
+                })
+                .then(function(blob) {
+
+                    if (!active()) {
+
+                        if (preview) preview.close();
+
+                        return;
+                    }
+
+                    const extension =
+                        format === "xlsx"
+                            ? ".xlsx"
+                            : ".pdf";
+
+                    const file = new Blob(
+                        [blob],
+                        {
+                            type: format === "xlsx"
+                                ? "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                                : "application/pdf"
+                        }
+                    );
+
+                    const objectURL =
+                        URL.createObjectURL(file);
+
+                    if (
+                        format === "print"
+                        && preview
+                        && !preview.closed
+                    ) {
+
+                        preview.location.replace(
+                            objectURL
+                        );
+
+                        const cleanup = setInterval(
+                            function() {
+
+                                if (preview.closed) {
+
+                                    URL.revokeObjectURL(
+                                        objectURL
+                                    );
+
+                                    clearInterval(cleanup);
+                                }
+                            },
+                            2000
+                        );
+
+                    } else {
+
+                        const filename =
+                            "Customer_Statement_"
+                            + result.from_date
+                            + "_"
+                            + result.to_date
+                            + extension;
+
+                        const link =
+                            document.createElement("a");
+
+                        link.href = objectURL;
+
+                        link.download = filename;
+
+                        document.body.appendChild(link);
+
+                        link.click();
+
+                        link.remove();
+
+                        setTimeout(
+                            function() {
+
+                                URL.revokeObjectURL(
+                                    objectURL
+                                );
+                            },
+                            60000
+                        );
+                    }
+
+                    frappe.show_alert({
+                        message: __("Statement prepared successfully"),
+                        indicator: "green"
+                    });
+                })
+                .catch(function(error) {
+
+                    if (preview && !preview.closed) {
+
+                        preview.close();
+                    }
+
+                    console.error(
+                        "Ledger export failed:",
+                        error
+                    );
+
+                    frappe.msgprint({
+                        title: __("Statement Export Failed"),
+                        message: __(
+                            "Please refresh the statement and try again. Check the browser console if the problem persists."
+                        ),
+                        indicator: "red"
+                    });
+                });
+            }
+
+            [
+                ["Print Statement", "print"],
+                ["Download PDF", "pdf"],
+                ["Export Excel", "xlsx"]
+            ].forEach(item => {
+
+                $("<button>")
+                    .attr("type", "button")
+                    .addClass(
+                        "btn btn-default btn-sm"
+                    )
+                    .text(__(item[0]))
+                    .on("click", function() {
+
+                        exportStatement(item[1]);
+                    })
+                    .appendTo(exportBar);
+            });
+
+            $("<span>")
+                .addClass("text-muted small")
+                .text(__(
+                    "Exports include all transactions within the selected date range, regardless of voucher filters or current page."
+                ))
+                .appendTo(exportBar);
+
+
+
+
+            function amount(value) {
+
+                return money(
+                    value,
+                    result.currency
+                );
+            }
+
+
+            const metadata = $("<div>")
+                .addClass("text-muted small")
+                .css({
+                    lineHeight: "1.8",
+                    marginBottom: "12px"
+                })
+                .appendTo(body);
+
+            metadata.text(
+                result.company
+                + " | "
+                + result.currency
+                + " | "
+                + result.from_date
+                + " — "
+                + result.to_date
+                + " | "
+                + __("Permission coverage verified")
+            );
+
+
+            const summary = result.summary;
+
+
+            const grid = $("<div>")
+                .css({
+                    display: "grid",
+                    gridTemplateColumns:
+                        "repeat(auto-fit, minmax(175px, 1fr))",
+                    gap: "12px",
+                    marginBottom: "16px"
+                })
+                .appendTo(body);
+
+
+            [
+                [
+                    "Opening Balance",
+                    summary.opening_balance,
+                    "#8494a8"
+                ],
+                [
+                    "Total Debit",
+                    summary.total_debit,
+                    "#4387c9"
+                ],
+                [
+                    "Total Credit",
+                    summary.total_credit,
+                    "#26976b"
+                ],
+                [
+                    "Closing Balance",
+                    summary.closing_balance,
+                    "#d6a23c"
+                ]
+            ].forEach(item => {
+
+                const card = $("<div>")
+                    .css({
+                        border:
+                            "1px solid var(--border-color)",
+                        borderTop:
+                            "3px solid " + item[2],
+                        borderRadius: "10px",
+                        padding: "15px",
+                        background: "var(--card-bg)"
+                    })
+                    .appendTo(grid);
+
+                $("<div>")
+                    .addClass("text-muted small")
+                    .text(__(item[0]))
+                    .appendTo(card);
+
+                $("<div>")
+                    .css({
+                        fontSize: "23px",
+                        fontWeight: "600",
+                        marginTop: "8px",
+                        overflowWrap: "anywhere"
+                    })
+                    .text(amount(item[1]))
+                    .appendTo(card);
+
+                if (
+                    item[0] === "Closing Balance"
+                ) {
+
+                    $("<div>")
+                        .addClass("text-muted small")
+                        .css("margin-top", "6px")
+                        .text(
+                            Number(item[1]) > 0
+                                ? __("Debit balance — receivable")
+                                : Number(item[1]) < 0
+                                    ? __("Credit balance")
+                                    : __("Zero balance")
+                        )
+                        .appendTo(card);
+                }
+            });
+
+
+            const filtered =
+                result.filtered_summary;
+
+
+            const selection = $("<div>")
+                .css({
+                    border:
+                        "1px solid var(--border-color)",
+                    borderRadius: "8px",
+                    padding: "12px",
+                    marginBottom: "12px"
+                })
+                .appendTo(body);
+
+
+            $("<div>")
+                .css({
+                    fontWeight: "600",
+                    marginBottom: "8px"
+                })
+                .text(__("Filtered Transaction Summary"))
+                .appendTo(selection);
+
+
+            const stats = $("<div>")
+                .css({
+                    display: "flex",
+                    gap: "18px",
+                    flexWrap: "wrap"
+                })
+                .appendTo(selection);
+
+
+            [
+                [
+                    "GL rows",
+                    filtered.transaction_rows
+                ],
+                [
+                    "Unique vouchers",
+                    filtered.unique_vouchers
+                ],
+                [
+                    "Selected debit",
+                    amount(filtered.total_debit)
+                ],
+                [
+                    "Selected credit",
+                    amount(filtered.total_credit)
+                ],
+                [
+                    "Net movement",
+                    amount(filtered.net_movement)
+                ],
+                [
+                    "Opening rows",
+                    filtered.opening_entry_rows
+                ]
+            ].forEach(item => {
+
+                const box = $("<div>")
+                    .appendTo(stats);
+
+                $("<div>")
+                    .addClass("text-muted small")
+                    .text(__(item[0]))
+                    .appendTo(box);
+
+                $("<strong>")
+                    .text(item[1])
+                    .appendTo(box);
+            });
+
+
+            if (!result.records.length) {
+
+                message(
+                    body,
+                    "No matching ledger transactions."
+                );
+
+            } else {
+
+                const responsive = $("<div>")
+                    .addClass("table-responsive")
+                    .appendTo(body);
+
+                const table = $("<table>")
+                    .addClass(
+                        "table table-hover"
+                    )
+                    .appendTo(responsive);
+
+                const head = $("<tr>")
+                    .appendTo(
+                        $("<thead>").appendTo(table)
+                    );
+
+                [
+                    "Posting Date",
+                    "Voucher Type",
+                    "Voucher No",
+                    "Account",
+                    "Entry Type",
+                    "Debit",
+                    "Credit",
+                    "Running Balance"
+                ].forEach((label, index) => {
+
+                    $("<th>")
+                        .css({
+                            whiteSpace: "nowrap",
+                            textAlign:
+                                index >= 5
+                                    ? "right"
+                                    : "left"
+                        })
+                        .text(__(label))
+                        .appendTo(head);
+                });
+
+
+                const tbody = $("<tbody>")
+                    .appendTo(table);
+
+
+                result.records.forEach(row => {
+
+                    const tr = $("<tr>")
+                        .appendTo(tbody);
+
+                    $("<td>")
+                        .css(
+                            "white-space",
+                            "nowrap"
+                        )
+                        .text(row.posting_date)
+                        .appendTo(tr);
+
+                    $("<td>")
+                        .text(__(row.voucher_type))
+                        .appendTo(tr);
+
+
+                    const voucherCell = $("<td>")
+                        .appendTo(tr);
+
+
+                    $("<button>")
+                        .attr("type", "button")
+                        .addClass(
+                            "btn btn-link btn-sm"
+                        )
+                        .css({
+                            padding: "0",
+                            whiteSpace: "nowrap"
+                        })
+                        .text(row.voucher_no)
+                        .on("click", function() {
+
+                            frappe.set_route(
+                                "Form",
+                                row.voucher_type,
+                                row.voucher_no
+                            );
+                        })
+                        .appendTo(voucherCell);
+
+
+                    $("<td>")
+                        .text(row.account)
+                        .appendTo(tr);
+
+
+                    $("<td>")
+                        .text(
+                            row.is_opening === "Yes"
+                                ? __("Opening")
+                                : __("Regular")
+                        )
+                        .appendTo(tr);
+
+
+                    [
+                        row.debit,
+                        row.credit,
+                        row.balance
+                    ].forEach((value, index) => {
+
+                        $("<td>")
+                            .css({
+                                textAlign: "right",
+                                whiteSpace: "nowrap",
+                                fontWeight:
+                                    index === 2
+                                        ? "600"
+                                        : "400"
+                            })
+                            .text(amount(value))
+                            .appendTo(tr);
+                    });
+                });
+            }
+
+
+            pagination(
+                body,
+                result,
+                function(number) {
+
+                    ledgerState.page = number;
+
+                    renderProfile();
+                }
+            );
+
+
+            $("<p>")
+                .addClass("text-muted small")
+                .css({
+                    marginTop: "12px",
+                    marginBottom: "0"
+                })
+                .text(__(
+                    "Strict posting-date statement in company currency. Opening entries within the selected period appear as transactions. Default finance-book and common entries are included; cancelled entries are excluded. Running balances include all transactions, even when filters hide some rows."
+                ))
+                .appendTo(body);
+        }
+
+
+        frappe.call({
+            method:
+                "payment_recovery.customer360.ledger_api.get_statement",
+
+            type: "GET",
+
+            args: {
+                customer: customer,
+                from_date: ledgerState.from_date,
+                to_date: ledgerState.to_date,
+                voucher_type: ledgerState.voucher_type,
+                opening_filter: ledgerState.opening_filter,
+                search: ledgerState.search,
+                page: ledgerState.page,
+                page_size: ledgerState.page_size,
+                expected_fingerprint:
+                    ledgerState.fingerprint || ""
+            },
+
+            callback: function(response) {
+
+                if (!active()) return;
+
+                if (!response.message) {
+
+                    body.empty();
+
+                    message(
+                        body,
+                        "Ledger response unavailable."
+                    );
+
+                    return;
+                }
+
+                renderStatement(
+                    response.message
+                );
+            },
+
+            error: function() {
+
+                if (!active()) return;
+
+                body.empty();
+
+                message(
+                    body,
+                    "General Ledger could not be loaded or access is restricted."
+                );
+            }
+        });
     }
 
 
