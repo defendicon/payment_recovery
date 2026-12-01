@@ -2328,6 +2328,24 @@ frappe.pages["credit-management-center"].on_page_load = function(wrapper) {
             }
         }
 
+        // PR CUSTOMER 360 INTEGRATION
+
+        button(
+            actions,
+            "Customer 360",
+            function() {
+
+                dialog.hide();
+
+                frappe.route_options = {
+                    customer: profile.customer
+                };
+
+                frappe.set_route("customer-360");
+            },
+            true
+        );
+
         button(
             actions,
             "Risk History",

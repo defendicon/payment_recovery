@@ -1,0 +1,29 @@
+{
+  "doctype": "Page",
+  "name": "customer-360",
+  "page_name": "customer-360",
+  "title": "Customer 360",
+  "module": "Payment Recovery",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {
+      "role": "System Manager"
+    },
+    {
+      "role": "Accounts Manager"
+    },
+    {
+      "role": "Payment Recovery Supervisor"
+    },
+    {
+      "role": "Payment Recovery Manager"
+    },
+    {
+      "role": "Payment Recovery Auditor"
+    },
+    {
+      "role": "Payment Recovery Administrator"
+    }
+  ]
+}

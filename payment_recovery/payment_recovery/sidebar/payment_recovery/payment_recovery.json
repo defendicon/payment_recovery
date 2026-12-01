@@ -24,6 +24,12 @@
       "link_to": "payment-recovery-center"
     },
     {
+      "type": "Link",
+      "label": "Customer 360",
+      "link_type": "Page",
+      "link_to": "customer-360"
+    },
+    {
       "label": "Collections",
       "type": "Section Break"
     },
