@@ -214,6 +214,26 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
 
     const pageSize = 25;
 
+    // PR CUSTOMER 360 AGING V1
+
+    const AGING_API =
+        "payment_recovery.customer360.aging.";
+
+    function newAgingState() {
+
+        return {
+            report_date: frappe.datetime.get_today(),
+            basis: "Due Date",
+            payment_terms: 0,
+            record_type: "All",
+            page: 1,
+            page_size: 25
+        };
+    }
+
+    let agingState = newAgingState();
+
+
     function panel(parent, title) {
 
         const box = $("<div>")
@@ -330,7 +350,15 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
             "Resolved": "green",
             "Open": "orange",
             "Completed": "green",
-            "Broken Promise": "red"
+            "Broken Promise": "red",
+            "Overdue": "red",
+            "Credit": "blue",
+            "Settled": "green",
+            "Not Overdue": "green",
+            "Due Date Unknown": "gray",
+            "Reconciled": "green",
+            "Buckets Reconciled": "green",
+            "Review Required": "orange"
         };
 
         return $("<span>")
@@ -612,6 +640,8 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
             sectionPage = 1;
 
             outstandingOnly = 0;
+
+            agingState = newAgingState();
         }
 
         searchResults.empty();
@@ -661,7 +691,8 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
         "Commitments",
         "Follow-ups",
         "Allocations",
-        "Risks"
+        "Risks",
+        "Aging"
     ];
 
     function renderProfile() {
@@ -815,6 +846,10 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
         if (currentTab === "Overview") {
 
             renderOverview(content);
+
+        } else if (currentTab === "Aging") {
+
+            renderAging(content);
 
         } else {
 
@@ -1381,6 +1416,798 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
             });
         });
     }
+
+
+    function agingRpc(method, args, success, failure) {
+
+        return frappe.call({
+            method: AGING_API + method,
+            args: args,
+            type: "GET",
+            freeze: false,
+
+            callback(response) {
+
+                if (!response.exc && response.message) {
+
+                    success(response.message);
+
+                } else if (failure) {
+
+                    failure();
+                }
+            },
+
+            error() {
+
+                if (failure) failure();
+            }
+        });
+    }
+
+
+    function agingField(parent, label) {
+
+        const field = $("<div>")
+            .css({
+                display: "flex",
+                flexDirection: "column",
+                gap: "5px",
+                minWidth: "140px"
+            })
+            .appendTo(parent);
+
+        $("<span>")
+            .addClass("text-muted small")
+            .text(__(label))
+            .appendTo(field);
+
+        return field;
+    }
+
+
+    function agingSelect(
+        parent, label, options, current
+    ) {
+
+        const field = agingField(parent, label);
+
+        const input = $("<select>")
+            .addClass("form-control")
+            .attr("aria-label", __(label))
+            .appendTo(field);
+
+        options.forEach(option => {
+
+            $("<option>")
+                .val(String(option[0]))
+                .text(__(option[1]))
+                .appendTo(input);
+        });
+
+        input.val(String(current));
+
+        return input;
+    }
+
+
+    function agingTable(parent, headings) {
+
+        const wrapper = $("<div>")
+            .addClass("table-responsive")
+            .appendTo(parent);
+
+        const table = $("<table>")
+            .addClass("table table-hover")
+            .appendTo(wrapper);
+
+        const head = $("<tr>")
+            .appendTo(
+                $("<thead>").appendTo(table)
+            );
+
+        headings.forEach(item => {
+
+            $("<th>")
+                .toggleClass(
+                    "pr360-number",
+                    Boolean(item[1])
+                )
+                .text(__(item[0]))
+                .appendTo(head);
+        });
+
+        return $("<tbody>").appendTo(table);
+    }
+
+
+    function agingCell(row, value, numeric=false) {
+
+        return $("<td>")
+            .toggleClass("pr360-number", numeric)
+            .text(valueOrDash(value))
+            .appendTo(row);
+    }
+
+
+    function drawAgingBuckets(parent, summary, currency) {
+
+        const box = panel(parent, "Aging Distribution");
+
+        const body = agingTable(box, [
+            ["Aging Bucket"],
+            ["Positive Outstanding", true],
+            ["Credits", true],
+            ["Net Balance", true]
+        ]);
+
+        summary.buckets.forEach(bucket => {
+
+            const tr = $("<tr>").appendTo(body);
+
+            agingCell(tr, __(bucket.label));
+
+            agingCell(
+                tr,
+                money(bucket.positive, currency),
+                true
+            );
+
+            agingCell(
+                tr,
+                money(bucket.credit, currency),
+                true
+            ).css(
+                "color",
+                bucket.credit < 0
+                    ? "var(--green-600, #29966d)"
+                    : "var(--text-color)"
+            );
+
+            agingCell(
+                tr,
+                money(bucket.net, currency),
+                true
+            );
+        });
+
+        const total = $("<tr>")
+            .css({
+                fontWeight: "650",
+                background:
+                    "var(--subtle-fg, var(--card-bg))"
+            })
+            .appendTo(body);
+
+        agingCell(total, __("Total"));
+
+        agingCell(
+            total,
+            money(summary.positive_outstanding, currency),
+            true
+        );
+
+        agingCell(
+            total,
+            money(summary.negative_credit, currency),
+            true
+        );
+
+        agingCell(
+            total,
+            money(summary.net_receivable, currency),
+            true
+        );
+    }
+
+
+    function drawAgingSummary(parent, data) {
+
+        parent.empty();
+
+        const s = data.summary;
+
+        const currency = data.currency;
+
+        const metrics = $("<div>")
+            .addClass("pr360-grid")
+            .appendTo(parent);
+
+        metric(
+            metrics,
+            "Positive Outstanding",
+            money(s.positive_outstanding, currency)
+        );
+
+        metric(
+            metrics,
+            "Available Credits",
+            money(s.total_credit_amount, currency)
+        );
+
+        metric(
+            metrics,
+            "Net Receivable",
+            money(s.net_receivable, currency)
+        );
+
+        metric(
+            metrics,
+            "Positive Overdue",
+            money(s.positive_overdue, currency)
+        );
+
+        const grid = $("<div>")
+            .addClass("pr360-two")
+            .appendTo(parent);
+
+        const overdue = panel(
+            grid,
+            "Overdue Position"
+        );
+
+        [
+            ["Overdue Vouchers", s.overdue_voucher_count],
+            ["Maximum Overdue Days", s.maximum_overdue_days],
+            ["Oldest Overdue Date", s.oldest_overdue_date],
+            ["Not Due", money(s.positive_not_due, currency)],
+            ["Unknown Due Date",
+                money(s.positive_unknown_due, currency)]
+        ].forEach(item =>
+            detail(overdue, item[0], item[1])
+        );
+
+        const credits = panel(
+            grid,
+            "Credit Breakdown"
+        );
+
+        [
+            ["Payment Credits",
+                money(s.payment_credit, currency)],
+            ["Invoice Credits",
+                money(s.invoice_credit, currency)],
+            ["Journal Credits",
+                money(s.journal_credit, currency)],
+            ["Total Available Credits",
+                money(s.total_credit_amount, currency)]
+        ].forEach(item =>
+            detail(credits, item[0], item[1])
+        );
+
+        $("<div>")
+            .addClass("text-muted small")
+            .css("margin-top", "10px")
+            .text(__(
+                "Negative outstanding vouchers. No automatic payment allocation is performed."
+            ))
+            .appendTo(credits);
+
+        drawAgingBuckets(
+            parent,
+            s,
+            currency
+        );
+
+        const status = panel(parent);
+
+        badge(
+            status,
+            s.buckets_reconciled
+                ? "Buckets Reconciled"
+                : "Review Required"
+        );
+
+        $("<div>")
+            .addClass("text-muted small")
+            .css("margin-top", "8px")
+            .text(
+                __("Bucket difference") +
+                ": " +
+                money(s.bucket_difference, currency)
+            )
+            .appendTo(status);
+
+        $("<div>")
+            .addClass("text-muted small")
+            .css("margin-top", "5px")
+            .text(__(
+                "Bucket reconciliation verifies the native report arithmetic. It does not independently confirm the General Ledger balance."
+            ))
+            .appendTo(status);
+
+        $("<div>")
+            .addClass("text-muted small")
+            .css("margin-top", "5px")
+            .text(
+                __("Source") + ": " +
+                data.source +
+                " | " +
+                __("Report date") + ": " +
+                data.report_date +
+                " | " +
+                __("Calculated") + ": " +
+                dateTime(data.calculated_on)
+            )
+            .appendTo(status);
+    }
+
+
+    function drawAgingRecords(parent, data) {
+
+        parent.empty();
+
+        $("<div>")
+            .addClass("text-muted small")
+            .css("margin-bottom", "10px")
+            .text(
+                data.total + " " +
+                __("matching report rows")
+            )
+            .appendTo(parent);
+
+        if (data.records.length) {
+
+            const body = agingTable(parent, [
+                ["Voucher"],
+                ["Voucher Type"],
+                ["Posting Date"],
+                ["Due Date"],
+                ["Overdue Days", true],
+                ["Outstanding", true],
+                ["Classification"],
+                ["Status"]
+            ]);
+
+            const allowedTypes = [
+                "Sales Invoice",
+                "Payment Entry",
+                "Journal Entry"
+            ];
+
+            data.records.forEach(record => {
+
+                const row = $("<tr>")
+                    .appendTo(body);
+
+                const voucher = $("<td>")
+                    .appendTo(row);
+
+                if (allowedTypes.includes(
+                    record.voucher_type
+                )) {
+
+                    $("<a>")
+                        .attr("href", "#")
+                        .text(record.voucher_no)
+                        .on("click", function(event) {
+
+                            event.preventDefault();
+
+                            frappe.set_route(
+                                "Form",
+                                record.voucher_type,
+                                record.voucher_no
+                            );
+                        })
+                        .appendTo(voucher);
+
+                } else {
+
+                    voucher.text(
+                        valueOrDash(record.voucher_no)
+                    );
+                }
+
+                agingCell(row, record.voucher_type);
+
+                agingCell(row, record.posting_date);
+
+                agingCell(row, record.due_date);
+
+                const days = agingCell(
+                    row,
+                    record.days_past_due,
+                    true
+                );
+
+                if (record.is_overdue) {
+
+                    days.css({
+                        color:
+                            "var(--red-600, #c84949)",
+                        fontWeight: "650"
+                    });
+                }
+
+                agingCell(
+                    row,
+                    money(
+                        record.outstanding,
+                        record.currency
+                    ),
+                    true
+                );
+
+                agingCell(row, record.classification);
+
+                const status = $("<td>")
+                    .appendTo(row);
+
+                badge(
+                    status,
+                    record.outstanding < 0
+                        ? "Credit"
+                        : record.is_overdue
+                            ? "Overdue"
+                            : record.outstanding === 0
+                                ? "Settled"
+                                : record.due_date
+                                    ? "Not Overdue"
+                                    : "Due Date Unknown"
+                );
+            });
+
+        } else {
+
+            $("<p>")
+                .addClass("text-muted")
+                .text(__("No records on this page"))
+                .appendTo(parent);
+        }
+
+        const totals = $("<div>")
+            .css("margin-top", "12px")
+            .appendTo(parent);
+
+        detail(
+            totals,
+            "Filtered Positive Outstanding",
+            money(
+                data.filtered_summary.positive_outstanding,
+                data.currency
+            )
+        );
+
+        detail(
+            totals,
+            "Filtered Credits",
+            money(
+                data.filtered_summary.total_credit_amount,
+                data.currency
+            )
+        );
+
+        detail(
+            totals,
+            "Filtered Net Balance",
+            money(
+                data.filtered_summary.net_receivable,
+                data.currency
+            )
+        );
+
+        pagination(
+            parent,
+            data,
+            function(number) {
+
+                agingState.page = number;
+
+                renderProfile();
+            }
+        );
+    }
+
+
+    function renderAging(parent) {
+
+        const customer = selectedCustomer;
+
+        const sequence = ++sectionSequence;
+
+        function active() {
+
+            return (
+                sequence === sectionSequence
+                && selectedCustomer === customer
+                && currentTab === "Aging"
+            );
+        }
+
+        const filters = panel(
+            parent,
+            "Receivable Aging"
+        );
+
+        const toolbar = $("<div>")
+            .addClass("pr360-toolbar")
+            .appendTo(filters);
+
+        const dateField = agingField(
+            toolbar,
+            "Report Date"
+        );
+
+        const reportDate = $("<input>")
+            .addClass("form-control")
+            .attr({
+                type: "date",
+                max: frappe.datetime.get_today(),
+                "aria-label": __("Report date")
+            })
+            .val(agingState.report_date)
+            .appendTo(dateField);
+
+        const basis = agingSelect(
+            toolbar,
+            "Aging Basis",
+            [
+                ["Due Date", "Due Date"],
+                ["Posting Date", "Posting Date"]
+            ],
+            agingState.basis
+        );
+
+        const terms = agingSelect(
+            toolbar,
+            "Calculation Mode",
+            [
+                [0, "Invoice Level"],
+                [1, "Payment Terms"]
+            ],
+            agingState.payment_terms
+        );
+
+        button(
+            toolbar,
+            "Apply Filters",
+            function() {
+
+                const value = reportDate.val();
+
+                if (
+                    !value ||
+                    value > frappe.datetime.get_today()
+                ) {
+
+                    frappe.msgprint(
+                        __("Select a valid report date.")
+                    );
+
+                    return;
+                }
+
+                agingState.report_date = value;
+
+                agingState.basis = basis.val();
+
+                agingState.payment_terms = Number(
+                    terms.val()
+                );
+
+                agingState.page = 1;
+
+                renderProfile();
+            },
+            true
+        );
+
+        $("<p>")
+            .addClass("text-muted small")
+            .css("margin-top", "12px")
+            .text(__(
+                "Historical results use current ledger reconciliation state with the selected posting-date cutoff. Payment terms mode uses native ERPNext calculations."
+            ))
+            .appendTo(filters);
+
+        const summaryRoot = $("<div>")
+            .appendTo(parent);
+
+        const recordsPanel = panel(
+            parent,
+            "Outstanding Vouchers and Credits"
+        );
+
+        const recordToolbar = $("<div>")
+            .addClass("pr360-toolbar")
+            .css("margin-bottom", "12px")
+            .appendTo(recordsPanel);
+
+        const recordType = agingSelect(
+            recordToolbar,
+            "Voucher Filter",
+            [
+                ["All", "All Vouchers"],
+                ["Receivables", "Positive Outstanding"],
+                ["Overdue", "Overdue Only"],
+                ["Credits", "Credits Only"]
+            ],
+            agingState.record_type
+        );
+
+        const pageSizeInput = agingSelect(
+            recordToolbar,
+            "Rows Per Page",
+            [
+                [10, "10"],
+                [25, "25"],
+                [50, "50"],
+                [100, "100"]
+            ],
+            agingState.page_size
+        );
+
+        recordType.on("change", function() {
+
+            agingState.record_type = $(this).val();
+
+            agingState.page = 1;
+
+            renderProfile();
+        });
+
+        pageSizeInput.on("change", function() {
+
+            agingState.page_size = Number(
+                $(this).val()
+            );
+
+            agingState.page = 1;
+
+            renderProfile();
+        });
+
+        const recordsRoot = $("<div>")
+            .appendTo(recordsPanel);
+
+        const args = {
+            customer: customer,
+            report_date: agingState.report_date,
+            basis: agingState.basis,
+            payment_terms: agingState.payment_terms
+        };
+
+        message(
+            summaryRoot,
+            "Calculating receivable aging..."
+        );
+
+        message(
+            recordsRoot,
+            "Loading outstanding vouchers..."
+        );
+
+        agingRpc(
+            "get_aging_summary",
+            args,
+            function(result) {
+
+                if (!active()) return;
+
+                drawAgingSummary(
+                    summaryRoot,
+                    result
+                );
+            },
+            function() {
+
+                if (!active()) return;
+
+                message(
+                    summaryRoot,
+                    "Aging unavailable: report permissions or accounting compatibility require review."
+                );
+            }
+        );
+
+        agingRpc(
+            "get_aging_records",
+            {
+                ...args,
+                record_type: agingState.record_type,
+                page: agingState.page,
+                page_size: agingState.page_size
+            },
+            function(result) {
+
+                if (!active()) return;
+
+                drawAgingRecords(
+                    recordsRoot,
+                    result
+                );
+            },
+            function() {
+
+                if (!active()) return;
+
+                message(
+                    recordsRoot,
+                    "Voucher records unavailable or access denied."
+                );
+            }
+        );
+
+        // This is only UI visibility.
+        // Backend independently authorizes Administrator.
+
+        if (frappe.session.user === "Administrator") {
+
+            const reconciliation = panel(
+                parent,
+                "Accounting Reconciliation"
+            );
+
+            const resultRoot = $("<div>")
+                .appendTo(reconciliation);
+
+            button(
+                reconciliation,
+                "Verify Against Payment Ledger and GL",
+                function() {
+
+                    message(
+                        resultRoot,
+                        "Reconciling accounting balances..."
+                    );
+
+                    agingRpc(
+                        "get_aging_reconciliation",
+                        args,
+                        function(result) {
+
+                            if (!active()) return;
+
+                            resultRoot.empty();
+
+                            const r = result.reconciliation;
+
+                            [
+                                ["Native Accounts Receivable",
+                                    r.native_receivable],
+                                ["Payment Ledger",
+                                    r.payment_ledger],
+                                ["General Ledger",
+                                    r.general_ledger],
+                                ["AR minus Payment Ledger",
+                                    r.native_minus_ple],
+                                ["Payment Ledger minus GL",
+                                    r.ple_minus_gl]
+                            ].forEach(item =>
+
+                                detail(
+                                    resultRoot,
+                                    item[0],
+                                    money(
+                                        item[1],
+                                        result.currency
+                                    )
+                                )
+                            );
+
+                            badge(
+                                resultRoot,
+                                r.reconciled
+                                    ? "Reconciled"
+                                    : "Review Required"
+                            ).css("margin", "12px 0");
+                        },
+                        function() {
+
+                            if (!active()) return;
+
+                            message(
+                                resultRoot,
+                                "Accounting reconciliation unavailable."
+                            );
+                        }
+                    );
+                }
+            );
+        }
+    }
+
 
     function renderSection(parent) {
 
