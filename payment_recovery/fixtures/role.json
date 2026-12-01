@@ -1,0 +1,44 @@
+[
+  {
+    "doctype": "Role",
+    "name": "Payment Recovery User",
+    "role_name": "Payment Recovery User",
+    "desk_access": 1,
+    "disabled": 0
+  },
+  {
+    "doctype": "Role",
+    "name": "Payment Recovery Officer",
+    "role_name": "Payment Recovery Officer",
+    "desk_access": 1,
+    "disabled": 0
+  },
+  {
+    "doctype": "Role",
+    "name": "Payment Recovery Supervisor",
+    "role_name": "Payment Recovery Supervisor",
+    "desk_access": 1,
+    "disabled": 0
+  },
+  {
+    "doctype": "Role",
+    "name": "Payment Recovery Manager",
+    "role_name": "Payment Recovery Manager",
+    "desk_access": 1,
+    "disabled": 0
+  },
+  {
+    "doctype": "Role",
+    "name": "Payment Recovery Auditor",
+    "role_name": "Payment Recovery Auditor",
+    "desk_access": 1,
+    "disabled": 0
+  },
+  {
+    "doctype": "Role",
+    "name": "Payment Recovery Administrator",
+    "role_name": "Payment Recovery Administrator",
+    "desk_access": 1,
+    "disabled": 0
+  }
+]

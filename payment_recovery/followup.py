@@ -1,3 +1,4 @@
+from payment_recovery.security.policies import require, require_account
 import frappe
 from frappe.utils import (
     flt, today, getdate, now_datetime
@@ -40,9 +41,7 @@ METHODS = (
 
 
 def check_access():
-    frappe.only_for(
-        ["System Manager", "Accounts Manager"]
-    )
+    require("record_followup")
 
 
 @frappe.whitelist(methods=["POST"])
@@ -62,6 +61,10 @@ def record_followup(
 
     account = frappe.get_doc(
         ACCOUNT, recovery_account
+    )
+
+    require_account(
+        account, "record_followup"
     )
 
     account.check_permission("read")
@@ -85,6 +88,10 @@ def record_followup(
     """, (account.name,))
 
     account.reload()
+
+    require_account(
+        account, "record_followup"
+    )
 
     if account.recovery_status != "Active":
         frappe.throw(
@@ -143,6 +150,10 @@ def record_followup(
     commitment = None
 
     if outcome == "Promise to Pay":
+
+        require_account(
+            account, "create_commitment"
+        )
 
         if amount <= 0:
             frappe.throw(

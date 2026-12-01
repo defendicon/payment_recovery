@@ -144,9 +144,17 @@ frappe.pages["payment-recovery-center"].on_page_load = function(wrapper) {
     shortcut("Payment Commitments", "Customer Payment Commitment");
     shortcut("Follow-up History", "Payment Recovery Follow-up");
 
-    button(links, "Recovery Settings", () => {
-        frappe.set_route("Form", "Payment Recovery Settings");
-    });
+    const settingsButton = button(
+        links,
+        "Recovery Settings",
+        () => {
+            frappe.set_route(
+                "Form", "Payment Recovery Settings"
+            );
+        }
+    );
+
+    settingsButton.hide();
 
     function card(label, value, callback, cssClass) {
 
@@ -344,9 +352,11 @@ frappe.pages["payment-recovery-center"].on_page_load = function(wrapper) {
                 );
             });
 
-            button(actions, "WhatsApp", () => {
-                openWhatsApp(row);
-            });
+            if (data.can_whatsapp) {
+                button(actions, "WhatsApp", () => {
+                    openWhatsApp(row);
+                });
+            }
 
             if (data.can_create_followup) {
                 button(actions, "Follow-up", () => {
@@ -403,8 +413,12 @@ frappe.pages["payment-recovery-center"].on_page_load = function(wrapper) {
                         "Payment Dispute",
                         "Payment Received",
                         "Other"
-                    ].join("\n"),
-                    default: "Promise to Pay",
+                    ].filter(
+                        value => data.can_create_commitment
+                            || value !== "Promise to Pay"
+                    ).join("\n"),
+                    default: data.can_create_commitment
+                        ? "Promise to Pay" : "No Response",
                     reqd: 1
                 },
                 {
@@ -721,6 +735,10 @@ frappe.pages["payment-recovery-center"].on_page_load = function(wrapper) {
 
                 if (!data) return;
 
+                settingsButton.toggle(
+                    Boolean(data.can_manage_settings)
+                );
+
                 meta.text(
                     data.company +
                     " | Last synchronized: " +
@@ -751,11 +769,8 @@ frappe.pages["payment-recovery-center"].on_page_load = function(wrapper) {
                                             frappe.show_alert({
                                                 message:
                                                     "Balance sync completed. " +
-                                                    "Created: " + result.created +
-                                                    ", Updated: " + result.updated +
-                                                    ", Review: " + result.review_required,
-                                                indicator: result.review_required
-                                                    ? "orange" : "green"
+                                                    "Recovery balances synchronized.",
+                                                indicator: "green"
                                             });
 
                                             loadDashboard();

@@ -1,3 +1,4 @@
+from payment_recovery.security.policies import can
 import frappe
 
 from frappe.utils import (
@@ -27,11 +28,7 @@ def get_recipient(settings):
     if not enabled:
         frappe.throw("Recovery officer is disabled.")
 
-    roles = set(frappe.get_roles(user))
-
-    if not roles.intersection({
-        "System Manager", "Accounts Manager"
-    }):
+    if not can("record_followup", user):
         frappe.throw("Recovery officer lacks required role.")
 
     return user

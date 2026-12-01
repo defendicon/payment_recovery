@@ -1,0 +1,77 @@
+{
+  "doctype": "Sidebar",
+  "name": "Payment Recovery",
+  "title": "Payment Recovery",
+  "module": "Payment Recovery",
+  "app": "payment_recovery",
+  "standard": 1,
+  "items": [
+    {
+      "label": "Overview",
+      "type": "Section Break"
+    },
+    {
+      "label": "Recovery Home",
+      "type": "Link",
+      "link_type": "Workspace",
+      "link_to": "Payment Recovery",
+      "is_default_module": 1
+    },
+    {
+      "label": "Command Center",
+      "type": "Link",
+      "link_type": "Page",
+      "link_to": "payment-recovery-center"
+    },
+    {
+      "label": "Collections",
+      "type": "Section Break"
+    },
+    {
+      "label": "Recovery Accounts",
+      "type": "Link",
+      "link_type": "DocType",
+      "link_to": "Customer Recovery Account"
+    },
+    {
+      "label": "Payment Commitments",
+      "type": "Link",
+      "link_type": "DocType",
+      "link_to": "Customer Payment Commitment"
+    },
+    {
+      "label": "Follow-up History",
+      "type": "Link",
+      "link_type": "DocType",
+      "link_to": "Payment Recovery Follow-up"
+    },
+    {
+      "label": "Payment Allocations",
+      "type": "Link",
+      "link_type": "DocType",
+      "link_to": "Recovery Payment Allocation"
+    },
+    {
+      "label": "Assignment Manager",
+      "type": "Link",
+      "link_type": "Page",
+      "link_to": "recovery-assignment-manager"
+    },
+    {
+      "label": "Assignment History",
+      "type": "Link",
+      "link_type": "DocType",
+      "link_to": "Recovery Assignment Log"
+    },
+    {
+      "label": "Administration",
+      "type": "Section Break"
+    },
+    {
+      "label": "Recovery Settings",
+      "type": "Link",
+      "link_type": "DocType",
+      "link_to": "Payment Recovery Settings"
+    }
+  ]
+}

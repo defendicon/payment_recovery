@@ -1,0 +1,23 @@
+{
+  "doctype": "Page",
+  "name": "recovery-assignment-manager",
+  "page_name": "recovery-assignment-manager",
+  "title": "Recovery Assignment Manager",
+  "module": "Payment Recovery",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {
+      "role": "System Manager"
+    },
+    {
+      "role": "Payment Recovery Supervisor"
+    },
+    {
+      "role": "Payment Recovery Manager"
+    },
+    {
+      "role": "Payment Recovery Administrator"
+    }
+  ]
+}

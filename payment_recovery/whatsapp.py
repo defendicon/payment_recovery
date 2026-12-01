@@ -1,3 +1,4 @@
+from payment_recovery.security.policies import require, require_account
 import re
 import frappe
 
@@ -36,16 +37,17 @@ def normalize_mobile(value):
 @frappe.whitelist()
 def get_whatsapp_data(recovery_account):
 
-    frappe.only_for([
-        "System Manager",
-        "Accounts Manager",
-    ])
+    require("whatsapp_reminder")
 
     settings = get_settings()
 
     account = frappe.get_doc(
         "Customer Recovery Account",
         recovery_account
+    )
+
+    require_account(
+        account, "whatsapp_reminder"
     )
 
     account.check_permission("read")

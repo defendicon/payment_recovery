@@ -1,3 +1,4 @@
+from payment_recovery.security.policies import can, require, can_access_company
 import frappe
 from frappe.utils import flt, today, getdate
 from payment_recovery.recovery import (
@@ -7,9 +8,7 @@ from payment_recovery.recovery import (
 
 
 def check_access():
-    frappe.only_for(
-        ["System Manager", "Accounts Manager"]
-    )
+    require("view_dashboard")
 
     if not frappe.has_permission(
         "Customer Recovery Account", "read"
@@ -26,6 +25,12 @@ def get_dashboard():
     check_access()
 
     settings = get_settings()
+    if not can_access_company(settings.company):
+        frappe.throw(
+            "Company access denied.",
+            frappe.PermissionError
+        )
+
     current_date = getdate(today())
 
     rows = frappe.get_list(
@@ -110,15 +115,11 @@ def get_dashboard():
         "last_sync": settings.last_sync,
         "summary": summary,
         "customers": rows,
-        "can_sync": (
-            frappe.session.user == "Administrator"
-        ),
-        "can_create_followup": bool(
-            frappe.session.user == "Administrator"
-            or set(frappe.get_roles()).intersection(
-                {"System Manager", "Accounts Manager"}
-            )
-        ),
+        "can_sync": can("refresh_balances"),
+        "can_create_followup": can("record_followup"),
+        "can_create_commitment": can("create_commitment"),
+        "can_whatsapp": can("whatsapp_reminder"),
+        "can_manage_settings": can("manage_settings"),
     }
 
 
@@ -127,10 +128,14 @@ def refresh_balances():
 
     check_access()
 
-    if frappe.session.user != "Administrator":
+    require("refresh_balances")
+
+    settings = get_settings()
+
+    if not can_access_company(settings.company):
         frappe.throw(
-            "Only Administrator can refresh all balances.",
-            frappe.PermissionError,
+            "Company access denied.",
+            frappe.PermissionError
         )
 
     with frappe.cache.lock(
@@ -148,5 +153,5 @@ def refresh_balances():
     return {
         key: value
         for key, value in result.items()
-        if key != "details"
+        if key == "mode"
     }

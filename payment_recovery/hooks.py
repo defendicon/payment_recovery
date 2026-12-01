@@ -311,3 +311,78 @@ add_to_apps_screen.append({
     "route": "/app/payment-recovery-center",
     "has_permission": "payment_recovery.launcher.has_app_permission",
 })
+
+
+# Enterprise Recovery Role Fixtures
+
+fixtures = globals().get("fixtures", [])
+
+fixtures.append({
+    "dt": "Role",
+    "filters": [
+        ["name", "in", [
+            "Payment Recovery User",
+            "Payment Recovery Officer",
+            "Payment Recovery Supervisor",
+            "Payment Recovery Manager",
+            "Payment Recovery Auditor",
+            "Payment Recovery Administrator",
+        ]]
+    ],
+})
+
+
+# Enterprise Document Security
+
+permission_query_conditions = globals().get(
+    "permission_query_conditions", {}
+)
+
+permission_query_conditions.update({
+    "Customer Recovery Account":
+        "payment_recovery.security.document_access.account_query",
+    "Payment Recovery Follow-up":
+        "payment_recovery.security.document_access.followup_query",
+    "Customer Payment Commitment":
+        "payment_recovery.security.document_access.commitment_query",
+    "Recovery Payment Allocation":
+        "payment_recovery.security.document_access.allocation_query",
+})
+
+has_permission = globals().get(
+    "has_permission", {}
+)
+
+for recovery_doctype in (
+    "Customer Recovery Account",
+    "Payment Recovery Follow-up",
+    "Customer Payment Commitment",
+    "Recovery Payment Allocation",
+):
+    has_permission[recovery_doctype] = (
+        "payment_recovery.security.document_access.document_permission"
+    )
+
+has_permission["Payment Recovery Settings"] = (
+    "payment_recovery.security.document_access.settings_permission"
+)
+
+
+# Enterprise Application Branding
+
+app_logo_url = (
+    "/assets/payment_recovery/images/"
+    "payment_recovery.svg"
+)
+
+
+# Enterprise Assignment Security
+
+permission_query_conditions.update({
+    "Recovery Assignment Log":
+        "payment_recovery.security.document_access.assignment_log_query",
+})
+
+has_permission["Recovery Assignment Log"] = (
+    "payment_recovery.security.document_access.document_permission"
+)

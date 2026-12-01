@@ -1,3 +1,5 @@
+from payment_recovery.team_notifications import run_team_reminders
+
 import frappe
 
 from payment_recovery.recovery import (
@@ -64,32 +66,28 @@ def run_recovery_cycle():
                     if k != "details"
                 }
 
-            if (
-                settings.enable_notifications
-                or settings.enable_todo
-            ):
-
-                user = get_recipient(settings)
-
-                preview = build_reminder(
-                    settings, user
+            # Multi-Officer Recovery Automation
+            if settings.enable_notifications or settings.enable_todo:
+                team_result = run_team_reminders(
+                    dry_run=False
                 )
-
-                if settings.enable_notifications:
-
-                    result["notification"] = send_reminder(
-                        settings,
-                        preview,
-                        dry_run=False,
+                if team_result["status"] != "SUCCESS":
+                    frappe.throw(
+                        "Team recovery cycle failed."
                     )
-
-                if settings.enable_todo:
-
-                    result["todo"] = sync_todo(
-                        settings,
-                        preview,
-                        dry_run=False,
-                    )
+                result["team_notifications"] = {
+                    key: value
+                    for key, value in team_result.items()
+                    if key not in ("recipients", "stale_tasks")
+                }
+                result["team_notifications"]["recipients"] = [
+                    {
+                        key: value
+                        for key, value in row.items()
+                        if key != "account_names"
+                    }
+                    for row in team_result["recipients"]
+                ]
 
             frappe.db.commit()
 

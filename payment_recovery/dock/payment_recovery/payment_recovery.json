@@ -1,0 +1,14 @@
+{
+  "doctype": "Dock",
+  "name": "payment_recovery",
+  "app": "payment_recovery",
+  "standard": 1,
+  "items": [
+    {
+      "title": "Payment Recovery",
+      "link_type": "Sidebar",
+      "link_to": "Payment Recovery",
+      "hidden": 0
+    }
+  ]
+}

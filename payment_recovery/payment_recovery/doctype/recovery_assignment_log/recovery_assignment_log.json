@@ -1,0 +1,155 @@
+{
+  "doctype": "DocType",
+  "name": "Recovery Assignment Log",
+  "module": "Payment Recovery",
+  "custom": 0,
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "track_changes": 1,
+  "field_order": [
+    "recovery_account",
+    "company",
+    "customer",
+    "previous_officer",
+    "new_officer",
+    "assigned_by",
+    "assigned_on",
+    "reason",
+    "commitments_updated"
+  ],
+  "fields": [
+    {
+      "fieldname": "recovery_account",
+      "label": "Recovery Account",
+      "fieldtype": "Link",
+      "options": "Customer Recovery Account",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "customer",
+      "label": "Customer",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "previous_officer",
+      "label": "Previous Officer",
+      "fieldtype": "Link",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "new_officer",
+      "label": "New Officer",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1,
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "assigned_by",
+      "label": "Assigned By",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "assigned_on",
+      "label": "Assigned On",
+      "fieldtype": "Datetime",
+      "reqd": 1,
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "reason",
+      "label": "Assignment Reason",
+      "fieldtype": "Small Text",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "commitments_updated",
+      "label": "Commitments Updated",
+      "fieldtype": "Int",
+      "read_only": 1
+    }
+  ],
+  "sort_field": "assigned_on",
+  "sort_order": "DESC",
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "report": 1,
+      "write": 0,
+      "create": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1,
+      "report": 1,
+      "write": 0,
+      "create": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    },
+    {
+      "role": "Payment Recovery Supervisor",
+      "read": 1,
+      "report": 1,
+      "write": 0,
+      "create": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    },
+    {
+      "role": "Payment Recovery Manager",
+      "read": 1,
+      "report": 1,
+      "write": 0,
+      "create": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    },
+    {
+      "role": "Payment Recovery Auditor",
+      "read": 1,
+      "report": 1,
+      "write": 0,
+      "create": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    },
+    {
+      "role": "Payment Recovery Administrator",
+      "read": 1,
+      "report": 1,
+      "write": 0,
+      "create": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    }
+  ]
+}
