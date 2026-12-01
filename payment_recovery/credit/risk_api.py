@@ -350,6 +350,7 @@ def get_risk_summary():
             for severity in SEVERITIES
         },
         "risk_counts": dict(risk_counts),
+        "customer_risks": customer_risks,
     }
 
 
