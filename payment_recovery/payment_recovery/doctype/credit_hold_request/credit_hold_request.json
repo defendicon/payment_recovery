@@ -1,0 +1,266 @@
+{
+  "doctype": "DocType",
+  "name": "Credit Hold Request",
+  "module": "Payment Recovery",
+  "custom": 0,
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "track_changes": 1,
+  "field_order": [
+    "company",
+    "customer",
+    "customer_name",
+    "currency",
+    "requested_action",
+    "request_status",
+    "hold_section",
+    "reason_category",
+    "request_reason",
+    "previous_decision",
+    "previous_hold_status",
+    "review_date",
+    "financial_section",
+    "financial_outstanding",
+    "exposure_at_request",
+    "exposure_at_decision",
+    "request_section",
+    "requested_by",
+    "requested_on",
+    "decision_section",
+    "decided_by",
+    "decided_on",
+    "decision_reason",
+    "enforcement_mode"
+  ],
+  "fields": [
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "customer",
+      "label": "Customer",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "reqd": 1,
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "customer_name",
+      "label": "Customer Name",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "currency",
+      "label": "Currency",
+      "fieldtype": "Link",
+      "options": "Currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "requested_action",
+      "label": "Requested Action",
+      "fieldtype": "Select",
+      "options": "Hold\nRelease",
+      "reqd": 1,
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "request_status",
+      "label": "Approval Status",
+      "fieldtype": "Select",
+      "options": "Pending\nApproved\nRejected",
+      "default": "Pending",
+      "reqd": 1,
+      "read_only": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "hold_section",
+      "label": "Credit Hold Details",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "reason_category",
+      "label": "Reason Category",
+      "fieldtype": "Select",
+      "options": "Overdue Payments\nBroken Payment Commitment\nCredit Limit Exceeded\nPayment Dispute\nManagement Decision\nPayment Received\nSettlement Agreement\nOther",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "request_reason",
+      "label": "Business Justification",
+      "fieldtype": "Small Text",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "previous_decision",
+      "label": "Previous Hold Decision",
+      "fieldtype": "Link",
+      "options": "Credit Hold Request",
+      "read_only": 1
+    },
+    {
+      "fieldname": "previous_hold_status",
+      "label": "Previous Hold Status",
+      "fieldtype": "Check",
+      "read_only": 1
+    },
+    {
+      "fieldname": "review_date",
+      "label": "Review Date",
+      "fieldtype": "Date",
+      "read_only": 1
+    },
+    {
+      "fieldname": "financial_section",
+      "label": "Financial Position",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "financial_outstanding",
+      "label": "Outstanding Receivables",
+      "fieldtype": "Currency",
+      "options": "currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "exposure_at_request",
+      "label": "Exposure at Request",
+      "fieldtype": "Currency",
+      "options": "currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "exposure_at_decision",
+      "label": "Exposure at Decision",
+      "fieldtype": "Currency",
+      "options": "currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "request_section",
+      "label": "Request Information",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "requested_by",
+      "label": "Requested By",
+      "fieldtype": "Link",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "requested_on",
+      "label": "Requested On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "decision_section",
+      "label": "Management Decision",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "decided_by",
+      "label": "Decided By",
+      "fieldtype": "Link",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "decided_on",
+      "label": "Decided On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "decision_reason",
+      "label": "Decision Remarks",
+      "fieldtype": "Small Text",
+      "read_only": 1
+    },
+    {
+      "fieldname": "enforcement_mode",
+      "label": "Enforcement Mode",
+      "fieldtype": "Select",
+      "options": "Monitoring",
+      "default": "Monitoring",
+      "read_only": 1
+    }
+  ],
+  "sort_field": "requested_on",
+  "sort_order": "DESC",
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "report": 1,
+      "create": 0,
+      "write": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1,
+      "report": 1,
+      "create": 0,
+      "write": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    },
+    {
+      "role": "Payment Recovery Supervisor",
+      "read": 1,
+      "report": 1,
+      "create": 0,
+      "write": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    },
+    {
+      "role": "Payment Recovery Manager",
+      "read": 1,
+      "report": 1,
+      "create": 0,
+      "write": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    },
+    {
+      "role": "Payment Recovery Auditor",
+      "read": 1,
+      "report": 1,
+      "create": 0,
+      "write": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    },
+    {
+      "role": "Payment Recovery Administrator",
+      "read": 1,
+      "report": 1,
+      "create": 0,
+      "write": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    }
+  ]
+}

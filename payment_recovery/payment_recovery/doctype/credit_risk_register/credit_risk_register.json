@@ -1,0 +1,271 @@
+{
+  "doctype": "DocType",
+  "name": "Credit Risk Register",
+  "module": "Payment Recovery",
+  "custom": 0,
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "track_changes": 1,
+  "field_order": [
+    "risk_key",
+    "company",
+    "customer",
+    "customer_name",
+    "currency",
+    "assigned_user",
+    "risk_section",
+    "risk_code",
+    "severity",
+    "risk_status",
+    "risk_message",
+    "financial_section",
+    "credit_exposure",
+    "effective_approved_limit",
+    "has_approved_limit",
+    "risk_amount",
+    "risk_amount_available",
+    "history_section",
+    "first_detected_on",
+    "last_detected_on",
+    "last_reopened_on",
+    "resolved_on",
+    "occurrence_count",
+    "resolution_reason"
+  ],
+  "fields": [
+    {
+      "fieldname": "risk_key",
+      "label": "Risk Key",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "unique": 1,
+      "reqd": 1,
+      "hidden": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "read_only": 1,
+      "options": "Company",
+      "reqd": 1
+    },
+    {
+      "fieldname": "customer",
+      "label": "Customer",
+      "fieldtype": "Link",
+      "read_only": 1,
+      "options": "Customer",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "customer_name",
+      "label": "Customer Name",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "currency",
+      "label": "Currency",
+      "fieldtype": "Link",
+      "read_only": 1,
+      "options": "Currency"
+    },
+    {
+      "fieldname": "assigned_user",
+      "label": "Recovery Officer",
+      "fieldtype": "Link",
+      "read_only": 1,
+      "options": "User"
+    },
+    {
+      "fieldname": "risk_section",
+      "label": "Risk Information",
+      "fieldtype": "Section Break",
+      "read_only": 1
+    },
+    {
+      "fieldname": "risk_code",
+      "label": "Risk Code",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "severity",
+      "label": "Severity",
+      "fieldtype": "Select",
+      "read_only": 1,
+      "options": "Critical\nHigh\nWarning\nReview",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "risk_status",
+      "label": "Risk Status",
+      "fieldtype": "Select",
+      "read_only": 1,
+      "options": "Open\nResolved",
+      "default": "Open",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "risk_message",
+      "label": "Risk Description",
+      "fieldtype": "Small Text",
+      "read_only": 1
+    },
+    {
+      "fieldname": "financial_section",
+      "label": "Financial Exposure",
+      "fieldtype": "Section Break",
+      "read_only": 1
+    },
+    {
+      "fieldname": "credit_exposure",
+      "label": "Credit Exposure",
+      "fieldtype": "Currency",
+      "read_only": 1,
+      "options": "currency"
+    },
+    {
+      "fieldname": "effective_approved_limit",
+      "label": "Effective Approved Limit",
+      "fieldtype": "Currency",
+      "read_only": 1,
+      "options": "currency"
+    },
+    {
+      "fieldname": "has_approved_limit",
+      "label": "Approved Limit Configured",
+      "fieldtype": "Check",
+      "read_only": 1
+    },
+    {
+      "fieldname": "risk_amount",
+      "label": "Risk Amount",
+      "fieldtype": "Currency",
+      "read_only": 1,
+      "options": "currency"
+    },
+    {
+      "fieldname": "risk_amount_available",
+      "label": "Risk Amount Available",
+      "fieldtype": "Check",
+      "read_only": 1
+    },
+    {
+      "fieldname": "history_section",
+      "label": "Detection History",
+      "fieldtype": "Section Break",
+      "read_only": 1
+    },
+    {
+      "fieldname": "first_detected_on",
+      "label": "First Detected",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "last_detected_on",
+      "label": "Last Detected",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "last_reopened_on",
+      "label": "Last Reopened",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "resolved_on",
+      "label": "Last Resolved",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "occurrence_count",
+      "label": "Occurrence Count",
+      "fieldtype": "Int",
+      "read_only": 1,
+      "default": 1
+    },
+    {
+      "fieldname": "resolution_reason",
+      "label": "Resolution Reason",
+      "fieldtype": "Small Text",
+      "read_only": 1
+    }
+  ],
+  "sort_field": "last_detected_on",
+  "sort_order": "DESC",
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "report": 1,
+      "create": 0,
+      "write": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1,
+      "report": 1,
+      "create": 0,
+      "write": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    },
+    {
+      "role": "Payment Recovery Supervisor",
+      "read": 1,
+      "report": 1,
+      "create": 0,
+      "write": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    },
+    {
+      "role": "Payment Recovery Manager",
+      "read": 1,
+      "report": 1,
+      "create": 0,
+      "write": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    },
+    {
+      "role": "Payment Recovery Auditor",
+      "read": 1,
+      "report": 1,
+      "create": 0,
+      "write": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    },
+    {
+      "role": "Payment Recovery Administrator",
+      "read": 1,
+      "report": 1,
+      "create": 0,
+      "write": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    }
+  ]
+}

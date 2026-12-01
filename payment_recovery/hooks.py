@@ -386,3 +386,66 @@ permission_query_conditions.update({
 has_permission["Recovery Assignment Log"] = (
     "payment_recovery.security.document_access.document_permission"
 )
+
+
+# Enterprise Credit Approval Security
+
+permission_query_conditions.update({
+    "Credit Limit Request":
+        "payment_recovery.credit.access.request_query",
+})
+
+has_permission["Credit Limit Request"] = (
+    "payment_recovery.credit.access.request_permission"
+)
+
+
+
+# Temporary Credit Permission Controls
+
+permission_query_conditions.update({
+    "Temporary Credit Request":
+        "payment_recovery.credit.access.temporary_request_query",
+})
+
+has_permission["Temporary Credit Request"] = (
+    "payment_recovery.credit.access.request_permission"
+)
+
+
+
+# Credit Hold Permission Controls
+
+permission_query_conditions.update({
+    "Credit Hold Request":
+        "payment_recovery.credit.access.hold_request_query",
+})
+
+has_permission["Credit Hold Request"] = (
+    "payment_recovery.credit.access.request_permission"
+)
+
+
+
+# Credit Risk Register Security
+
+permission_query_conditions.update({
+    "Credit Risk Register":
+        "payment_recovery.credit.access.risk_register_query",
+})
+
+has_permission["Credit Risk Register"] = (
+    "payment_recovery.credit.access.request_permission"
+)
+
+
+
+# Independent Credit Risk Scheduler
+
+scheduler_events.setdefault(
+    "cron", {}
+).setdefault(
+    "5,20,35,50 * * * *", []
+).append(
+    "payment_recovery.credit.scheduler.scheduled_credit_cycle"
+)

@@ -64,6 +64,34 @@
       "link_to": "Recovery Assignment Log"
     },
     {
+      "label": "Credit Management",
+      "type": "Section Break"
+    },
+    {
+      "label": "Credit Management Center",
+      "type": "Link",
+      "link_type": "Page",
+      "link_to": "credit-management-center"
+    },
+    {
+      "label": "Permanent Credit Requests",
+      "type": "Link",
+      "link_type": "DocType",
+      "link_to": "Credit Limit Request"
+    },
+    {
+      "label": "Temporary Credit Requests",
+      "type": "Link",
+      "link_type": "DocType",
+      "link_to": "Temporary Credit Request"
+    },
+    {
+      "label": "Credit Hold & Release",
+      "type": "Link",
+      "link_type": "DocType",
+      "link_to": "Credit Hold Request"
+    },
+    {
       "label": "Administration",
       "type": "Section Break"
     },

@@ -1,0 +1,271 @@
+{
+  "doctype": "DocType",
+  "name": "Temporary Credit Request",
+  "module": "Payment Recovery",
+  "custom": 0,
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "track_changes": 1,
+  "field_order": [
+    "company",
+    "customer",
+    "customer_name",
+    "currency",
+    "request_status",
+    "facility_section",
+    "permanent_approval",
+    "permanent_limit",
+    "native_credit_limit",
+    "additional_limit",
+    "effective_limit",
+    "valid_from",
+    "valid_until",
+    "exposure_at_request",
+    "request_reason",
+    "request_section",
+    "requested_by",
+    "requested_on",
+    "decision_section",
+    "decided_by",
+    "decided_on",
+    "decision_reason",
+    "exposure_at_decision",
+    "enforcement_mode"
+  ],
+  "fields": [
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "customer",
+      "label": "Customer",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "reqd": 1,
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "customer_name",
+      "label": "Customer Name",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "currency",
+      "label": "Currency",
+      "fieldtype": "Link",
+      "options": "Currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "request_status",
+      "label": "Approval Status",
+      "fieldtype": "Select",
+      "options": "Pending\nApproved\nRejected",
+      "default": "Pending",
+      "reqd": 1,
+      "read_only": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "facility_section",
+      "label": "Credit Facility",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "permanent_approval",
+      "label": "Permanent Approval",
+      "fieldtype": "Link",
+      "options": "Credit Limit Request",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "permanent_limit",
+      "label": "Permanent Limit at Request",
+      "fieldtype": "Currency",
+      "options": "currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "native_credit_limit",
+      "label": "Native ERPNext Limit",
+      "fieldtype": "Currency",
+      "options": "currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "additional_limit",
+      "label": "Additional Credit Limit",
+      "fieldtype": "Currency",
+      "options": "currency",
+      "reqd": 1,
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "effective_limit",
+      "label": "Proposed Combined Limit",
+      "fieldtype": "Currency",
+      "options": "currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "valid_from",
+      "label": "Valid From",
+      "fieldtype": "Date",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "valid_until",
+      "label": "Valid Until",
+      "fieldtype": "Date",
+      "reqd": 1,
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "exposure_at_request",
+      "label": "Exposure at Request",
+      "fieldtype": "Currency",
+      "options": "currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "request_reason",
+      "label": "Business Justification",
+      "fieldtype": "Small Text",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "request_section",
+      "label": "Request Information",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "requested_by",
+      "label": "Requested By",
+      "fieldtype": "Link",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "requested_on",
+      "label": "Requested On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "decision_section",
+      "label": "Management Decision",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "decided_by",
+      "label": "Decided By",
+      "fieldtype": "Link",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "decided_on",
+      "label": "Decided On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "decision_reason",
+      "label": "Decision Remarks",
+      "fieldtype": "Small Text",
+      "read_only": 1
+    },
+    {
+      "fieldname": "exposure_at_decision",
+      "label": "Exposure at Decision",
+      "fieldtype": "Currency",
+      "options": "currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "enforcement_mode",
+      "label": "Enforcement Mode",
+      "fieldtype": "Select",
+      "options": "Monitoring",
+      "default": "Monitoring",
+      "read_only": 1
+    }
+  ],
+  "sort_field": "requested_on",
+  "sort_order": "DESC",
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "report": 1,
+      "create": 0,
+      "write": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1,
+      "report": 1,
+      "create": 0,
+      "write": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    },
+    {
+      "role": "Payment Recovery Supervisor",
+      "read": 1,
+      "report": 1,
+      "create": 0,
+      "write": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    },
+    {
+      "role": "Payment Recovery Manager",
+      "read": 1,
+      "report": 1,
+      "create": 0,
+      "write": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    },
+    {
+      "role": "Payment Recovery Auditor",
+      "read": 1,
+      "report": 1,
+      "create": 0,
+      "write": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    },
+    {
+      "role": "Payment Recovery Administrator",
+      "read": 1,
+      "report": 1,
+      "create": 0,
+      "write": 0,
+      "delete": 0,
+      "share": 0,
+      "export": 0
+    }
+  ]
+}

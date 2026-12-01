@@ -1,0 +1,29 @@
+{
+  "doctype": "Page",
+  "name": "credit-management-center",
+  "page_name": "credit-management-center",
+  "title": "Credit Management Center",
+  "module": "Payment Recovery",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {
+      "role": "System Manager"
+    },
+    {
+      "role": "Accounts Manager"
+    },
+    {
+      "role": "Payment Recovery Supervisor"
+    },
+    {
+      "role": "Payment Recovery Manager"
+    },
+    {
+      "role": "Payment Recovery Auditor"
+    },
+    {
+      "role": "Payment Recovery Administrator"
+    }
+  ]
+}

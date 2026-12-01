@@ -27,7 +27,12 @@
     "morning_reminder",
     "afternoon_reminder",
     "evening_reminder",
-    "last_sync"
+    "last_sync",
+    "credit_automation_section",
+    "enable_credit_automation",
+    "enable_credit_risk_register",
+    "enable_credit_notifications",
+    "enable_credit_todo"
   ],
   "fields": [
     {
@@ -149,6 +154,35 @@
       "label": "Last Synchronization",
       "fieldtype": "Datetime",
       "read_only": 1
+    },
+    {
+      "fieldname": "credit_automation_section",
+      "label": "Credit Risk Automation",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "enable_credit_automation",
+      "label": "Enable Credit Risk Automation",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_credit_risk_register",
+      "label": "Enable Credit Risk Register Sync",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "enable_credit_notifications",
+      "label": "Enable Credit Management Notifications",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "enable_credit_todo",
+      "label": "Enable Credit Risk ToDo",
+      "fieldtype": "Check",
+      "default": "1"
     }
   ],
   "permissions": [
