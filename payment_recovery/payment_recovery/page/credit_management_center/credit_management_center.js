@@ -7,6 +7,21 @@ frappe.pages["credit-management-center"].on_page_load = function(wrapper) {
     });
 
     const API = "payment_recovery.credit.api.";
+    const RISK_API = "payment_recovery.credit.risk_api.";
+
+    // PR LIVE RISK DASHBOARD V1
+
+    let riskSummary = null;
+    let riskRefreshSequence = 0;
+    let riskRequestSequence = 0;
+
+    const riskState = {
+        search: "",
+        severity: "All",
+        status: "Open",
+        page: 1,
+        page_size: 25
+    };
 
     const root = $("<div>")
         .addClass("pr-credit-center")
@@ -37,6 +52,11 @@ frappe.pages["credit-management-center"].on_page_load = function(wrapper) {
             gap: "12px",
             marginBottom: "22px"
         })
+        .appendTo(root);
+
+    const riskOverview = $("<div>")
+        .addClass("pr-risk-overview")
+        .css("margin-bottom", "22px")
         .appendTo(root);
 
     const tabs = $("<div>")
@@ -261,6 +281,7 @@ frappe.pages["credit-management-center"].on_page_load = function(wrapper) {
 
         [
             ["Customers", "Customer Credit Profiles"],
+            ["Risks", "Risk Register"],
             ["Approvals", "Pending Approvals"],
             ["Holds", "Credit Holds"]
         ].forEach(item => {
@@ -269,6 +290,7 @@ frappe.pages["credit-management-center"].on_page_load = function(wrapper) {
                 tabs,
                 item[1],
                 function() {
+                    riskRequestSequence++;
                     currentTab = item[0];
                     renderContent();
                 },
@@ -537,13 +559,818 @@ frappe.pages["credit-management-center"].on_page_load = function(wrapper) {
         });
     }
 
+
+    function riskRpc(method, args, success, failure) {
+
+        return frappe.call({
+            method: RISK_API + method,
+            args: args || {},
+            type: "GET",
+            freeze: false,
+
+            callback(response) {
+
+                if (!response.exc && response.message) {
+
+                    success(response.message);
+
+                } else if (failure) {
+
+                    failure();
+                }
+            },
+
+            error() {
+
+                if (failure) failure();
+            }
+        });
+    }
+
+
+    function riskSeverity(parent, severity) {
+
+        const colors = {
+            Critical: "red",
+            High: "orange",
+            Warning: "yellow",
+            Review: "blue",
+            Normal: "green"
+        };
+
+        return $("<span>")
+            .addClass(
+                "indicator-pill " +
+                (colors[severity] || "gray")
+            )
+            .text(__(severity || "Unknown"))
+            .appendTo(parent);
+    }
+
+
+    function riskPanel(parent) {
+
+        return $("<div>")
+            .css({
+                border: "1px solid var(--border-color)",
+                background: "var(--card-bg)",
+                borderRadius: "12px",
+                padding: "16px"
+            })
+            .appendTo(parent);
+    }
+
+
+    function riskError(parent) {
+
+        parent.empty();
+
+        $("<div>")
+            .addClass("text-muted")
+            .text(__(
+                "Risk information could not be loaded."
+            ))
+            .appendTo(parent);
+    }
+
+
+    function renderRiskOverview() {
+
+        const sequence = ++riskRefreshSequence;
+
+        riskSummary = null;
+
+        riskOverview.empty();
+
+        const panel = riskPanel(riskOverview);
+
+        $("<h5>")
+            .text(__("Credit Risk Overview"))
+            .css("margin-top", "0")
+            .appendTo(panel);
+
+        const statusLine = $("<div>")
+            .addClass("text-muted small")
+            .css("margin-bottom", "12px")
+            .text(__("Loading risk information..."))
+            .appendTo(panel);
+
+        const cards = $("<div>")
+            .css({
+                display: "grid",
+                gridTemplateColumns:
+                    "repeat(auto-fit, minmax(125px, 1fr))",
+                gap: "10px"
+            })
+            .appendTo(panel);
+
+        const chart = riskPanel(riskOverview)
+            .css("margin-top", "14px");
+
+        $("<h5>")
+            .css("margin-top", "0")
+            .text(__("Top 10 Customer Exposure"))
+            .appendTo(chart);
+
+        const chartBody = $("<div>")
+            .text(__("Loading exposure..."))
+            .appendTo(chart);
+
+        riskRpc(
+            "get_risk_summary",
+            {},
+            function(result) {
+
+                if (sequence !== riskRefreshSequence) {
+                    return;
+                }
+
+                riskSummary = result;
+
+                statusLine.text(
+                    (
+                        result.automation_enabled
+                            ? __("Monitoring active")
+                            : __("Automation disabled")
+                    )
+                    + " | "
+                    + __("Last detection")
+                    + ": "
+                    + valueOrDash(
+                        result.latest_detection
+                    )
+                    + " | "
+                    + __("Sales blocking OFF")
+                );
+
+                cards.empty();
+
+                const counts =
+                    result.customer_severity_counts;
+
+                [
+                    ["Critical", "#d63939"],
+                    ["High", "#df813b"],
+                    ["Warning", "#c6a032"],
+                    ["Review", "#4387c9"]
+                ].forEach(item => {
+
+                    const card = $("<div>")
+                        .css({
+                            border:
+                                "1px solid var(--border-color)",
+                            borderTop:
+                                "3px solid " + item[1],
+                            borderRadius: "8px",
+                            padding: "12px"
+                        })
+                        .appendTo(cards);
+
+                    $("<div>")
+                        .addClass("text-muted small")
+                        .text(__(item[0]))
+                        .appendTo(card);
+
+                    $("<div>")
+                        .css({
+                            fontSize: "26px",
+                            fontWeight: "600",
+                            marginTop: "5px"
+                        })
+                        .text(counts[item[0]] || 0)
+                        .appendTo(card);
+                });
+
+                [
+                    [
+                        "Open Risk Conditions",
+                        result.summary.open_records
+                    ],
+                    [
+                        "Resolved Conditions",
+                        result.summary.resolved_records
+                    ]
+                ].forEach(item => {
+
+                    const card = riskPanel(cards)
+                        .css("padding", "12px");
+
+                    $("<div>")
+                        .addClass("text-muted small")
+                        .text(__(item[0]))
+                        .appendTo(card);
+
+                    $("<div>")
+                        .css({
+                            fontSize: "26px",
+                            fontWeight: "600"
+                        })
+                        .text(item[1])
+                        .appendTo(card);
+                });
+            },
+            function() {
+
+                if (sequence === riskRefreshSequence) {
+
+                    riskError(panel);
+                }
+            }
+        );
+
+        riskRpc(
+            "get_top_exposure",
+            {limit: 10},
+            function(result) {
+
+                if (sequence !== riskRefreshSequence) {
+                    return;
+                }
+
+                chartBody.empty();
+
+                const rows = result.customers || [];
+
+                if (!rows.length) {
+
+                    empty(
+                        chartBody,
+                        "No positive customer exposure"
+                    );
+
+                    return;
+                }
+
+                const maximum = Math.max(
+                    ...rows.map(row =>
+                        Number(row.total_credit_exposure)
+                    ),
+                    1
+                );
+
+                rows.forEach(row => {
+
+                    const item = $("<div>")
+                        .css("margin-bottom", "14px")
+                        .appendTo(chartBody);
+
+                    const label = $("<div>")
+                        .css({
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                            flexWrap: "wrap",
+                            gap: "8px",
+                            marginBottom: "5px"
+                        })
+                        .appendTo(item);
+
+                    $("<button>")
+                        .attr("type", "button")
+                        .addClass("btn btn-link btn-sm")
+                        .css({
+                            padding: "0",
+                            textAlign: "left"
+                        })
+                        .text(row.customer_name)
+                        .on("click", () =>
+                            openProfile(row.customer)
+                        )
+                        .appendTo(label);
+
+                    $("<strong>")
+                        .text(
+                            money(
+                                row.total_credit_exposure
+                            )
+                        )
+                        .appendTo(label);
+
+                    const track = $("<div>")
+                        .css({
+                            height: "8px",
+                            borderRadius: "6px",
+                            background:
+                                "var(--border-color)",
+                            overflow: "hidden"
+                        })
+                        .appendTo(item);
+
+                    $("<div>")
+                        .css({
+                            height: "8px",
+                            width: (
+                                Math.max(
+                                    0,
+                                    Math.min(
+                                        100,
+                                        Number(
+                                            row.total_credit_exposure
+                                        ) / maximum * 100
+                                    )
+                                )
+                            ) + "%",
+                            background: "#5086b9",
+                            borderRadius: "6px"
+                        })
+                        .appendTo(track);
+                });
+
+                $("<div>")
+                    .addClass("text-muted small")
+                    .text(__(
+                        "Exposure includes receivables and unbilled orders or deliveries. Risk severity is based on the latest register synchronization."
+                    ))
+                    .appendTo(chartBody);
+            },
+            function() {
+
+                if (sequence === riskRefreshSequence) {
+
+                    riskError(chartBody);
+                }
+            }
+        );
+    }
+
+
+    function showRiskDetails(name) {
+
+        riskRpc(
+            "get_risk_details",
+            {name},
+            function(row) {
+
+                const dialog = new frappe.ui.Dialog({
+                    title: __("Credit Risk Details"),
+                    size: "large",
+                    fields: [{
+                        fieldtype: "HTML",
+                        fieldname: "details"
+                    }]
+                });
+
+                const parent =
+                    dialog.fields_dict.details.$wrapper;
+
+                const head = $("<div>")
+                    .css({
+                        display: "flex",
+                        gap: "10px",
+                        marginBottom: "12px"
+                    })
+                    .appendTo(parent);
+
+                riskSeverity(head, row.severity);
+
+                badge(head, row.risk_status);
+
+                [
+                    ["Customer", row.customer_name],
+                    ["Customer ID", row.customer],
+                    ["Risk Code", row.risk_code],
+                    ["Risk Description", row.risk_message],
+                    ["Exposure at Detection",
+                        money(row.credit_exposure)],
+                    ["Approved Limit",
+                        money(row.effective_approved_limit)],
+                    ["Risk Amount",
+                        row.risk_amount == null
+                            ? __("Not Available")
+                            : money(row.risk_amount)],
+                    ["Recovery Officer", row.assigned_user],
+                    ["First Detected", row.first_detected_on],
+                    ["Last Detected", row.last_detected_on],
+                    ["Occurrence Count", row.occurrence_count],
+                    ["Last Reopened", row.last_reopened_on],
+                    ["Last Resolved", row.resolved_on],
+                    ["Resolution Reason", row.resolution_reason]
+                ].forEach(item => {
+
+                    detailLine(
+                        parent,
+                        item[0],
+                        item[1]
+                    );
+                });
+
+                button(
+                    parent,
+                    "Customer Profile",
+                    function() {
+
+                        dialog.hide();
+
+                        openProfile(row.customer);
+                    }
+                ).css("margin-top", "15px");
+
+                dialog.show();
+            }
+        );
+    }
+
+
+    function renderRiskTable(parent, rows) {
+
+        if (!rows.length) {
+
+            empty(parent, "No matching risk records");
+
+            return;
+        }
+
+        const body = makeTable(parent, [
+            "Customer",
+            "Severity",
+            "Risk Condition",
+            "Exposure at Detection",
+            "Status",
+            "Last Detected",
+            "Actions"
+        ]);
+
+        rows.forEach(row => {
+
+            const tr = $("<tr>").appendTo(body);
+
+            const customerCell = $("<td>")
+                .appendTo(tr);
+
+            $("<button>")
+                .attr("type", "button")
+                .addClass("btn btn-link btn-sm")
+                .text(row.customer_name)
+                .on("click", () =>
+                    openProfile(row.customer)
+                )
+                .appendTo(customerCell);
+
+            riskSeverity(
+                $("<td>").appendTo(tr),
+                row.severity
+            );
+
+            const condition = $("<td>")
+                .css({
+                    minWidth: "200px",
+                    maxWidth: "380px",
+                    whiteSpace: "normal"
+                })
+                .appendTo(tr);
+
+            $("<strong>")
+                .text(
+                    String(row.risk_code)
+                        .replace(/_/g, " ")
+                )
+                .appendTo(condition);
+
+            $("<div>")
+                .addClass("text-muted small")
+                .text(row.risk_message)
+                .appendTo(condition);
+
+            cell(
+                tr,
+                money(row.credit_exposure)
+            ).css({
+                textAlign: "right",
+                whiteSpace: "nowrap"
+            });
+
+            cell(tr, row.risk_status);
+
+            cell(tr, row.last_detected_on);
+
+            button(
+                $("<td>").appendTo(tr),
+                "Details",
+                () => showRiskDetails(row.name)
+            );
+        });
+    }
+
+
+    function renderRisks() {
+
+        controls.empty();
+
+        content.empty();
+
+        const form = $("<div>")
+            .css({
+                display: "flex",
+                gap: "8px",
+                flexWrap: "wrap",
+                width: "100%",
+                padding: "0 15px 12px"
+            })
+            .appendTo(controls);
+
+        const search = $("<input>")
+            .addClass("form-control")
+            .attr({
+                placeholder: __(
+                    "Search customer or risk condition"
+                ),
+                maxlength: 140
+            })
+            .css({
+                flex: "1 1 240px"
+            })
+            .val(riskState.search)
+            .appendTo(form);
+
+        function makeFilter(options, current) {
+
+            const input = $("<select>")
+                .addClass("form-control")
+                .css({
+                    flex: "0 1 150px"
+                })
+                .appendTo(form);
+
+            options.forEach(option => {
+
+                $("<option>")
+                    .val(option)
+                    .text(__(option))
+                    .appendTo(input);
+            });
+
+            input.val(current);
+
+            return input;
+        }
+
+        const severity = makeFilter(
+            ["All", "Critical", "High", "Warning", "Review"],
+            riskState.severity
+        );
+
+        const status = makeFilter(
+            ["All", "Open", "Resolved"],
+            riskState.status
+        );
+
+        const size = makeFilter(
+            ["10", "25", "50", "100"],
+            String(riskState.page_size)
+        );
+
+        function loadRecords() {
+
+            const request = ++riskRequestSequence;
+
+            content.empty();
+
+            $("<p>")
+                .addClass("text-muted")
+                .text(__("Loading risk records..."))
+                .appendTo(content);
+
+            riskRpc(
+                "get_risk_records",
+                {...riskState},
+                function(result) {
+
+                    if (
+                        request !== riskRequestSequence ||
+                        currentTab !== "Risks"
+                    ) {
+
+                        return;
+                    }
+
+                    content.empty();
+
+                    $("<div>")
+                        .addClass("text-muted small")
+                        .css("margin-bottom", "10px")
+                        .text(
+                            result.total +
+                            " " +
+                            __("matching risk conditions")
+                        )
+                        .appendTo(content);
+
+                    renderRiskTable(
+                        content,
+                        result.records
+                    );
+
+                    const footer = $("<div>")
+                        .css({
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                            flexWrap: "wrap",
+                            gap: "10px",
+                            marginTop: "14px"
+                        })
+                        .appendTo(content);
+
+                    button(
+                        footer,
+                        "Previous",
+                        function() {
+
+                            riskState.page--;
+
+                            loadRecords();
+                        }
+                    ).prop(
+                        "disabled",
+                        !result.has_previous
+                    );
+
+                    $("<span>")
+                        .addClass("text-muted")
+                        .text(
+                            __("Page") + " " +
+                            result.page + " / " +
+                            Math.max(
+                                result.total_pages,
+                                1
+                            )
+                        )
+                        .appendTo(footer);
+
+                    button(
+                        footer,
+                        "Next",
+                        function() {
+
+                            riskState.page++;
+
+                            loadRecords();
+                        }
+                    ).prop(
+                        "disabled",
+                        !result.has_next
+                    );
+                },
+                function() {
+
+                    if (
+                        request === riskRequestSequence &&
+                        currentTab === "Risks"
+                    ) {
+
+                        riskError(content);
+                    }
+                }
+            );
+        }
+
+        function applyFilters() {
+
+            riskState.search = String(
+                search.val() || ""
+            ).trim();
+
+            riskState.severity = severity.val();
+
+            riskState.status = status.val();
+
+            riskState.page_size = Number(size.val());
+
+            riskState.page = 1;
+
+            loadRecords();
+        }
+
+        button(
+            form,
+            "Search",
+            applyFilters,
+            true
+        );
+
+        search.on("keydown", function(event) {
+
+            if (event.key === "Enter") {
+
+                event.preventDefault();
+
+                applyFilters();
+            }
+        });
+
+        severity.on("change", applyFilters);
+
+        status.on("change", applyFilters);
+
+        size.on("change", applyFilters);
+
+        loadRecords();
+    }
+
+
+    function showCustomerRiskHistory(customer) {
+
+        const dialog = new frappe.ui.Dialog({
+            title: __("Customer Risk History"),
+            size: "extra-large",
+            fields: [{
+                fieldtype: "HTML",
+                fieldname: "risks"
+            }]
+        });
+
+        const parent =
+            dialog.fields_dict.risks.$wrapper;
+
+        let pageNumber = 1;
+
+        function loadHistory() {
+
+            parent.empty();
+
+            $("<div>")
+                .addClass("text-muted")
+                .text(__("Loading customer risks..."))
+                .appendTo(parent);
+
+            riskRpc(
+                "get_customer_risks",
+                {
+                    customer,
+                    status: "All",
+                    page: pageNumber,
+                    page_size: 25
+                },
+                function(result) {
+
+                    parent.empty();
+
+                    $("<p>")
+                        .addClass("text-muted")
+                        .text(
+                            result.total + " " +
+                            __("risk conditions")
+                        )
+                        .appendTo(parent);
+
+                    renderRiskTable(
+                        parent,
+                        result.records
+                    );
+
+                    const footer = $("<div>")
+                        .css({
+                            display: "flex",
+                            gap: "10px",
+                            justifyContent: "space-between"
+                        })
+                        .appendTo(parent);
+
+                    button(
+                        footer,
+                        "Previous",
+                        () => {
+                            pageNumber--;
+                            loadHistory();
+                        }
+                    ).prop(
+                        "disabled",
+                        !result.has_previous
+                    );
+
+                    button(
+                        footer,
+                        "Next",
+                        () => {
+                            pageNumber++;
+                            loadHistory();
+                        }
+                    ).prop(
+                        "disabled",
+                        !result.has_next
+                    );
+                },
+                () => riskError(parent)
+            );
+        }
+
+        dialog.show();
+
+        loadHistory();
+    }
+
+
     function renderContent() {
 
         if (!data) return;
 
         renderTabs();
 
-        if (currentTab === "Approvals") {
+        if (currentTab === "Risks") {
+
+            renderRisks();
+
+        } else if (currentTab === "Approvals") {
 
             renderApprovals();
 
@@ -876,6 +1703,19 @@ frappe.pages["credit-management-center"].on_page_load = function(wrapper) {
                 );
             }
         }
+
+        button(
+            actions,
+            "Risk History",
+            function() {
+
+                dialog.hide();
+
+                showCustomerRiskHistory(
+                    profile.customer
+                );
+            }
+        );
 
         dialog.show();
     }
@@ -1312,6 +2152,8 @@ frappe.pages["credit-management-center"].on_page_load = function(wrapper) {
                 );
 
                 renderSummary();
+
+                renderRiskOverview();
 
                 renderContent();
             },
