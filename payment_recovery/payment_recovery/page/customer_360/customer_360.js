@@ -857,6 +857,40 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
         }
     }
 
+    // PR AGING INTELLIGENCE UI V1
+
+    const pr360RiskLabels = {
+        OVERDUE_RECEIVABLES: "Overdue receivables",
+        AGING_30_PLUS: "Receivables overdue 30+ days",
+        AGING_60_PLUS: "Receivables overdue 60+ days",
+        AGING_90_PLUS: "Receivables overdue 90+ days",
+        UNALLOCATED_CREDIT: "Unallocated payment credit",
+        ZERO_NET_OPEN_VOUCHERS: "Zero-net open vouchers",
+        AGING_RECONCILIATION_MISMATCH: "Accounting reconciliation mismatch",
+        POLICY_MISSING: "Missing credit policy",
+        PAYMENT_TERMS_MISSING: "Missing payment terms",
+        OVERDUE_SALES_ORDERS: "Overdue sales orders",
+        BROKEN_PAYMENT_COMMITMENT: "Broken payment commitment",
+        CREDIT_LIMIT_EXCEEDED: "Credit limit exceeded",
+        CREDIT_LIMIT_REACHED: "Credit limit reached",
+        NEAR_CREDIT_LIMIT: "Near credit limit",
+        ACTIVE_CREDIT_HOLD: "Active credit hold",
+        HOLD_REVIEW_DUE: "Credit hold review due",
+        TEMPORARY_CREDIT_EXPIRING: "Temporary credit expiring",
+        BALANCE_DIFFERENCE: "Balance discrepancy"
+    };
+
+
+    function pr360RiskTitle(code) {
+
+        return __(
+            pr360RiskLabels[code]
+            || String(code || "")
+                .replace(/_/g, " ")
+        );
+    }
+
+
     function renderOverview(parent) {
 
         const grid = $("<div>")
@@ -1150,8 +1184,7 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
 
                 $("<strong>")
                     .text(
-                        String(row.risk_code)
-                            .replace(/_/g, " ")
+                        pr360RiskTitle(row.risk_code)
                     )
                     .appendTo(left);
 
@@ -1159,6 +1192,51 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
                     .addClass("text-muted small")
                     .text(row.risk_message)
                     .appendTo(left);
+
+                if (
+                    row.risk_amount !== null
+                    && row.risk_amount !== undefined
+                    && Number.isFinite(
+                        Number(row.risk_amount)
+                    )
+                ) {
+
+                    $("<div>")
+                        .css({
+                            fontSize: "13px",
+                            fontWeight: "600",
+                            marginTop: "5px"
+                        })
+                        .text(
+                            __("Risk amount")
+                            + ": "
+                            + String(row.currency || "")
+                            + " "
+                            + Number(row.risk_amount)
+                                .toLocaleString(
+                                    "en-PK",
+                                    {
+                                        minimumFractionDigits: 2,
+                                        maximumFractionDigits: 2
+                                    }
+                                )
+                        )
+                        .appendTo(left);
+                }
+
+                if (row.last_detected_on) {
+
+                    $("<div>")
+                        .addClass("text-muted small")
+                        .text(
+                            __("Last detected")
+                            + ": "
+                            + String(row.last_detected_on)
+                                .replace("T", " ")
+                                .replace(/\\.\\d+$/, "")
+                        )
+                        .appendTo(left);
+                }
 
                 badge(
                     $("<div>").appendTo(item),
@@ -1299,8 +1377,10 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
             columns: [
                 ["Risk", "name", "link"],
                 ["Severity", "severity", "badge"],
+                // PR RISK TABLE POLISH V1
                 ["Condition", "risk_code"],
                 ["Description", "risk_message"],
+                ["Risk Amount", "risk_amount", "money", "currency"],
                 ["Exposure at Detection", "credit_exposure", "money", "currency"],
                 ["Status", "risk_status", "badge"],
                 ["Last Detected", "last_detected_on", "datetime"],
@@ -2314,10 +2394,56 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
 
                 } else {
 
+                    // PR RISK DISPLAY FORMATTING V1
+
+                    let displayConfig = config;
+
+                    let displayRecords = result.records;
+
+                    if (tab === "Risks") {
+
+                        displayConfig = {
+                            ...config,
+                            columns: config.columns.map(
+                                column =>
+                                    column[1] === "risk_amount"
+                                        ? [
+                                            "Risk Amount",
+                                            "risk_amount_display"
+                                        ]
+                                        : column
+                            )
+                        };
+
+                        displayRecords = result.records.map(
+                            row => ({
+                                ...row,
+
+                                risk_code: pr360RiskTitle(
+                                    row.risk_code
+                                ),
+
+                                risk_amount_display: (
+                                    row.risk_amount === null
+                                    || row.risk_amount === undefined
+                                    || row.risk_amount === ""
+                                    || !Number.isFinite(
+                                        Number(row.risk_amount)
+                                    )
+                                )
+                                    ? "—"
+                                    : money(
+                                        row.risk_amount,
+                                        row.currency
+                                    )
+                            })
+                        );
+                    }
+
                     renderTable(
                         body,
-                        config,
-                        result.records
+                        displayConfig,
+                        displayRecords
                     );
                 }
 

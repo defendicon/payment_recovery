@@ -160,6 +160,9 @@ def build_alert_payload(overview, recipient):
             summary["total_risk_events"],
         "risk_counts": overview["risk_counts"],
         "priority_customers": actionable[:10],
+        "aging_summary": overview.get(
+            "aging_summary"
+        ),
     }
 
 
@@ -232,8 +235,43 @@ def render_alert(payload):
             + "</li>"
         )
 
+    parts.append("</ol>")
+
+    aging = payload.get("aging_summary")
+
+    if aging is not None:
+
+        parts.extend([
+            "<h4>Receivable Aging Intelligence</h4>",
+            "<p>Open aging conditions: "
+            + str(aging["open_conditions"])
+            + "</p>",
+            "<p>Collectible overdue: "
+            + format_amount(
+                aging["collectible_overdue"],
+                currency,
+            )
+            + "</p>",
+            "<p>Unallocated credits: "
+            + format_amount(
+                aging["unallocated_credit_amount"],
+                currency,
+            )
+            + "</p>",
+            "<p>Zero-net accounts: "
+            + str(aging["zero_net_customers"])
+            + "</p>",
+            "<p>Accounting review customers: "
+            + str(
+                aging["accounting_review_customers"]
+            )
+            + "</p>",
+            "<p>Aging values are based on the last "
+            "stored assessment. Accounting credits "
+            "are not additional recovery demands.</p>",
+        ])
+
     parts.extend([
-        "</ol>",
         '<p><a href="/app/credit-management-center">'
         "Open Credit Management Center</a></p>",
         "<p>Monitoring mode. No automatic "
@@ -467,6 +505,18 @@ def run_credit_alerts(dry_run=True):
 
         overview = get_risk_overview()
 
+        # PR AGING REPORTING V1
+
+        if settings.enable_aging_risk:
+
+            from payment_recovery.credit.aging_reporting import (
+                merge_alert_overview,
+            )
+
+            overview = merge_alert_overview(
+                overview
+            )
+
     finally:
 
         frappe.set_user(original_user)
@@ -526,6 +576,8 @@ def run_credit_alerts(dry_run=True):
                 payload["actionable_exposure"],
             "total_risk_events":
                 payload["total_risk_events"],
+            "aging_summary":
+                payload.get("aging_summary"),
         },
         "notification": notification,
         "todo": todo,

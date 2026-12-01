@@ -32,7 +32,17 @@
     "enable_credit_automation",
     "enable_credit_risk_register",
     "enable_credit_notifications",
-    "enable_credit_todo"
+    "enable_credit_todo",
+    "aging_risk_section",
+    "enable_aging_risk",
+    "aging_overdue_threshold",
+    "aging_30_threshold",
+    "aging_60_threshold",
+    "aging_90_threshold",
+    "aging_credit_threshold",
+    "aging_options_column",
+    "aging_detect_zero_net",
+    "aging_detect_mismatch"
   ],
   "fields": [
     {
@@ -181,6 +191,64 @@
     {
       "fieldname": "enable_credit_todo",
       "label": "Enable Credit Risk ToDo",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "aging_risk_section",
+      "label": "Aging Risk Intelligence",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "enable_aging_risk",
+      "label": "Enable Aging Risk Intelligence",
+      "fieldtype": "Check",
+      "default": "0",
+      "description": "Enable only after aging risk integration and safety verification."
+    },
+    {
+      "fieldname": "aging_overdue_threshold",
+      "label": "Minimum Collectible Overdue",
+      "fieldtype": "Currency",
+      "default": "10000"
+    },
+    {
+      "fieldname": "aging_30_threshold",
+      "label": "Over 30 Days Threshold",
+      "fieldtype": "Currency",
+      "default": "10000"
+    },
+    {
+      "fieldname": "aging_60_threshold",
+      "label": "Over 60 Days Threshold",
+      "fieldtype": "Currency",
+      "default": "5000"
+    },
+    {
+      "fieldname": "aging_90_threshold",
+      "label": "Over 90 Days Threshold",
+      "fieldtype": "Currency",
+      "default": "5000"
+    },
+    {
+      "fieldname": "aging_credit_threshold",
+      "label": "Unallocated Payment Credit Threshold",
+      "fieldtype": "Currency",
+      "default": "5000"
+    },
+    {
+      "fieldname": "aging_options_column",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "aging_detect_zero_net",
+      "label": "Detect Zero-Net Open Vouchers",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "aging_detect_mismatch",
+      "label": "Detect Accounting Reconciliation Mismatches",
       "fieldtype": "Check",
       "default": "1"
     }

@@ -311,6 +311,16 @@ def get_risk_summary():
         customer_risks.values()
     )
 
+    # PR AGING REPORTING V1
+
+    from payment_recovery.credit.aging_reporting import (
+        summarize_aging_records,
+    )
+
+    aging_summary = summarize_aging_records(
+        open_rows
+    )
+
     latest_detection = max(
         (
             row["last_detected_on"]
@@ -351,6 +361,15 @@ def get_risk_summary():
         },
         "risk_counts": dict(risk_counts),
         "customer_risks": customer_risks,
+        "aging_summary": aging_summary,
+        "aging_enabled": bool(
+            settings.enable_aging_risk
+        ),
+        "aging_automation_enabled": bool(
+            settings.enable_aging_risk
+            and settings.enable_credit_automation
+            and settings.enable_credit_risk_register
+        ),
     }
 
 

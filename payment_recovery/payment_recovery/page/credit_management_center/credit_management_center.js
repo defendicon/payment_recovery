@@ -1203,6 +1203,13 @@ frappe.pages["credit-management-center"].on_page_load = function(wrapper) {
     function riskTitle(code) {
 
         const labels = {
+            OVERDUE_RECEIVABLES: "Overdue receivables",
+            AGING_30_PLUS: "Receivables overdue 30+ days",
+            AGING_60_PLUS: "Receivables overdue 60+ days",
+            AGING_90_PLUS: "Receivables overdue 90+ days",
+            UNALLOCATED_CREDIT: "Unallocated payment credit",
+            ZERO_NET_OPEN_VOUCHERS: "Zero-net open vouchers",
+            AGING_RECONCILIATION_MISMATCH: "Accounting reconciliation mismatch",
             POLICY_MISSING: "Missing credit policy",
             CREDIT_LIMIT_EXCEEDED: "Credit limit exceeded",
             CREDIT_LIMIT_REACHED: "Credit limit reached",
@@ -1220,6 +1227,300 @@ frappe.pages["credit-management-center"].on_page_load = function(wrapper) {
             labels[code] ||
             String(code || "").replace(/_/g, " ")
         );
+    }
+
+
+    // PR AGING INTELLIGENCE UI V1
+
+    function renderAgingIntelligence(parent, result) {
+
+        parent.find(".pr-aging-intelligence").remove();
+
+        const section = $("<div>")
+            .addClass("pr-aging-intelligence")
+            .css({
+                borderTop: "1px solid var(--border-color)",
+                marginTop: "18px",
+                paddingTop: "16px"
+            })
+            .appendTo(parent);
+
+        $("<h5>")
+            .css({
+                marginTop: "0",
+                marginBottom: "8px"
+            })
+            .text(__("Receivable Aging Intelligence"))
+            .appendTo(section);
+
+        const data = result.aging_summary;
+
+        if (!data) {
+
+            $("<div>")
+                .addClass("text-muted small")
+                .text(__("Aging summary unavailable."))
+                .appendTo(section);
+
+            return;
+        }
+
+        const active = Boolean(
+            result.aging_automation_enabled
+        );
+
+        const hasSnapshot = Boolean(
+            data.latest_detection
+        );
+
+        $("<div>")
+            .addClass("text-muted small")
+            .css("margin-bottom", "12px")
+            .text(
+                (
+                    active
+                        ? __("Aging monitoring enabled")
+                        : __("Aging automation disabled")
+                )
+                + " | "
+                + __("Latest open-risk detection")
+                + ": "
+                + (
+                    hasSnapshot
+                        ? riskDateTime(data.latest_detection)
+                        : __("No open-risk snapshot")
+                )
+            )
+            .appendTo(section);
+
+        const grid = $("<div>")
+            .css({
+                display: "grid",
+                gridTemplateColumns:
+                    "repeat(auto-fit, minmax(185px, 1fr))",
+                gap: "12px"
+            })
+            .appendTo(section);
+
+        const currency = String(
+            result.currency || ""
+        );
+
+        function amount(value) {
+
+            if (
+                value === null
+                || value === undefined
+                || !Number.isFinite(Number(value))
+            ) {
+                return "—";
+            }
+
+            return currency + " "
+                + Number(value).toLocaleString(
+                    "en-PK",
+                    {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    }
+                );
+        }
+
+        function addCard(label, value, detail, color) {
+
+            const card = $("<div>")
+                .css({
+                    border:
+                        "1px solid var(--border-color)",
+                    borderTop:
+                        "3px solid " + color,
+                    borderRadius: "10px",
+                    padding: "15px",
+                    minHeight: "110px",
+                    background: "var(--card-bg)"
+                })
+                .appendTo(grid);
+
+            $("<div>")
+                .addClass("text-muted small")
+                .text(__(label))
+                .appendTo(card);
+
+            $("<div>")
+                .css({
+                    fontSize: "22px",
+                    fontWeight: "650",
+                    margin: "8px 0 5px",
+                    overflowWrap: "anywhere"
+                })
+                .text(value)
+                .appendTo(card);
+
+            $("<div>")
+                .addClass("text-muted small")
+                .text(detail)
+                .appendTo(card);
+        }
+
+        addCard(
+            "Detected collectible overdue",
+            hasSnapshot
+                ? amount(data.collectible_overdue)
+                : "—",
+            String(data.overdue_customers || 0)
+                + " " + __("customer conditions"),
+            "#c6a032"
+        );
+
+        addCard(
+            "Unallocated payment credits",
+            hasSnapshot
+                ? amount(data.unallocated_credit_amount)
+                : "—",
+            String(data.unallocated_credit_customers || 0)
+                + " " + __("customer accounts"),
+            "#4387c9"
+        );
+
+        addCard(
+            "Accounting review",
+            hasSnapshot
+                ? String(data.accounting_review_customers || 0)
+                : "—",
+            __("Zero-net accounts")
+                + ": "
+                + String(data.zero_net_customers || 0),
+            "#7b8da3"
+        );
+
+        addCard(
+            "Open aging conditions",
+            String(data.open_conditions || 0),
+            String(data.customers_at_risk || 0)
+                + " " + __("unique customers"),
+            "#4387c9"
+        );
+
+        // PR AGING FRESHNESS UI V1
+
+        const freshCount = Number(
+            data.fresh_conditions || 0
+        );
+
+        const staleCount = Number(
+            data.stale_conditions || 0
+        );
+
+        const freshnessWindow = Number(
+            data.freshness_minutes || 45
+        );
+
+        if (
+            data.freshness_status
+            === "STALE_RECORDS_PRESENT"
+        ) {
+
+            $("<div>")
+                .addClass("alert alert-warning")
+                .css({
+                    marginTop: "12px",
+                    marginBottom: "8px"
+                })
+                .text(
+                    __("Stale aging conditions")
+                    + ": "
+                    + staleCount
+                    + " | "
+                    + __("Affected customers")
+                    + ": "
+                    + Number(
+                        data.stale_customers || 0
+                    )
+                    + ". "
+                    + __(
+                        "These stored amounts require reassessment and are excluded from aging management alerts."
+                    )
+                )
+                .appendTo(section);
+
+        } else if (
+            active
+            && data.freshness_status
+                === "RECENT_DETECTION"
+        ) {
+
+            $("<div>")
+                .css({
+                    marginTop: "12px",
+                    fontSize: "12px",
+                    color: "var(--text-muted)"
+                })
+                .text(
+                    __("Recently detected conditions")
+                    + ": "
+                    + freshCount
+                    + " | "
+                    + __("Freshness window")
+                    + ": "
+                    + freshnessWindow
+                    + " "
+                    + __("minutes")
+                )
+                .appendTo(section);
+        }
+
+        if (data.accounting_mismatch_customers > 0) {
+
+            $("<div>")
+                .addClass("alert alert-warning")
+                .css("margin-top", "12px")
+                .text(
+                    __("Accounting mismatches")
+                    + ": "
+                    + data.accounting_mismatch_customers
+                )
+                .appendTo(section);
+        }
+
+        const breakdown = $("<div>")
+            .css({
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "8px",
+                marginTop: "12px"
+            })
+            .appendTo(section);
+
+        Object.entries(data.risk_counts || {})
+            .sort((a, b) => b[1] - a[1])
+            .forEach(([code, count]) => {
+
+                $("<span>")
+                    .css({
+                        border:
+                            "1px solid var(--border-color)",
+                        borderRadius: "6px",
+                        padding: "5px 9px",
+                        fontSize: "12px"
+                    })
+                    .text(
+                        riskTitle(code)
+                        + ": "
+                        + count
+                    )
+                    .appendTo(breakdown);
+            });
+
+        $("<p>")
+            .addClass("text-muted small")
+            .css({
+                marginTop: "12px",
+                marginBottom: "0"
+            })
+            .text(__(
+                "Stored threshold-based risk conditions, not a live receivable balance. Unallocated credits and accounting review amounts are not additional recovery demands. Open records can remain when a later assessment requires verification."
+            ))
+            .appendTo(section);
     }
 
 
@@ -1281,6 +1582,8 @@ frappe.pages["credit-management-center"].on_page_load = function(wrapper) {
                 renderTabs();
 
                 drawRiskDistribution(panel, result);
+
+                renderAgingIntelligence(panel, result);
 
                 updateCustomerRiskCells();
 
@@ -1584,6 +1887,7 @@ frappe.pages["credit-management-center"].on_page_load = function(wrapper) {
             "Customer",
             "Severity",
             "Risk Condition",
+            "Risk Amount",
             "Exposure at Detection",
             "Status",
             "Last Detected",
@@ -1629,6 +1933,17 @@ frappe.pages["credit-management-center"].on_page_load = function(wrapper) {
                 .addClass("text-muted small")
                 .text(row.risk_message)
                 .appendTo(condition);
+
+            cell(
+                tr,
+                row.risk_amount === null
+                || row.risk_amount === undefined
+                    ? "—"
+                    : money(row.risk_amount)
+            ).css({
+                textAlign: "right",
+                whiteSpace: "nowrap"
+            });
 
             cell(
                 tr,

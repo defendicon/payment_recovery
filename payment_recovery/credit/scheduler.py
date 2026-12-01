@@ -16,6 +16,12 @@ from payment_recovery.credit.alerts import (
 )
 
 
+# PR AGING SCHEDULER V1
+from payment_recovery.credit.aging_sync import (
+    sync_scheduled_aging,
+)
+
+
 CYCLE_LOCK = "payment_recovery_credit_cycle"
 
 
@@ -102,6 +108,7 @@ def run_credit_cycle(dry_run=False):
                 "company": settings.company,
                 "register": {"status": "DISABLED"},
                 "alerts": {"status": "DISABLED"},
+                "aging": {"status": "DISABLED"},
                 "sales_blocking_enabled": False,
             }
 
@@ -121,6 +128,36 @@ def run_credit_cycle(dry_run=False):
 
             # Reload settings after the previous
             # transaction has finished.
+
+            settings = get_settings()
+
+            if (
+                settings.enable_credit_automation
+                and settings.enable_credit_risk_register
+                and settings.enable_aging_risk
+            ):
+
+                try:
+
+                    result["aging"] = execute_stage(
+                        REGISTER_LOCK,
+                        sync_scheduled_aging,
+                        dry_run,
+                    )
+
+                except Exception as exc:
+
+                    result["aging"] = {
+                        "status": "FAILED",
+                        "error_type": type(exc).__name__,
+                    }
+
+                    frappe.logger(
+                        "payment_recovery"
+                    ).error(
+                        "Scheduled aging stage failed: "
+                        + type(exc).__name__
+                    )
 
             settings = get_settings()
 
