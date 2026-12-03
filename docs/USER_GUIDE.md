@@ -12,3 +12,37 @@ Open the Payment Recovery workspace from Desk. Available pages depend on role an
 7. Review aging credits and accounting exceptions separately from collectible overdue amounts. Export a complete ledger statement when needed.
 
 Do not interpret a recovery promise as an accounting receipt. Check the actual ERPNext Payment Entry and GL. Automatic matching remains disabled in the validated deployment; recorded commitment status may therefore be stale. Escalate discrepancies to an authorized accountant.
+
+<!-- PHASE4_V2_DOCUMENTATION -->
+## Advanced recovery workflow
+
+Open Advanced Recovery Center from the Payment Recovery workspace.
+
+Select a customer recovery account to inspect customer-specific
+commitments, recurring agreements, instructions, allocations,
+approvals and financial reviews.
+
+For a single payment promise, create an advanced commitment with an
+amount, due date, title and purpose.
+
+For recurring arrangements, preview a schedule and submit an
+agreement for independent approval. Activate approved agreements
+and generate due installments.
+
+Confirm the business purpose of incoming payments before applying
+general recovery or special-settlement instructions. Invoice matching
+must respect submitted accounting references.
+
+Use allocation history to inspect received amounts and reversals.
+
+Use lifecycle requests to revise or cancel commitments and agreements.
+A different authorized reviewer must approve controlled changes.
+
+Financial reviews identify issues requiring operator attention.
+Acknowledging a review does not itself correct accounting records.
+
+Monitoring mode permits inspection while advanced financial features
+remain disabled.
+
+See ADVANCED_COMMITMENTS, RECURRING_AGREEMENTS, PAYMENT_ALLOCATION
+and LIFECYCLE_MANAGEMENT for detailed workflows.

@@ -7,3 +7,19 @@ Search and section results are permission-filtered and paginated. Company-wide r
 Use Aging for outstanding vouchers, due-date buckets and unapplied credits. Use General Ledger for chronological debit/credit movement and customer statements. Risk history shows persistent conditions; check detection timestamps before treating amounts as current. Open voucher links only when authorized.
 
 Default page size for ledger is 25; default date range is the preceding month through today. See [ledger](GENERAL_LEDGER.md) and [aging](AGING_INTELLIGENCE.md).
+
+<!-- PHASE4_V2_DOCUMENTATION -->
+## Advanced recovery integration
+
+Customer 360 provides navigation into the customer-specific advanced
+recovery workspace.
+
+Use the selected account to inspect commitments, agreement schedules,
+payment instructions, allocations, lifecycle requests and reviews.
+
+Native accounting records remain the financial source of truth.
+Recovery records represent operational payment promises and their
+allocation history.
+
+A repository-wide unified customer workspace is planned. Existing
+separate pages remain available until their workflows are consolidated.

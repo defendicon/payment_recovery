@@ -23,3 +23,45 @@ Use authenticated Frappe RPC `/api/method/<dotted.method>`. GET for read-only en
 - `export_statement(customer, from_date, to_date, expected_fingerprint, export_format="pdf")`: pdf, xlsx or print; binary response. Exports full period. Fingerprint required.
 
 Credit request mutation signatures and assignment/WhatsApp endpoints should be checked against installed source before external integrations. Do not expose internal sync or reconciliation helpers as public endpoints. Use standard Frappe error handling; rejected input or permissions do not imply a zero balance.
+
+<!-- PHASE4_V2_DOCUMENTATION -->
+## Phase 4 V2 advanced service API
+
+Advanced endpoints are grouped under payment_recovery.commitments.
+
+Use authenticated requests with appropriate account and role access.
+Do not call internal persistence helpers directly from integrations.
+
+Principal service operations include:
+
+| Module | Operations |
+| --- | --- |
+| service | preview_commitment, create_commitment |
+| agreements | preview_agreement, create_agreement, transition_agreement |
+| generation | preview_generation, generate_installments |
+| allocation | preview_allocation, allocate_payment, reverse_allocation, reconcile_payment |
+| instructions | confirm_payment, apply_instruction, revoke_instruction |
+| lifecycle | preview_request, create_request, review_request |
+| center | get_context, get_summary, list_register, get_details |
+| review | scan, acknowledge |
+
+The public API module may expose wrappers around these services.
+Inspect the installed revision for exact whitelisted method paths
+and signatures before integrating external clients.
+
+Agreement creation uses a configuration and expected fingerprint.
+Lifecycle review uses request identity, decision, reason and
+expected fingerprint.
+
+Payment allocation accepts a payment identifier, explicit commitment
+and amount rows, a reason and a request identifier.
+
+Register queries support scoped customer filtering, search and
+pagination.
+
+Mutation methods require authenticated authorization and use
+server-side financial validation. Do not rely on client-side
+feature checks for security.
+
+Request and response schemas should be checked against the installed
+revision; this development milestone does not promise a frozen API.

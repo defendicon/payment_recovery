@@ -9,3 +9,50 @@
 - Actual restricted-user HTTP coverage, full export regression output, cross-company tests and real payment/cancellation-to-risk lifecycle tests are incomplete. Browser print and filter interactions are not all independently confirmed.
 - PDF uses a generic company header; letterhead, consolidated customer statements and repeated customer metadata on every page are optional future enhancements.
 - Public release pattern scan is not a full security audit. Review repository history and metadata, HTTPS and cache/privacy configuration before broader rollout.
+
+<!-- PHASE4_V2_DOCUMENTATION -->
+## Phase 4 V2 release limitations
+
+This release represents a core-functionality-verified development
+milestone, not an unrestricted production certification.
+
+Outstanding verification includes:
+
+- Independent simultaneous financial write transactions.
+- Fresh installation in an isolated database.
+- Complete migration and upgrade testing.
+- Enabled financial processing through an independent RQ worker.
+- Authenticated restricted-user HTTP and alternate access paths.
+- Enabled operational browser forms and populated advanced registers.
+- Complete Phase 1–3 functional regression coverage.
+- A maintained automated regression suite.
+- Installation compatibility beyond the reference MariaDB environment.
+
+Actual zero-outstanding accounting settlement was verified.
+The corresponding stored Settled-account transition was not covered
+by that specific native accounting test.
+
+One confirmed instruction is supported per Payment Entry.
+Multiple purposes require explicit controlled allocation handling.
+
+Unsupported currency, deduction or reference conditions may require
+financial review rather than automatic matching.
+
+Recovery reconciliation is scheduler-driven or explicitly requested;
+native cancellation does not guarantee immediate recovery reversal
+when reconciliation is disabled.
+
+Acknowledging a financial review does not resolve its accounting cause.
+
+### Known frontend limitations
+
+The current interface contains separate operational pages, basic
+layouts, inconsistent search behavior and reported duplicate checkbox
+checkmarks. Search may require explicit submission.
+
+These issues are scheduled for repository-wide UI/UX consolidation.
+Do not interpret monitoring-mode browser verification as complete
+frontend acceptance.
+
+Advanced functionality remains separately configurable. Availability
+must not be confused with activation.

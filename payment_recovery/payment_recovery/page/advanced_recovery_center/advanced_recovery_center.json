@@ -1,0 +1,35 @@
+{
+  "doctype": "Page",
+  "name": "advanced-recovery-center",
+  "page_name": "advanced-recovery-center",
+  "title": "Advanced Recovery Center",
+  "module": "Payment Recovery",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {
+      "role": "System Manager"
+    },
+    {
+      "role": "Accounts Manager"
+    },
+    {
+      "role": "Payment Recovery User"
+    },
+    {
+      "role": "Payment Recovery Officer"
+    },
+    {
+      "role": "Payment Recovery Supervisor"
+    },
+    {
+      "role": "Payment Recovery Manager"
+    },
+    {
+      "role": "Payment Recovery Auditor"
+    },
+    {
+      "role": "Payment Recovery Administrator"
+    }
+  ]
+}

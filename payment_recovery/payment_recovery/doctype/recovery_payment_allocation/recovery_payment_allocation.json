@@ -1,177 +1,267 @@
 {
-  "doctype": "DocType",
-  "name": "Recovery Payment Allocation",
-  "module": "Payment Recovery",
-  "custom": 0,
-  "engine": "InnoDB",
-  "istable": 0,
-  "issingle": 0,
-  "track_changes": 1,
-  "field_order": [
-    "commitment",
-    "payment_entry",
-    "company",
-    "customer",
-    "posting_date",
-    "allocated_amount",
-    "allocation_status",
-    "allocated_on",
-    "remarks"
-  ],
-  "fields": [
-    {
-      "fieldname": "commitment",
-      "label": "Payment Commitment",
-      "fieldtype": "Link",
-      "options": "Customer Payment Commitment",
-      "reqd": 1,
-      "in_list_view": 1
-    },
-    {
-      "fieldname": "payment_entry",
-      "label": "Payment Entry",
-      "fieldtype": "Link",
-      "options": "Payment Entry",
-      "reqd": 1,
-      "unique": 1,
-      "in_list_view": 1
-    },
-    {
-      "fieldname": "company",
-      "label": "Company",
-      "fieldtype": "Link",
-      "options": "Company",
-      "reqd": 1
-    },
-    {
-      "fieldname": "customer",
-      "label": "Customer",
-      "fieldtype": "Link",
-      "options": "Customer",
-      "reqd": 1
-    },
-    {
-      "fieldname": "posting_date",
-      "label": "Payment Posting Date",
-      "fieldtype": "Date",
-      "reqd": 1
-    },
-    {
-      "fieldname": "allocated_amount",
-      "label": "Allocated Amount",
-      "fieldtype": "Currency",
-      "reqd": 1,
-      "in_list_view": 1
-    },
-    {
-      "fieldname": "allocation_status",
-      "label": "Allocation Status",
-      "fieldtype": "Select",
-      "options": "Active\nReversed",
-      "default": "Active"
-    },
-    {
-      "fieldname": "allocated_on",
-      "label": "Allocated On",
-      "fieldtype": "Datetime",
-      "default": "Now"
-    },
-    {
-      "fieldname": "remarks",
-      "label": "Remarks",
-      "fieldtype": "Small Text"
-    }
-  ],
-  "permissions": [
-    {
-      "role": "System Manager",
-      "read": 1,
-      "write": 1,
-      "create": 1,
-      "report": 1
-    },
-    {
-      "role": "Accounts Manager",
-      "read": 1,
-      "write": 0,
-      "create": 0,
-      "report": 1
-    },
-    {
-      "role": "Payment Recovery User",
-      "permlevel": 0,
-      "read": 1,
-      "report": 1,
-      "write": 0,
-      "create": 0,
-      "delete": 0,
-      "share": 0,
-      "export": 0,
-      "import": 0
-    },
-    {
-      "role": "Payment Recovery Officer",
-      "permlevel": 0,
-      "read": 1,
-      "report": 1,
-      "write": 0,
-      "create": 0,
-      "delete": 0,
-      "share": 0,
-      "export": 0,
-      "import": 0
-    },
-    {
-      "role": "Payment Recovery Supervisor",
-      "permlevel": 0,
-      "read": 1,
-      "report": 1,
-      "write": 0,
-      "create": 0,
-      "delete": 0,
-      "share": 0,
-      "export": 0,
-      "import": 0
-    },
-    {
-      "role": "Payment Recovery Manager",
-      "permlevel": 0,
-      "read": 1,
-      "report": 1,
-      "write": 0,
-      "create": 0,
-      "delete": 0,
-      "share": 0,
-      "export": 0,
-      "import": 0
-    },
-    {
-      "role": "Payment Recovery Auditor",
-      "permlevel": 0,
-      "read": 1,
-      "report": 1,
-      "write": 0,
-      "create": 0,
-      "delete": 0,
-      "share": 0,
-      "export": 0,
-      "import": 0
-    },
-    {
-      "role": "Payment Recovery Administrator",
-      "permlevel": 0,
-      "read": 1,
-      "report": 1,
-      "write": 0,
-      "create": 0,
-      "delete": 0,
-      "share": 0,
-      "export": 0,
-      "import": 0
-    }
-  ],
-  "sort_field": "modified",
-  "sort_order": "DESC",
-  "autoname": "hash",
-  "naming_rule": "Random"
+ "doctype": "DocType",
+ "name": "Recovery Payment Allocation",
+ "module": "Payment Recovery",
+ "custom": 0,
+ "engine": "InnoDB",
+ "istable": 0,
+ "issingle": 0,
+ "track_changes": 1,
+ "field_order": [
+  "commitment",
+  "payment_entry",
+  "company",
+  "customer",
+  "posting_date",
+  "allocated_amount",
+  "allocation_status",
+  "allocated_on",
+  "remarks",
+  "allocation_key",
+  "allocation_source",
+  "allocated_by",
+  "purpose_code",
+  "reference_invoice",
+  "allocation_reason",
+  "reversed_by",
+  "reversed_on",
+  "reversal_reason"
+ ],
+ "fields": [
+  {
+   "fieldname": "commitment",
+   "label": "Payment Commitment",
+   "fieldtype": "Link",
+   "options": "Customer Payment Commitment",
+   "reqd": 1,
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "payment_entry",
+   "label": "Payment Entry",
+   "fieldtype": "Link",
+   "options": "Payment Entry",
+   "reqd": 1,
+   "unique": 0,
+   "in_list_view": 1,
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "customer",
+   "label": "Customer",
+   "fieldtype": "Link",
+   "options": "Customer",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "posting_date",
+   "label": "Payment Posting Date",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "allocated_amount",
+   "label": "Allocated Amount",
+   "fieldtype": "Currency",
+   "reqd": 1,
+   "in_list_view": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "allocation_status",
+   "label": "Allocation Status",
+   "fieldtype": "Select",
+   "options": "Active\nReversed",
+   "default": "Active",
+   "read_only": 1
+  },
+  {
+   "fieldname": "allocated_on",
+   "label": "Allocated On",
+   "fieldtype": "Datetime",
+   "default": "Now",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "label": "Remarks",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "allocation_key",
+   "label": "Allocation Identity",
+   "fieldtype": "Data",
+   "length": 64,
+   "unique": 1,
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "allocation_source",
+   "label": "Allocation Source",
+   "fieldtype": "Select",
+   "options": "\nManual\nAutomatic",
+   "read_only": 1
+  },
+  {
+   "fieldname": "allocated_by",
+   "label": "Allocated By",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "purpose_code",
+   "label": "Recovery Purpose",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_invoice",
+   "label": "Reference Invoice",
+   "fieldtype": "Link",
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "allocation_reason",
+   "label": "Allocation Reason",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reversed_by",
+   "label": "Reversed By",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reversed_on",
+   "label": "Reversed On",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reversal_reason",
+   "label": "Reversal Reason",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "report": 1,
+   "delete": 0,
+   "import": 0,
+   "share": 0
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "report": 1,
+   "delete": 0,
+   "import": 0,
+   "share": 0
+  },
+  {
+   "role": "Payment Recovery User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "share": 0,
+   "export": 0,
+   "import": 0
+  },
+  {
+   "role": "Payment Recovery Officer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "share": 0,
+   "export": 0,
+   "import": 0
+  },
+  {
+   "role": "Payment Recovery Supervisor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "share": 0,
+   "export": 0,
+   "import": 0
+  },
+  {
+   "role": "Payment Recovery Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "share": 0,
+   "export": 0,
+   "import": 0
+  },
+  {
+   "role": "Payment Recovery Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "share": 0,
+   "export": 0,
+   "import": 0
+  },
+  {
+   "role": "Payment Recovery Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "share": 0,
+   "export": 0,
+   "import": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "allow_rename": 0,
+ "allow_import": 0
 }

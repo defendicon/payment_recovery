@@ -67,6 +67,73 @@ def get_customer_balances(settings):
     ), as_dict=True)
 
 
+
+def get_customer_balance(settings, customer, lock=False):
+
+    if not lock:
+
+        return next(
+            (
+                row for row in get_customer_balances(settings)
+                if row.customer == customer
+            ),
+            None,
+        )
+
+    from decimal import Decimal, ROUND_HALF_UP
+
+    rows = frappe.db.sql(
+        "SELECT amount "
+        "FROM `tabPayment Ledger Entry` "
+        "FORCE INDEX (`party`) "
+        "WHERE party = %s "
+        "AND company = %s "
+        "AND account = %s "
+        "AND party_type = 'Customer' "
+        "AND delinked = 0 "
+        "AND posting_date <= %s "
+        "LOCK IN SHARE MODE",
+        (
+            customer,
+            settings.company,
+            settings.receivable_account,
+            today(),
+        ),
+        as_dict=True,
+    )
+
+    if not rows:
+        return None
+
+    customers = frappe.db.sql(
+        "SELECT name AS customer, customer_name, "
+        "account_manager, is_internal_customer, disabled "
+        "FROM `tabCustomer` "
+        "WHERE name = %s "
+        "LOCK IN SHARE MODE",
+        (customer,),
+        as_dict=True,
+    )
+
+    if not customers:
+        return None
+
+    result = customers[0]
+
+    result.outstanding = sum(
+        (
+            Decimal(str(row.amount or 0))
+            for row in rows
+        ),
+        Decimal("0"),
+    ).quantize(
+        Decimal("0.01"),
+        rounding=ROUND_HALF_UP,
+    )
+
+    return result
+
+
 def get_exclusion_reason(customer, settings):
 
     excluded = {

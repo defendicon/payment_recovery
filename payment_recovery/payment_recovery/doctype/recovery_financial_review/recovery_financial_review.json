@@ -1,0 +1,266 @@
+{
+ "doctype": "DocType",
+ "name": "Recovery Financial Review",
+ "module": "Payment Recovery",
+ "engine": "InnoDB",
+ "autoname": "hash",
+ "track_changes": 1,
+ "allow_rename": 0,
+ "allow_import": 0,
+ "fields": [
+  {
+   "fieldname": "review_key",
+   "label": "Review Identity",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "unique": 1,
+   "length": 64,
+   "hidden": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "recovery_account",
+   "label": "Recovery Account",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Customer Recovery Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer",
+   "label": "Customer",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "operation",
+   "label": "Operation",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_name",
+   "label": "Reference",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "suggested_action",
+   "label": "Suggested Action",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "review_message",
+   "label": "Review Message",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "review_status",
+   "label": "Review Status",
+   "fieldtype": "Select",
+   "read_only": 1,
+   "options": "Open\nAcknowledged",
+   "default": "Open"
+  },
+  {
+   "fieldname": "first_seen",
+   "label": "First Seen",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_seen",
+   "label": "Last Seen",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "acknowledged_on",
+   "label": "Acknowledged On",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "occurrences",
+   "label": "Occurrences",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "acknowledged_by",
+   "label": "Acknowledged By",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "User"
+  },
+  {
+   "fieldname": "acknowledgement_reason",
+   "label": "Acknowledgement Reason",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  }
+ ],
+ "field_order": [
+  "review_key",
+  "recovery_account",
+  "company",
+  "customer",
+  "operation",
+  "reference_name",
+  "suggested_action",
+  "review_message",
+  "review_status",
+  "first_seen",
+  "last_seen",
+  "acknowledged_on",
+  "occurrences",
+  "acknowledged_by",
+  "acknowledgement_reason"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  },
+  {
+   "role": "Payment Recovery User",
+   "permlevel": 0,
+   "read": 1,
+   "select": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 0,
+   "email": 0
+  },
+  {
+   "role": "Payment Recovery Officer",
+   "permlevel": 0,
+   "read": 1,
+   "select": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 0,
+   "email": 0
+  },
+  {
+   "role": "Payment Recovery Supervisor",
+   "permlevel": 0,
+   "read": 1,
+   "select": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 0,
+   "email": 0
+  },
+  {
+   "role": "Payment Recovery Manager",
+   "permlevel": 0,
+   "read": 1,
+   "select": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 0,
+   "email": 0
+  },
+  {
+   "role": "Payment Recovery Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "select": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 0,
+   "email": 0
+  },
+  {
+   "role": "Payment Recovery Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "select": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 0,
+   "email": 0
+  },
+  {
+   "role": "Accounts Manager",
+   "permlevel": 0,
+   "read": 1,
+   "select": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 0,
+   "email": 0
+  }
+ ],
+ "sort_field": "last_seen",
+ "sort_order": "DESC"
+}

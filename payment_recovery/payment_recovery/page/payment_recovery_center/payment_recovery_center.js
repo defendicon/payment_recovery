@@ -798,6 +798,28 @@ frappe.pages["payment-recovery-center"].on_page_load = function(wrapper) {
         loadDashboard
     );
 
+
+    // PHASE 4F ADVANCED RECOVERY NAVIGATION
+
+    page.add_menu_item(
+        __("Advanced Recovery Center"),
+        () => frappe.set_route(
+            "advanced-recovery-center"
+        )
+    );
+
+    $("<button>")
+        .attr("type", "button")
+        .addClass("btn btn-primary btn-sm")
+        .text(__("Advanced Recovery"))
+        .on("click", function() {
+            frappe.set_route(
+                "advanced-recovery-center"
+            );
+        })
+        .insertBefore(cards)
+        .css("margin-bottom", "12px");
+
     wrapper.pr_reload = loadDashboard;
 };
 

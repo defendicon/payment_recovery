@@ -449,3 +449,79 @@ scheduler_events.setdefault(
 ).append(
     "payment_recovery.credit.scheduler.scheduled_credit_cycle"
 )
+
+
+# PHASE 4 V2 INSTALLMENT SCHEDULER
+scheduler_events.setdefault("cron", {}).setdefault(
+    "*/15 * * * *", []
+).append(
+    "payment_recovery.commitments.generation."
+    "scheduled_installment_cycle"
+)
+
+
+# PHASE 4 V2 ADVANCED MATCHING SCHEDULER
+scheduler_events.setdefault("cron", {}).setdefault(
+    "5,20,35,50 * * * *", []
+).append(
+    "payment_recovery.commitments.matching_scheduler."
+    "scheduled_matching_cycle"
+)
+
+# Advanced recovery native document scope.
+for _dt, _query in {
+    "Recovery Financial Review": "review_query",
+    "Recurring Payment Agreement": "agreement_query",
+    "Recovery Payment Instruction": "instruction_query",
+    "Recovery Lifecycle Request": "lifecycle_query",
+}.items():
+    permission_query_conditions[_dt] = "payment_recovery.security.document_access." + _query
+    has_permission[_dt] = "payment_recovery.security.document_access.document_permission"
+
+
+# PHASE 4G MASTER DATA SECURITY
+
+permission_query_conditions.update({
+    "Company":
+        "payment_recovery.security.master_access.company_query",
+    "Customer":
+        "payment_recovery.security.master_access.customer_query",
+})
+
+has_permission.update({
+    "Company":
+        "payment_recovery.security.master_access.document_permission",
+    "Customer":
+        "payment_recovery.security.master_access.document_permission",
+})
+
+after_install = [
+    "payment_recovery.security.setup.ensure_master_permissions",
+    "payment_recovery.commitments.indexes.ensure_indexes",
+]
+
+after_migrate = [
+    "payment_recovery.security.setup.ensure_master_permissions",
+    "payment_recovery.commitments.indexes.ensure_indexes",
+]
+
+
+# PHASE 4G DOCUMENT SHARING POLICY
+
+doc_events = globals().get("doc_events", {})
+
+doc_events.setdefault(
+    "DocShare", {}
+).setdefault(
+    "validate", []
+).append(
+    "payment_recovery.security.sharing.validate_share"
+)
+
+doc_events.setdefault(
+    "User", {}
+).setdefault(
+    "validate", []
+).append(
+    "payment_recovery.security.sharing.validate_reader_assignment"
+)

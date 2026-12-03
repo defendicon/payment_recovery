@@ -29,7 +29,7 @@ def allowed_accounts(user=None):
 
     if not frappe.has_permission(
         "Company", "read", doc=company, user=user
-    ):
+    , ignore_share_permissions=True):
         return []
 
     filters = {"company": company}
@@ -51,7 +51,7 @@ def allowed_accounts(user=None):
             "read",
             doc=row.customer,
             user=user,
-        )
+         ignore_share_permissions=True)
     ]
 
 
@@ -170,3 +170,15 @@ def assignment_log_query(user=None):
     return query_condition(
         "Recovery Assignment Log", user
     )
+
+def review_query(user=None):
+    return query_condition("Recovery Financial Review", user)
+
+def agreement_query(user=None):
+    return query_condition("Recurring Payment Agreement", user)
+
+def instruction_query(user=None):
+    return query_condition("Recovery Payment Instruction", user)
+
+def lifecycle_query(user=None):
+    return query_condition("Recovery Lifecycle Request", user)

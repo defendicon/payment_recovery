@@ -132,6 +132,13 @@ def get_candidate_payments(commitment, settings):
 
 def process_commitment(name, settings, dry_run=True):
 
+    from payment_recovery.commitments.service import (
+        check_legacy_matching,
+    )
+
+    check_legacy_matching(settings)
+
+
     commitment = frappe.get_doc(COMMITMENT, name)
 
     if commitment.company != settings.company:

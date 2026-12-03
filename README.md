@@ -41,3 +41,38 @@ Documentation baseline: commit `29ffc706786b4eb8bb6bf8ba9bfd86a5173a2afc` (2026-
 ## Accounting boundary
 
 ERPNext remains the accounting system of record. Recovery records, approvals and risk alerts do not themselves post invoices, payments or journal entries. Credit approvals are internal monitoring policies, not native ERPNext credit-limit changes. Review permissions, backups and test results before enabling automation.
+
+<!-- PHASE4_V2_DOCUMENTATION -->
+## Phase 4 V2 — Advanced commitments and recovery management
+
+The application includes configurable advanced recovery functionality:
+
+- Multiple purpose-aware customer commitments.
+- Fixed Outstanding and Running Business recurring agreements.
+- Daily, weekly and monthly installment scheduling.
+- Explicit payment purpose confirmation.
+- Invoice-specific, opening-balance and general recovery allocation.
+- Split allocations and confirmed advance payment utilization.
+- Controlled cancellation, rescheduling and agreement revisions.
+- Independent maker-checker approvals.
+- Financial review and reconciliation registers.
+- Scheduled installment generation and payment reconciliation.
+- Advanced Recovery Center with customer-specific monitoring.
+
+Advanced features are separately configurable. Installation does not
+require enabling them. Legacy and advanced matching modes must not
+operate simultaneously.
+
+This milestone has verified core financial workflows but is not an
+unrestricted production-readiness certification.
+
+### Advanced documentation
+
+- [Advanced commitments](docs/ADVANCED_COMMITMENTS.md)
+- [Recurring agreements](docs/RECURRING_AGREEMENTS.md)
+- [Payment allocation](docs/PAYMENT_ALLOCATION.md)
+- [Lifecycle management](docs/LIFECYCLE_MANAGEMENT.md)
+- [Current limitations](docs/LIMITATIONS.md)
+
+The next development stage is repository-wide UI/UX consolidation,
+before Phase 5 forecasting.

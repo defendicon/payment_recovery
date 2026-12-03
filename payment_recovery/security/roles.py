@@ -17,12 +17,15 @@ RECOVERY_ROLES = (
 )
 
 
+MASTER_READER = "Payment Recovery Master Reader"
+
+
 def ensure_roles():
 
     created = []
     existing = []
 
-    for role in RECOVERY_ROLES:
+    for role in (*RECOVERY_ROLES, MASTER_READER):
 
         if frappe.db.exists("Role", role):
             existing.append(role)

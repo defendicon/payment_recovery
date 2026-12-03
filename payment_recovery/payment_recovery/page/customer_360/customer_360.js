@@ -3507,6 +3507,18 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
         )
     );
 
+    page.add_inner_button(
+        __("Advanced Recovery"),
+        () => {
+            if (!selectedCustomer) {
+                frappe.msgprint(__("Select a customer first."));
+                return;
+            }
+            frappe.route_options = {advanced_customer: selectedCustomer};
+            frappe.set_route("advanced-recovery-center");
+        }
+    );
+
     wrapper.pr360_reload = function() {
 
         const options = frappe.route_options || {};

@@ -18,3 +18,38 @@ Administrator and System Manager have broad capability access. Accounts Manager 
 Ledger/aging verify source scope and access; hidden financial rows can block a complete statement rather than silently report an incomplete balance. Internal reconciliation helpers are not public RPCs. Exports recheck source access and fingerprint; HTML escapes values and XLSX writes strings as strings. Browser requests remain authenticated.
 
 Use HTTPS, least privilege, regular backups and restricted administrator access. Do not publish production identifiers, statements, logs or secrets. Targeted pattern scans are not comprehensive security audits. Review existing repository metadata for contact information before public distribution. Report security issues privately to the repository maintainer, not with customer records in public issues.
+
+<!-- PHASE4_V2_DOCUMENTATION -->
+## Phase 4 V2 financial and document security
+
+Financial operations enforce authorized actor, company, customer
+and recovery-account scope.
+
+Advanced financial records are controlled through application services.
+Direct financial mutation and document deletion are restricted.
+
+Controlled lifecycle decisions require independent maker-checker review.
+Agreement configuration uses immutable snapshots and fingerprints.
+
+The dedicated Payment Recovery Master Reader role provides restricted master
+access. Explicit Company and Customer user permissions are required
+for the scoped-reader path. Do not assign incompatible broad roles.
+
+The installation hook establishes required master permissions without
+automatically assigning users to the dedicated reader role.
+
+Document-sharing protections restrict sharing of protected recovery
+documents and prevent master sharing from bypassing scoped access.
+
+Custom master permissions must be reviewed after framework upgrades,
+particularly when upstream standard permissions change.
+
+Financial writes acquire recovery-account locks and validate current
+financial state before changing reservations or allocations.
+
+Shared ledger locks may contend with accounting posting. Monitor
+lock waits and avoid unnecessary long-running transactions.
+
+Role and document-access checks were verified through Bench Console.
+Independent authenticated HTTP tests and complete concurrent service
+execution remain outstanding.

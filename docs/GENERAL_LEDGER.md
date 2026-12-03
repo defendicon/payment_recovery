@@ -12,3 +12,24 @@ Print Statement opens PDF preview; Download PDF and Export Excel include the ent
 
 ## Native reconciliation
 Administrator-only internal diagnostics compare native GL totals and transaction identities. Native opening entries may appear after the selected end date; a verified source adjustment is reported separately, preserving original totals. Statuses: RECONCILED, RECONCILED_WITH_DATE_ADJUSTMENT, REVIEW_REQUIRED. No accounting entry is modified. Historical output reflects current ledger state (including later backdated changes), not a frozen historical snapshot.
+
+<!-- PHASE4_V2_DOCUMENTATION -->
+## Advanced allocation accounting boundary
+
+Recovery allocations do not create or modify GL entries.
+
+Submitted ERPNext Payment Entries and Payment Ledger Entries remain
+the accounting source of truth.
+
+Advanced matching validates actual payment references, customer,
+company, account, currency and eligible payment capacity.
+
+Cancellation of a native Payment Entry is followed by recovery
+reconciliation. Related allocations are reversed without deleting
+their audit history, and affected commitments are recalculated.
+
+Amended payments have independent document identities and must be
+validated before allocation.
+
+Native payment submission, cancellation, amendment and full invoice
+settlement were verified in rollback-only integration transactions.

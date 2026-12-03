@@ -1,0 +1,313 @@
+{
+ "doctype": "DocType",
+ "name": "Recovery Lifecycle Request",
+ "module": "Payment Recovery",
+ "engine": "InnoDB",
+ "custom": 0,
+ "autoname": "hash",
+ "track_changes": 1,
+ "allow_import": 0,
+ "allow_rename": 0,
+ "fields": [
+  {
+   "fieldname": "reference_doctype",
+   "label": "Reference Type",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "DocType",
+   "reqd": 1
+  },
+  {
+   "fieldname": "reference_name",
+   "label": "Reference Document",
+   "fieldtype": "Dynamic Link",
+   "read_only": 1,
+   "options": "reference_doctype",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "recovery_account",
+   "label": "Recovery Account",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Customer Recovery Account",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer",
+   "label": "Customer",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Customer",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "requested_action",
+   "label": "Requested Action",
+   "fieldtype": "Select",
+   "read_only": 1,
+   "options": "Reschedule Commitment\nRevise Commitment\nCancel Commitment\nSuspend Agreement\nResume Agreement\nCancel Agreement\nExpire Agreement\nComplete Agreement\nRevise Agreement Schedule",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "request_status",
+   "label": "Request Status",
+   "fieldtype": "Select",
+   "read_only": 1,
+   "options": "Pending Approval\nApplied\nRejected\nWithdrawn",
+   "default": "Pending Approval",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "request_reason",
+   "label": "Request Reason",
+   "fieldtype": "Small Text",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "original_snapshot",
+   "label": "Original Values",
+   "fieldtype": "Long Text",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "proposed_changes",
+   "label": "Proposed Changes",
+   "fieldtype": "Long Text",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "reference_fingerprint",
+   "label": "Reference Fingerprint",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "length": 64,
+   "hidden": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "request_fingerprint",
+   "label": "Request Fingerprint",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "length": 64,
+   "hidden": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "requested_by",
+   "label": "Requested By",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "requested_on",
+   "label": "Requested On",
+   "fieldtype": "Datetime",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "reviewed_by",
+   "label": "Reviewed By",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "User"
+  },
+  {
+   "fieldname": "reviewed_on",
+   "label": "Reviewed On",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "review_reason",
+   "label": "Review Reason",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "execution_result",
+   "label": "Execution Result",
+   "fieldtype": "Long Text",
+   "read_only": 1
+  }
+ ],
+ "field_order": [
+  "reference_doctype",
+  "reference_name",
+  "recovery_account",
+  "company",
+  "customer",
+  "requested_action",
+  "request_status",
+  "request_reason",
+  "original_snapshot",
+  "proposed_changes",
+  "reference_fingerprint",
+  "request_fingerprint",
+  "requested_by",
+  "requested_on",
+  "reviewed_by",
+  "reviewed_on",
+  "review_reason",
+  "execution_result"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "share": 0,
+   "export": 0
+  },
+  {
+   "role": "Payment Recovery User",
+   "permlevel": 0,
+   "read": 1,
+   "select": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 0,
+   "email": 0
+  },
+  {
+   "role": "Payment Recovery Officer",
+   "permlevel": 0,
+   "read": 1,
+   "select": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 0,
+   "email": 0
+  },
+  {
+   "role": "Payment Recovery Supervisor",
+   "permlevel": 0,
+   "read": 1,
+   "select": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 0,
+   "email": 0
+  },
+  {
+   "role": "Payment Recovery Manager",
+   "permlevel": 0,
+   "read": 1,
+   "select": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 0,
+   "email": 0
+  },
+  {
+   "role": "Payment Recovery Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "select": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 0,
+   "email": 0
+  },
+  {
+   "role": "Payment Recovery Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "select": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 0,
+   "email": 0
+  },
+  {
+   "role": "Accounts Manager",
+   "permlevel": 0,
+   "read": 1,
+   "select": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 0,
+   "email": 0
+  }
+ ],
+ "sort_field": "requested_on",
+ "sort_order": "DESC"
+}

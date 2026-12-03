@@ -14,3 +14,50 @@
 | Frappe v16 rejects SQL function strings | Use supported query-builder syntax or scoped parameterized SQL/Python aggregation in diagnostics. |
 
 Record error type, affected module, version and steps to reproduce. Remove customer identities, secrets and financial records before filing a public issue.
+
+<!-- PHASE4_V2_DOCUMENTATION -->
+## Advanced commitment troubleshooting
+
+### Feature disabled
+
+Inspect Payment Recovery Settings and required feature dependencies.
+Scheduler registration alone does not activate a feature.
+
+### Capacity or reservation error
+
+Inspect live accounting outstanding, active commitments and
+ungenerated fixed-agreement principal.
+
+Do not bypass validation or force financial values directly.
+
+### Payment purpose mismatch
+
+Verify submitted Payment Entry references and explicit instruction
+targets. Do not allocate unrelated invoice payments automatically.
+
+### Cancelled payment still appears received
+
+Run authorized reconciliation or inspect the configured advanced
+matching scheduler. Check the reversal history and financial reviews.
+
+### Agreement fingerprint mismatch
+
+Refresh the record and inspect the immutable configuration.
+Do not directly edit snapshot fields.
+
+### Financial lock timeout
+
+Inspect accounting and recovery transaction activity.
+Retry the entire operation after rollback where appropriate.
+Do not disable locking or globally change isolation to bypass errors.
+
+### Index definition mismatch
+
+Inspect the required columns and existing index definition.
+Resolve the schema conflict through a controlled migration.
+
+### Search and checkbox rendering
+
+Compact automatic live search and checkbox rendering corrections
+are planned in the repository-wide UI consolidation stage.
+Known frontend issues are not resolved by this milestone.

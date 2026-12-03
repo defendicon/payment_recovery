@@ -13,3 +13,36 @@ Settings independently control recovery enabled, notifications, ToDo, payment ma
 In a bench console under an authorized administrator, call `sync_customer_balances(dry_run=True)` from `payment_recovery.recovery` and `run_credit_cycle(dry_run=True)` from `payment_recovery.credit.scheduler`. Inspect returned status, errors and aging coverage, then roll back. Do not call APPLY casually. Recovery scheduler itself is an applying job, not a preview.
 
 Check last detection times, Scheduled Job Log, worker logs and risk counts. A stale record remains in history. A fresh timestamp alone does not establish successful full assessment. Disable the relevant feature in Settings if a problem appears; disabling does not delete records.
+
+<!-- PHASE4_V2_DOCUMENTATION -->
+## Advanced scheduler configuration
+
+Advanced scheduler entry points:
+
+- payment_recovery.commitments.generation.scheduled_installment_cycle
+- payment_recovery.commitments.matching_scheduler.scheduled_matching_cycle
+
+Installment generation is scheduled every fifteen minutes.
+Advanced matching is scheduled at minutes 5, 20, 35 and 50.
+
+Schedulers enqueue account- or agreement-specific background jobs.
+Job identifiers support deduplication.
+
+Configure an eligible enabled System User with the required
+automation, financial and account access capabilities.
+Administrator and Guest are not eligible configured scheduler actors.
+
+Feature activation and scheduler registration are separate.
+A registered scheduler must still honor its activation settings.
+
+Matching reconciles existing allocations before attempting new
+matching. Invalid financial state may require operator review.
+
+Existing legacy matching and advanced matching must not run together.
+
+Actual RQ execution was verified with advanced features disabled.
+Enabled scheduler financial reconciliation was verified directly
+inside a rollback-only database transaction.
+
+Enabled financial processing through an independent RQ transaction
+remains an outstanding staging verification requirement.

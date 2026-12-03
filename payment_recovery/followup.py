@@ -5,7 +5,7 @@ from frappe.utils import (
 )
 from payment_recovery.recovery import (
     get_settings,
-    get_customer_balances,
+    get_customer_balance,
     get_exclusion_reason,
 )
 
@@ -87,7 +87,9 @@ def record_followup(
         FOR UPDATE
     """, (account.name,))
 
-    account.reload()
+    account = frappe.get_doc(
+        ACCOUNT, account.name, for_update=True
+    )
 
     require_account(
         account, "record_followup"
@@ -98,12 +100,10 @@ def record_followup(
             "Recovery account is not active."
         )
 
-    live_row = next(
-        (
-            row for row in get_customer_balances(settings)
-            if row.customer == account.customer
-        ),
-        None,
+    live_row = get_customer_balance(
+        settings,
+        account.customer,
+        lock=True,
     )
 
     if not live_row:
@@ -180,14 +180,28 @@ def record_followup(
                 "Follow-up must not be later than promised date."
             )
 
-        active = frappe.db.exists(
-            COMMITMENT,
-            {
-                "recovery_account": account.name,
-                "commitment_status": [
-                    "in", ACTIVE_STATUSES
-                ],
-            },
+        from payment_recovery.commitments.agreements import (
+            reserved_agreements,
+        )
+
+        agreements = reserved_agreements(
+            account,
+            lock=True,
+        )
+
+        if agreements:
+            frappe.throw(
+                "An existing recurring agreement requires "
+                "the advanced commitment service."
+            )
+
+        from payment_recovery.commitments.service import (
+            get_active_commitments,
+        )
+
+        active = get_active_commitments(
+            account,
+            lock=True,
         )
 
         if active:
@@ -245,7 +259,13 @@ def record_followup(
             "remarks": remarks,
         })
 
-        commitment.insert(ignore_permissions=True)
+        from payment_recovery.commitments.service import (
+            insert_authorized,
+        )
+
+        commitment.commitment_type = "Legacy"
+
+        insert_authorized(commitment)
 
     updates = {
         "last_followup_date": timestamp,

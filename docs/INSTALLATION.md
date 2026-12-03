@@ -23,3 +23,39 @@ Keep payment matching disabled. Start recovery, credit, risk-register, aging, no
 
 ## Upgrade
 Back up database and files, review Git changes, test migration/build on staging, deploy, verify scheduler and pages, and confirm balances and flags. Never copy production credentials or customer exports into the repository. See [automation](AUTOMATION.md) and [testing](TESTING.md).
+
+<!-- PHASE4_V2_DOCUMENTATION -->
+## Phase 4 V2 installation and upgrade
+
+The reference deployment uses Frappe and ERPNext v16 with MariaDB.
+The package currently declares Python 3.14 or newer.
+
+Use a staging environment for first installation or upgrades.
+Obtain a database and files backup before migration.
+
+Example installation commands from the bench directory:
+
+    bench get-app https://github.com/defendicon/payment_recovery
+    bench --site your-site install-app payment_recovery
+    bench --site your-site migrate
+    bench build --app payment_recovery
+    bench --site your-site clear-cache
+
+For an existing installation, update the application source to the
+intended revision before migration. Preserve the production database
+and existing accounting transactions.
+
+The after_install and after_migrate hooks ensure dedicated master
+permissions and six financial lookup indexes. Index setup validates
+required columns and rejects conflicting index definitions.
+
+Inspect settings, roles, scheduler registrations and index definitions
+after migration. Confirm legacy matching is disabled before activating
+advanced commitment processing.
+
+Enable advanced features individually only after authorization,
+workflow verification and operational acceptance.
+
+Fresh-install execution in a separate database remains unverified for
+this milestone. Existing-index installation and hook registration have
+been verified on the reference deployment.

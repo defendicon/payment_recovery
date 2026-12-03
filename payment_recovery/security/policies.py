@@ -172,7 +172,7 @@ def can_access_company(company):
             "Company",
             "read",
             doc=company,
-        )
+         ignore_share_permissions=True)
     )
 
 
@@ -191,7 +191,7 @@ def can_access_account(account):
         "Customer",
         "read",
         doc=account.customer,
-    ):
+     ignore_share_permissions=True):
         return False
 
     if can("view_company_customers"):

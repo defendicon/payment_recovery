@@ -20,3 +20,45 @@ Recovery account links establish operational scope; commitments link to source f
 
 ## Data flow
 ERPNext accounting → scoped balance/exposure/aging reads → operational profile and risk evaluation → guarded register updates → alerts and dashboard. Ledger and exports read authoritative GL rows with permissions and date boundaries. All financial views are read-only with respect to source accounting transactions.
+
+<!-- PHASE4_V2_DOCUMENTATION -->
+## Advanced commitment architecture
+
+The commitments package separates financial responsibilities:
+
+| Module | Responsibility |
+| --- | --- |
+| service | Commitment validation and reservations |
+| agreements | Recurring agreement configuration and approval |
+| schedule | Deterministic installment schedules |
+| generation | Due installment creation and reconciliation |
+| allocation | Payment capacity, allocation and reversal |
+| instructions | Explicit payment purpose confirmation |
+| advance | Confirmed advance planning and utilization |
+| lifecycle | Controlled financial change requests |
+| schedule_revision | Successor agreement creation |
+| review | Persistent financial review records |
+| matching_scheduler | Scheduled financial reconciliation |
+| center | Scoped operational register APIs |
+| indexes | Reproducible database indexes |
+| api | Advanced service entry points |
+
+New persistent documents include Recurring Payment Agreement,
+Recovery Payment Instruction, Recovery Lifecycle Request and
+Recovery Financial Review.
+
+Existing Customer Payment Commitment and Recovery Payment Allocation
+documents are extended rather than replaced.
+
+Financial services validate scope and capacity under account locks.
+Current-read ledger queries reduce stale balance decisions.
+
+Schedule fingerprints and installment keys protect configuration
+integrity and duplicate generation.
+
+Six financial lookup indexes are ensured during installation and
+migration. Index setup is idempotent and validates column order.
+
+The Advanced Recovery Center is a separate frontend consuming
+scoped backend services. Shared frontend architecture and unified
+navigation are planned for the next consolidation stage.

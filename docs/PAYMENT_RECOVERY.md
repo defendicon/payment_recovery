@@ -13,3 +13,31 @@ Legacy matching considers submitted non-opening customer Receive payments in the
 
 ## Assignment
 Authorized supervisors/managers/administrators can assign eligible officers. Assignment history is recorded. Assigned-only roles must not see other customers. Management and assigned officers receive scoped reminders; assignment exceptions are reported separately.
+
+<!-- PHASE4_V2_DOCUMENTATION -->
+## Advanced recovery processing
+
+Legacy commitments remain supported. Advanced commitments introduce
+explicit purpose, title, currency and commitment type.
+
+The supported purpose codes are:
+
+- GENERAL_RECOVERY
+- SPECIFIC_INVOICE
+- OPENING_BALANCE
+- SPECIAL_SETTLEMENT
+- OTHER
+
+Invoice-specific purposes require an appropriate submitted invoice.
+Special settlements and other purposes require descriptive context.
+
+Active commitments and ungenerated fixed-agreement principal reserve
+customer capacity. New promises must not overbook eligible outstanding.
+
+Confirmed payment instructions may fund eligible future installments
+when advance allocation is enabled. Unrelated reservations must not
+consume funds designated for another agreement.
+
+Follow-up records remain separate from the advanced financial workflow.
+
+See ADVANCED_COMMITMENTS and PAYMENT_ALLOCATION.

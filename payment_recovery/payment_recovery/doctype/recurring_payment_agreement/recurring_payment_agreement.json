@@ -1,0 +1,640 @@
+{
+ "doctype": "DocType",
+ "name": "Recurring Payment Agreement",
+ "module": "Payment Recovery",
+ "autoname": "hash",
+ "engine": "InnoDB",
+ "custom": 0,
+ "is_submittable": 0,
+ "track_changes": 1,
+ "allow_rename": 0,
+ "allow_import": 0,
+ "title_field": "agreement_title",
+ "search_fields": "agreement_title,customer,recovery_account",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "creation": "2026-12-02 08:22:50.890877",
+ "modified": "2026-12-02 08:22:50.890899",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "customer_information_section",
+  "recovery_account",
+  "company",
+  "customer_column",
+  "customer",
+  "assigned_user",
+  "agreement_details_section",
+  "agreement_title",
+  "agreement_model",
+  "agreement_status",
+  "agreement_details_column",
+  "currency",
+  "purpose_code",
+  "purpose_invoice",
+  "purpose_description",
+  "purpose_review_required",
+  "schedule_section",
+  "frequency",
+  "frequency_interval",
+  "start_date",
+  "end_date",
+  "amount_column",
+  "installment_amount",
+  "agreement_amount",
+  "working_days_section",
+  "allow_monday",
+  "allow_tuesday",
+  "allow_wednesday",
+  "allow_thursday",
+  "allow_friday",
+  "allow_saturday",
+  "allow_sunday",
+  "holiday_column",
+  "holiday_policy",
+  "excluded_holidays",
+  "schedule_summary_section",
+  "scheduled_installments",
+  "expected_total",
+  "first_payment_date",
+  "last_payment_date",
+  "snapshot_column",
+  "schedule_fingerprint",
+  "schedule_version",
+  "schedule_snapshot",
+  "approval_section",
+  "requested_by",
+  "requested_on",
+  "decision_by",
+  "decision_on",
+  "decision_reason",
+  "activation_column",
+  "activated_by",
+  "activated_on",
+  "status_reason",
+  "remarks_section",
+  "remarks",
+  "generation_section",
+  "generated_installments",
+  "last_generated_on",
+  "last_generated_due_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer_information_section",
+   "label": "Customer Information",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "recovery_account",
+   "label": "Recovery Account",
+   "fieldtype": "Link",
+   "options": "Customer Recovery Account",
+   "reqd": 1,
+   "read_only": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "reqd": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "customer_column",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer",
+   "label": "Customer",
+   "fieldtype": "Link",
+   "options": "Customer",
+   "reqd": 1,
+   "read_only": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "assigned_user",
+   "label": "Assigned Recovery Officer",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "agreement_details_section",
+   "label": "Agreement Details",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "agreement_title",
+   "label": "Agreement Title",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "read_only": 1,
+   "length": 140,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "agreement_model",
+   "label": "Agreement Model",
+   "fieldtype": "Select",
+   "options": "Fixed Outstanding\nRunning Business",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "agreement_status",
+   "label": "Agreement Status",
+   "fieldtype": "Select",
+   "options": "Pending Approval\nApproved\nRejected\nActive\nSuspended\nCompleted\nCancelled\nExpired",
+   "default": "Pending Approval",
+   "read_only": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "agreement_details_column",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "purpose_code",
+   "label": "Purpose Code",
+   "fieldtype": "Select",
+   "options": "GENERAL_RECOVERY\nSPECIFIC_INVOICE\nOPENING_BALANCE\nSPECIAL_SETTLEMENT\nOTHER",
+   "default": "GENERAL_RECOVERY",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "purpose_invoice",
+   "label": "Purpose Sales Invoice",
+   "fieldtype": "Link",
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "purpose_description",
+   "label": "Purpose Description",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "purpose_review_required",
+   "label": "Purpose Requires Manual Review",
+   "fieldtype": "Check",
+   "default": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "schedule_section",
+   "label": "Payment Schedule",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "frequency",
+   "label": "Frequency",
+   "fieldtype": "Select",
+   "options": "Daily\nWeekly\nMonthly",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "frequency_interval",
+   "label": "Frequency Interval",
+   "fieldtype": "Int",
+   "default": "1",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "start_date",
+   "label": "Start Date",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "end_date",
+   "label": "End Date",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "amount_column",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "installment_amount",
+   "label": "Installment Amount",
+   "fieldtype": "Currency",
+   "options": "currency",
+   "reqd": 1,
+   "read_only": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "agreement_amount",
+   "label": "Fixed Agreement Amount",
+   "fieldtype": "Currency",
+   "options": "currency",
+   "read_only": 1,
+   "precision": "2",
+   "depends_on": "eval:doc.agreement_model==\"Fixed Outstanding\"",
+   "description": "Applicable only to fixed outstanding agreements."
+  },
+  {
+   "fieldname": "working_days_section",
+   "label": "Working Days and Holidays",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "allow_monday",
+   "label": "Monday",
+   "fieldtype": "Check",
+   "default": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "allow_tuesday",
+   "label": "Tuesday",
+   "fieldtype": "Check",
+   "default": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "allow_wednesday",
+   "label": "Wednesday",
+   "fieldtype": "Check",
+   "default": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "allow_thursday",
+   "label": "Thursday",
+   "fieldtype": "Check",
+   "default": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "allow_friday",
+   "label": "Friday",
+   "fieldtype": "Check",
+   "default": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "allow_saturday",
+   "label": "Saturday",
+   "fieldtype": "Check",
+   "default": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "allow_sunday",
+   "label": "Sunday",
+   "fieldtype": "Check",
+   "default": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "holiday_column",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "holiday_policy",
+   "label": "Holiday Policy",
+   "fieldtype": "Select",
+   "options": "Skip",
+   "default": "Skip",
+   "read_only": 1
+  },
+  {
+   "fieldname": "excluded_holidays",
+   "label": "Excluded Holiday Dates",
+   "fieldtype": "Small Text",
+   "read_only": 1,
+   "description": "One ISO date per line (YYYY-MM-DD)."
+  },
+  {
+   "fieldname": "schedule_summary_section",
+   "label": "Calculated Schedule",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "scheduled_installments",
+   "label": "Scheduled Installments",
+   "fieldtype": "Int",
+   "default": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "expected_total",
+   "label": "Total Expected Recovery",
+   "fieldtype": "Currency",
+   "options": "currency",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "first_payment_date",
+   "label": "First Payment Date",
+   "fieldtype": "Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_payment_date",
+   "label": "Last Payment Date",
+   "fieldtype": "Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "snapshot_column",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "schedule_fingerprint",
+   "label": "Schedule Fingerprint",
+   "fieldtype": "Data",
+   "length": 64,
+   "read_only": 1
+  },
+  {
+   "fieldname": "schedule_version",
+   "label": "Schedule Version",
+   "fieldtype": "Int",
+   "default": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "schedule_snapshot",
+   "label": "Schedule Snapshot",
+   "fieldtype": "Long Text",
+   "read_only": 1,
+   "hidden": 1,
+   "description": "Canonical schedule data. Not editable from the form."
+  },
+  {
+   "fieldname": "approval_section",
+   "label": "Approval and Activation",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "requested_by",
+   "label": "Requested By",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "requested_on",
+   "label": "Requested On",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decision_by",
+   "label": "Decision By",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decision_on",
+   "label": "Decision On",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decision_reason",
+   "label": "Decision Reason",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "activation_column",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "activated_by",
+   "label": "Activated By",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "activated_on",
+   "label": "Activated On",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status_reason",
+   "label": "Status Reason",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks_section",
+   "label": "Additional Information",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "remarks",
+   "label": "Remarks",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "generation_section",
+   "label": "Installment Generation",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "generated_installments",
+   "label": "Generated Installments",
+   "fieldtype": "Int",
+   "default": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_generated_on",
+   "label": "Last Generated On",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_generated_due_date",
+   "label": "Last Generated Due Date",
+   "fieldtype": "Date",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "select": 1,
+   "create": 0,
+   "write": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 0,
+   "email": 0
+  },
+  {
+   "role": "Payment Recovery User",
+   "permlevel": 0,
+   "read": 1,
+   "select": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 0,
+   "email": 0
+  },
+  {
+   "role": "Payment Recovery Officer",
+   "permlevel": 0,
+   "read": 1,
+   "select": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 0,
+   "email": 0
+  },
+  {
+   "role": "Payment Recovery Supervisor",
+   "permlevel": 0,
+   "read": 1,
+   "select": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 0,
+   "email": 0
+  },
+  {
+   "role": "Payment Recovery Manager",
+   "permlevel": 0,
+   "read": 1,
+   "select": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 0,
+   "email": 0
+  },
+  {
+   "role": "Payment Recovery Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "select": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 0,
+   "email": 0
+  },
+  {
+   "role": "Payment Recovery Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "select": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 0,
+   "email": 0
+  },
+  {
+   "role": "Accounts Manager",
+   "permlevel": 0,
+   "read": 1,
+   "select": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 0,
+   "email": 0
+  }
+ ]
+}

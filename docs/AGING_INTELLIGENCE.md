@@ -22,3 +22,18 @@ Collectible overdue is a conservative estimate, bounded by positive overdue and 
 Aging synchronization creates/updates/reopens verified risks, and resolves absent risks only with verified observation and applicable detector enabled. Historical risk records are retained. A 45-minute freshness window marks old conditions stale and excludes stale conditions from merged alert customer risks. Stored dashboard summaries can still contain stale amounts; alert aggregate freshness and immediate failed-assessment suppression require further hardening. Timestamp freshness does not prove the latest company-wide assessment succeeded.
 
 The legacy Administrator aging sync is not the scheduled guarded path; do not use it for production APPLY. See [limitations](LIMITATIONS.md).
+
+<!-- PHASE4_V2_DOCUMENTATION -->
+## Commitment and agreement context
+
+Receivable aging and recovery promises are distinct concepts.
+
+A promised payment does not reduce invoice outstanding or change
+accounting aging. Only native accounting transactions determine
+receivable balances and their reconciliation.
+
+Overdue commitments and broken promises provide additional recovery
+signals without replacing aging risk calculation.
+
+Forecasting and further cross-module risk integration remain
+future development stages.
