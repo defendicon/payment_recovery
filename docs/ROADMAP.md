@@ -6,7 +6,7 @@ Current baseline: recovery, credit monitoring, Customer 360, aging intelligence 
 |---|---|
 | Documentation and operational runbook | Current |
 | Basic matching and independent commitment status validation | Proposed; no activation yet |
-| Recovery forecasting | Implemented; final release verification pending |
+| Recovery forecasting | Released; activation remains separate |
 | Communication and escalation | Proposed |
 | Enterprise reporting and analytics | Proposed |
 | Multi-company | Proposed |
@@ -68,7 +68,7 @@ in LIMITATIONS.md.
 
 Next planned development:
 
-- Phase 5: Payment Forecasting and Recovery Planning (implemented; release gates pending).
+- Phase 5: Payment Forecasting and Recovery Planning (released).
 - Phase 6: Communication and Escalation.
 - Phase 7: Reports and Analytics.
 - Phase 8: Multi-company Management.
@@ -81,4 +81,4 @@ Keep feature availability separate from activation.
 <!-- PHASE5_HARDENING -->
 ## Current authoritative phase status
 
-Phases 1–4 are the implemented baseline. Phase 5 forecasting is implemented with final hardening and release verification pending, superseding older Proposed labels above. Phases 6–10 remain in the approved order and start after the preceding phase gates pass. See [development status and progress](DEVELOPMENT_STATUS.md).
+Phases 1–5 are released. Phase 6 communication/escalation is underway; Phases 7–10 remain in the approved order and start after the preceding phase gates pass. See [development status and progress](DEVELOPMENT_STATUS.md).

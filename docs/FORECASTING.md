@@ -1,6 +1,6 @@
 # Forecasting, targets and snapshot retention
 
-Phase 5 implementation is undergoing release verification. Availability does not activate any feature. Existing activation choices are preserved. See [development status](DEVELOPMENT_STATUS.md) for verified checks and pending gates.
+Phase 5 was released on 2026-12-04 at implementation commit `a52af43`. Availability does not activate any feature. Existing activation choices are preserved. See [development status](DEVELOPMENT_STATUS.md) for verified checks and pending gates.
 
 ## Financial definitions
 

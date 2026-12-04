@@ -67,7 +67,7 @@ Known frontend usability and rendering issues are scheduled for
 repository-wide UI/UX consolidation before Phase 5.
 
 <!-- PHASE5_HARDENING -->
-## Unreleased — Phase 5 hardening
+## 2026-12-04 — Phase 5 forecasting release
 
 Adds transactional append-only snapshot retention evidence, settings validation and missing-value default patch, guarded immutable assignment history, restricted-user permission fixes, unified manual/scheduled snapshot deduplication and synthetic regression tests. Forecasting remains subject to isolated integration and browser release gates. No production feature activation is included.
 

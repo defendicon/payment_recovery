@@ -74,7 +74,7 @@ unrestricted production-readiness certification.
 - [Lifecycle management](docs/LIFECYCLE_MANAGEMENT.md)
 - [Current limitations](docs/LIMITATIONS.md)
 
-UI/UX consolidation and Phase 5 forecasting are implemented; Phase 5 release verification remains pending.
+UI/UX consolidation and Phase 5 forecasting are released; activation remains owner-controlled.
 
 <!-- UI_UX_CONSOLIDATION_2026_12_04 -->
 ## Unified Customer Workspace
@@ -91,6 +91,6 @@ See [UI/UX Guide](docs/UI_UX_GUIDE.md) for usage, architecture,
 verification boundaries and troubleshooting.
 
 <!-- PHASE5_HARDENING -->
-## Phase 5 — release verification pending
+## Phase 5 — released
 
-Forecasting, targets, immutable snapshots and controlled retention are implemented with hardening in progress. Production activation remains separate. Read the [forecast guide](docs/FORECASTING.md) and [verified development status](docs/DEVELOPMENT_STATUS.md).
+Forecasting, targets, immutable snapshots and audited retention are released with isolated regression and production deployment verification. Production activation remains separate. Read the [forecast guide](docs/FORECASTING.md) and [verified development status](docs/DEVELOPMENT_STATUS.md).

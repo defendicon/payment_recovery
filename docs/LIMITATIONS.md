@@ -79,4 +79,4 @@ The milestone does not certify unrestricted production readiness.
 <!-- PHASE5_HARDENING -->
 ## Phase 5 release limitations
 
-Phase 5 remains verification pending until source synchronization and deployment gates close. Isolated forecast concurrency, restricted HTTP/API/share/export, enabled forecasting RQ/retention, fresh install/repeated migrations and populated browser checks pass; these results do not certify every prior financial workflow. No audit evidence purge policy is implemented. Full evidence and remaining gates are maintained in [development status](DEVELOPMENT_STATUS.md).
+Phase 5 source synchronization and deployment gates passed at `a52af43`. Isolated forecast concurrency, restricted HTTP/API/share/export, enabled forecasting RQ/retention, fresh install/repeated migrations and populated browser checks pass; these results do not certify every prior financial workflow. No audit evidence purge policy is implemented. Full evidence and remaining gates are maintained in [development status](DEVELOPMENT_STATUS.md).
