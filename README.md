@@ -17,6 +17,7 @@ Documentation baseline: commit `29ffc706786b4eb8bb6bf8ba9bfd86a5173a2afc` (2026-
 | Customer General Ledger, PDF, XLSX and print preview | Implemented |
 | Legacy automatic payment matching | Implemented; keep disabled pending further verification |
 | Communication and escalation | Released in Phase 6; separate automation gates OFF by default; live provider unavailable |
+| Reports and analytics | Phase 7 under development; scoped native reports available in source, not released |
 | Sales blocking | Not implemented |
 | Multiple and recurring commitments | Implemented; configurable |
 
@@ -31,6 +32,7 @@ Documentation baseline: commit `29ffc706786b4eb8bb6bf8ba9bfd86a5173a2afc` (2026-
 - [General Ledger](docs/GENERAL_LEDGER.md)
 - [Automation](docs/AUTOMATION.md)
 - [Communication and escalation](docs/COMMUNICATIONS.md)
+- [Analytics development and metric definitions](docs/ANALYTICS.md)
 - [Security](docs/SECURITY.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [API reference](docs/API_REFERENCE.md)

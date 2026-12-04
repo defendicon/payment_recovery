@@ -14,6 +14,19 @@ PROTECTED = (
 
 
 def allowed_accounts(user=None):
+    # Opt-in read-only reports reuse the same scope within one execution only.
+    # All other callers, including mutation services, retain fresh reads.
+    from payment_recovery.security.read_scope import ACCOUNT_SCOPE
+    user = user or frappe.session.user
+    cache = ACCOUNT_SCOPE.get()
+    if cache is None:
+        return _allowed_accounts_uncached(user)
+    if user not in cache:
+        cache[user] = tuple(_allowed_accounts_uncached(user))
+    return list(cache[user])
+
+
+def _allowed_accounts_uncached(user=None):
 
     user = user or frappe.session.user
 

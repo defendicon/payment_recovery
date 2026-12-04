@@ -69,16 +69,20 @@ def existing_installments(parent, lock=False):
     )
 
 
-def reconcile(parent, lock=False):
+def reconcile(parent, lock=False, *, children=None):
 
     snapshot = agreements.verify_snapshot(parent)
 
     planned = snapshot["schedule"]["installments"]
 
-    children = existing_installments(
-        parent,
-        lock=lock,
-    )
+    # Reports supply a complete, native-authorized bounded child set in one read.
+    # Mutating callers keep the existing locking lookup and transaction behavior.
+    if children is None:
+        children = existing_installments(parent, lock=lock)
+    elif lock:
+        frappe.throw("Preloaded installments cannot replace a locking read.")
+    else:
+        children = sorted(children, key=lambda row: (int(row.installment_number), row.name))
 
     if len(children) > len(planned):
 

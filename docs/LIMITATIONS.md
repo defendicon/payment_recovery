@@ -93,3 +93,16 @@ reported. Promise/risk source reads also have an explicit 2000-record per-accoun
 customer guard; overflow stops that selection rather than silently truncating it.
 Multi-company configuration remains Phase 8 work. Check
 DEVELOPMENT_STATUS.md for exact verification evidence and the remaining roadmap. Production feature activation remains separate from release.
+
+
+## Phase 7 analytics verification boundary
+
+Four native reports are implemented in source and under release verification.
+Current effective credit positions require complete native source visibility and
+at most 100 accounts; broader report source caps and exact definitions are in
+[Analytics](ANALYTICS.md). Current portfolio/policy/lifecycle values do not reconstruct
+historical state. Saved forecast observations are immutable and are not additive
+cash. No cross-currency consolidation, scheduled report delivery or production
+activation is introduced. Existing restricted native export permissions remain.
+Phase 7 deployment, final security review and release synchronization are pending;
+see [current evidence](DEVELOPMENT_STATUS.md) for the actual verified scope.

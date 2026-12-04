@@ -127,3 +127,20 @@ automatically replayed. Never change production isolation to make a test pass.
   replaces form_dict, so the callback reads query arguments from the request itself.
 
 See [communication guide](COMMUNICATIONS.md) for state/protocol details.
+
+## Analytics under development
+
+A source-limit error requires narrower filters, not a higher silent truncation cap.
+An empty later page can have nonzero filtered summaries; select page 1. Native source
+permission denial is deliberate even when the report itself is visible. Snapshot
+company observations reject customer/officer/priority filters; use target/customer
+reports for that scope. Date defaults use the server date to avoid user-timezone
+future-date errors. Restart the isolated test web process after Python hook/module
+changes; syntax checks cannot prove it loaded new code. Keep production reloads
+behind the verified phase deployment procedure. See [Analytics](ANALYTICS.md).
+
+For current credit positions, use today as As Of and refine customer/priority filters
+if over 100 accounts. A native source access denial can mean a hidden GL voucher,
+order, delivery, billing invoice or credit decision; grant only intended native
+rights. Multiple active temporary facilities need management review. Missing approved
+limits remain unknown even when a native ERPNext credit limit exists.

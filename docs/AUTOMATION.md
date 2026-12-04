@@ -76,3 +76,9 @@ or abandoned claims as Unknown. Do not wrap transport in whole-job replay. Inter
 ToDos contain generic review instructions and invoke no mail/assignment helper.
 The only available provider is an isolated network-free mock. See
 [communication operations](COMMUNICATIONS.md) for flags and failure handling.
+
+Phase 7 analytics adds no scheduler, scheduled export, background report delivery,
+cache refresh job or external transport. Native Script Reports run on demand with
+fresh authorization. Existing recovery/credit/forecast/communication flags and jobs
+are retained; report availability does not authorize activation. Prepared reports
+remain disabled for all four analytics reports. See [Analytics](ANALYTICS.md).

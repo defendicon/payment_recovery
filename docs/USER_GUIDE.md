@@ -82,3 +82,29 @@ resolve or reopen with a reason. Internal reminders are generic ToDos; the recov
 record retains financial details and current permissions. Auditors have read-only
 access. Status/channel filters and customer selection limit dashboard rows. Read
 [communication guide](COMMUNICATIONS.md) before configuring automation.
+
+## Reports and analytics (Phase 7 under development)
+
+Workspace shortcuts open Recovery Portfolio, Recovery Collections, Recovery
+Operations and Recovery Forecast Analytics after migration. Select the company and
+customer scope you are permitted to read, set the relevant dates/dataset, then
+refresh. A page shows at most 200 rows; summaries describe the entire filtered
+source set. Refine filters if a source cap is exceeded. An empty page can coexist
+with nonzero filtered totals. Source permission failures require review by the
+site administrator; report access does not grant financial permissions.
+
+Use Portfolio for current workload and native aging at a posting cutoff, Collections
+for actual qualifying receipt cash, Operations for promises/applications/lifecycle
+history, and Forecast Analytics for target comparison and immutable observations.
+Promise applications, advances, reversal history and overlapping forecasts must not
+be added to actual cash collections. Past As Of does not reconstruct past portfolio
+membership or current lifecycle states. Export remains available only with native
+export rights and contains the selected page. Read [Analytics](ANALYTICS.md) before
+interpreting totals; the phase is not released until tracked release gates pass.
+
+In Operations, choose `credit_positions` for today's effective approved limits,
+exposure, utilization and active hold/temporary expiry. Choose the separate
+credit decision datasets to review request history. A hold review date requests
+review and never releases the hold automatically. Blank limit/utilization values
+mean no applicable approved facility. Filter by customer if the 100-account current
+credit cap is exceeded. Customer limits are separate facilities, not pooled credit.

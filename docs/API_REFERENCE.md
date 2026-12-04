@@ -140,3 +140,29 @@ limits, activation and provider limitations. Request owners must restart the ful
 transaction after explicit QueryDeadlockError/QueryTimeoutError; do not blindly
 replay mutations after unknown network failure. A stable draft request_id prevents
 duplicate drafts; it never establishes that delivery occurred.
+
+## Phase 7 analytics (source implementation, not released)
+
+GET services, with a JSON `filters` object and no commits:
+
+- `payment_recovery.analytics.collections.get_collections(filters)`
+- `payment_recovery.analytics.operations.get_operations(dataset, filters)`
+- `payment_recovery.analytics.portfolio.get_portfolio(filters)`
+- `payment_recovery.analytics.forecast.get_forecast_analytics(dataset, filters)`
+
+Operations datasets: commitments, agreements, allocations, advances, credit_positions, credit_holds,
+temporary_credit, credit_approvals, credit_risk, financial_reviews, communications,
+escalations. Forecast datasets: targets, forecast_accuracy. For example, a fictional
+collection request can use `{"customer":"Example Customer","from_date":"2026-11-01",
+"to_date":"2026-11-30","as_of":"2026-11-30","group_by":"day","page_size":50}`.
+Dates cannot exceed the documented schedule/cutoff bounds. Unsupported filters
+fail validation; unauthorized source/company/customer access fails permission checks.
+Results carry context, records and filtered totals/observation summaries independent
+of the selected page. Target/snapshot observations never have additive cash totals.
+Native report execution and synchronous export retain native report/export rights.
+See [Analytics](ANALYTICS.md) for exact metrics, dimensions, source caps and errors.
+
+Current `credit_positions` requires today as As Of, company-wide recovery capability
+and complete native financial/approval source visibility. It returns current approved
+base/temporary limits, signed exposure components, hold review, utilization and
+availability. Sources are capped at 100 accounts; missing approved limits stay null.

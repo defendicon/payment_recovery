@@ -1,5 +1,27 @@
 # Release history
 
+## Phase 7 — in development, not released
+
+- Added scoped native collection and operational Script Reports in source.
+- Added Decimal metric/filter contracts, historical receipt attribution, confirmed
+  purpose partitioning, bounded pagination and source overflow rejection.
+- Added current commitment, communication, escalation SLA, assessed risk and
+  financial review metrics with separate financial/time definitions.
+- Retained source-native reads and native export denials. Added guarded synthetic
+  integration and browser checks; corrected report defaults at timezone boundaries.
+- Added native portfolio aging/workload/pipeline and forecast/target observation
+  reports; recurring reconciliation, advances, allocation/reversal and credit
+  decision history adapters, with separate cash/application/observation definitions.
+- Reduced a measured 250-promise read from 28,101 SQL queries to 633 using
+  execution-local account-scope memoization. Native checks remain; scope is discarded
+  after every execution, and assignment/user revocation is tested between reads.
+- Added workspace report shortcuts, broader loopback role/API/export/Guest tests,
+  populated/mobile browser coverage and repeated isolated migration checks.
+- Added current effective credit positions with complete native financial/approval
+  source visibility, existing temporary/hold policy semantics and a 100-account cap.
+- Full phase release gates are tracked in
+  [Development status](docs/DEVELOPMENT_STATUS.md). No Phase 7 production deployment.
+
 ## 2026-12-04 — UI/UX consolidation milestone
 
 - Reusable customer autocomplete inspired by POS Awesome interaction.

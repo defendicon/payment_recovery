@@ -96,3 +96,25 @@ boundaries, `adapters` the fixed provider interface, `webhook` signed raw-body r
 storage, and `automation` bounded per-site scheduler work. No transport runs inside
 a DB retry. Unknown acceptance is never automatically resent. ERPNext accounting
 is read-only to these modules. See [communication guide](COMMUNICATIONS.md).
+
+## Phase 7 analytics implementation boundary
+
+The `analytics` package adapts existing financial services and native source reads
+into four Script Reports. `policy` validates dimensions/date windows/pages; `metrics`
+contains site-free Decimal contracts; collection facts partition actual cash;
+portfolio uses native receivable aging; operations expose current lifecycle facts;
+forecast analytics compare targets and immutable observations. No analytics DocType,
+ledger, scheduler, transport or shared result store is introduced. Native source
+access and current recovery account scope remain required. A context-local account
+identity memo applies only during read-only report execution and is discarded at
+return/error; normal writes retain original uncached authorization behavior.
+Recurring reconciliation accepts preloaded authorized installment rows for reports;
+existing mutation paths continue to obtain locking database reads. See
+[Analytics](ANALYTICS.md) and [development status](DEVELOPMENT_STATUS.md); not released.
+
+The analytics credit adapter verifies complete native visibility of bounded GL,
+order, delivery, billing-invoice and approval sources before the installed ERPNext
+exposure helper runs. It reuses temporary-facility resolution and hold semantics;
+latest permanent/hold decisions are ordered by decided_on and name. It emits one
+current position per recovery account and permits today only, without historical
+policy reconstruction, writes or sales enforcement.

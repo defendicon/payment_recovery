@@ -8,7 +8,7 @@ Current baseline: recovery, credit monitoring, Customer 360, aging intelligence 
 | Basic matching and independent commitment status validation | Proposed; no activation yet |
 | Recovery forecasting | Released; activation remains separate |
 | Communication and escalation | Released; activation separate; mock provider only |
-| Enterprise reporting and analytics | Proposed |
+| Enterprise reporting and analytics | Phase 7 implemented in source; release verification pending |
 | Multi-company | Proposed |
 | Multiple/recurring commitments, installment scheduling and purpose-based allocation | Implemented in Phase 4 V2; configurable |
 
@@ -81,4 +81,4 @@ Keep feature availability separate from activation.
 <!-- PHASE5_HARDENING -->
 ## Current authoritative phase status
 
-Phases 1–5 are released. Phase 6 communication/escalation is underway; Phases 7–10 remain in the approved order and start after the preceding phase gates pass. See [development status and progress](DEVELOPMENT_STATUS.md).
+Phases 1–6 are released. Phase 7 reports/analytics are under verification; Phases 8–10 remain in the approved order and start after the preceding phase gates pass. See [development status and progress](DEVELOPMENT_STATUS.md).

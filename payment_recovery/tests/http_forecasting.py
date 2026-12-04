@@ -50,6 +50,16 @@ class ForecastHTTPTests(unittest.TestCase):
                 user.enabled = 0
                 user.save()
         year = 2100 + int(uuid.uuid4().hex[:4], 16) % 5000
+        # Repeated QA runs retain fictional targets. Choose a genuinely unused
+        # period instead of eventually colliding with a previous random fixture.
+        for _attempt in range(5000):
+            if not frappe.db.exists('Recovery Target', dict(company=cls.fixture['company'],
+                    target_status='Active', from_date=['<=', f'{year}-06-30'],
+                    to_date=['>=', f'{year}-06-01'])):
+                break
+            year = 2100 + (year - 2100 + 1) % 5000
+        else:
+            raise RuntimeError('Synthetic target period namespace exhausted')
         cls.targets = []
         for customer in cls.fixture['customers']:
             cls.targets.append(frappe.get_doc(dict(doctype='Recovery Target',

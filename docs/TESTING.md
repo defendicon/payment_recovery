@@ -207,3 +207,28 @@ process PIDs. Has Role also stores Page/workspace metadata: its expected new Pag
 rows must be distinguished from User assignments. Normal legacy last_sync/modified
 updates are operational timestamps, not configuration changes. No production
 enabled/deletion/concurrency test or real external message was run.
+
+## Phase 7 analytics verification
+
+Fast checks remain unittest discovery plus the Forecast Center Node suite. Additional
+opt-in guarded modules are `integration_analytics` (native ERP receipts/cancellation,
+aging, recurrence, advances, credit approvals, targets/snapshots, scopes, accounting
+content hashes and 250-promise query budget) and `http_analytics` (loopback native
+report/API/source-role/export/Guest/revocation checks). `browser_analytics.cjs` uses
+private Chromium and a synthetic loopback site for all four routes, operational
+dataset changes, populated promise/portfolio, grouping and mobile. No enabled suite
+may target production. Database tests use the same private socket guards described
+in the existing forecasting test guide; API credentials are never logged.
+
+The 250-row query gate requires <1,000 SQL statements and <5 seconds, full filtered
+totals and bounded displayed pages. It is not a maximum-volume certification for
+all reports. Fresh installation and repeated migration results are separate from
+unit/browser success. Exact latest counts and remaining gates are recorded in
+[Development status](DEVELOPMENT_STATUS.md); Phase 7 remains unreleased.
+
+Current-credit integration also exercises standard submitted order/delivery/invoice
+exposure and linked billing, hold/release, temporary expiry, native hidden-source/
+field denial and unchanged complete accounting hashes around reads. The scope memo
+has nested/error cleanup coverage. Latest maintained results: 103 Python, 26 Node,
+16 analytics database and five analytics HTTP cases; consult the status checkpoint
+for release/deployment boundaries.

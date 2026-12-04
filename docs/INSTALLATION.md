@@ -113,3 +113,14 @@ RQ parents with supervisor autorestart=true can receive one warm TERM, finish
 active jobs and restart naturally without a supervisor stop timeout. Record old
 PIDs, send once, wait for fresh RUNNING PIDs and keep web available. Check the actual
 process configuration before using this method; repeated signals can force exit.
+
+## Phase 7 analytics upgrade (not yet released)
+
+Four standard Script Reports and workspace shortcuts are introduced in source.
+They use existing DocTypes and require native source permissions; migration does
+not grant export or activate forecasting/communications. Use the supported selected
+site migration/build/cache/worker procedure above only after the Phase 7 release
+gates pass and a current production backup is verified. Do not migrate all sites
+or build through a QA assets symlink. Private upgrade checks preserve full raw
+settings and accounting contents; fresh-install verification is recorded separately
+in [Development status](DEVELOPMENT_STATUS.md). Source presence is not deployment.

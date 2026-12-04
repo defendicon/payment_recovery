@@ -3,7 +3,7 @@
 Updated 2026-12-04. Phase 5 implementation commit: `a52af43`, synchronized with
 origin/main. Earlier baselines: UI consolidation `bfaa53c`, Phase 4 V2 `ec7c893`.
 
-`[██████░░░░] 60%` — Phases 1–6 released; Phase 7 next;
+`[██████░░░░] 60%` — Phases 1–6 released; Phase 7 implementation underway;
 Phases 8–10 planned. Ten equal release gates determine progress. Prior phase
 limitations remain explicit; this is not unrestricted product certification.
 
@@ -146,3 +146,88 @@ gate and owner-controlled activation. Do not write COMPLETE from the current sta
 Private QA logs/checkpoint carry exact commands and infrastructure; no production
 identifiers, credentials or private artifacts belong in tracked docs. No external
 input blocker and no COMPLETE/NEEDS_INPUT marker. Safe implementation remains.
+
+
+## Phase 7 exact continuation — implemented in part, NOT released
+
+Progress `[██████░░░░] 60%`. HEAD `03d1cce`; all Phase 7 source is uncommitted.
+Original dirty source is preserved in private source checkpoints. No production
+migration, deployment, settings changes, enabled tests or messages in this phase.
+
+Implemented in source:
+
+- Recovery Collections: bounded native receipt facts, historical officer evidence,
+  payment modes, confirmed purpose partitions/residuals and filtered/page totals.
+- Recovery Portfolio: one scoped native ERPNext aging run with existing voucher
+  checks, configured account and posting cutoff; separate gross/credit/net/positive
+  aging, current follow-up workload and promise pipeline. Scoped PLE preflight cap.
+- Recovery Operations: promises, integrity-checked recurring performance, current
+  validated advance capacity, allocation/reversal history, current effective credit
+  positions and credit approval/hold/
+  temporary decision history, persistent risk, private-note-free reviews, message
+  acknowledgment and escalation SLA. Applications/history are not extra cash.
+- Recovery Forecast Analytics: target overlap/calendar proration and historical
+  attribution; immutable snapshot trends/gross/capped/completed errors/discrepancies.
+  Original snapshot scope remains full-company; observations are not summed cash.
+- Four workspace report shortcuts and native export gates. No new analytics job,
+  shared result cache, communication transport or feature activation.
+- Read-only execution-local account-scope memoization eliminates repeated scope
+  scans while retaining native source/document checks. Context resets at return/
+  error; ordinary mutation services remain uncached. Recurring reports preload a
+  native bounded child set; original mutation callers keep locking reads.
+
+Verified:
+
+- 103 site-free Python / 26 Node tests PASS, JS syntax and diff checks PASS.
+- 16 guarded isolated analytics DB cases PASS, including complete native credit
+  source/field checks, real order/delivery/invoice exposure, hold/release and expiry. Real submitted/cancelled
+  receipts, native aging 1,000 receivable/75 credit/net 925, workload/pipeline/cutoff,
+  recurring integrity/generation, confirmed advance/revocation, credit/hold history,
+  target proration, completed immutable snapshot, allocation reversal and six full
+  accounting hashes. No accounting writes by reporting services.
+- 250 promises: 633 SQL statements/about 0.31s; page 3 has 50 rows with full 500
+  filtered total. Budget <1,000 statements/<5s. Initial 28,101-query/10.8s defect
+  fixed by execution-local scope reuse. Assignment and user revocation tested
+  between executions; this does not certify every dataset at maximum volume.
+- Five loopback HTTP cases PASS: all four native report/source-role gates,
+  partial customer/cross-company denial, export/Guest denial and user revocation.
+  Current credit positions additionally pass financial-source role denial; earlier
+  run also passed seven forecasting HTTP regressions. Repeated synthetic
+  target date collision fixed with unused-period search; no application bypass.
+- Chromium PASS all four routes/new operational selectors, populated promises and
+  portfolio/aging/pipeline, grouping/mobile; no page errors/unexpected HTTP failures.
+  Server-date defaults fixed an actual timezone boundary issue. Latest private web
+  reload and workspace-to-report navigation pass, including current credit positions.
+- Four supported migrations PASS across two private namespaces. Complete raw
+  settings and six financial hashes unchanged; four reports imported. Previously
+  fresh namespace remains empty, without policy, all seven forecasting flags OFF.
+- New separate Phase 7 Frappe/ERPNext/app fresh install PASS: four native reports,
+  ten communication models/indexes/Cron, narrow Contact role, persisted retention,
+  no policy/accounts and all seven forecasting flags OFF. No production copy.
+
+Docs updated: analytics definitions, API, architecture, security, automation, user,
+installation, QA and troubleshooting, plus README/CHANGELOG. Final consistency and
+confidentiality review remains mandatory.
+
+Latest continuation: current `credit_positions` implemented with complete native
+GL/order/delivery/billing/approval visibility and source-field checks; existing
+ERPNext exposure and active-temporary/hold semantics retained. Today only, 100-account
+cap, no private reasons, no writes or sales enforcement. Source memo cleanup verified
+on nested execution/error. Real standard order 100 + linked delivery remains 100;
+independent delivery adds 100, then invoicing replaces delivery exposure with GL
+receivable without double counting. Hidden sources/fields fail closed. Six accounting
+contents remain unchanged around all report reads. Prior legacy docs corrected.
+
+Production read-only baseline saved privately; forecasts remain OFF, no policy.
+Supported current database/files/config backup is fully verified, and four final
+isolated migrations passed with complete raw settings/accounting unchanged. No Phase 7
+production migration/deployment yet. Fresh remote fetch equals local HEAD `03d1cce`.
+
+Browser exposed a real Journal Entry access defect in the new current-credit adapter:
+Frappe omits Table fields from scalar lists. The adapter now checks actual table
+permlevel and child fields explicitly, with a real journal regression. Final DB16,
+HTTP5 and workspace/populated/mobile browser retests PASS after private web reload.
+
+NEXT: confidentiality-reviewed cohesive source commit/sync; selected production migration/build/cache/graceful reload, then read-only
+settings/accounting/permissions/assets/process verification. Document release and
+sync before Phase 8. Progress remains 60%; no external input blocker and no markers.

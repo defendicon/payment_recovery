@@ -91,3 +91,26 @@ validate message/company/reference/state and atomically persist unique nonce/bod
 evidence. No arbitrary provider import or URL is configurable. Unknown acceptance
 never causes automatic resend. Raw SQL/framework administrators remain a superuser
 boundary. See [communication guide](COMMUNICATIONS.md).
+
+## Analytics under development (Phase 7)
+
+Each native report requires Customer Recovery Account report permission, current
+company/customer scope and native source read rights. Receipt, agreement, promise,
+risk, communication and approval availability never grants missing financial access.
+Target/snapshot management permissions remain unchanged; full immutable company
+snapshots cannot be filtered into customer/officer access. Report reference DocType
+export denials remain in force. No cache/prepared result may grant stale access.
+
+Read-only report executions memoize allowed account identities only within one
+context. Native document checks still run; the context resets on failure/success.
+Mutation services do not opt in. Synthetic tests verify assignment and enabled-user
+revocation between executions, restricted HTTP/native report access, Guest denial,
+partial scope and export denials. Message/provider/contact bodies and private credit/
+review reasons are excluded from analytical rows. Full release review remains open;
+see [Development status](DEVELOPMENT_STATUS.md) for actual verified boundaries.
+
+Current credit positions additionally compare bounded trusted source identities to
+natively readable identities before invoking the existing ERPNext exposure helper.
+Hidden ledger/order/delivery/approval sources fail closed; contributing accounting
+vouchers and linked billing invoices need native reads. Reasons never leave the
+adapter. Scope-context cleanup is tested on nested reads and exceptions.
