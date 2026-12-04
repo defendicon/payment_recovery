@@ -552,5 +552,148 @@ _pr_design_assets = globals().get("app_include_css", []) or []
 if isinstance(_pr_design_assets, str):
     _pr_design_assets = [_pr_design_assets]
 app_include_css = list(_pr_design_assets)
-if "/assets/payment_recovery/css/recovery_design.css" not in app_include_css:
-    app_include_css.append("/assets/payment_recovery/css/recovery_design.css")
+# Content-based CSS cache invalidation
+import hashlib as _pr_hashlib
+from pathlib import Path as _pr_Path
+
+_pr_css_file = (
+    _pr_Path(__file__).resolve().parent
+    / "public"
+    / "css"
+    / "recovery_design.css"
+)
+
+_pr_css_version = _pr_hashlib.sha256(
+    _pr_css_file.read_bytes()
+).hexdigest()[:12]
+
+_pr_css_url = (
+    "/assets/payment_recovery/css/recovery_design.css"
+    f"?v={_pr_css_version}"
+)
+
+if _pr_css_url not in app_include_css:
+    app_include_css.append(_pr_css_url)
+
+# PHASE 5 AUTOMATIC FORECAST SCHEDULER
+
+_pr_forecast_job = (
+    "payment_recovery.forecasting.scheduler."
+    "scheduled_forecast_cycle"
+)
+
+_pr_forecast_jobs = scheduler_events.setdefault(
+    "cron", {}
+).setdefault("15 2 * * *", [])
+
+if _pr_forecast_job not in _pr_forecast_jobs:
+    _pr_forecast_jobs.append(_pr_forecast_job)
+
+# PR SHARED ASSET VERSIONING V2
+
+import hashlib as _pr_asset_hashlib
+from pathlib import Path as _pr_AssetPath
+
+_pr_public_root = (
+    _pr_AssetPath(__file__).resolve().parent / "public"
+)
+
+def _pr_version_assets(assets):
+
+    if isinstance(assets, str):
+        assets = [assets]
+
+    result = []
+    prefix = "/assets/payment_recovery/"
+
+    for url in assets or []:
+
+        if not isinstance(url, str):
+            result.append(url)
+            continue
+
+        base = url.split("?", 1)[0]
+
+        if not base.startswith(prefix):
+            if url not in result:
+                result.append(url)
+            continue
+
+        relative = base[len(prefix):]
+        source = _pr_public_root / relative
+
+        if source.is_file():
+
+            version = _pr_asset_hashlib.sha256(
+                source.read_bytes()
+            ).hexdigest()[:12]
+
+            url = base + "?v=" + version
+
+        if url not in result:
+            result.append(url)
+
+    return result
+
+app_include_js = _pr_version_assets(
+    globals().get("app_include_js", [])
+)
+
+app_include_css = _pr_version_assets(
+    globals().get("app_include_css", [])
+)
+
+# PHASE 5 FORECAST DOCUMENT SECURITY
+
+permission_query_conditions.update({
+    "Recovery Target":
+        "payment_recovery.forecasting.access.target_query",
+    "Recovery Forecast Snapshot":
+        "payment_recovery.forecasting.access.snapshot_query",
+})
+
+has_permission.update({
+    "Recovery Target":
+        "payment_recovery.forecasting.access.target_permission",
+    "Recovery Forecast Snapshot":
+        "payment_recovery.forecasting.access.snapshot_permission",
+})
+
+_pr_forecast_share_hook = (
+    "payment_recovery.forecasting.access."
+    "prevent_forecast_share"
+)
+
+_pr_share_hooks = doc_events.setdefault(
+    "DocShare", {}
+).setdefault("validate", [])
+
+if _pr_forecast_share_hook not in _pr_share_hooks:
+    _pr_share_hooks.append(_pr_forecast_share_hook)
+
+# PHASE 5 SNAPSHOT RETENTION SCHEDULER
+
+_pr_retention_job = (
+    "payment_recovery.forecasting.retention."
+    "scheduled_retention_cycle"
+)
+
+_pr_retention_jobs = scheduler_events.setdefault(
+    "cron", {}
+).setdefault("15 3 * * *", [])
+
+if _pr_retention_job not in _pr_retention_jobs:
+    _pr_retention_jobs.append(_pr_retention_job)
+
+# Retention evidence is scoped independently of snapshot lifetime.
+permission_query_conditions["Recovery Forecast Retention Event"] = (
+    "payment_recovery.forecasting.access.retention_event_query"
+)
+has_permission["Recovery Forecast Retention Event"] = (
+    "payment_recovery.forecasting.access.retention_event_permission"
+)
+
+for _pr_migration_hooks in (after_install, after_migrate):
+    _pr_migration_hooks.append("payment_recovery.forecasting.indexes.ensure_indexes")
+
+after_install.append("payment_recovery.patches.set_forecast_retention_default.execute")

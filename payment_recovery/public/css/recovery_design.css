@@ -100,3 +100,150 @@
     .pr-ui-surface .pr360-tabs .btn { flex: 0 1 auto; }
     .pr-ui-dialog .modal-body { padding: 12px; }
 }
+
+
+/* Phase 5 Forecast Center */
+
+.pr-forecast-center {
+    padding: 14px 0;
+}
+
+.pr-forecast-center .pr-fc-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.pr-forecast-center .pr-fc-horizon {
+    width: 140px;
+}
+
+.pr-forecast-center .pr-fc-status {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.pr-forecast-center .pr-fc-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 16px;
+}
+
+.pr-forecast-center .pr-fc-tab {
+    background: transparent;
+    border: 0;
+    padding: 10px 15px;
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+}
+
+.pr-forecast-center .pr-fc-tab.active {
+    color: var(--text-color);
+    border-bottom-color: var(--primary);
+    font-weight: 600;
+}
+
+.pr-forecast-center .pr-fc-period {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.pr-forecast-center .pr-fc-metrics {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(205px, 1fr)
+    );
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.pr-forecast-center .pr-fc-metric,
+.pr-forecast-center .pr-fc-panel {
+    background: var(--card-bg, var(--bg-color));
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.pr-forecast-center .pr-fc-label {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.pr-forecast-center .pr-fc-value {
+    font-size: 22px;
+    font-weight: 650;
+    margin-top: 7px;
+    font-variant-numeric: tabular-nums;
+}
+
+.pr-forecast-center .pr-fc-description {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 5px;
+}
+
+.pr-forecast-center .pr-fc-panel {
+    margin-bottom: 14px;
+}
+
+.pr-forecast-center .pr-fc-panel h5 {
+    margin-bottom: 14px;
+    font-weight: 600;
+}
+
+.pr-forecast-center .pr-fc-table-wrap {
+    overflow-x: auto;
+}
+
+.pr-forecast-center .pr-fc-table {
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.pr-forecast-center .pr-fc-table th {
+    white-space: nowrap;
+    background: var(--subtle-fg);
+}
+
+.pr-forecast-center .pr-fc-table td {
+    vertical-align: middle;
+}
+
+.pr-forecast-center .pr-fc-search {
+    width: 280px;
+    max-width: 100%;
+    margin-bottom: 12px;
+}
+
+.pr-forecast-center .pr-fc-empty {
+    color: var(--text-muted);
+    text-align: center;
+    padding: 30px 12px;
+}
+
+/* Phase 5 Customer Forecast Panel */
+
+.pr-customer-forecast {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.pr-customer-forecast > h5 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.pr-customer-forecast .pr-fc-metrics {
+    grid-template-columns:
+        repeat(auto-fit, minmax(170px, 1fr));
+}

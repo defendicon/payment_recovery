@@ -68,3 +68,8 @@ backend authorization.
 Restricted-user authenticated HTTP verification, comprehensive
 field-permission regression and enabled advanced-dialog transaction
 testing remain outstanding.
+
+<!-- PHASE5_HARDENING -->
+## Phase 5 security hardening
+
+Forecast management requires manage_settings plus company/customer scope and native permissions. Snapshot generation/history require full company recovery scope. Direct sharing is prohibited; legacy shares must not grant scoped access. Assignment and retention evidence are service-created and append-only. Frappe v16 controller hooks require truthy allowance to continue native role checks; None denies in the inspected runtime. Superuser and raw database writes remain privileged trust boundaries. Restricted HTTP/share/export verification is a release gate; see [status](DEVELOPMENT_STATUS.md).

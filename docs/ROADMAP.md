@@ -6,10 +6,10 @@ Current baseline: recovery, credit monitoring, Customer 360, aging intelligence 
 |---|---|
 | Documentation and operational runbook | Current |
 | Basic matching and independent commitment status validation | Proposed; no activation yet |
-| Recovery forecasting | Proposed |
+| Recovery forecasting | Implemented; final release verification pending |
 | Communication and escalation | Proposed |
 | Enterprise reporting and analytics | Proposed |
-| Multi-company and fresh installation | Proposed |
+| Multi-company | Proposed |
 | Multiple/recurring commitments, installment scheduling and purpose-based allocation | Implemented in Phase 4 V2; configurable |
 
 Prioritize actual payment/cancellation regression, permissions, aging failure reporting, safe upgrades and installation testing. Forecasts should distinguish promised amounts from statistical estimates and actual receipts. Do not present planned features as available. No delivery dates are committed.
@@ -68,7 +68,7 @@ in LIMITATIONS.md.
 
 Next planned development:
 
-- Phase 5: Payment Forecasting and Recovery Planning.
+- Phase 5: Payment Forecasting and Recovery Planning (implemented; release gates pending).
 - Phase 6: Communication and Escalation.
 - Phase 7: Reports and Analytics.
 - Phase 8: Multi-company Management.
@@ -77,3 +77,8 @@ Next planned development:
 
 Do not remove planned functionality because of low current usage.
 Keep feature availability separate from activation.
+
+<!-- PHASE5_HARDENING -->
+## Current authoritative phase status
+
+Phases 1–4 are the implemented baseline. Phase 5 forecasting is implemented with final hardening and release verification pending, superseding older Proposed labels above. Phases 6–10 remain in the approved order and start after the preceding phase gates pass. See [development status and progress](DEVELOPMENT_STATUS.md).

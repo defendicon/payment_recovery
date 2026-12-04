@@ -56,9 +56,10 @@ advanced commitment processing.
 Enable advanced features individually only after authorization,
 workflow verification and operational acceptance.
 
-Fresh-install execution in a separate database remains unverified for
-this milestone. Existing-index installation and hook registration have
-been verified on the reference deployment.
+Phase 5 verified a fresh isolated MariaDB installation and four repeated
+migrations, including all six existing financial indexes, forecast indexes,
+retention defaults and cron registration. Full legacy-version upgrade
+fixtures and other database engines remain unverified.
 
 <!-- UI_UX_CONSOLIDATION_2026_12_04 -->
 ## UI consolidation deployment
@@ -78,3 +79,8 @@ navigation. Inspect and back up conflicting module-specific
 customizations before resetting them.
 
 Do not reset unrelated modules or users' customizations.
+
+<!-- PHASE5_HARDENING -->
+## Phase 5 upgrade gate
+
+See [forecasting](FORECASTING.md) and [development status](DEVELOPMENT_STATUS.md). The upgrade adds Recovery Forecast Retention Event and a post-model-sync missing retention default patch. Review and verify a current backup before production migration. Test installation and repeated migration in isolation first; preserve all activation flags. A source update alone does not install the new schema.

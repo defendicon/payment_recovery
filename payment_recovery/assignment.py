@@ -3,7 +3,7 @@ import json
 
 import frappe
 
-from frappe.utils import now_datetime
+from payment_recovery.assignment_log import insert_assignment_log
 
 from payment_recovery.recovery import get_settings
 
@@ -448,23 +448,23 @@ def assign_customers(
                         ignore_permissions=True
                     )
 
-                frappe.get_doc({
-                    "doctype": LOG,
+                insert_assignment_log({
                     "recovery_account": account.name,
                     "company": account.company,
                     "customer": account.customer,
                     "previous_officer":
                         row["previous_officer"],
                     "new_officer": new_officer,
-                    "assigned_by":
-                        frappe.session.user,
-                    "assigned_on": now_datetime(),
                     "reason": reason,
                     "commitments_updated":
                         len(row["commitments"]),
-                }).insert(
-                    ignore_permissions=True
-                )
+                })
+
+    except (frappe.QueryDeadlockError, frappe.QueryTimeoutError):
+        # InnoDB may already have rolled back the full transaction, including
+        # this savepoint. Preserve the conflict so the request/job owner can
+        # restart the entire unit instead of masking it with error 1305.
+        raise
 
     except Exception:
 

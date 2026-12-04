@@ -6527,5 +6527,296 @@ window.payment_recovery_ui.mountRecovery = function(options) {
         .css("margin-bottom", "12px");
 
     }
+    // PHASE 5 CUSTOMER FORECAST INTEGRATION
+
+    if (
+        embedded &&
+        typeof window.payment_recovery_ui.mountForecast === "function"
+    ) {
+        window.payment_recovery_ui.mountForecast(options);
+    }
+
     return {reload: loadDashboard};
+};
+
+// Phase 5 - Customer Forecast Panel
+
+window.payment_recovery_ui.mountForecast = function(options) {
+
+    const parent = options.page.main;
+    const customer = options.customer;
+
+    if (!customer) return;
+
+    const root = $("<div>")
+        .addClass("pr-forecast-center pr-customer-forecast")
+        .appendTo(parent);
+
+    $("<h5>")
+        .text(__("Customer Recovery Forecast"))
+        .appendTo(root);
+
+    const toolbar = $("<div>")
+        .addClass("pr-fc-toolbar")
+        .appendTo(root);
+
+    const horizon = $("<select>")
+        .addClass("form-control pr-fc-horizon")
+        .appendTo(toolbar);
+
+    [7, 15, 30, 60, 90].forEach(days => {
+        $("<option>")
+            .val(days)
+            .text(days + " Days")
+            .appendTo(horizon);
+    });
+
+    horizon.val("30");
+
+    const refresh = $("<button>")
+        .attr("type", "button")
+        .addClass("btn btn-default btn-sm")
+        .text(__("Refresh"))
+        .appendTo(toolbar);
+
+    const status = $("<div>")
+        .addClass("pr-fc-status")
+        .appendTo(root);
+
+    const content = $("<div>").appendTo(root);
+
+    let sequence = 0;
+
+    function metric(container, label, amount, currency) {
+
+        const card = $("<div>")
+            .addClass("pr-fc-metric")
+            .appendTo(container);
+
+        $("<div>")
+            .addClass("pr-fc-label")
+            .text(label)
+            .appendTo(card);
+
+        $("<div>")
+            .addClass("pr-fc-value")
+            .text(format_currency(
+                Number(amount || 0),
+                currency
+            ))
+            .appendTo(card);
+    }
+
+    async function loadForecast() {
+
+        const request = ++sequence;
+
+        content.empty();
+        status.text(__("Loading forecast..."));
+
+        refresh.prop("disabled", true);
+
+        try {
+
+            const response = await frappe.call({
+                method:
+                    "payment_recovery.forecasting.api."
+                    + "get_customer_forecast_panel",
+                args: {
+                    customer: customer,
+                    days: Number(horizon.val())
+                }
+            });
+
+            if (
+                request !== sequence ||
+                !document.documentElement.contains(root[0])
+            ) return;
+
+            const data = response.message;
+
+            if (!data || data.status === "DISABLED") {
+                status.text(__("Forecasting is disabled."));
+                return;
+            }
+
+            status.text(
+                (data.status === "PREVIEW"
+                    ? __("Management preview")
+                    : __("Forecast enabled"))
+                + " | "
+                + data.from_date
+                + " — "
+                + data.to_date
+            );
+
+            const cards = $("<div>")
+                .addClass("pr-fc-metrics")
+                .appendTo(content);
+
+            const s = data.summary || {};
+
+            [
+                ["Combined Projection", s.combined_projection],
+                ["Committed", s.committed],
+                ["Scheduled", s.scheduled],
+                ["Behavioral Estimate", s.behavioral_estimate],
+                ["Overdue Backlog", s.overdue_backlog],
+                ["Actual Receipts", s.actual_receipts]
+            ].forEach(([label, value]) => {
+                metric(cards, __(label), value, data.currency);
+            });
+
+            $("<p>")
+                .addClass("text-muted")
+                .text(__(
+                    "Gross projection including estimates. "
+                    + "Not guaranteed cash receipts."
+                ))
+                .appendTo(content);
+
+            // Phase 5 financial reconciliation panel
+
+            const reconciliation = data.reconciliation || {};
+
+            const review = (reconciliation.customers || [])
+                .find(row => row.customer === customer);
+
+            if (review && review.review_required) {
+
+                const panel = $("<div>")
+                    .addClass("pr-fc-panel")
+                    .appendTo(content);
+
+                $("<h5>")
+                    .text(__("Financial Reconciliation"))
+                    .appendTo(panel);
+
+                $("<p>")
+                    .addClass("text-warning")
+                    .text(__(
+                        "Outstanding promises exceed live receivables."
+                    ))
+                    .appendTo(panel);
+
+                const grid = $("<div>")
+                    .addClass("pr-fc-metrics")
+                    .appendTo(panel);
+
+                [
+                    ["Live Outstanding", review.outstanding],
+                    ["Total Promises", review.total_promises],
+                    ["Excess Promises", review.excess_promises],
+                    ["Recoverable Overdue Cap", review.recoverable_overdue_cap],
+                    ["Balance-Capped Projection", review.balance_capped_projection]
+                ].forEach(([label, value]) => {
+                    metric(grid, __(label), value, data.currency);
+                });
+
+                $("<p>")
+                    .addClass("text-muted")
+                    .text(__(
+                        "Historical promises remain unchanged. "
+                        + "Review commitments before recovery."
+                    ))
+                    .appendTo(panel);
+            }
+
+            const achievement = data.target_achievement || {};
+
+            if (achievement.status === "READY") {
+
+                const panel = $("<div>")
+                    .addClass("pr-fc-panel")
+                    .appendTo(content);
+
+                $("<h5>")
+                    .text(__("Customer Recovery Targets"))
+                    .appendTo(panel);
+
+                const targets = achievement.targets || [];
+
+                if (!targets.length) {
+                    $("<p>")
+                        .addClass("text-muted")
+                        .text(__("No active customer recovery target."))
+                        .appendTo(panel);
+                }
+
+                targets.forEach(target => {
+
+                    $("<p>")
+                        .text(target.from_date + " — " + target.to_date)
+                        .appendTo(panel);
+
+                    const grid = $("<div>")
+                        .addClass("pr-fc-metrics")
+                        .appendTo(panel);
+
+                    [
+                        ["Total Target", target.target_amount],
+                        ["Target to Date", target.target_to_date],
+                        ["Actual Receipts", target.actual_receipts],
+                        ["Remaining Target", target.remaining_target],
+                        ["Shortfall", target.shortfall_to_date]
+                    ].forEach(([label, value]) => {
+                        metric(grid, __(label), value, data.currency);
+                    });
+
+                    $("<p>")
+                        .text(
+                            __("Achievement") + ": "
+                            + (target.achievement_percent == null
+                                ? "—"
+                                : target.achievement_percent + "%")
+                        )
+                        .appendTo(panel);
+                });
+            }
+
+            const plans = data.recovery_plan || [];
+
+            if (plans.length) {
+
+                const panel = $("<div>")
+                    .addClass("pr-fc-panel")
+                    .appendTo(content);
+
+                $("<h5>")
+                    .text(__("Recommended Recovery Actions"))
+                    .appendTo(panel);
+
+                plans.forEach(row => {
+
+                    $("<p>")
+                        .text(
+                            row.recommended_action || "—"
+                        )
+                        .appendTo(panel);
+
+                });
+            }
+
+        } catch (error) {
+
+            if (request === sequence) {
+                status.text(
+                    __("Unable to load customer forecast.")
+                );
+            }
+
+        } finally {
+
+            if (request === sequence) {
+                refresh.prop("disabled", false);
+            }
+        }
+    }
+
+    horizon.on("change", loadForecast);
+    refresh.on("click", loadForecast);
+
+    loadForecast();
+
+    return {reload: loadForecast};
 };

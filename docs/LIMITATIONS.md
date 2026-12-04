@@ -1,7 +1,7 @@
 # Current limitations and validation gaps
 
 - One configured company/receivable account for recovery; multi-company and fresh-install/upgrade regression incomplete. Ledger covers leaf receivable accounts in that company under its own stated scope.
-- One active commitment per recovery account. Multiple, recurring and purpose-based commitments are deferred. Legacy matching is implemented but disabled in the validated deployment; same-day and currency ambiguity, split allocations and purpose verification are unresolved. Commitment status may be stale while matching is off.
+- Advanced multiple/recurring/purpose-based commitments and controlled allocation are implemented and separately configurable. Legacy matching stays disabled in the validated deployment. Unsupported currency/reference conditions require review. Recovery status may remain stale while reconciliation is off.
 - Credit policies and holds are monitoring only; no automatic ERPNext sales blocking or native limit update.
 - Aging independent coverage supports verified company-currency invoice/payment cases, not all journal/FX/complex cases. Persistent mismatch reporting is limited by guarded eligibility. Immediate failed-assessment health and alert aggregate freshness need hardening; stale dashboard amounts remain visible. Do not use the weaker legacy aging APPLY path.
 - Historical reports reflect current accounting records, not immutable past snapshots. Native payment schedule details may change. Statement fingerprints are request-time checks, not snapshots.
@@ -19,13 +19,13 @@ milestone, not an unrestricted production certification.
 Outstanding verification includes:
 
 - Independent simultaneous financial write transactions.
-- Fresh installation in an isolated database.
+- Full legacy-version upgrade fixtures beyond the isolated fresh install.
 - Complete migration and upgrade testing.
 - Enabled financial processing through an independent RQ worker.
 - Authenticated restricted-user HTTP and alternate access paths.
 - Enabled operational browser forms and populated advanced registers.
 - Complete Phase 1–3 functional regression coverage.
-- A maintained automated regression suite.
+- Complete prior-phase coverage beyond the maintained Phase 5 suites.
 - Installation compatibility beyond the reference MariaDB environment.
 
 Actual zero-outstanding accounting settlement was verified.
@@ -46,11 +46,9 @@ Acknowledging a financial review does not resolve its accounting cause.
 
 ### Known frontend limitations
 
-The current interface contains separate operational pages, basic
-layouts, inconsistent search behavior and reported duplicate checkbox
-checkmarks. Search may require explicit submission.
-
-These issues are scheduled for repository-wide UI/UX consolidation.
+The UI consolidation added shared search, grouped navigation and
+workspace panels. Complete enabled operational-form, responsive and
+cross-theme coverage remains outstanding.
 Do not interpret monitoring-mode browser verification as complete
 frontend acceptance.
 
@@ -67,9 +65,9 @@ remain outstanding:
 - Comprehensive enabled advanced-dialog transaction regression.
 - Independent concurrent financial write verification.
 - Full Phase 1–3 regression.
-- Isolated fresh installation verification.
+- Full legacy-version upgrade fixture verification.
 - Independent enabled financial RQ execution.
-- Maintained automated integration and browser test suites.
+- Broader operational integration/browser coverage beyond forecasting.
 - Fully bounded database pagination for customer search.
 - Comprehensive responsive and cross-theme browser testing.
 
@@ -77,3 +75,8 @@ Previously documented limitations remain applicable unless
 independently verified and explicitly closed.
 
 The milestone does not certify unrestricted production readiness.
+
+<!-- PHASE5_HARDENING -->
+## Phase 5 release limitations
+
+Phase 5 remains verification pending until source synchronization and deployment gates close. Isolated forecast concurrency, restricted HTTP/API/share/export, enabled forecasting RQ/retention, fresh install/repeated migrations and populated browser checks pass; these results do not certify every prior financial workflow. No audit evidence purge policy is implemented. Full evidence and remaining gates are maintained in [development status](DEVELOPMENT_STATUS.md).

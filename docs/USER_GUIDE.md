@@ -61,3 +61,8 @@ management pages remain available for cross-customer operations.
 
 Actions depend on the user's permissions and enabled features.
 See [UI/UX Guide](UI_UX_GUIDE.md).
+
+<!-- PHASE5_HARDENING -->
+## Forecast Center and customer forecasts
+
+Use Forecast for gross/capped projections and Recovery Plan for action priorities. Management preview is read-only when forecasting is disabled. Targets, Performance and History provide scoped management workflows; Save Forecast stores immutable history and Preview Retention does not delete. Review excess promises without silently changing commitments. See the [forecast workflow](FORECASTING.md).

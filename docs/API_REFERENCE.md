@@ -81,3 +81,31 @@ filtering reduces unnecessary matching work, but complete bounded
 database pagination is not yet implemented.
 
 Frappe v16 get_permitted_fields is imported from frappe.model.
+
+## Phase 5 forecasting API
+
+All paths below start with `payment_recovery.forecasting.` and require an authenticated enabled user. Scope and native permissions apply. Errors use Frappe validation/permission exceptions; no endpoint modifies ERP accounting.
+
+| Method suffix | HTTP | Arguments | Result / permission |
+|---|---|---|---|
+| `api.get_forecast_configuration` | GET | none | currency, flags, horizon, can_manage; recovery dashboard access |
+| `api.get_forecast` | GET | days (1–90), customer optional | status, dates, summary, daily, forecast, overdue, behavioral, recovery_plan, reconciliation; scoped dashboard |
+| `api.preview_forecast` | GET | days optional | read-only management forecast without activating settings |
+| `api.get_customer_forecast_panel` | GET | customer required, days optional | READY/PREVIEW/DISABLED, selected-customer summary/plan/reconciliation/target_achievement; customer authorization precedes disclosure |
+| `targets.get_performance` | GET | from_date, to_date | scoped actual totals, officers, targets and attribution; management and enabled targets |
+| `snapshots.save_forecast_snapshot` | POST | days optional | CREATED or ALREADY_EXISTS, snapshot, projected_amount; enabled snapshots/full-company management |
+| `snapshots.list_forecast_snapshots` | GET | none | up to 100 history rows or DISABLED; full-company management |
+| `snapshots.evaluate_snapshot` | GET | name | actual, gross/capped projection, completion, signed/absolute errors, realization; immutable integrity verified |
+| `retention.get_retention_preview` | GET | none | PREVIEW, dependency state, days, cutoff, eligible_in_batch, deleted=0; full-company management |
+
+Synthetic request: `GET /api/method/payment_recovery.forecasting.api.get_customer_forecast_panel?customer=Synthetic-Customer&days=30`. A manager preview may return `status: PREVIEW`; this never changes feature flags. A restricted customer raises PermissionError, including guessed identifiers. No baseline writer, destructive retention or scheduler service is whitelisted. Same-period snapshot requests return existing immutable history even if configuration changes. See [metric definitions](FORECASTING.md).
+
+Forecast write transaction conflicts: MariaDB snapshot isolation may reject a
+locking read with error 1020, surfaced by Frappe as `QueryDeadlockError` (or
+`QueryTimeoutError` for lock timeout). Clients must restart the entire failed
+request after framework rollback, rebuilding documents/settings. Never retry a
+single query or continue the old transaction. Forecast Center retries its
+idempotent snapshot-save request at most twice for these explicit exception
+types; it does not replay unknown network failures or permission errors. Native
+target clients must likewise retry a confirmed transaction conflict and retain
+normal overlap/modified-document validation. Core services never add commits.

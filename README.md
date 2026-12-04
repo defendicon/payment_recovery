@@ -74,7 +74,7 @@ unrestricted production-readiness certification.
 - [Lifecycle management](docs/LIFECYCLE_MANAGEMENT.md)
 - [Current limitations](docs/LIMITATIONS.md)
 
-UI/UX consolidation is implemented; Phase 5 forecasting follows milestone release verification.
+UI/UX consolidation and Phase 5 forecasting are implemented; Phase 5 release verification remains pending.
 
 <!-- UI_UX_CONSOLIDATION_2026_12_04 -->
 ## Unified Customer Workspace
@@ -89,3 +89,8 @@ and ERPNext 16.52.1 on 2026-12-04.
 
 See [UI/UX Guide](docs/UI_UX_GUIDE.md) for usage, architecture,
 verification boundaries and troubleshooting.
+
+<!-- PHASE5_HARDENING -->
+## Phase 5 — release verification pending
+
+Forecasting, targets, immutable snapshots and controlled retention are implemented with hardening in progress. Production activation remains separate. Read the [forecast guide](docs/FORECASTING.md) and [verified development status](docs/DEVELOPMENT_STATUS.md).

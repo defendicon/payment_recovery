@@ -65,3 +65,17 @@ See TESTING and LIMITATIONS for validation boundaries.
 
 Known frontend usability and rendering issues are scheduled for
 repository-wide UI/UX consolidation before Phase 5.
+
+<!-- PHASE5_HARDENING -->
+## Unreleased — Phase 5 hardening
+
+Adds transactional append-only snapshot retention evidence, settings validation and missing-value default patch, guarded immutable assignment history, restricted-user permission fixes, unified manual/scheduled snapshot deduplication and synthetic regression tests. Forecasting remains subject to isolated integration and browser release gates. No production feature activation is included.
+
+Phase 5 continuation fixes: bounded scheduler transaction retries for wrapped
+MariaDB conflicts, safe whole-request snapshot retries, and preservation of
+deadlock errors when InnoDB has removed service savepoints. Durable QA now
+includes independent-session target/snapshot/assignment races, restricted HTTP
+roles and scopes, real RQ fork/retry, receipt/cancellation accounting checksums,
+retention batch/cutoff/corruption, and populated Forecast Center/Customer 360.
+Release review and Git synchronization remain pending; no production feature
+activation or accounting changes are included.

@@ -91,3 +91,19 @@ module and user scope. Back up the conflicting customization
 before removing or resetting it.
 
 Reload the session. Do not delete unrelated sidebar records.
+
+<!-- PHASE5_HARDENING -->
+## Forecast troubleshooting
+
+A disabled job can mean any required master/dependency flag is OFF. Invalid retention values must be corrected through authorized settings; the upgrade preserves explicit values. Integrity errors require investigation, never manual payload rewriting. Missing retention audit schema means migration has not been deployed; keep retention OFF. Snapshot duplicates return the existing immutable period record. Follow [deployment and limitations](FORECASTING.md).
+
+### MariaDB transaction conflicts
+
+Error 1020 (`QueryDeadlockError`) under MariaDB snapshot isolation requires a
+new transaction. Recovery scheduler entry points retry the entire job unit
+with rollback and bounded backoff. Interactive API clients must restart the
+whole request after a confirmed conflict, never replay only the failed SQL or
+continue a stale document. Savepoints may already be gone after an InnoDB
+deadlock; assignment and retention preserve the original conflict instead of
+masking it with missing-savepoint error 1305. Unknown network failures are not
+automatically replayed. Never change production isolation to make a test pass.

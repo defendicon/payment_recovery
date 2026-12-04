@@ -72,13 +72,14 @@ without explicit authorization and appropriate safety controls.
 
 ### Outstanding automated testing
 
-No conventional test_*.py suite was identified at the final source
-inventory. A repository-maintained automated regression suite is
-still required.
+At the Phase 4 source inventory no conventional test suite was present.
+Phase 5 adds the maintained suites below; coverage does not certify
+every prior workflow.
 
-Independent concurrent financial writes, full fresh installation,
-enabled independent RQ transactions, authenticated restricted-user
-HTTP tests and enabled browser forms remain outstanding.
+Current isolated installation, forecast concurrency, forecasting RQ,
+restricted HTTP and browser evidence is recorded below. Independent
+concurrent allocation/recurrence writes and all enabled operational forms
+remain outside that coverage.
 
 The completed smoke test is not a full Phase 1–3 regression suite.
 
@@ -113,3 +114,42 @@ through browser screenshots.
 
 These checks are operator-reported UI verification, not an
 automated test suite or complete financial transaction regression.
+
+## Phase 5 durable regression commands
+
+From the app repository, using the bench Python environment:
+
+```bash
+../../env/bin/python -m unittest discover -s payment_recovery/tests -q
+node --test payment_recovery/tests/forecast_center.test.cjs
+```
+
+The current site-free suite has 63 Python tests and 26 Node tests passing on 2026-12-04. Python tests cover settings/default persistence contracts, assignment service guards, retention savepoint/audit failure paths, scheduler lock/commit/failure behavior, full-company snapshot authorization, legacy shares, nested scope tampering and completed/partial/zero/legacy accuracy metrics. Node tests exercise stale asynchronous success/error handling across cached page hide/show, accessibility labels, disabled targets and snapshot save states with a minimal synthetic DOM/framework harness.
+
+These suites do not connect to production, run external sends, or prove real concurrency, native HTTP/database security, populated browser behavior or migration correctness. The previous ad hoc production assertions are historical evidence only and were not rerun. See [verification ledger](DEVELOPMENT_STATUS.md) for isolated integration progress and remaining gates.
+
+### Isolated continuation checks
+
+From the guarded private QA sites directory, use the bench Python with
+`-m payment_recovery.tests.integration_forecasting` (nine cases),
+`PR_QA_SITE=recovery-qa.invalid ... -m payment_recovery.tests.concurrency_forecasting`
+(eight independent-session races), and `-m payment_recovery.tests.queue_forecasting`
+(real dedicated RQ queue; synthetic jobs only). These are opt-in integration
+programs, excluded from site-free discovery. The concurrency runner owns and
+restarts whole transactions on confirmed database conflicts; it never retries
+validation/permission denials. Services do not commit or roll back a caller's
+unrelated transaction. Scheduler entry points own their transaction retries.
+
+The known-receipt test submits and cancels synthetic ERPNext Payment Entries
+through standard controllers, checks inclusive dates and saved gross/capped
+accuracy, and compares every stored field of Payment Entry, GL Entry and Payment
+Ledger Entry before/after evaluation. No production data or credentials are used.
+
+`-m payment_recovery.tests.http_forecasting` exercises seven authenticated loopback HTTP cases with ephemeral in-memory API tokens. `-m payment_recovery.tests.browser_fixture` provisions the populated fictional browser customer through standard journal and authorized commitment controllers. Both refuse normal bench sites. Browser fixtures are retained for repeatable UI checks; integration test cases roll back their case transactions.
+
+The prior-phase compatibility case uses standard synthetic Journal Entry and
+Payment Entry controllers, authorized promise creation, partial purpose-aware
+allocation, duplicate rejection, cancellation and repeatable reconciliation.
+It checks forecast remaining promises/actual receipts and full accounting
+checksums around recovery operations. It does not certify every recurring,
+credit approval or lifecycle workflow.

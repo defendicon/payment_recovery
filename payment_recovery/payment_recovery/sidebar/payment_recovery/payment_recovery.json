@@ -103,6 +103,13 @@
       "child": 0
     },
     {
+      "type": "Link",
+      "label": "Forecast",
+      "link_type": "Page",
+      "link_to": "recovery-forecast-center",
+      "child": 1
+    },
+    {
       "label": "Follow-ups",
       "type": "Link",
       "link_type": "DocType",

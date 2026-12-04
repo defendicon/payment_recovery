@@ -79,3 +79,8 @@ permissions, accounting boundaries and financial operations.
 
 Page wrappers delegate to shared controllers rather than
 duplicating complete implementations.
+
+<!-- PHASE5_HARDENING -->
+## Phase 5 services
+
+`forecasting/` contains forecast calculation, reconciliation, targets, attribution, snapshots and controlled retention. `retention_audit.py` creates immutable evidence within the deletion savepoint; no customer payload duplication and no service-level commit. Scheduler commits snapshot transactions inside a site Redis lock. Assignment history uses a ContextVar identity guard. See [financial definitions and transaction policy](FORECASTING.md).

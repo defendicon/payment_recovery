@@ -55,3 +55,8 @@ matching or advanced recovery features.
 
 Feature availability remains separate from activation.
 Continue using existing automation safety requirements.
+
+<!-- PHASE5_HARDENING -->
+## Forecast and retention jobs
+
+Forecast cron `15 2 * * *` calls `payment_recovery.forecasting.scheduler.scheduled_forecast_cycle`; retention cron `15 3 * * *` calls `payment_recovery.forecasting.retention.scheduled_retention_cycle`. Existing jobs remain registered. Both honor app/forecast/snapshot flags plus their independent activation flag. Retention is bounded at 100 completed expired snapshots and creates transactional durable audit evidence. See [dependencies, timezone and retries](FORECASTING.md). Enabled jobs must be tested only in isolation.
