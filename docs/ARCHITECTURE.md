@@ -110,7 +110,7 @@ identity memo applies only during read-only report execution and is discarded at
 return/error; normal writes retain original uncached authorization behavior.
 Recurring reconciliation accepts preloaded authorized installment rows for reports;
 existing mutation paths continue to obtain locking database reads. See
-[Analytics](ANALYTICS.md) and [development status](DEVELOPMENT_STATUS.md); not released.
+[Analytics](ANALYTICS.md) and [development status](DEVELOPMENT_STATUS.md).
 
 The analytics credit adapter verifies complete native visibility of bounded GL,
 order, delivery, billing-invoice and approval sources before the installed ERPNext

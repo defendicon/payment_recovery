@@ -128,7 +128,7 @@ automatically replayed. Never change production isolation to make a test pass.
 
 See [communication guide](COMMUNICATIONS.md) for state/protocol details.
 
-## Analytics under development
+## Analytics
 
 A source-limit error requires narrower filters, not a higher silent truncation cap.
 An empty later page can have nonzero filtered summaries; select page 1. Native source

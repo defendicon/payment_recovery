@@ -141,7 +141,7 @@ transaction after explicit QueryDeadlockError/QueryTimeoutError; do not blindly
 replay mutations after unknown network failure. A stable draft request_id prevents
 duplicate drafts; it never establishes that delivery occurred.
 
-## Phase 7 analytics (source implementation, not released)
+## Phase 7 analytics
 
 GET services, with a JSON `filters` object and no commits:
 

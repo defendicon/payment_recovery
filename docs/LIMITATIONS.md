@@ -97,12 +97,12 @@ DEVELOPMENT_STATUS.md for exact verification evidence and the remaining roadmap.
 
 ## Phase 7 analytics verification boundary
 
-Four native reports are implemented in source and under release verification.
+Four native reports have passed the recorded Phase 7 release gates.
 Current effective credit positions require complete native source visibility and
 at most 100 accounts; broader report source caps and exact definitions are in
 [Analytics](ANALYTICS.md). Current portfolio/policy/lifecycle values do not reconstruct
 historical state. Saved forecast observations are immutable and are not additive
 cash. No cross-currency consolidation, scheduled report delivery or production
 activation is introduced. Existing restricted native export permissions remain.
-Phase 7 deployment, final security review and release synchronization are pending;
+Phase 7 selected deployment, scoped security review and source synchronization pass;
 see [current evidence](DEVELOPMENT_STATUS.md) for the actual verified scope.

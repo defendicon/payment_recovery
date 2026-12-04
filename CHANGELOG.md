@@ -1,6 +1,6 @@
 # Release history
 
-## Phase 7 — in development, not released
+## Phase 7 — released
 
 - Added scoped native collection and operational Script Reports in source.
 - Added Decimal metric/filter contracts, historical receipt attribution, confirmed
@@ -20,7 +20,9 @@
 - Added current effective credit positions with complete native financial/approval
   source visibility, existing temporary/hold policy semantics and a 100-account cap.
 - Full phase release gates are tracked in
-  [Development status](docs/DEVELOPMENT_STATUS.md). No Phase 7 production deployment.
+  [Development status](docs/DEVELOPMENT_STATUS.md). Selected production migration,
+  build/cache/graceful reload and read-only accounting/settings/permission gates pass.
+  All existing feature flags remain unchanged; no communication policy or real sends.
 
 ## 2026-12-04 — UI/UX consolidation milestone
 

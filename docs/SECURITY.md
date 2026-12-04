@@ -92,7 +92,7 @@ evidence. No arbitrary provider import or URL is configurable. Unknown acceptanc
 never causes automatic resend. Raw SQL/framework administrators remain a superuser
 boundary. See [communication guide](COMMUNICATIONS.md).
 
-## Analytics under development (Phase 7)
+## Analytics (Phase 7)
 
 Each native report requires Customer Recovery Account report permission, current
 company/customer scope and native source read rights. Receipt, agreement, promise,
@@ -106,7 +106,7 @@ context. Native document checks still run; the context resets on failure/success
 Mutation services do not opt in. Synthetic tests verify assignment and enabled-user
 revocation between executions, restricted HTTP/native report access, Guest denial,
 partial scope and export denials. Message/provider/contact bodies and private credit/
-review reasons are excluded from analytical rows. Full release review remains open;
+review reasons are excluded from analytical rows. Recorded release checks pass;
 see [Development status](DEVELOPMENT_STATUS.md) for actual verified boundaries.
 
 Current credit positions additionally compare bounded trusted source identities to

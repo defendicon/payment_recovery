@@ -83,7 +83,7 @@ record retains financial details and current permissions. Auditors have read-onl
 access. Status/channel filters and customer selection limit dashboard rows. Read
 [communication guide](COMMUNICATIONS.md) before configuring automation.
 
-## Reports and analytics (Phase 7 under development)
+## Reports and analytics (Phase 7)
 
 Workspace shortcuts open Recovery Portfolio, Recovery Collections, Recovery
 Operations and Recovery Forecast Analytics after migration. Select the company and
@@ -100,7 +100,7 @@ Promise applications, advances, reversal history and overlapping forecasts must 
 be added to actual cash collections. Past As Of does not reconstruct past portfolio
 membership or current lifecycle states. Export remains available only with native
 export rights and contains the selected page. Read [Analytics](ANALYTICS.md) before
-interpreting totals; the phase is not released until tracked release gates pass.
+interpreting totals and the documented compatibility/performance boundaries.
 
 In Operations, choose `credit_positions` for today's effective approved limits,
 exposure, utilization and active hold/temporary expiry. Choose the separate

@@ -1,10 +1,11 @@
-# Reports and analytics — Phase 7 development
+# Reports and analytics — Phase 7
 
-Phase 7 is under implementation and is **not released**. Native reports implemented in source are Recovery Collections, Recovery Operations,
+Phase 7 is released. Native reports are Recovery Collections, Recovery Operations,
 Recovery Portfolio and Recovery Forecast Analytics. Their definitions and current
-verification boundaries are described below. Remaining verification and release gates are listed in
-[Development status](DEVELOPMENT_STATUS.md). New reports require migration; no
-production report migration or feature activation has occurred in this phase.
+verification boundaries are described below. Current evidence is listed in
+[Development status](DEVELOPMENT_STATUS.md). The selected production migration,
+build, cache clear and graceful reload are verified; existing feature flags remain
+unchanged. No communications or enforcement activation is introduced.
 
 ## Financial and time definitions
 
@@ -111,7 +112,7 @@ risk/review privacy, future promise selection, overflow and six complete account
 table hashes. Browser/runtime, broader analytics and full release evidence remain
 separate gates; consult the status file for actual results.
 
-## Additional Phase 7 adapters under verification
+## Additional Phase 7 adapters
 
 Recovery Portfolio executes the native ERPNext Accounts Receivable report once for
 current permitted customers, on the configured receivable account. Its due-date
@@ -169,7 +170,8 @@ availability does not grant those rights or enable forecasting.
 All four reports preserve native export permission on Customer Recovery Account.
 Source cap overflow fails rather than yielding partial totals. The current scope
 has no shared cache, external delivery or scheduled report configuration. These
-additional adapters are under verification; release status is in DEVELOPMENT_STATUS.
+adapters have passed the recorded release gates; volume and compatibility limits
+remain explicit in DEVELOPMENT_STATUS.
 
 Read-only report execution memoizes permitted account identities only within that
 execution. Every native source/document permission check still runs. The memo is

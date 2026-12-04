@@ -224,7 +224,7 @@ The 250-row query gate requires <1,000 SQL statements and <5 seconds, full filte
 totals and bounded displayed pages. It is not a maximum-volume certification for
 all reports. Fresh installation and repeated migration results are separate from
 unit/browser success. Exact latest counts and remaining gates are recorded in
-[Development status](DEVELOPMENT_STATUS.md); Phase 7 remains unreleased.
+[Development status](DEVELOPMENT_STATUS.md); Phase 7 selected deployment gates pass.
 
 Current-credit integration also exercises standard submitted order/delivery/invoice
 exposure and linked billing, hold/release, temporary expiry, native hidden-source/
