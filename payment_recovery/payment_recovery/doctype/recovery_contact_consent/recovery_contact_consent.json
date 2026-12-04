@@ -1,0 +1,150 @@
+{
+  "doctype": "DocType",
+  "name": "Recovery Contact Consent",
+  "module": "Payment Recovery",
+  "engine": "InnoDB",
+  "autoname": "hash",
+  "field_order": [
+    "recovery_account",
+    "company",
+    "customer",
+    "channel",
+    "consent_key",
+    "destination",
+    "masked_destination",
+    "consented",
+    "opted_out",
+    "recorded_by",
+    "recorded_on",
+    "reason"
+  ],
+  "fields": [
+    {
+      "fieldname": "recovery_account",
+      "label": "Recovery Account",
+      "fieldtype": "Link",
+      "options": "Customer Recovery Account",
+      "reqd": 1,
+      "read_only": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "customer",
+      "label": "Customer",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "reqd": 1,
+      "read_only": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "channel",
+      "label": "Channel",
+      "fieldtype": "Select",
+      "options": "WhatsApp\nSMS\nEmail\nInternal ToDo",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "consent_key",
+      "label": "Consent Key",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "destination",
+      "label": "Destination",
+      "fieldtype": "Password",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "masked_destination",
+      "label": "Masked Destination",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "consented",
+      "label": "Consented",
+      "fieldtype": "Check",
+      "default": "0",
+      "read_only": 1
+    },
+    {
+      "fieldname": "opted_out",
+      "label": "Opted Out",
+      "fieldtype": "Check",
+      "default": "0",
+      "read_only": 1
+    },
+    {
+      "fieldname": "recorded_by",
+      "label": "Recorded By",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "recorded_on",
+      "label": "Recorded On",
+      "fieldtype": "Datetime",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "reason",
+      "label": "Reason",
+      "fieldtype": "Small Text",
+      "reqd": 1,
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Administrator",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery User",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Officer",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Supervisor",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Manager",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Auditor",
+      "read": 1
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1
+    }
+  ],
+  "track_changes": 0
+}

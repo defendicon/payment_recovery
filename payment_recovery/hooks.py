@@ -697,3 +697,42 @@ for _pr_migration_hooks in (after_install, after_migrate):
     _pr_migration_hooks.append("payment_recovery.forecasting.indexes.ensure_indexes")
 
 after_install.append("payment_recovery.patches.set_forecast_retention_default.execute")
+
+# Phase 6 documents are separately configured; no automation is enabled here.
+_pr_communication_queries = {
+    'Recovery Communication Policy': 'policy_query',
+    'Recovery Communication Template': 'template_query',
+    'Recovery Contact Consent': 'consent_query',
+    'Recovery Communication Message': 'message_query',
+    'Recovery Communication Event': 'event_query',
+    'Recovery Escalation Rule': 'escalation_rule_query',
+    'Recovery Communication Rule': 'communication_rule_query',
+    'Recovery Webhook Receipt': 'webhook_receipt_query',
+    'Recovery Escalation': 'escalation_query',
+    'Recovery Escalation Event': 'escalation_event_query',
+}
+for _pr_doctype, _pr_query in _pr_communication_queries.items():
+    permission_query_conditions[_pr_doctype] = (
+        'payment_recovery.communication.access.' + _pr_query
+    )
+    has_permission[_pr_doctype] = 'payment_recovery.communication.access.permission'
+
+doc_events.setdefault('DocShare', {}).setdefault('validate', []).append(
+    'payment_recovery.communication.access.prevent_share'
+)
+
+for _pr_migration_hooks in (after_install, after_migrate):
+    _pr_migration_hooks.append('payment_recovery.communication.indexes.ensure_indexes')
+
+scheduler_events.setdefault('cron',{}).setdefault('*/15 * * * *',[]).append(
+    'payment_recovery.communication.automation.scheduled_communication_cycle'
+)
+
+# Dedicated master readers get Contact read/select only, constrained to every
+# linked party being within current recovery scope; no contact sharing bypass.
+permission_query_conditions['Contact']='payment_recovery.security.master_access.contact_query'
+has_permission['Contact']='payment_recovery.security.master_access.contact_permission'
+
+doctype_js=globals().get('doctype_js',{})
+for _pr_communication_form in ('Customer Recovery Account','Customer Payment Commitment'):
+    doctype_js[_pr_communication_form]='public/js/communication_actions.js'

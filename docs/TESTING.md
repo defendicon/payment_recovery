@@ -153,3 +153,45 @@ allocation, duplicate rejection, cancellation and repeatable reconciliation.
 It checks forecast remaining promises/actual receipts and full accounting
 checksums around recovery operations. It does not certify every recurring,
 credit approval or lifecycle workflow.
+
+## Phase 6 verification (release pending)
+
+The site-free suite contains 77 Python cases, including 14 communication policy
+cases. Phase 5's 26 Node cases remain separate. All commands below run from the
+guarded private QA sites directory with the bench environment Python:
+
+- `-m payment_recovery.tests.integration_communication`: isolated rollback cases
+  for independent template approval/invalidation, encrypted consent, draft/audit
+  dedup, blocked native mutations/shares, honest manual initiation, quiet/cooldown,
+  stale primary Contact/opt-out/template rejection and escalation lifecycle/source
+  facts. Each case has its own fictional customer/account.
+- `-m payment_recovery.tests.integration_communication_outbox`: twelve real committed
+  cases for claims/acceptance, rejection/backoff/exhaustion, uncertainty/abandonment,
+  opt-out/disabled customer, event dedup/internal task, 20+1 batching, signed callback replay/state, late/early
+  finalization, reminder reuse, latest-editor approval denial and cancellation.
+  Six full accounting table contents are hashed before/after. Messages/audits and
+  generic internal tasks remain fictional; policy settings are restored.
+- `PR_QA_SITE=recovery-qa.invalid ... -m payment_recovery.tests.concurrency_communication`:
+  five independent-session races (draft identity, exactly one provider invocation,
+  callback nonce replay source event identity and current policy disable against an older dispatch snapshot). Raw Redis counter is used for
+  the provider probe; application cache serialization is deliberately avoided.
+- `-m payment_recovery.tests.http_communication`: seven restricted authenticated/guest
+  loopback cases, including partial/native scope, assignment/roles, immutable
+  CRUD/export/share, dedicated native Contact scope and consent, legacy shares
+  POST-only/disabled delivery and signed raw JSON callback/replay over HTTP (including legacy Accounts Manager compatibility). Synthetic receivable journals use standard
+  cancellation at teardown to preserve other suites' initial balances.
+- `-m payment_recovery.tests.queue_communication`: dedicated plain RQ Worker,
+  forked Frappe execute_job, real scheduler/outbox commits and repeated-cycle
+  message attempt/audit counts, real source selection, internal task, independent escalation and reminder dedup. It never consumes general notification queues.
+
+`browser_communication.cjs` uses the same private Playwright/library environment
+as the forecasting browser suite. Its loopback guard blocks external URLs. It
+checks the populated center, consent controls, approved preview, persisted draft,
+filters/mobile, native account/promise context, manual escalation/review, disabled policy and read-only auditor forms; no external composer is opened. `browser_communication_fixture`
+creates only retained fictional data and native receivable journal fixtures.
+
+See DEVELOPMENT_STATUS.md for current outcomes; a command's existence is not
+proof it passed. No live provider, real delivery or enabled production test is
+included. The QA web has no Socket.IO process, so only that known endpoint's 404
+is excluded from browser network checks. Reload the private web after source/
+hook changes; clear-cache alone does not reload imported Python modules.

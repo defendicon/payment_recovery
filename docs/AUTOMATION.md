@@ -60,3 +60,19 @@ Continue using existing automation safety requirements.
 ## Forecast and retention jobs
 
 Forecast cron `15 2 * * *` calls `payment_recovery.forecasting.scheduler.scheduled_forecast_cycle`; retention cron `15 3 * * *` calls `payment_recovery.forecasting.retention.scheduled_retention_cycle`. Existing jobs remain registered. Both honor app/forecast/snapshot flags plus their independent activation flag. Retention is bounded at 100 completed expired snapshots and creates transactional durable audit evidence. See [dependencies, timezone and retries](FORECASTING.md). Enabled jobs must be tested only in isolation.
+
+## Phase 6 communication scheduler (verification pending)
+
+`payment_recovery.communication.automation.scheduled_communication_cycle` is
+registered every 15 minutes. Policy Enabled plus separate event/external/internal/
+escalation flags gate each path; defaults are OFF. A site Redis lock prevents cycle
+overlap. Cursor selection is bounded to 20 accounts and 20 active rules of each
+kind; overflow is explicit. Queue/reminder batches are at most 50. Contacts,
+consent, source events and recipients are rechecked under account locks.
+
+The outbox commits Sending before transport, records acceptance separately from
+delivery, retries only explicit rejection with bounded backoff, and holds uncertain
+or abandoned claims as Unknown. Do not wrap transport in whole-job replay. Internal
+ToDos contain generic review instructions and invoke no mail/assignment helper.
+The only available provider is an isolated network-free mock. See
+[communication operations](COMMUNICATIONS.md) for flags and failure handling.

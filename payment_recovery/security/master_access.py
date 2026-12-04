@@ -147,3 +147,53 @@ def document_permission(
 
     # Native ERPNext permissions must still grant access.
     return True
+
+
+def recovery_contact_customers(user):
+    """Only customers whose recovery accounts this restricted reader can read."""
+    from payment_recovery.security.document_access import allowed_accounts
+    accounts=allowed_accounts(user)
+    if not accounts:return set()
+    return set(frappe.get_all('Customer Recovery Account',filters={'name':['in',accounts]},pluck='customer'))
+
+
+def contact_query(user=None):
+    user=user or frappe.session.user
+    if not restricted_reader(user):return ''
+    from frappe.share import get_shared
+    if get_shared('Contact',user,limit=1):
+        frappe.throw('Recovery contact access is unavailable while legacy shares exist.',frappe.PermissionError)
+    customers=recovery_contact_customers(user)
+    companies=allowed_values('Company',user)
+    if not customers or not companies:return '1=0'
+    customer_values=','.join(frappe.db.escape(value) for value in customers)
+    company_values=','.join(frappe.db.escape(value) for value in companies)
+    # At least one scoped Customer link, and EVERY relationship must be scoped.
+    # A contact shared with another customer or Supplier is not safe to disclose.
+    return f'''EXISTS (SELECT 1 FROM `tabDynamic Link` pr_contact_link
+        WHERE pr_contact_link.parent=`tabContact`.name AND pr_contact_link.parenttype='Contact'
+        AND pr_contact_link.link_doctype='Customer' AND pr_contact_link.link_name IN ({customer_values}))
+        AND NOT EXISTS (SELECT 1 FROM `tabDynamic Link` pr_other_link
+        WHERE pr_other_link.parent=`tabContact`.name AND pr_other_link.parenttype='Contact'
+        AND NOT ((pr_other_link.link_doctype='Customer' AND pr_other_link.link_name IN ({customer_values}))
+            OR (pr_other_link.link_doctype='Company' AND pr_other_link.link_name IN ({company_values}))))'''
+
+
+def contact_permission(doc,user=None,ptype=None,permission_type=None,**kwargs):
+    user=user or frappe.session.user
+    if not restricted_reader(user):return True
+    action=ptype or permission_type or 'read'
+    from frappe.share import get_shared
+    if get_shared('Contact',user,limit=1):
+        frappe.throw('Recovery contact access is unavailable while legacy shares exist.',frappe.PermissionError)
+    customers=recovery_contact_customers(user)
+    companies=allowed_values('Company',user)
+    links=doc.get('links') or []
+    if (action not in ('read','select') or not any(
+            row.link_doctype=='Customer' and row.link_name in customers for row in links)
+            or any(row.link_name not in (
+                customers if row.link_doctype=='Customer' else companies if row.link_doctype=='Company' else set()
+            ) for row in links)):
+        # Frappe can fall back to legacy DocShare when hooks merely return False.
+        frappe.throw('Recovery contact scope access denied.',frappe.PermissionError)
+    return True

@@ -1,0 +1,143 @@
+{
+  "doctype": "DocType",
+  "name": "Recovery Communication Template",
+  "module": "Payment Recovery",
+  "engine": "InnoDB",
+  "autoname": "hash",
+  "field_order": [
+    "company",
+    "title",
+    "event_type",
+    "channel",
+    "language",
+    "message_template",
+    "disabled",
+    "version_hash",
+    "approved",
+    "approved_by",
+    "approved_on",
+    "content_author"
+  ],
+  "fields": [
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "title",
+      "label": "Title",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "event_type",
+      "label": "Event Type",
+      "fieldtype": "Select",
+      "options": "Manual\nUpcoming Promise\nDue Promise\nBroken Promise\nOverdue Follow-up\nInstallment Due\nInstallment Missed\nRisk Threshold\nInactivity\nHigh Priority\nEscalation Reminder",
+      "reqd": 1
+    },
+    {
+      "fieldname": "channel",
+      "label": "Channel",
+      "fieldtype": "Select",
+      "options": "WhatsApp\nSMS\nEmail\nInternal ToDo",
+      "reqd": 1
+    },
+    {
+      "fieldname": "language",
+      "label": "Language",
+      "fieldtype": "Select",
+      "options": "English\nUrdu\nRoman Urdu",
+      "default": "English",
+      "reqd": 1
+    },
+    {
+      "fieldname": "message_template",
+      "label": "Message Template",
+      "fieldtype": "Small Text",
+      "reqd": 1
+    },
+    {
+      "fieldname": "disabled",
+      "label": "Disabled",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "version_hash",
+      "label": "Version Hash",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "approved",
+      "label": "Approved",
+      "fieldtype": "Check",
+      "default": "0",
+      "read_only": 1
+    },
+    {
+      "fieldname": "approved_by",
+      "label": "Approved By",
+      "fieldtype": "Link",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "approved_on",
+      "label": "Approved On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "content_author",
+      "label": "Content Author",
+      "fieldtype": "Link",
+      "options": "User",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "create": 1,
+      "write": 1
+    },
+    {
+      "role": "Payment Recovery Administrator",
+      "read": 1,
+      "create": 1,
+      "write": 1
+    },
+    {
+      "role": "Payment Recovery User",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Officer",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Supervisor",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Manager",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Auditor",
+      "read": 1
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1
+    }
+  ],
+  "track_changes": 1
+}

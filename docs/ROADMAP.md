@@ -7,7 +7,7 @@ Current baseline: recovery, credit monitoring, Customer 360, aging intelligence 
 | Documentation and operational runbook | Current |
 | Basic matching and independent commitment status validation | Proposed; no activation yet |
 | Recovery forecasting | Released; activation remains separate |
-| Communication and escalation | Proposed |
+| Communication and escalation | Phase 6 implementation/QA; not released |
 | Enterprise reporting and analytics | Proposed |
 | Multi-company | Proposed |
 | Multiple/recurring commitments, installment scheduling and purpose-based allocation | Implemented in Phase 4 V2; configurable |

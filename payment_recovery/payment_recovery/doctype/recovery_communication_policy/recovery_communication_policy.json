@@ -1,0 +1,131 @@
+{
+  "doctype": "DocType",
+  "name": "Recovery Communication Policy",
+  "module": "Payment Recovery",
+  "engine": "InnoDB",
+  "autoname": "hash",
+  "field_order": [
+    "company",
+    "enabled",
+    "enable_external_delivery",
+    "enable_internal_tasks",
+    "enable_escalation",
+    "provider",
+    "webhook_secret",
+    "timezone",
+    "quiet_start",
+    "quiet_end",
+    "daily_limit",
+    "cooldown_minutes",
+    "max_attempts",
+    "enable_event_automation"
+  ],
+  "fields": [
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "search_index": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "enabled",
+      "label": "Enabled",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_external_delivery",
+      "label": "Enable External Delivery",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_internal_tasks",
+      "label": "Enable Internal Tasks",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_escalation",
+      "label": "Enable Escalation",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "provider",
+      "label": "Provider",
+      "fieldtype": "Select",
+      "options": "Disabled\nMock",
+      "default": "Disabled",
+      "reqd": 1
+    },
+    {
+      "fieldname": "webhook_secret",
+      "label": "Webhook Secret",
+      "fieldtype": "Password"
+    },
+    {
+      "fieldname": "timezone",
+      "label": "Timezone",
+      "fieldtype": "Data",
+      "default": "UTC",
+      "reqd": 1
+    },
+    {
+      "fieldname": "quiet_start",
+      "label": "Quiet Start",
+      "fieldtype": "Data",
+      "default": "22:00"
+    },
+    {
+      "fieldname": "quiet_end",
+      "label": "Quiet End",
+      "fieldtype": "Data",
+      "default": "08:00"
+    },
+    {
+      "fieldname": "daily_limit",
+      "label": "Daily Limit",
+      "fieldtype": "Int",
+      "default": "2",
+      "reqd": 1
+    },
+    {
+      "fieldname": "cooldown_minutes",
+      "label": "Cooldown Minutes",
+      "fieldtype": "Int",
+      "default": "1440"
+    },
+    {
+      "fieldname": "max_attempts",
+      "label": "Max Attempts",
+      "fieldtype": "Int",
+      "default": "3",
+      "reqd": 1
+    },
+    {
+      "fieldname": "enable_event_automation",
+      "label": "Enable Event Automation",
+      "fieldtype": "Check",
+      "default": "0"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "create": 1,
+      "write": 1
+    },
+    {
+      "role": "Payment Recovery Administrator",
+      "read": 1,
+      "create": 1,
+      "write": 1
+    }
+  ],
+  "track_changes": 1
+}

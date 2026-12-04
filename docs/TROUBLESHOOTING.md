@@ -107,3 +107,23 @@ continue a stale document. Savepoints may already be gone after an InnoDB
 deadlock; assignment and retention preserve the original conflict instead of
 masking it with missing-savepoint error 1305. Unknown network failures are not
 automatically replayed. Never change production isolation to make a test pass.
+
+## Phase 6 communication (verification pending)
+
+- Disabled: inspect the company policy and the separate flags; availability does
+  not authorize activation. Disabled provider has no live transport to configure.
+- Consent/contact changed: check current native Customer/primary Contact links,
+  unsubscribe state, dedicated scope and recorded evidence; create a new draft
+  after reconfirming consent rather than retargeting historical content.
+- Legacy Contact/communication shares: access fails closed; review them through
+  authorized administration. Do not bulk-delete shares to make a test pass.
+- Unknown: provider acceptance is uncertain or a durable claim was abandoned.
+  Reconcile authenticated provider evidence. Do not automatically resend.
+- Failed: only explicit rejection gets bounded backoff. Exhausted attempts require
+  review; provider delivery failure after acceptance is not automatically replayed.
+- Stale hooks/permissions: clear cache and reload the affected web/workers. The
+  isolated HTTP suite caught a cached pre-change Python hook module after migration.
+- Callback missing configuration: pass its ID in the URL query. Frappe JSON parsing
+  replaces form_dict, so the callback reads query arguments from the request itself.
+
+See [communication guide](COMMUNICATIONS.md) for state/protocol details.

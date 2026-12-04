@@ -1,0 +1,125 @@
+{
+  "doctype": "DocType",
+  "name": "Recovery Escalation Event",
+  "module": "Payment Recovery",
+  "engine": "InnoDB",
+  "autoname": "hash",
+  "fields": [
+    {
+      "fieldname": "recovery_account",
+      "label": "Recovery Account",
+      "fieldtype": "Link",
+      "options": "Customer Recovery Account",
+      "reqd": 1,
+      "read_only": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "search_index": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "customer",
+      "label": "Customer",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "reqd": 1,
+      "read_only": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "escalation",
+      "label": "Escalation",
+      "fieldtype": "Link",
+      "options": "Recovery Escalation",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "previous_status",
+      "label": "Previous Status",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "new_status",
+      "label": "New Status",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "actor",
+      "label": "Actor",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "recorded_on",
+      "label": "Recorded On",
+      "fieldtype": "Datetime",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "reason",
+      "label": "Reason",
+      "fieldtype": "Small Text",
+      "reqd": 1,
+      "read_only": 1
+    }
+  ],
+  "field_order": [
+    "recovery_account",
+    "company",
+    "customer",
+    "escalation",
+    "previous_status",
+    "new_status",
+    "actor",
+    "recorded_on",
+    "reason"
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Administrator",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery User",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Officer",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Supervisor",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Manager",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Auditor",
+      "read": 1
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1
+    }
+  ],
+  "track_changes": 0
+}

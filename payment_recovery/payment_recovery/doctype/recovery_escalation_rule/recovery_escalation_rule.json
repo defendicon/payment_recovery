@@ -1,0 +1,157 @@
+{
+  "doctype": "DocType",
+  "name": "Recovery Escalation Rule",
+  "module": "Payment Recovery",
+  "engine": "InnoDB",
+  "autoname": "hash",
+  "fields": [
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1
+    },
+    {
+      "fieldname": "title",
+      "label": "Title",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "disabled",
+      "label": "Disabled",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "event_type",
+      "label": "Event Type",
+      "fieldtype": "Select",
+      "options": "Upcoming Promise\nDue Promise\nBroken Promise\nOverdue Follow-up\nInstallment Due\nInstallment Missed\nRisk Threshold\nInactivity\nHigh Priority",
+      "reqd": 1
+    },
+    {
+      "fieldname": "min_age_days",
+      "label": "Min Age Days",
+      "fieldtype": "Int",
+      "default": "1"
+    },
+    {
+      "fieldname": "min_outstanding",
+      "label": "Min Outstanding",
+      "fieldtype": "Currency",
+      "default": "0"
+    },
+    {
+      "fieldname": "min_missed_promises",
+      "label": "Min Missed Promises",
+      "fieldtype": "Int",
+      "default": "0"
+    },
+    {
+      "fieldname": "inaction_days",
+      "label": "Inaction Days",
+      "fieldtype": "Int",
+      "default": "0"
+    },
+    {
+      "fieldname": "due_within_days",
+      "label": "Due Within Days",
+      "fieldtype": "Int",
+      "default": "3"
+    },
+    {
+      "fieldname": "priority",
+      "label": "Priority",
+      "fieldtype": "Select",
+      "options": "Any\nLow\nNormal\nHigh\nCritical",
+      "default": "Any",
+      "reqd": 1
+    },
+    {
+      "fieldname": "risk_severity",
+      "label": "Risk Severity",
+      "fieldtype": "Select",
+      "options": "Any\nReview\nWarning\nHigh\nCritical",
+      "default": "Any",
+      "reqd": 1
+    },
+    {
+      "fieldname": "escalation_owner",
+      "label": "Escalation Owner",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1
+    },
+    {
+      "fieldname": "sla_hours",
+      "label": "Sla Hours",
+      "fieldtype": "Int",
+      "default": "24",
+      "reqd": 1
+    },
+    {
+      "fieldname": "reminder_hours",
+      "label": "Reminder Hours",
+      "fieldtype": "Int",
+      "default": "24",
+      "reqd": 1
+    }
+  ],
+  "field_order": [
+    "company",
+    "title",
+    "disabled",
+    "event_type",
+    "min_age_days",
+    "min_outstanding",
+    "min_missed_promises",
+    "inaction_days",
+    "due_within_days",
+    "priority",
+    "risk_severity",
+    "escalation_owner",
+    "sla_hours",
+    "reminder_hours"
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "create": 1,
+      "write": 1
+    },
+    {
+      "role": "Payment Recovery Administrator",
+      "read": 1,
+      "create": 1,
+      "write": 1
+    },
+    {
+      "role": "Payment Recovery User",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Officer",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Supervisor",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Manager",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Auditor",
+      "read": 1
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1
+    }
+  ],
+  "track_changes": 1
+}

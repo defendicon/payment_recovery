@@ -1,0 +1,132 @@
+{
+  "doctype": "DocType",
+  "name": "Recovery Communication Event",
+  "module": "Payment Recovery",
+  "engine": "InnoDB",
+  "autoname": "hash",
+  "field_order": [
+    "recovery_account",
+    "company",
+    "customer",
+    "message",
+    "previous_status",
+    "new_status",
+    "actor",
+    "recorded_on",
+    "reason",
+    "contact_consent"
+  ],
+  "fields": [
+    {
+      "fieldname": "recovery_account",
+      "label": "Recovery Account",
+      "fieldtype": "Link",
+      "options": "Customer Recovery Account",
+      "reqd": 1,
+      "read_only": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "customer",
+      "label": "Customer",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "reqd": 1,
+      "read_only": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "message",
+      "label": "Message",
+      "fieldtype": "Link",
+      "options": "Recovery Communication Message",
+      "read_only": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "previous_status",
+      "label": "Previous Status",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "new_status",
+      "label": "New Status",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "actor",
+      "label": "Actor",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "recorded_on",
+      "label": "Recorded On",
+      "fieldtype": "Datetime",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "reason",
+      "label": "Reason",
+      "fieldtype": "Small Text",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "contact_consent",
+      "label": "Contact Consent",
+      "fieldtype": "Link",
+      "options": "Recovery Contact Consent",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Administrator",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery User",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Officer",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Supervisor",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Manager",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Auditor",
+      "read": 1
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1
+    }
+  ],
+  "track_changes": 0
+}

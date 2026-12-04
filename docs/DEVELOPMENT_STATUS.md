@@ -56,22 +56,78 @@ limitations remain explicit; this is not unrestricted product certification.
 - Source confidentiality review excluded private handovers, backups, credentials,
   logs and production observations. Local/remote implementation hashes match.
 
-## Current Phase 6 work and exact next actions
+## Phase 6 implementation and exact continuation
 
-Communication policy primitives are being implemented in `communication/`:
-strict plain-text template placeholders, contact validation/masking, consent,
-quiet hours/timezone/frequency suppression, explicit delivery transitions,
-event identity and signed webhook verification. They have no hooks or activation
-and are not a released communication service. Unit tests and remaining services
-are required before claiming this phase implemented.
+Phase 6 implementation is prepared as a cohesive source checkpoint on `main`
+(released baseline `90b46e3`); implementation hash/sync evidence follows on release.
+No Phase 6 production migration, settings change or activation has occurred.
+Existing source edits were preserved in a private source checkpoint.
 
-Next: complete pure-policy tests; implement scoped company policy/templates/
-contact consent/message outbox/audit/escalation models and authorized services,
-provider adapter contract, event selection, queue/retry/webhook replay storage,
-manual actions/dashboard and independent escalation workflow. Test all with
-synthetic data and mocked transports, then complete phase documentation and
-release gates before Phase 7. Provider availability must be reported honestly.
+Implemented: approved multilingual plain-text templates with latest-editor
+separation; encrypted native-contact consent/opt-out; manual preview/draft/compose/
+acknowledgment/cancellation; scoped native read/write/share/export protection;
+communication dashboard with customer/status/channel filters and native/embedded
+navigation; independent escalation rules/lifecycle/audit and reusable reminders.
+New outbox claims commit before provider transport; explicit rejection has bounded
+backoff, unknown/abandoned claims never automatically resend. Source-derived event
+rules and a bounded 15-minute scheduler have independent OFF-by-default flags.
+Signed callbacks authenticate exact bytes and persist immutable nonce/body hashes.
+Only an isolated network-free Mock adapter exists; live delivery is unavailable.
 
-The private tmux checkpoint contains QA commands, infrastructure and deployment
-backup evidence. Production identifiers and confidential values stay private.
-No COMPLETE or NEEDS_INPUT marker: safe implementation remains.
+Verified this continuation:
+
+- 77 site-free Python tests and 26 Node tests PASS; changed JS syntax/diff checks PASS.
+- Eleven rollback communication DB cases PASS, now with unique per-case customers:
+  approval/consent/native guards/manual states/stale contact and template, escalation
+  lifecycle, actual promise date and follow-up/priority conditions, normally approved/generated
+  recurring installments, real risk-register threshold/age/resolution and invalid
+  provider activation rejection.
+- Twelve real committed outbox cases PASS, including late finalization after disable,
+  callback before finalization, task reuse, latest-editor approval denial, cancel,
+  20+1 source batching past existing identities and disabled native customer suppression.
+  Six accounting tables' complete contents hash identically before/after the suite.
+- Five real independent-session races PASS: draft identity, exactly one adapter
+  invocation, durable signed callback replay and source-event queue identity.
+- Seven authenticated/guest HTTP cases PASS: partial/native/assigned role scopes,
+  immutable CRUD/export/share, scoped Contact read/consent, legacy-share denial
+  including Contact lists, POST-only/disabled delivery and actual raw signed JSON
+  callback/replay/invalid-signature rejection over loopback.
+- Dedicated forked RQ / Frappe execute_job PASS for real scheduler persistence and
+  repeated-cycle exact message attempt/audit counts, plus real source selection,
+  internal-only task delivery, independent escalation opening and reminder-clock
+  deduplication. Only the dedicated synthetic queue is consumed.
+- Populated Chromium PASS for center/customer/consent/template preview/draft form,
+  filters/mobile/native account and commitment context, manual escalation and
+  acknowledgment/resolution, disabled policy and read-only auditor center/forms;
+  no page errors/unexpected HTTP failures or external composer.
+- Four complete isolated Phase 6 migrations PASS with raw existing settings and
+  six full accounting tables unchanged; four communication indexes replayed. A
+  second fresh private Frappe/ERPNext/app site installs successfully, with ten new
+  models, Cron, narrow Contact role and default retention; all seven real forecast
+  schema flags OFF, no communication policy and no customer recovery accounts.
+- Fresh Phase 5 nine-case integration/prior-phase allocation/reversal regression PASS.
+
+Real fixes found during QA: the draft dialog now selects an initial template;
+private web required a reload to import newly registered Python hooks; dedicated
+Contact legacy shares could wrap native list conditions and now fail closed; and
+Frappe JSON form parsing drops query arguments, so the raw callback explicitly
+reads the configuration binding from the URL. Race probes use raw Redis counters,
+and event fixtures use unique template content to avoid previous immutable daily
+identities. HTTP receivable fixtures use standard cancellation at teardown.
+
+Next required work before Phase 6 release:
+
+1. Close final source/native permission/QA review and reconcile documentation to
+   the latest evidence. In particular inspect final native auditor/browser result,
+   keep shared-policy tests sequential, and verify disabled scheduler entry points.
+2. Confidentiality-reviewed cohesive Phase 6 implementation commit/sync. Fetch was
+   refreshed and local/origin released baseline both equal `90b46e3`; no force push.
+3. Supported verified current production backup, selected-site migration/build/
+   cache/graceful worker reload, then read-only accounting/settings/flags/native
+   permission/asset/process checks. No Phase 6 production deployment yet.
+4. Only after Phase 6 releases, implement Phases 7, 8, 9 and 10 in order. Do not
+   mark later phases implemented or write COMPLETE from current evidence.
+
+Private QA logs/checkpoint carry exact commands and infrastructure; no production
+identifiers, credentials or private artifacts belong in tracked docs. No external
+input blocker and no COMPLETE/NEEDS_INPUT marker. Safe implementation remains.

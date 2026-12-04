@@ -20,7 +20,7 @@ def ensure_master_permissions():
     created = []
     existing = []
 
-    for doctype in ("Company", "Customer"):
+    for doctype in ("Company", "Customer", "Contact"):
 
         rows = frappe.get_all(
             "Custom DocPerm",

@@ -16,6 +16,7 @@ Documentation baseline: commit `29ffc706786b4eb8bb6bf8ba9bfd86a5173a2afc` (2026-
 | Native receivable aging and independently verified aging risks | Implemented; configurable |
 | Customer General Ledger, PDF, XLSX and print preview | Implemented |
 | Legacy automatic payment matching | Implemented; keep disabled pending further verification |
+| Communication and escalation | Phase 6 implementation; verification/release pending; automation OFF by default |
 | Sales blocking | Not implemented |
 | Multiple and recurring commitments | Implemented; configurable |
 
@@ -29,6 +30,7 @@ Documentation baseline: commit `29ffc706786b4eb8bb6bf8ba9bfd86a5173a2afc` (2026-
 - [Aging intelligence](docs/AGING_INTELLIGENCE.md)
 - [General Ledger](docs/GENERAL_LEDGER.md)
 - [Automation](docs/AUTOMATION.md)
+- [Communication and escalation](docs/COMMUNICATIONS.md)
 - [Security](docs/SECURITY.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [API reference](docs/API_REFERENCE.md)

@@ -1,0 +1,283 @@
+{
+  "doctype": "DocType",
+  "name": "Recovery Communication Message",
+  "module": "Payment Recovery",
+  "engine": "InnoDB",
+  "autoname": "hash",
+  "field_order": [
+    "recovery_account",
+    "company",
+    "customer",
+    "event_key",
+    "event_type",
+    "event_reference",
+    "event_slot",
+    "channel",
+    "template",
+    "template_version",
+    "message_body",
+    "masked_destination",
+    "contact_consent",
+    "status",
+    "created_by",
+    "created_on",
+    "attempts",
+    "next_attempt_on",
+    "provider_reference",
+    "last_error_code",
+    "acknowledged_on",
+    "initiated_on",
+    "contact_version",
+    "recipient",
+    "task",
+    "claimed_on",
+    "sent_on",
+    "delivered_on",
+    "rule"
+  ],
+  "fields": [
+    {
+      "fieldname": "recovery_account",
+      "label": "Recovery Account",
+      "fieldtype": "Link",
+      "options": "Customer Recovery Account",
+      "reqd": 1,
+      "read_only": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "customer",
+      "label": "Customer",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "reqd": 1,
+      "read_only": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "event_key",
+      "label": "Event Key",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "event_type",
+      "label": "Event Type",
+      "fieldtype": "Select",
+      "options": "Manual\nUpcoming Promise\nDue Promise\nBroken Promise\nOverdue Follow-up\nInstallment Due\nInstallment Missed\nRisk Threshold\nInactivity\nHigh Priority\nEscalation Reminder",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "event_reference",
+      "label": "Event Reference",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "event_slot",
+      "label": "Event Slot",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "channel",
+      "label": "Channel",
+      "fieldtype": "Select",
+      "options": "WhatsApp\nSMS\nEmail\nInternal ToDo",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "template",
+      "label": "Template",
+      "fieldtype": "Link",
+      "options": "Recovery Communication Template",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "template_version",
+      "label": "Template Version",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "message_body",
+      "label": "Message Body",
+      "fieldtype": "Small Text",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "masked_destination",
+      "label": "Masked Destination",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "contact_consent",
+      "label": "Contact Consent",
+      "fieldtype": "Link",
+      "options": "Recovery Contact Consent",
+      "read_only": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Draft\nInitiated\nQueued\nSending\nUnknown\nFailed\nSent\nDelivered\nAcknowledged\nCancelled\nSuppressed",
+      "default": "Draft",
+      "reqd": 1,
+      "read_only": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "created_by",
+      "label": "Created By",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "created_on",
+      "label": "Created On",
+      "fieldtype": "Datetime",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "attempts",
+      "label": "Attempts",
+      "fieldtype": "Int",
+      "default": "0",
+      "read_only": 1
+    },
+    {
+      "fieldname": "next_attempt_on",
+      "label": "Next Attempt On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "provider_reference",
+      "label": "Provider Reference",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "last_error_code",
+      "label": "Last Error Code",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "acknowledged_on",
+      "label": "Acknowledged On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "initiated_on",
+      "label": "Initiated On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "contact_version",
+      "label": "Contact Version",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "recipient",
+      "label": "Recipient",
+      "fieldtype": "Link",
+      "read_only": 1,
+      "options": "User"
+    },
+    {
+      "fieldname": "task",
+      "label": "Task",
+      "fieldtype": "Link",
+      "read_only": 1,
+      "options": "ToDo"
+    },
+    {
+      "fieldname": "claimed_on",
+      "label": "Claimed On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "sent_on",
+      "label": "Sent On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "delivered_on",
+      "label": "Delivered On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "rule",
+      "label": "Communication Rule",
+      "fieldtype": "Link",
+      "options": "Recovery Communication Rule",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Administrator",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery User",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Officer",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Supervisor",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Manager",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Auditor",
+      "read": 1
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1
+    }
+  ],
+  "track_changes": 0
+}

@@ -109,3 +109,34 @@ idempotent snapshot-save request at most twice for these explicit exception
 types; it does not replay unknown network failures or permission errors. Native
 target clients must likewise retry a confirmed transaction conflict and retain
 normal overlap/modified-document validation. Core services never add commits.
+
+## Phase 6 communication API (verification pending)
+
+All paths below begin `payment_recovery.communication.`. Mutations are POST-only,
+except signed provider `webhook.receive` which is guest POST with HMAC rather than
+user credentials. Native scope and enabled-user/capability checks apply elsewhere.
+
+| Path | Arguments / result |
+|---|---|
+| service.approve_template | template; APPROVED, version |
+| service.record_contact | recovery_account, channel, contact_field, consented, opted_out, reason; RECORDED, masked_destination |
+| service.preview_manual | recovery_account, template, optional commitment; PREVIEW, plain body/channel/version |
+| service.create_manual_draft | same plus stable request_id; DRAFT or ALREADY_EXISTS, message |
+| service.initiate_manual | message; INITIATED, compose_url, delivery_verified=false; or SUPPRESSED, reason |
+| service.acknowledge_manual | message, reason; ACKNOWLEDGED or ALREADY_ACKNOWLEDGED |
+| service.queue_manual | message; QUEUED or ALREADY_QUEUED; rejects disabled/unconfigured delivery |
+| service.cancel_message | message, reason; CANCELLED or ALREADY_CANCELLED; only unclaimed states |
+| service.get_message_actions | message; current manual/queue/cancel/acknowledge permissions |
+| escalation.preview_escalation | recovery_account, rule; PREVIEW candidates or DISABLED |
+| escalation.open_escalation | recovery_account, rule, reference, reason; OPEN or ALREADY_EXISTS |
+| escalation.get_escalation_actions | escalation; current permitted lifecycle action list |
+| escalation.review_escalation | escalation, action=Acknowledge/Resolve/Reopen, reason; current status |
+| center.get_center | optional customer/status/channel/start; READY bounded rows or DISABLED |
+| center.search_customers | search, page, page_size; scoped records, has_next |
+| webhook.receive | URL configuration ID, signed raw JSON/headers; RECORDED or DUPLICATE |
+
+See [communication protocol](COMMUNICATIONS.md) for callback format, state semantics,
+limits, activation and provider limitations. Request owners must restart the full
+transaction after explicit QueryDeadlockError/QueryTimeoutError; do not blindly
+replay mutations after unknown network failure. A stable draft request_id prevents
+duplicate drafts; it never establishes that delivery occurred.

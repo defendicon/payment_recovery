@@ -73,3 +73,21 @@ testing remain outstanding.
 ## Phase 5 security hardening
 
 Forecast management requires manage_settings plus company/customer scope and native permissions. Snapshot generation/history require full company recovery scope. Direct sharing is prohibited; legacy shares must not grant scoped access. Assignment and retention evidence are service-created and append-only. Frappe v16 controller hooks require truthy allowance to continue native role checks; None denies in the inspected runtime. Superuser and raw database writes remain privileged trust boundaries. Restricted HTTP/share/export verification is a release gate; see [status](DEVELOPMENT_STATUS.md).
+
+## Phase 6 communication boundaries (verification pending)
+
+Communication configuration requires scoped settings capability. Message/consent/
+audit/escalation records are service-owned and deny native writes, deletion,
+sharing and unrestricted export. Legacy communication shares fail closed. Native
+Contact read/select for the dedicated Master Reader requires at least one current
+recovery Customer link and every party relationship within scope; mixed parties,
+no-customer contacts and legacy Contact shares are denied. Existing standard
+permissions are preserved when the narrow custom role is added.
+
+Template edits invalidate approval and stamp the latest content author; that
+author cannot approve the edit. Contact data stays encrypted, with only masks and
+hashes in logs. Signed callbacks authenticate exact bytes before interpretation,
+validate message/company/reference/state and atomically persist unique nonce/body
+evidence. No arbitrary provider import or URL is configurable. Unknown acceptance
+never causes automatic resend. Raw SQL/framework administrators remain a superuser
+boundary. See [communication guide](COMMUNICATIONS.md).

@@ -1,0 +1,208 @@
+{
+  "doctype": "DocType",
+  "name": "Recovery Escalation",
+  "module": "Payment Recovery",
+  "engine": "InnoDB",
+  "autoname": "hash",
+  "fields": [
+    {
+      "fieldname": "recovery_account",
+      "label": "Recovery Account",
+      "fieldtype": "Link",
+      "options": "Customer Recovery Account",
+      "reqd": 1,
+      "read_only": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "search_index": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "customer",
+      "label": "Customer",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "reqd": 1,
+      "read_only": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "escalation_key",
+      "label": "Escalation Key",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "unique": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "rule",
+      "label": "Rule",
+      "fieldtype": "Link",
+      "options": "Recovery Escalation Rule",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "event_type",
+      "label": "Event Type",
+      "fieldtype": "Select",
+      "options": "Upcoming Promise\nDue Promise\nBroken Promise\nOverdue Follow-up\nInstallment Due\nInstallment Missed\nRisk Threshold\nInactivity\nHigh Priority",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "event_reference",
+      "label": "Event Reference",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Open\nAcknowledged\nResolved",
+      "default": "Open",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "assigned_to",
+      "label": "Assigned To",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "opened_by",
+      "label": "Opened By",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "opened_on",
+      "label": "Opened On",
+      "fieldtype": "Datetime",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "due_on",
+      "label": "Due On",
+      "fieldtype": "Datetime",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "next_reminder_on",
+      "label": "Next Reminder On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "acknowledged_by",
+      "label": "Acknowledged By",
+      "fieldtype": "Link",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "acknowledged_on",
+      "label": "Acknowledged On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "resolved_by",
+      "label": "Resolved By",
+      "fieldtype": "Link",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "resolved_on",
+      "label": "Resolved On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "reason",
+      "label": "Reason",
+      "fieldtype": "Small Text",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "reminder_task",
+      "label": "Reminder Task",
+      "fieldtype": "Link",
+      "options": "ToDo",
+      "read_only": 1
+    }
+  ],
+  "field_order": [
+    "recovery_account",
+    "company",
+    "customer",
+    "escalation_key",
+    "rule",
+    "event_type",
+    "event_reference",
+    "status",
+    "assigned_to",
+    "opened_by",
+    "opened_on",
+    "due_on",
+    "next_reminder_on",
+    "acknowledged_by",
+    "acknowledged_on",
+    "resolved_by",
+    "resolved_on",
+    "reason",
+    "reminder_task"
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Administrator",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery User",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Officer",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Supervisor",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Manager",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Auditor",
+      "read": 1
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1
+    }
+  ],
+  "track_changes": 0
+}

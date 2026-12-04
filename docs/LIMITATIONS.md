@@ -80,3 +80,17 @@ The milestone does not certify unrestricted production readiness.
 ## Phase 5 release limitations
 
 Phase 5 source synchronization and deployment gates passed at `a52af43`. Isolated forecast concurrency, restricted HTTP/API/share/export, enabled forecasting RQ/retention, fresh install/repeated migrations and populated browser checks pass; these results do not certify every prior financial workflow. No audit evidence purge policy is implemented. Full evidence and remaining gates are maintained in [development status](DEVELOPMENT_STATUS.md).
+
+## Phase 6 implementation limits and release gate
+
+Communication/escalation code is under verification, not released. There is no
+live WhatsApp/SMS/email provider; the fixed adapter interface has a network-free
+isolated Mock implementation. No real provider delivery is claimed. External
+activation requires a reviewed idempotent adapter and approved credentials.
+Communication audit deletion/retention is deliberately unavailable. Automatic
+selection is bounded and limited to 20 active rules per kind/company; overflow is
+reported. Promise/risk source reads also have an explicit 2000-record per-account/
+customer guard; overflow stops that selection rather than silently truncating it.
+Multi-company configuration remains Phase 8 work. Check
+DEVELOPMENT_STATUS.md for pending QA/source/deployment gates before relying on
+Phase 6. Production feature activation remains separate from release.

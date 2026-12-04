@@ -1,0 +1,35 @@
+{
+  "doctype": "Page",
+  "name": "recovery-communication-center",
+  "page_name": "recovery-communication-center",
+  "title": "Recovery Communication Center",
+  "module": "Payment Recovery",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {
+      "role": "System Manager"
+    },
+    {
+      "role": "Payment Recovery Administrator"
+    },
+    {
+      "role": "Payment Recovery Manager"
+    },
+    {
+      "role": "Payment Recovery Supervisor"
+    },
+    {
+      "role": "Payment Recovery Auditor"
+    },
+    {
+      "role": "Accounts Manager"
+    },
+    {
+      "role": "Payment Recovery Officer"
+    },
+    {
+      "role": "Payment Recovery User"
+    }
+  ]
+}

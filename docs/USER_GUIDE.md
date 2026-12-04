@@ -66,3 +66,19 @@ See [UI/UX Guide](UI_UX_GUIDE.md).
 ## Forecast Center and customer forecasts
 
 Use Forecast for gross/capped projections and Recovery Plan for action priorities. Management preview is read-only when forecasting is disabled. Targets, Performance and History provide scoped management workflows; Save Forecast stores immutable history and Preview Retention does not delete. Review excess promises without silently changing commitments. See the [forecast workflow](FORECASTING.md).
+
+## Phase 6 communication workflow (verification pending)
+
+Communications is available from the sidebar/workspace, Recovery Center, Customer
+360 Recovery Actions and native recovery account/commitment forms. Select a scoped
+customer, record explicit native-contact consent/opt-out evidence, preview an
+independently approved template and save a draft. Preparing/opening a compose link
+records initiation without claiming delivery. Record customer acknowledgment with
+a reason. Cancel only unclaimed messages. Provider queue controls require an
+explicitly enabled approved provider; no live provider is currently installed.
+
+Scoped supervisors/managers review open escalations and SLA due times, acknowledge,
+resolve or reopen with a reason. Internal reminders are generic ToDos; the recovery
+record retains financial details and current permissions. Auditors have read-only
+access. Status/channel filters and customer selection limit dashboard rows. Read
+[communication guide](COMMUNICATIONS.md) before configuring automation.

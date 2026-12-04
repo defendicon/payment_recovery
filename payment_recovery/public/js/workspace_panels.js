@@ -5706,6 +5706,12 @@ window.payment_recovery_ui.mountRecovery = function(options) {
         .addClass("pr-dashboard pr-ui-surface")
         .appendTo(page.main);
 
+    $('<button>').attr('type','button').addClass('btn btn-default btn-sm')
+        .text(__('Communications')).on('click',() => {
+            frappe.route_options={communication_customer:options.customer || null};
+            frappe.set_route('recovery-communication-center');
+        }).appendTo(root);
+
     if (!document.getElementById("pr-recovery-dashboard-css")) $("<style>",{id:"pr-recovery-dashboard-css"}).text(`
         .pr-dashboard {padding: 16px 0;}
         .pr-meta {color: var(--text-muted); margin-bottom: 16px;}
