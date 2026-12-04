@@ -83,7 +83,7 @@ Phase 5 source synchronization and deployment gates passed at `a52af43`. Isolate
 
 ## Phase 6 implementation limits and release gate
 
-Communication/escalation code is under verification, not released. There is no
+Phase 6 communication/escalation is released with activation separate. There is no
 live WhatsApp/SMS/email provider; the fixed adapter interface has a network-free
 isolated Mock implementation. No real provider delivery is claimed. External
 activation requires a reviewed idempotent adapter and approved credentials.
@@ -92,5 +92,4 @@ selection is bounded and limited to 20 active rules per kind/company; overflow i
 reported. Promise/risk source reads also have an explicit 2000-record per-account/
 customer guard; overflow stops that selection rather than silently truncating it.
 Multi-company configuration remains Phase 8 work. Check
-DEVELOPMENT_STATUS.md for pending QA/source/deployment gates before relying on
-Phase 6. Production feature activation remains separate from release.
+DEVELOPMENT_STATUS.md for exact verification evidence and the remaining roadmap. Production feature activation remains separate from release.

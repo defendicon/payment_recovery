@@ -110,7 +110,7 @@ types; it does not replay unknown network failures or permission errors. Native
 target clients must likewise retry a confirmed transaction conflict and retain
 normal overlap/modified-document validation. Core services never add commits.
 
-## Phase 6 communication API (verification pending)
+## Phase 6 communication API (released)
 
 All paths below begin `payment_recovery.communication.`. Mutations are POST-only,
 except signed provider `webhook.receive` which is guest POST with HMAC rather than

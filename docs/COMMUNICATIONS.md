@@ -1,8 +1,11 @@
-# Communication and escalation — Phase 6 verification pending
+# Communication and escalation — Phase 6 released
 
-Phase 6 is implemented in the working tree, with release gates outstanding.
-Production has no Phase 6 migration or activated policy. No live external provider
-is installed or verified. Mock acceptance never proves customer delivery.
+Phase 6 implementation `f06cae7` is released after isolated workflow/concurrency/
+HTTP/RQ/browser/fresh-install/upgrade checks and supported verified production
+backup, selected-site migration, build, graceful reload and read-only checks.
+No production communication policy was created and no feature was activated.
+No live external provider is installed or verified; mock acceptance never proves
+customer delivery.
 
 ## Configure and use
 
@@ -158,7 +161,10 @@ remains an operational superuser boundary.
 
 Tests use only a guarded private MariaDB/Redis socket site, fictional contacts,
 loopback HTTP and network-free Mock. See TESTING.md and DEVELOPMENT_STATUS.md for
-current exact counts, commands and outstanding gates. Release still requires
-final UI/source/native security review, financial/prior-phase regressions,
-complete docs, confidentiality-reviewed source sync and verified supported backup/
-selected-site deployment. No Phase 7 work begins before the Phase 6 release gate.
+current exact counts, commands and outstanding gates. Release gates passed: final scoped source/native permission review, financial and
+prior-phase regressions, docs/source sync and supported verified backup/deployment.
+Six full accounting contents, user assignments, prior native Contact rights, owner
+settings and forecasting flags are preserved. The existing scheduler advanced
+only its normal last_sync/modified operational timestamps. Production APIs/jobs
+were checked only in their disabled state. Phase 7 reports/analytics is next;
+live provider activation remains a separate reviewed owner decision.

@@ -3,8 +3,8 @@
 Updated 2026-12-04. Phase 5 implementation commit: `a52af43`, synchronized with
 origin/main. Earlier baselines: UI consolidation `bfaa53c`, Phase 4 V2 `ec7c893`.
 
-`[█████░░░░░] 50%` — Phases 1–5 released; Phase 6 implementation underway;
-Phases 7–10 planned. Ten equal release gates determine progress. Prior phase
+`[██████░░░░] 60%` — Phases 1–6 released; Phase 7 next;
+Phases 8–10 planned. Ten equal release gates determine progress. Prior phase
 limitations remain explicit; this is not unrestricted product certification.
 
 ## Phase 5 release evidence
@@ -56,12 +56,11 @@ limitations remain explicit; this is not unrestricted product certification.
 - Source confidentiality review excluded private handovers, backups, credentials,
   logs and production observations. Local/remote implementation hashes match.
 
-## Phase 6 implementation and exact continuation
+## Phase 6 release and exact continuation
 
-Phase 6 implementation is prepared as a cohesive source checkpoint on `main`
-(released baseline `90b46e3`); implementation hash/sync evidence follows on release.
-No Phase 6 production migration, settings change or activation has occurred.
-Existing source edits were preserved in a private source checkpoint.
+Phase 6 implementation `f06cae7` is synchronized with `origin/main`, deployed and
+verified. Release evidence is recorded by this documentation checkpoint. No
+production communication policy or feature activation has occurred.
 
 Implemented: approved multilingual plain-text templates with latest-editor
 separation; encrypted native-contact consent/opt-out; manual preview/draft/compose/
@@ -115,18 +114,34 @@ reads the configuration binding from the URL. Race probes use raw Redis counters
 and event fixtures use unique template content to avoid previous immutable daily
 identities. HTTP receivable fixtures use standard cancellation at teardown.
 
-Next required work before Phase 6 release:
+Production release gates PASS:
 
-1. Close final source/native permission/QA review and reconcile documentation to
-   the latest evidence. In particular inspect final native auditor/browser result,
-   keep shared-policy tests sequential, and verify disabled scheduler entry points.
-2. Confidentiality-reviewed cohesive Phase 6 implementation commit/sync. Fetch was
-   refreshed and local/origin released baseline both equal `90b46e3`; no force push.
-3. Supported verified current production backup, selected-site migration/build/
-   cache/graceful worker reload, then read-only accounting/settings/flags/native
-   permission/asset/process checks. No Phase 6 production deployment yet.
-4. Only after Phase 6 releases, implement Phases 7, 8, 9 and 10 in order. Do not
-   mark later phases implemented or write COMPLETE from current evidence.
+- Supported current database/public/private/config backup fully decompressed,
+  every regular tar file read, six financial schemas and exact config copy checked;
+  private artifact hashes saved. Canonical source archive preserved privately.
+- One selected production migration, app build and cache clear pass. Web and
+  scheduler restart pass; both RQ parents receive one warm TERM and restart after
+  draining, with no force-kill or grouped web outage. All seven processes RUNNING;
+  Python web/short/long/scheduler PIDs refreshed; Redis/Socket.IO remain running.
+- Six full accounting hashes, all owner settings and seven OFF forecast flags
+  match baseline. Only last_sync/modified advance through the normal existing
+  scheduler, with matching completed RQ evidence; no enabled job was invoked by QA.
+- User-only Has Role contents match a hash derived from the verified backup; the
+  complete original role-table hash is first reproduced to validate parsing.
+  Non-user role metadata changes are exactly the new communication Page roles.
+- Every prior effective/custom Contact permission is preserved; only the narrow
+  Master Reader read/select row is added. Ten models, four new/nine old lookup
+  indexes and 15-minute Cron verified. No communication policy exists; center and
+  job return DISABLED. Guest access denied. Nginx ping and all four relevant public
+  assets match source (three versioned); new public file readability corrected.
+
+Next: implement Phase 7 reports/analytics against the complete master roadmap:
+scoped filters, portfolio/aging/workload, real receipts/targets/historical attribution,
+commitment/recurrence/allocation/advance/reversal/reviews, credit risk, forecast
+accuracy/trends, communication/SLA metrics, authorized drill-down/export and bounded
+performance tests. Keep multi-company architecture for Phase 8 and sales enforcement
+for Phase 9, then final enterprise Phase 10. Each phase retains its own full release
+gate and owner-controlled activation. Do not write COMPLETE from the current state.
 
 Private QA logs/checkpoint carry exact commands and infrastructure; no production
 identifiers, credentials or private artifacts belong in tracked docs. No external

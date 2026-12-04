@@ -108,7 +108,7 @@ deadlock; assignment and retention preserve the original conflict instead of
 masking it with missing-savepoint error 1305. Unknown network failures are not
 automatically replayed. Never change production isolation to make a test pass.
 
-## Phase 6 communication (verification pending)
+## Phase 6 communication (released)
 
 - Disabled: inspect the company policy and the separate flags; availability does
   not authorize activation. Disabled provider has no live transport to configure.

@@ -85,7 +85,7 @@ duplicating complete implementations.
 
 `forecasting/` contains forecast calculation, reconciliation, targets, attribution, snapshots and controlled retention. `retention_audit.py` creates immutable evidence within the deletion savepoint; no customer payload duplication and no service-level commit. Scheduler commits snapshot transactions inside a site Redis lock. Assignment history uses a ContextVar identity guard. See [financial definitions and transaction policy](FORECASTING.md).
 
-## Phase 6 communication architecture (verification pending)
+## Phase 6 communication architecture (released)
 
 `communication.policy` is site-free text/contact/time/frequency/signature policy.
 `documents` owns configuration validation and a per-document ContextVar for trusted

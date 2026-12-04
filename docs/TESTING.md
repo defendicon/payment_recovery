@@ -154,17 +154,17 @@ It checks forecast remaining promises/actual receipts and full accounting
 checksums around recovery operations. It does not certify every recurring,
 credit approval or lifecycle workflow.
 
-## Phase 6 verification (release pending)
+## Phase 6 release verification
 
 The site-free suite contains 77 Python cases, including 14 communication policy
 cases. Phase 5's 26 Node cases remain separate. All commands below run from the
 guarded private QA sites directory with the bench environment Python:
 
-- `-m payment_recovery.tests.integration_communication`: isolated rollback cases
+- `-m payment_recovery.tests.integration_communication`: eleven isolated rollback cases
   for independent template approval/invalidation, encrypted consent, draft/audit
   dedup, blocked native mutations/shares, honest manual initiation, quiet/cooldown,
-  stale primary Contact/opt-out/template rejection and escalation lifecycle/source
-  facts. Each case has its own fictional customer/account.
+  stale primary Contact/opt-out/template rejection and escalation lifecycle/source facts, approved/generated recurring installments
+  and real risk-register age/severity/resolution. Each case has its own fictional customer/account.
 - `-m payment_recovery.tests.integration_communication_outbox`: twelve real committed
   cases for claims/acceptance, rejection/backoff/exhaustion, uncertainty/abandonment,
   opt-out/disabled customer, event dedup/internal task, 20+1 batching, signed callback replay/state, late/early
@@ -195,3 +195,15 @@ proof it passed. No live provider, real delivery or enabled production test is
 included. The QA web has no Socket.IO process, so only that known endpoint's 404
 is excluded from browser network checks. Reload the private web after source/
 hook changes; clear-cache alone does not reload imported Python modules.
+
+Phase 6 release outcomes: 77 Python/26 Node; eleven rollback workflow cases,
+twelve committed outbox cases, five real races, seven HTTP cases, real RQ source/
+internal-task/escalation/reminder processing and populated desktop/mobile/auditor
+browser PASS. A second private Frappe/ERPNext/app install and four Phase 6 upgrade
+migrations pass. Production verification uses full six-table accounting hashes,
+owner settings, exact user-role assignments derived from a verified backup, prior
+Contact permissions, disabled flags/API/jobs, source-matching assets and fresh
+process PIDs. Has Role also stores Page/workspace metadata: its expected new Page
+rows must be distinguished from User assignments. Normal legacy last_sync/modified
+updates are operational timestamps, not configuration changes. No production
+enabled/deletion/concurrency test or real external message was run.

@@ -74,7 +74,7 @@ testing remain outstanding.
 
 Forecast management requires manage_settings plus company/customer scope and native permissions. Snapshot generation/history require full company recovery scope. Direct sharing is prohibited; legacy shares must not grant scoped access. Assignment and retention evidence are service-created and append-only. Frappe v16 controller hooks require truthy allowance to continue native role checks; None denies in the inspected runtime. Superuser and raw database writes remain privileged trust boundaries. Restricted HTTP/share/export verification is a release gate; see [status](DEVELOPMENT_STATUS.md).
 
-## Phase 6 communication boundaries (verification pending)
+## Phase 6 communication boundaries (released)
 
 Communication configuration requires scoped settings capability. Message/consent/
 audit/escalation records are service-owned and deny native writes, deletion,

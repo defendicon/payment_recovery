@@ -81,7 +81,7 @@ Release review, Git synchronization, verified backup, migration/build/reload
 and production checks passed. Existing accounting/settings content is unchanged
 and all forecasting flags remain OFF. See docs/DEVELOPMENT_STATUS.md.
 
-## Phase 6 — implementation and verification in progress
+## 2026-12-04 — Phase 6 communication and escalation release
 
 Adds scoped approved text templates, encrypted native-contact consent, manual
 preview/draft/compose/response/cancellation, independent escalation lifecycle,
@@ -91,5 +91,11 @@ holds and signed callbacks with durable replay evidence. Dedicated native Contac
 read/select is constrained to every linked party's current recovery scope.
 Communication Center, consent/forms, filters, customer/promise navigation and mobile
 verification are included. Automation defaults OFF; no live provider is installed.
-Phase 6 source sync and production release gates remain outstanding. See status
-and communication guides for exact tests and limitations.
+Implementation `f06cae7` synchronized and deployed after supported verified backup.
+Fresh install, four upgrade migrations, 77 Python/26 Node, workflow11/outbox12,
+independent races5/HTTP7, actual RQ and populated browser gates pass. Production
+accounting contents, user assignments, prior Contact rights, owner configuration
+and flags are preserved; only normal existing sync timestamps advanced. App build,
+cache clear, fresh graceful worker/web/scheduler processes and four source-matching
+nginx assets pass. No policy/activation or real messages. See development status
+and communication guides for limitations and Phase 7 continuation.

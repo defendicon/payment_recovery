@@ -85,9 +85,9 @@ Do not reset unrelated modules or users' customizations.
 
 See [forecasting](FORECASTING.md) and [development status](DEVELOPMENT_STATUS.md). The upgrade adds Recovery Forecast Retention Event and a post-model-sync missing retention default patch. Review and verify a current backup before production migration. Test installation and repeated migration in isolation first; preserve all activation flags. A source update alone does not install the new schema.
 
-## Phase 6 upgrade additions (verification pending)
+## Phase 6 upgrade additions (released)
 
-The pending phase adds ten communication/escalation DocTypes, a communication Desk
+Phase 6 adds ten communication/escalation DocTypes, a communication Desk
 page and navigation/form actions. Migration installs communication lookup indexes
 and a gated 15-minute Cron registration. It also adds read/select-only Contact
 permissions to the dedicated Master Reader, preserving the existing native/custom
@@ -98,5 +98,18 @@ forecast settings and accounting records must remain unchanged.
 Use the standard supported backup, selected-site migration, app build, cache clear
 and graceful web/worker reload release procedure above. A cache clear does not
 reload already-imported hook/service code. Verify disabled flags, permissions,
-indexes, Cron, versioned assets and process health after deployment. Current
-migration evidence is isolated QA only; see DEVELOPMENT_STATUS.md for release gate.
+indexes, Cron, versioned assets and process health after deployment. Fresh isolated installation, four repeated upgrade migrations and selected-site
+production migration passed; see DEVELOPMENT_STATUS.md for exact release evidence.
+
+For a permissions upgrade, have the new scope hooks loaded in web processes before
+new native read permissions become effective, or keep traffic paused through the
+permission transition. Verify code/process freshness and native scope together.
+Check intended public assets are readable by nginx (for example, 0644 for a new
+public JavaScript file); a restrictive development umask can leave Python-served
+QA working while nginx returns 403. Keep private artifacts restricted. Verify
+served asset bytes rather than inferring success from build exit status.
+
+RQ parents with supervisor autorestart=true can receive one warm TERM, finish
+active jobs and restart naturally without a supervisor stop timeout. Record old
+PIDs, send once, wait for fresh RUNNING PIDs and keep web available. Check the actual
+process configuration before using this method; repeated signals can force exit.

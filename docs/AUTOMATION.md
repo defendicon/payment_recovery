@@ -61,7 +61,7 @@ Continue using existing automation safety requirements.
 
 Forecast cron `15 2 * * *` calls `payment_recovery.forecasting.scheduler.scheduled_forecast_cycle`; retention cron `15 3 * * *` calls `payment_recovery.forecasting.retention.scheduled_retention_cycle`. Existing jobs remain registered. Both honor app/forecast/snapshot flags plus their independent activation flag. Retention is bounded at 100 completed expired snapshots and creates transactional durable audit evidence. See [dependencies, timezone and retries](FORECASTING.md). Enabled jobs must be tested only in isolation.
 
-## Phase 6 communication scheduler (verification pending)
+## Phase 6 communication scheduler (released)
 
 `payment_recovery.communication.automation.scheduled_communication_cycle` is
 registered every 15 minutes. Policy Enabled plus separate event/external/internal/

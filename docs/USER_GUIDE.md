@@ -67,7 +67,7 @@ See [UI/UX Guide](UI_UX_GUIDE.md).
 
 Use Forecast for gross/capped projections and Recovery Plan for action priorities. Management preview is read-only when forecasting is disabled. Targets, Performance and History provide scoped management workflows; Save Forecast stores immutable history and Preview Retention does not delete. Review excess promises without silently changing commitments. See the [forecast workflow](FORECASTING.md).
 
-## Phase 6 communication workflow (verification pending)
+## Phase 6 communication workflow (released)
 
 Communications is available from the sidebar/workspace, Recovery Center, Customer
 360 Recovery Actions and native recovery account/commitment forms. Select a scoped
