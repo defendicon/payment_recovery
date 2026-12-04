@@ -546,38 +546,137 @@ def search_customers(
 
         filters["disabled"] = 0
 
+
+    from frappe.model import get_permitted_fields
+
+    permitted = set(
+        get_permitted_fields(
+            "Customer",
+            user=frappe.session.user,
+            permission_type="read",
+        )
+    )
+
+    contact_fields = [
+        field for field in (
+            "mobile_no",
+            "email_id",
+            "tax_id",
+        )
+        if field in permitted
+        and frappe.get_meta("Customer").has_field(field)
+    ]
+
+    fields = list(dict.fromkeys(
+        list(CUSTOMER_FIELDS) + contact_fields
+    ))
+
+    query = search.strip().casefold()
+
+    searchable = [
+        field for field in (
+            "name",
+            "customer_name",
+            *contact_fields,
+        )
+        if field in permitted or field == "name"
+    ]
+
+    def normalized_digits(value):
+        return "".join(
+            char for char in str(value or "")
+            if char.isdigit()
+        )
+
+    def mobile_keys(value):
+
+        digits = normalized_digits(value)
+
+        keys = {digits}
+
+        if digits.startswith("00"):
+            keys.add(digits[2:])
+
+        if digits.startswith("0"):
+            keys.add(digits[1:])
+
+        if len(digits) >= 10:
+            keys.add(digits[-10:])
+
+        return {
+            key for key in keys
+            if len(key) >= 4
+        }
+
+    phone_query = (
+        bool(query)
+        and all(
+            char.isdigit() or char in "+()- ."
+            for char in query
+        )
+        and len(normalized_digits(query)) >= 4
+    )
+
+    or_filters = []
+
+    if query:
+
+        or_filters = [
+            [field, "like", "%" + search.strip() + "%"]
+            for field in searchable
+        ]
+
+        if phone_query and "mobile_no" in contact_fields:
+
+            digits = normalized_digits(query)
+
+            or_filters.append([
+                "mobile_no",
+                "like",
+                "%" + "%".join(digits[-4:]) + "%",
+            ])
+
     rows = frappe.get_list(
         "Customer",
         filters=filters,
-        fields=CUSTOMER_FIELDS,
+        or_filters=or_filters or None,
+        fields=fields,
         order_by="customer_name asc, name asc",
         limit_page_length=0,
     )
-
-    query = search.strip().casefold()
 
     result = []
 
     for row in rows:
 
-        if query and not any(
+        text_match = not query or any(
             query in str(
                 row.get(field) or ""
             ).casefold()
-            for field in (
-                "name",
-                "customer_name",
-            )
-        ):
+            for field in searchable
+        )
 
+        phone_match = False
+
+        if phone_query and "mobile_no" in contact_fields:
+
+            phone_match = any(
+                key in candidate
+                for key in mobile_keys(query)
+                for candidate in mobile_keys(
+                    row.get("mobile_no")
+                )
+            )
+
+        if not text_match and not phone_match:
             continue
 
         if not frappe.has_permission(
             "Customer",
             "read",
             doc=row.name,
+            ignore_share_permissions=True,
         ):
-
             continue
 
         result.append(dict(row))

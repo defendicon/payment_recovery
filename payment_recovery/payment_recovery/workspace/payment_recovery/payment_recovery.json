@@ -11,7 +11,7 @@
   "is_hidden": 0,
   "hide_custom": 0,
   "sequence_id": 1,
-  "content": "[{\"id\": \"pr-title\", \"type\": \"header\", \"data\": {\"text\": \"<span class='h4'>Credit & Recovery Management</span>\", \"col\": 12}}, {\"id\": \"pr-shortcut-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Recovery Command Center\", \"col\": 4}}, {\"id\": \"pr-shortcut-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Recovery Accounts\", \"col\": 4}}, {\"id\": \"pr-shortcut-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment Commitments\", \"col\": 4}}, {\"id\": \"pr-shortcut-4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Follow-up History\", \"col\": 4}}, {\"id\": \"pr-shortcut-5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment Allocations\", \"col\": 4}}, {\"id\": \"pr-advanced-recovery\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Advanced Recovery\", \"col\": 4}}]",
+  "content": "[{\"id\": \"pr-title\", \"type\": \"header\", \"data\": {\"text\": \"<span class='h4'>Payment Recovery Workspace</span>\", \"col\": 12}}, {\"id\": \"pr-shortcut-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Recovery Command Center\", \"col\": 4}}, {\"id\": \"pr-shortcut-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customer Workspace\", \"col\": 4}}, {\"id\": \"pr-shortcut-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Advanced Recovery\", \"col\": 4}}, {\"id\": \"pr-shortcut-4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Credit Management\", \"col\": 4}}, {\"id\": \"pr-shortcut-5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Assignment Manager\", \"col\": 4}}, {\"id\": \"pr-shortcut-6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Recovery Accounts\", \"col\": 4}}]",
   "roles": [
     {
       "role": "System Manager"
@@ -46,33 +46,33 @@
       "color": "Blue"
     },
     {
-      "label": "Recovery Accounts",
-      "type": "DocType",
-      "link_to": "Customer Recovery Account",
+      "label": "Customer Workspace",
+      "type": "Page",
+      "link_to": "customer-360",
       "color": "Blue"
-    },
-    {
-      "label": "Payment Commitments",
-      "type": "DocType",
-      "link_to": "Customer Payment Commitment",
-      "color": "Green"
-    },
-    {
-      "label": "Follow-up History",
-      "type": "DocType",
-      "link_to": "Payment Recovery Follow-up",
-      "color": "Blue"
-    },
-    {
-      "label": "Payment Allocations",
-      "type": "DocType",
-      "link_to": "Recovery Payment Allocation",
-      "color": "Grey"
     },
     {
       "label": "Advanced Recovery",
       "type": "Page",
       "link_to": "advanced-recovery-center",
+      "color": "Blue"
+    },
+    {
+      "label": "Credit Management",
+      "type": "Page",
+      "link_to": "credit-management-center",
+      "color": "Blue"
+    },
+    {
+      "label": "Assignment Manager",
+      "type": "Page",
+      "link_to": "recovery-assignment-manager",
+      "color": "Blue"
+    },
+    {
+      "label": "Recovery Accounts",
+      "type": "DocType",
+      "link_to": "Customer Recovery Account",
       "color": "Blue"
     }
   ],

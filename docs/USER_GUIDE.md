@@ -46,3 +46,18 @@ remain disabled.
 
 See ADVANCED_COMMITMENTS, RECURRING_AGREEMENTS, PAYMENT_ALLOCATION
 and LIFECYCLE_MANAGEMENT for detailed workflows.
+
+<!-- UI_UX_CONSOLIDATION_2026_12_04 -->
+## Unified daily workflow
+
+Open Payment Recovery > Customers > Customers.
+
+Search and select a customer using the autocomplete. The profile
+opens directly without a separate search or profile button.
+
+Use Overview, Accounts, Recovery, Credit, Risk and History to
+access the relevant customer workflows. Existing standalone
+management pages remain available for cross-customer operations.
+
+Actions depend on the user's permissions and enabled features.
+See [UI/UX Guide](UI_UX_GUIDE.md).

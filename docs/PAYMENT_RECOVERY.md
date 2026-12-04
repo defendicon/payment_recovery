@@ -41,3 +41,15 @@ consume funds designated for another agreement.
 Follow-up records remain separate from the advanced financial workflow.
 
 See ADVANCED_COMMITMENTS and PAYMENT_ALLOCATION.
+
+<!-- UI_UX_CONSOLIDATION_2026_12_04 -->
+## Integrated recovery operations
+
+Customer Workspace exposes customer-specific recovery records and
+available recovery actions through shared controllers.
+
+The standalone Recovery Command Center remains available for
+cross-customer collections management.
+
+Follow-up creation and payment commitment actions retain their
+existing validation and permission requirements.

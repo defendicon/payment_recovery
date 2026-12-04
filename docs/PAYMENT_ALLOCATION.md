@@ -57,3 +57,12 @@ An amended payment is independently validated and allocated.
 
 Completed agreements may require suspension and review when
 a reversal restores unpaid installments.
+
+<!-- UI_UX_CONSOLIDATION_2026_12_04 -->
+## Workspace integration
+
+Payment allocation records and eligible allocation actions
+are available through the shared recovery interface.
+
+Existing payment validation, reversal and reconciliation rules
+remain applicable. UI filtering is not a security boundary.

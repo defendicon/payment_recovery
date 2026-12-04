@@ -37,3 +37,12 @@ signals without replacing aging risk calculation.
 
 Forecasting and further cross-module risk integration remain
 future development stages.
+
+<!-- UI_UX_CONSOLIDATION_2026_12_04 -->
+## Workspace integration
+
+Customer aging and risk information are available through the
+grouped customer workspace.
+
+Existing aging calculations, risk evaluation and freshness
+requirements remain applicable.

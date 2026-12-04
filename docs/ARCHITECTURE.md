@@ -62,3 +62,20 @@ migration. Index setup is idempotent and validates column order.
 The Advanced Recovery Center is a separate frontend consuming
 scoped backend services. Shared frontend architecture and unified
 navigation are planned for the next consolidation stage.
+
+<!-- UI_UX_CONSOLIDATION_2026_12_04 -->
+## Shared frontend architecture
+
+The application now uses reusable frontend components:
+
+- customer_selector.js: customer autocomplete, record search,
+  keyboard interaction and debounced request management.
+- workspace_panels.js: shared recovery and credit controllers
+  used by standalone pages and the customer workspace.
+- recovery_design.css: application-scoped visual standards.
+
+Existing business services remain the authority for validation,
+permissions, accounting boundaries and financial operations.
+
+Page wrappers delegate to shared controllers rather than
+duplicating complete implementations.

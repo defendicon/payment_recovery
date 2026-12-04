@@ -68,7 +68,7 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
                 gap: 10px;
             }
 
-            .pr360 input,
+            .pr360 input:not([type="checkbox"]):not([type="radio"]),
             .pr360 select {
                 min-height: 36px;
                 border: 1px solid var(--border-color);
@@ -76,6 +76,50 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
                 color: var(--text-color);
                 border-radius: 6px;
                 padding: 7px 10px;
+            }
+
+            .pr360 input[type="checkbox"] {
+                appearance: auto !important;
+                -webkit-appearance: checkbox !important;
+                width: 16px !important;
+                height: 16px !important;
+                min-height: 0 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                background: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                flex: 0 0 16px;
+                accent-color: var(--primary, #0052ff);
+                cursor: pointer;
+            }
+
+            .pr360 input[type="checkbox"]:focus-visible {
+                outline: 2px solid var(--primary, #0052ff);
+                outline-offset: 2px;
+            }
+
+            .pr360 .pr360-customer-row {
+                cursor: pointer;
+                padding: 10px 12px;
+                border-radius: 6px;
+                transition: background-color 120ms ease;
+            }
+
+            .pr360 .pr360-customer-row:hover {
+                background: var(--control-bg, #f3f5f7);
+            }
+
+            .pr360 .pr360-customer-row:focus-visible {
+                outline: 2px solid var(--primary, #0052ff);
+                outline-offset: -2px;
+            }
+
+            .pr360 .pr360-customer-arrow {
+                font-size: 23px;
+                line-height: 1;
+                color: var(--text-muted);
+                margin-left: 12px;
             }
 
             .pr360 .pr360-tabs {
@@ -197,7 +241,7 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
     }
 
     const root = $("<div>")
-        .addClass("pr360")
+        .addClass("pr360 pr-ui-surface")
         .appendTo(page.main);
 
     let selectedCustomer = null;
@@ -401,166 +445,84 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
             .appendTo(box);
     }
 
-    const selector = panel(
-        root,
-        "Select Customer"
-    );
+
+    const selector = panel(root);
 
     const toolbar = $("<div>")
         .addClass("pr360-toolbar")
+        .css({
+            alignItems: "center",
+            overflow: "visible"
+        })
         .appendTo(selector);
 
-    const searchInput = $("<input>")
-        .addClass("form-control")
-        .attr({
-            placeholder: __(
-                "Search customer name or ID"
-            ),
-            "aria-label": __("Search customers"),
-            maxlength: 140
-        })
-        .css({
-            flex: "1 1 240px",
-            width: "auto"
-        })
-        .appendTo(toolbar);
+    const picker = window.payment_recovery_ui.customerSelector({
+        parent: toolbar,
+
+        search(args, success, failure) {
+
+            rpc(
+                "search_customers",
+                {
+                    ...args,
+                    include_disabled:
+                        includeDisabled.prop("checked") ? 1 : 0
+                },
+                success,
+                failure
+            );
+        },
+
+        onSelect(customer) {
+
+            selectCustomer(customer);
+        },
+
+        onClear() {
+
+            profileSequence++;
+            sectionSequence++;
+
+            selectedCustomer = null;
+            overview = null;
+
+            currentTab = "Overview";
+            sectionPage = 1;
+            outstandingOnly = 0;
+
+            agingState = newAgingState();
+            ledgerState = newLedgerState();
+
+            message(
+                profileRoot,
+                "Search and select a customer to open the complete profile."
+            );
+        }
+    });
 
     const disabledLabel = $("<label>")
         .css({
             display: "flex",
-            gap: "7px",
             alignItems: "center",
-            margin: "0 8px 7px"
+            gap: "8px",
+            margin: "0"
         })
         .appendTo(toolbar);
 
     const includeDisabled = $("<input>")
         .attr("type", "checkbox")
-        .css("min-height", "auto")
         .appendTo(disabledLabel);
 
     $("<span>")
         .text(__("Include disabled"))
         .appendTo(disabledLabel);
 
-    button(
-        toolbar,
-        "Search",
-        function() {
+    includeDisabled.on("change", () => picker.refresh());
 
-            searchPage = 1;
-
-            loadSearch();
-        },
-        true
-    );
-
-    const searchResults = $("<div>")
-        .addClass("pr360-search-results")
-        .appendTo(selector);
-
-    const profileRoot = $("<div>")
-        .appendTo(root);
+    const profileRoot = $("<div>").appendTo(root);
 
     function loadSearch() {
-
-        const sequence = ++searchSequence;
-
-        message(
-            searchResults,
-            "Searching customers..."
-        );
-
-        rpc(
-            "search_customers",
-            {
-                search: String(
-                    searchInput.val() || ""
-                ).trim(),
-                page: searchPage,
-                page_size: 10,
-                include_disabled:
-                    includeDisabled.prop("checked")
-                        ? 1 : 0
-            },
-            function(result) {
-
-                if (sequence !== searchSequence) return;
-
-                searchResults.empty();
-
-                $("<div>")
-                    .addClass("text-muted small")
-                    .text(
-                        result.total + " " +
-                        __("matching customers")
-                    )
-                    .appendTo(searchResults);
-
-                if (!result.records.length) {
-
-                    message(
-                        searchResults,
-                        "No matching customers"
-                    );
-
-                    return;
-                }
-
-                result.records.forEach(row => {
-
-                    const item = $("<div>")
-                        .addClass("pr360-customer-row")
-                        .appendTo(searchResults);
-
-                    const identity = $("<div>")
-                        .appendTo(item);
-
-                    $("<strong>")
-                        .text(row.customer_name)
-                        .appendTo(identity);
-
-                    $("<div>")
-                        .addClass("text-muted small")
-                        .text(
-                            row.name +
-                            (
-                                row.disabled
-                                    ? " · " + __("Disabled")
-                                    : ""
-                            )
-                        )
-                        .appendTo(identity);
-
-                    button(
-                        item,
-                        "Open Profile",
-                        () => selectCustomer(row.name)
-                    );
-                });
-
-                pagination(
-                    searchResults,
-                    result,
-                    function(number) {
-
-                        searchPage = number;
-
-                        loadSearch();
-                    }
-                );
-            },
-            function() {
-
-                if (sequence === searchSequence) {
-
-                    message(
-                        searchResults,
-                        "Customer search failed or access denied"
-                    );
-                }
-            }
-        );
+        picker.refresh();
     }
 
     function pagination(parent, result, callback) {
@@ -603,30 +565,11 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
         );
     }
 
-    searchInput.on("keydown", function(event) {
-
-        if (event.key === "Enter") {
-
-            event.preventDefault();
-
-            searchPage = 1;
-
-            loadSearch();
-        }
-    });
-
-    includeDisabled.on("change", function() {
-
-        searchPage = 1;
-
-        loadSearch();
-    });
 
     function selectCustomer(customer, preserveTab=false) {
 
         const sequence = ++profileSequence;
 
-        searchSequence++;
         sectionSequence++;
 
         selectedCustomer = customer;
@@ -636,17 +579,13 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
         if (!preserveTab) {
 
             currentTab = "Overview";
-
             sectionPage = 1;
-
             outstandingOnly = 0;
-
             agingState = newAgingState();
-
             ledgerState = newLedgerState();
         }
 
-        searchResults.empty();
+        picker.close();
 
         message(
             profileRoot,
@@ -665,7 +604,8 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
 
                 overview = result;
 
-                searchInput.val(
+                picker.setValue(
+                    customer,
                     result.customer.customer_name
                 );
 
@@ -674,6 +614,10 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
             function() {
 
                 if (sequence === profileSequence) {
+
+                    selectedCustomer = null;
+
+                    picker.setValue(null);
 
                     message(
                         profileRoot,
@@ -684,19 +628,20 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
         );
     }
 
-    const TABS = [
-        "Overview",
-        "Invoices",
-        "Payments",
-        "Orders",
-        "Deliveries",
-        "Commitments",
-        "Follow-ups",
-        "Allocations",
-        "Risks",
-        "Aging",
-        "General Ledger"
-    ];
+    const GROUPS = {
+        Overview: ["Overview"],
+        Accounts: ["General Ledger", "Invoices", "Payments", "Orders", "Deliveries"],
+        Recovery: ["Recovery Actions", "Follow-ups", "Commitments", "Agreements", "Instructions", "Allocations"],
+        Credit: ["Credit Profile"],
+        Risk: ["Aging", "Risks", "Financial Reviews"],
+        History: ["Lifecycle Approvals", "Commitment History", "Allocation History"]
+    };
+    function selectTab(label) {
+        sectionSequence++;
+        currentTab = label;
+        sectionPage = 1;
+        renderProfile();
+    }
 
     function renderProfile() {
 
@@ -816,37 +761,33 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
         );
 
         const tabs = $("<div>")
-            .addClass("pr360-tabs")
+            .addClass("pr360-tabs pr-ui-main-tabs")
             .appendTo(profileRoot);
 
-        TABS.forEach(label => {
-
-            const item = button(
-                tabs,
-                label,
-                function() {
-
-                    sectionSequence++;
-
-                    currentTab = label;
-
-                    sectionPage = 1;
-
-                    renderProfile();
-                },
-                currentTab === label
-            );
-
-            item.attr(
-                "aria-pressed",
-                String(currentTab === label)
-            );
+        const group = Object.keys(GROUPS).find(key => GROUPS[key].includes(currentTab)) || "Overview";
+        Object.entries(GROUPS).forEach(([label, items]) => {
+            button(tabs,label,()=>selectTab(items[0]),group===label)
+                .attr("aria-pressed",String(group===label));
         });
+        if (GROUPS[group].length > 1) {
+            const subtabs = $("<div>").addClass("pr360-tabs pr-ui-subtabs").appendTo(profileRoot);
+            GROUPS[group].forEach(label => button(subtabs,label,()=>selectTab(label),currentTab===label)
+                .attr("aria-pressed",String(currentTab===label)));
+        }
 
         const content = $("<div>")
             .appendTo(profileRoot);
 
-        if (currentTab === "Overview") {
+        const ui = window.payment_recovery_ui;
+        const embeddedPage = {main: content};
+        if (currentTab === "Credit Profile") {
+            ui.mountCredit({page:embeddedPage, customer:selectedCustomer}).reload();
+        } else if (currentTab === "Recovery Actions") {
+            ui.mountRecovery({page:embeddedPage, customer:selectedCustomer}).reload();
+        } else if (["Commitments","Agreements","Instructions","Allocations","Financial Reviews","Lifecycle Approvals"].includes(currentTab)) {
+            const register = {"Financial Reviews":"Reviews","Lifecycle Approvals":"Approvals"}[currentTab] || currentTab;
+            ui.mountAdvanced({page:embeddedPage, customer:selectedCustomer, register}).reload();
+        } else if (currentTab === "Overview") {
 
             renderOverview(content);
 
@@ -2230,18 +2171,26 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
             .appendTo(actions);
 
 
-        searchInput.on(
-            "keydown",
-            function(event) {
-
-                if (event.key === "Enter") {
-
-                    event.preventDefault();
-
-                    applyFilters();
+        window.payment_recovery_ui.recordSearch(searchInput, {width: "240px"});
+        // Apply only the voucher search automatically. Preserve explicit date/filter actions.
+        window.payment_recovery_ui.liveSearch(searchInput, () => {
+            if (!active()) return;
+            const term = String(searchInput.val() || "").trim();
+            if (term === ledgerState.search) return;
+            const focused = document.activeElement === searchInput[0];
+            const cursor = searchInput[0].selectionStart;
+            // Retain the existing Apply Filters validation and preserve pending filter values.
+            const from = fromInput.val(), to = toInput.val();
+            if (!from || !to || from > to || to > frappe.datetime.get_today()) return;
+            applyFilters();
+            if (focused) {
+                const next = profileRoot.find('input[aria-label="' + __("Search voucher number") + '"]').last();
+                if (next.length) {
+                    next[0].focus();
+                    try { next[0].setSelectionRange(cursor, cursor); } catch (_) {}
                 }
             }
-        );
+        });
 
 
         $("<div>")
@@ -3291,10 +3240,11 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
     function renderSection(parent) {
 
         const tab = currentTab;
+        const recordTab = {"Commitment History":"Commitments", "Allocation History":"Allocations"}[tab] || tab;
 
         const customer = selectedCustomer;
 
-        const config = SECTIONS[tab];
+        const config = SECTIONS[recordTab];
 
         if (!config) return;
 

@@ -53,3 +53,18 @@ lock waits and avoid unnecessary long-running transactions.
 Role and document-access checks were verified through Bench Console.
 Independent authenticated HTTP tests and complete concurrent service
 execution remain outstanding.
+
+<!-- UI_UX_CONSOLIDATION_2026_12_04 -->
+## Shared workspace security
+
+Frontend consolidation does not grant additional business
+permissions. Server-side validation and authorization remain
+mandatory for every financial operation.
+
+Customer contact lookup must respect field-level permissions.
+Customer-scoped panels must not be treated as a substitute for
+backend authorization.
+
+Restricted-user authenticated HTTP verification, comprehensive
+field-permission regression and enabled advanced-dialog transaction
+testing remain outstanding.

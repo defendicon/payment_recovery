@@ -1,5 +1,25 @@
 # Release history
 
+## 2026-12-04 — UI/UX consolidation milestone
+
+- Reusable customer autocomplete inspired by POS Awesome interaction.
+- Compact live search with debouncing and stale-response protection.
+- Permission-aware customer contact search.
+- Consolidated Customer Workspace with grouped navigation.
+- Shared recovery and credit workspace controllers.
+- Integrated existing financial and operational dialogs.
+- Scoped design system and checkbox rendering corrections.
+- Six sidebar sections with compact navigation labels.
+- Improved workspace home shortcuts.
+- Resolved conflicting Custom Sidebar configuration.
+- Successful migration, asset build and web-service restart.
+- Operator-reported browser verification: 10 of 10 checks passed.
+
+Existing feature activation settings and ERPNext accounting boundaries
+remain unchanged by the UI consolidation.
+
+This is a development milestone, not unrestricted production certification.
+
 This records development milestones, not semantic-version releases.
 
 ## 2026-12-01 — `29ffc70`

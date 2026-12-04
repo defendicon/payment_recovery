@@ -23,3 +23,15 @@ allocation history.
 
 A repository-wide unified customer workspace is planned. Existing
 separate pages remain available until their workflows are consolidated.
+
+<!-- UI_UX_CONSOLIDATION_2026_12_04 -->
+## Unified Customer Workspace
+
+Customer 360 has been reorganized into a unified workspace with
+compact customer autocomplete and grouped functional sections.
+
+Customer selection opens the profile automatically. Switching
+customers refreshes the customer-specific view.
+
+Existing financial sections, reports and operational records
+remain accessible. See [UI/UX Guide](UI_UX_GUIDE.md).

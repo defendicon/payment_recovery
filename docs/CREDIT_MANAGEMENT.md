@@ -28,3 +28,14 @@ Actual sales transaction blocking remains a later roadmap stage.
 Do not treat recovery promises as authorization to bypass credit policy.
 
 Full credit workflow regression remains a release validation requirement.
+
+<!-- UI_UX_CONSOLIDATION_2026_12_04 -->
+## Integrated customer credit operations
+
+Customer credit information and available credit request workflows
+can be accessed through Customer Workspace.
+
+Standalone Credit Center remains available for organization-wide
+monitoring and approvals. Maker-checker rules remain applicable.
+
+Credit monitoring does not activate sales blocking.

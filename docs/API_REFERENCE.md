@@ -65,3 +65,19 @@ feature checks for security.
 
 Request and response schemas should be checked against the installed
 revision; this development milestone does not promise a frozen API.
+
+<!-- UI_UX_CONSOLIDATION_2026_12_04 -->
+## Customer search enhancement
+
+payment_recovery.customer360.api.search_customers retains its
+existing search, page, page_size and include_disabled parameters.
+
+Search includes customer identifiers and eligible readable contact
+fields. Frappe field-permission checks and customer-level access
+checks remain part of the search path.
+
+The API retains its paginated response contract. Database candidate
+filtering reduces unnecessary matching work, but complete bounded
+database pagination is not yet implemented.
+
+Frappe v16 get_permitted_fields is imported from frappe.model.

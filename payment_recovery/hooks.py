@@ -525,3 +525,32 @@ doc_events.setdefault(
 ).append(
     "payment_recovery.security.sharing.validate_reader_assignment"
 )
+
+
+# PR REUSABLE CUSTOMER SELECTOR
+
+_existing_pr_assets = globals().get("app_include_js", [])
+
+if isinstance(_existing_pr_assets, str):
+    _existing_pr_assets = [_existing_pr_assets]
+
+app_include_js = list(_existing_pr_assets)
+
+_pr_selector_asset = (
+    "/assets/payment_recovery/js/customer_selector.js"
+)
+
+if _pr_selector_asset not in app_include_js:
+    app_include_js.append(_pr_selector_asset)
+
+# Shared workspace controllers
+app_include_js.append("/assets/payment_recovery/js/workspace_panels.js")
+
+
+# Scoped Payment Recovery design system
+_pr_design_assets = globals().get("app_include_css", []) or []
+if isinstance(_pr_design_assets, str):
+    _pr_design_assets = [_pr_design_assets]
+app_include_css = list(_pr_design_assets)
+if "/assets/payment_recovery/css/recovery_design.css" not in app_include_css:
+    app_include_css.append("/assets/payment_recovery/css/recovery_design.css")

@@ -56,3 +56,24 @@ frontend acceptance.
 
 Advanced functionality remains separately configurable. Availability
 must not be confused with activation.
+
+<!-- UI_UX_CONSOLIDATION_2026_12_04 -->
+## UI consolidation validation boundary
+
+The operator completed the browser checklist, but the following
+remain outstanding:
+
+- Restricted-user authenticated HTTP verification.
+- Comprehensive enabled advanced-dialog transaction regression.
+- Independent concurrent financial write verification.
+- Full Phase 1–3 regression.
+- Isolated fresh installation verification.
+- Independent enabled financial RQ execution.
+- Maintained automated integration and browser test suites.
+- Fully bounded database pagination for customer search.
+- Comprehensive responsive and cross-theme browser testing.
+
+Previously documented limitations remain applicable unless
+independently verified and explicitly closed.
+
+The milestone does not certify unrestricted production readiness.

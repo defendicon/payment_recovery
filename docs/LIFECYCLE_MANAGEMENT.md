@@ -42,3 +42,12 @@ Acknowledge the review with an appropriate reason.
 
 Acknowledgement is not an accounting correction or automatic
 approval of a lifecycle change.
+
+<!-- UI_UX_CONSOLIDATION_2026_12_04 -->
+## Workspace integration
+
+Lifecycle approvals and recovery history remain accessible
+through the consolidated customer workspace and existing registers.
+
+Maker-checker and fingerprint validation remain server-side
+requirements.

@@ -46,3 +46,12 @@ inside a rollback-only database transaction.
 
 Enabled financial processing through an independent RQ transaction
 remains an outstanding staging verification requirement.
+
+<!-- UI_UX_CONSOLIDATION_2026_12_04 -->
+## UI consolidation boundary
+
+The UI consolidation does not activate schedulers, automatic
+matching or advanced recovery features.
+
+Feature availability remains separate from activation.
+Continue using existing automation safety requirements.

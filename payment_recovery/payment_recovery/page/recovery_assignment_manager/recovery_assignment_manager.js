@@ -7,6 +7,7 @@ frappe.pages["recovery-assignment-manager"].on_page_load = function(wrapper) {
     });
 
     const root = $("<div>")
+        .addClass("pr-assignment pr-ui-surface")
         .css("padding", "16px 0")
         .appendTo(page.main);
 
@@ -123,6 +124,7 @@ frappe.pages["recovery-assignment-manager"].on_page_load = function(wrapper) {
     function card(label, value) {
 
         const box = $("<div>")
+            .addClass("pr-ui-metric")
             .css({
                 border: "1px solid var(--border-color)",
                 borderRadius: "10px",
@@ -399,7 +401,7 @@ frappe.pages["recovery-assignment-manager"].on_page_load = function(wrapper) {
             return;
         }
 
-        const dialog = new frappe.ui.Dialog({
+        const dialog = window.payment_recovery_ui.makeDialog({
             title: __("Confirm Customer Assignment"),
             size: "large",
 
@@ -694,7 +696,8 @@ frappe.pages["recovery-assignment-manager"].on_page_load = function(wrapper) {
         });
     }
 
-    search.on("input", render);
+    window.payment_recovery_ui.recordSearch(search);
+    window.payment_recovery_ui.liveSearch(search, render, {delay: 120});
     filter.on("change", render);
     officer.on("change", updateSelection);
     reason.on("input", updateSelection);

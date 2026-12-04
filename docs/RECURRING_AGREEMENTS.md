@@ -49,3 +49,12 @@ Schedule revision creates a successor agreement while preserving
 the generated installment history of the original.
 
 See LIFECYCLE_MANAGEMENT.
+
+<!-- UI_UX_CONSOLIDATION_2026_12_04 -->
+## Workspace integration
+
+Recurring agreements can be accessed through customer-specific
+recovery workflows, subject to configuration and permissions.
+
+Schedule generation, financial previews and approval requirements
+remain unchanged by the frontend consolidation.

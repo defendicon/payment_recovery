@@ -10,7 +10,7 @@ Current baseline: recovery, credit monitoring, Customer 360, aging intelligence 
 | Communication and escalation | Proposed |
 | Enterprise reporting and analytics | Proposed |
 | Multi-company and fresh installation | Proposed |
-| Multiple/recurring commitments, installment scheduling and purpose-based allocation | Deferred by business decision |
+| Multiple/recurring commitments, installment scheduling and purpose-based allocation | Implemented in Phase 4 V2; configurable |
 
 Prioritize actual payment/cancellation regression, permissions, aging failure reporting, safe upgrades and installation testing. Forecasts should distinguish promised amounts from statistical estimates and actual receipts. Do not present planned features as available. No delivery dates are committed.
 
@@ -55,3 +55,25 @@ synchronization and final release verification.
 Outstanding validation requirements must remain visible until
 completed. Avoid unnecessary micro-phases and repeated synthetic
 tests that do not improve business-function verification.
+
+<!-- UI_UX_CONSOLIDATION_2026_12_04 -->
+## 2026-12-04 — UI consolidation milestone
+
+Repository-wide UI consolidation has been implemented, deployed
+and accepted through operator-reported browser verification.
+
+Documentation and repository release verification complete
+the milestone. Remaining validation requirements are retained
+in LIMITATIONS.md.
+
+Next planned development:
+
+- Phase 5: Payment Forecasting and Recovery Planning.
+- Phase 6: Communication and Escalation.
+- Phase 7: Reports and Analytics.
+- Phase 8: Multi-company Management.
+- Phase 9: Sales Blocking and Credit Enforcement.
+- Phase 10: Final Enterprise Release.
+
+Do not remove planned functionality because of low current usage.
+Keep feature availability separate from activation.

@@ -1,0 +1,102 @@
+/* Payment Recovery design system. Never apply to unrelated Desk pages. */
+.pr-ui-surface, .pr-ui-dialog {
+    --pr-ui-radius: 10px;
+    --pr-ui-line: var(--border-color, #dfe3e8);
+    --pr-ui-muted: var(--text-muted);
+    --pr-ui-bg: var(--card-bg);
+    color: var(--text-color);
+}
+.pr-ui-surface { min-width: 0; font-size: 13px; line-height: 1.5; }
+.pr-ui-surface :is(.pr360-panel,.pra-metric,.pr-primary-metric,.pr-secondary-metrics,.pr-risk-panel,.pr-profile-section,.pr-card,.pr-ui-metric) {
+    border: 1px solid var(--pr-ui-line) !important;
+    border-radius: var(--pr-ui-radius) !important;
+    background: var(--pr-ui-bg);
+    min-width: 0;
+    box-shadow: none;
+}
+.pr-ui-surface :is(.pr360-value,.pra-value,.pr-value,.pr-secondary-value,.pr-ui-metric-value) {
+    font-variant-numeric: tabular-nums;
+    font-weight: 650;
+    letter-spacing: -.25px;
+    overflow-wrap: anywhere;
+}
+.pr-ui-surface :is(h3,h4,h5), .pr-ui-dialog .modal-title { font-weight: 650; }
+:is(.pr-ui-surface,.pr-ui-dialog) .btn:not(.btn-xs) {
+    border-radius: 7px !important;
+    font-weight: 550;
+    line-height: 1.4;
+}
+.pr-ui-surface .btn-sm { min-height: 32px; padding: 6px 11px; }
+:is(.pr-ui-surface,.pr-ui-dialog) :is(button,a,input,select,textarea):focus-visible {
+    outline: 2px solid var(--primary, #2563eb) !important;
+    outline-offset: 2px;
+}
+.pr-ui-surface :is(.pr360-tabs,.pr-tabs,.pra-controls,.pr-toolbar,.pr-actions,.pr-links) { gap: 8px; flex-wrap: wrap; }
+.pr-ui-surface .pr-ui-main-tabs {
+    border-radius: 10px;
+    padding: 6px;
+    gap: 6px;
+}
+.pr-ui-surface .pr-ui-subtabs {
+    background: transparent;
+    border: 0;
+    padding: 0 0 9px;
+    border-bottom: 1px solid var(--pr-ui-line);
+    border-radius: 0;
+}
+.pr-ui-surface :is(.table-responsive,.pra-table,.pr-table-wrap) {
+    border: 1px solid var(--pr-ui-line);
+    border-radius: var(--pr-ui-radius);
+    max-width: 100%;
+    overflow-x: auto;
+}
+.pr-ui-surface .table { font-size: 12px; margin-bottom: 0; }
+.pr-ui-surface .table th {
+    color: var(--pr-ui-muted);
+    font-size: 11px;
+    font-weight: 650;
+    background: var(--subtle-fg, var(--pr-ui-bg));
+}
+.pr-ui-surface .table :is(th,td) {
+    padding: 10px 12px !important;
+    border-color: var(--pr-ui-line) !important;
+    vertical-align: middle;
+}
+.pr-ui-surface .indicator-pill { white-space: nowrap; font-size: 11px; font-weight: 550; }
+.pr-ui-surface :is(.pra-empty,.pr-empty) { padding: 28px 12px; color: var(--pr-ui-muted); text-align: center; }
+.pr-ui-surface .pr-customer-picker .pr-picker-shell { border-radius: 8px; }
+/* Native single checkmark; preserve radio buttons, switches and disabled state. */
+:is(.pr-ui-surface,.pr-ui-dialog) input[type="checkbox"]:not([role="switch"]):not(.switch-input):not(.form-check-input[role="switch"]) {
+    appearance: auto !important;
+    -webkit-appearance: checkbox !important;
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    min-height: 0 !important;
+    max-width: 16px !important;
+    padding: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    accent-color: var(--primary, #2563eb);
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+:is(.pr-ui-surface,.pr-ui-dialog) input[type="checkbox"]:not([role="switch"]):not(.switch-input)::before,
+:is(.pr-ui-surface,.pr-ui-dialog) input[type="checkbox"]:not([role="switch"]):not(.switch-input)::after {
+    content: none !important;
+    background-image: none !important;
+}
+:is(.pr-ui-surface,.pr-ui-dialog) input[type="checkbox"]:not(:disabled) { cursor: pointer; }
+:is(.pr-ui-surface,.pr-ui-dialog) input[type="checkbox"]:disabled { cursor: not-allowed; }
+.pr-ui-dialog .modal-content { border-radius: 12px; }
+.pr-ui-dialog :is(.modal-header,.modal-footer) { border-color: var(--pr-ui-line); padding: 14px 18px; }
+.pr-ui-dialog .modal-body { padding: 18px; }
+.pr-ui-dialog .frappe-control:not([data-fieldtype="Check"]) .form-control { border-radius: 7px; }
+.pr-ui-dialog .control-label { font-weight: 550; }
+.pr-ui-dialog .table { font-size: 12px; }
+@media(max-width: 700px) {
+    .pr-ui-surface :is(.pr360-tabs,.pr-tabs,.pra-controls,.pr-toolbar) { gap: 6px; }
+    .pr-ui-surface .pr-customer-picker { flex-basis: 100%; }
+    .pr-ui-surface .pr360-tabs .btn { flex: 0 1 auto; }
+    .pr-ui-dialog .modal-body { padding: 12px; }
+}

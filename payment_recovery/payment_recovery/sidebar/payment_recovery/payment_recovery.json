@@ -8,110 +8,139 @@
   "items": [
     {
       "label": "Overview",
-      "type": "Section Break"
+      "type": "Section Break",
+      "child": 0
     },
     {
-      "label": "Recovery Home",
+      "label": "Home",
       "type": "Link",
       "link_type": "Workspace",
       "link_to": "Payment Recovery",
-      "is_default_module": 1
+      "is_default_module": 1,
+      "child": 1
     },
     {
       "label": "Command Center",
       "type": "Link",
       "link_type": "Page",
-      "link_to": "payment-recovery-center"
+      "link_to": "payment-recovery-center",
+      "child": 1
     },
     {
-      "label": "Advanced Recovery",
+      "label": "Customers",
+      "type": "Section Break",
+      "child": 0
+    },
+    {
+      "type": "Link",
+      "label": "Customers",
+      "link_type": "Page",
+      "link_to": "customer-360",
+      "child": 1
+    },
+    {
+      "label": "Recovery",
+      "type": "Section Break",
+      "child": 0
+    },
+    {
+      "label": "Advanced",
       "type": "Link",
       "link_type": "Page",
-      "link_to": "advanced-recovery-center"
+      "link_to": "advanced-recovery-center",
+      "child": 1
     },
     {
-      "type": "Link",
-      "label": "Customer 360",
-      "link_type": "Page",
-      "link_to": "customer-360"
-    },
-    {
-      "label": "Collections",
-      "type": "Section Break"
-    },
-    {
-      "label": "Recovery Accounts",
+      "label": "Accounts",
       "type": "Link",
       "link_type": "DocType",
-      "link_to": "Customer Recovery Account"
+      "link_to": "Customer Recovery Account",
+      "child": 1
     },
     {
-      "label": "Payment Commitments",
+      "label": "Commitments",
       "type": "Link",
       "link_type": "DocType",
-      "link_to": "Customer Payment Commitment"
+      "link_to": "Customer Payment Commitment",
+      "child": 1
     },
     {
-      "label": "Follow-up History",
-      "type": "Link",
-      "link_type": "DocType",
-      "link_to": "Payment Recovery Follow-up"
+      "label": "Credit",
+      "type": "Section Break",
+      "child": 0
     },
     {
-      "label": "Payment Allocations",
-      "type": "Link",
-      "link_type": "DocType",
-      "link_to": "Recovery Payment Allocation"
-    },
-    {
-      "label": "Assignment Manager",
+      "label": "Credit Center",
       "type": "Link",
       "link_type": "Page",
-      "link_to": "recovery-assignment-manager"
+      "link_to": "credit-management-center",
+      "child": 1
     },
     {
-      "label": "Assignment History",
+      "label": "Permanent Limits",
       "type": "Link",
       "link_type": "DocType",
-      "link_to": "Recovery Assignment Log"
+      "link_to": "Credit Limit Request",
+      "child": 1
     },
     {
-      "label": "Credit Management",
-      "type": "Section Break"
-    },
-    {
-      "label": "Credit Management Center",
-      "type": "Link",
-      "link_type": "Page",
-      "link_to": "credit-management-center"
-    },
-    {
-      "label": "Permanent Credit Requests",
+      "label": "Temporary Limits",
       "type": "Link",
       "link_type": "DocType",
-      "link_to": "Credit Limit Request"
+      "link_to": "Temporary Credit Request",
+      "child": 1
     },
     {
-      "label": "Temporary Credit Requests",
+      "label": "Hold & Release",
       "type": "Link",
       "link_type": "DocType",
-      "link_to": "Temporary Credit Request"
+      "link_to": "Credit Hold Request",
+      "child": 1
     },
     {
-      "label": "Credit Hold & Release",
+      "label": "Reports & History",
+      "type": "Section Break",
+      "child": 0
+    },
+    {
+      "label": "Follow-ups",
       "type": "Link",
       "link_type": "DocType",
-      "link_to": "Credit Hold Request"
+      "link_to": "Payment Recovery Follow-up",
+      "child": 1
+    },
+    {
+      "label": "Allocations",
+      "type": "Link",
+      "link_type": "DocType",
+      "link_to": "Recovery Payment Allocation",
+      "child": 1
+    },
+    {
+      "label": "Assignment Log",
+      "type": "Link",
+      "link_type": "DocType",
+      "link_to": "Recovery Assignment Log",
+      "child": 1
     },
     {
       "label": "Administration",
-      "type": "Section Break"
+      "type": "Section Break",
+      "child": 0
     },
     {
-      "label": "Recovery Settings",
+      "label": "Assignments",
+      "type": "Link",
+      "link_type": "Page",
+      "link_to": "recovery-assignment-manager",
+      "child": 1
+    },
+    {
+      "label": "Settings",
       "type": "Link",
       "link_type": "DocType",
-      "link_to": "Payment Recovery Settings"
+      "link_to": "Payment Recovery Settings",
+      "child": 1
     }
   ]
 }

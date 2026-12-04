@@ -17,7 +17,7 @@ Documentation baseline: commit `29ffc706786b4eb8bb6bf8ba9bfd86a5173a2afc` (2026-
 | Customer General Ledger, PDF, XLSX and print preview | Implemented |
 | Legacy automatic payment matching | Implemented; keep disabled pending further verification |
 | Sales blocking | Not implemented |
-| Multiple and recurring commitments | Deferred |
+| Multiple and recurring commitments | Implemented; configurable |
 
 ## Documentation
 
@@ -74,5 +74,18 @@ unrestricted production-readiness certification.
 - [Lifecycle management](docs/LIFECYCLE_MANAGEMENT.md)
 - [Current limitations](docs/LIMITATIONS.md)
 
-The next development stage is repository-wide UI/UX consolidation,
-before Phase 5 forecasting.
+UI/UX consolidation is implemented; Phase 5 forecasting follows milestone release verification.
+
+<!-- UI_UX_CONSOLIDATION_2026_12_04 -->
+## Unified Customer Workspace
+
+The application provides a consolidated customer workspace with
+a reusable customer autocomplete, compact live search controls,
+grouped financial and operational sections, integrated recovery
+and credit workflows, and simplified navigation.
+
+The UI consolidation milestone was deployed on Frappe 16.53.0
+and ERPNext 16.52.1 on 2026-12-04.
+
+See [UI/UX Guide](docs/UI_UX_GUIDE.md) for usage, architecture,
+verification boundaries and troubleshooting.

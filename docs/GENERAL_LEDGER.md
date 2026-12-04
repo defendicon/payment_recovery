@@ -33,3 +33,12 @@ validated before allocation.
 
 Native payment submission, cancellation, amendment and full invoice
 settlement were verified in rollback-only integration transactions.
+
+<!-- UI_UX_CONSOLIDATION_2026_12_04 -->
+## Workspace integration
+
+General Ledger is available through the Accounts section of the
+Customer Workspace. Voucher filtering uses compact live search.
+
+Existing posting-date, opening balance, reconciliation, export
+and permission requirements remain applicable.

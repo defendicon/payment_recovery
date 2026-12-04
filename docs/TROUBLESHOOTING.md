@@ -61,3 +61,33 @@ Resolve the schema conflict through a controlled migration.
 Compact automatic live search and checkbox rendering corrections
 are planned in the repository-wide UI consolidation stage.
 Known frontend issues are not resolved by this milestone.
+
+<!-- UI_UX_CONSOLIDATION_2026_12_04 -->
+## UI consolidation troubleshooting
+
+### Customer search import error
+
+For the tested Frappe v16 implementation, get_permitted_fields
+is imported from frappe.model rather than frappe.permissions.
+
+### Multiple checkbox checkmarks
+
+Custom input padding and theme background rendering can conflict.
+Application-scoped checkbox styling corrects the affected custom
+controls without globally changing native ERPNext forms.
+
+### Updated assets not appearing
+
+Confirm source changes, rebuild application assets, clear the
+site cache and restart the deployment's web services when needed.
+
+### Sidebar sections missing
+
+Verify Section Break records and child=1 on nested links.
+
+A Custom Sidebar can override the standard Sidebar even when
+the standard database records are correct. Inspect the affected
+module and user scope. Back up the conflicting customization
+before removing or resetting it.
+
+Reload the session. Do not delete unrelated sidebar records.

@@ -50,3 +50,12 @@ Use lifecycle requests for controlled changes rather than editing
 financial fields directly.
 
 See PAYMENT_ALLOCATION and LIFECYCLE_MANAGEMENT.
+
+<!-- UI_UX_CONSOLIDATION_2026_12_04 -->
+## Workspace integration
+
+Advanced commitment registers and eligible actions are available
+through the shared recovery controller and customer workspace.
+
+Feature flags and backend validation remain authoritative.
+Disabled advanced features are not activated by the UI upgrade.

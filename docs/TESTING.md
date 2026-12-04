@@ -81,3 +81,35 @@ enabled independent RQ transactions, authenticated restricted-user
 HTTP tests and enabled browser forms remain outstanding.
 
 The completed smoke test is not a full Phase 1–3 regression suite.
+
+<!-- UI_UX_CONSOLIDATION_2026_12_04 -->
+## 2026-12-04 — UI consolidation verification
+
+Reported deployment checks:
+
+- Site database backup completed.
+- Site migration completed.
+- Application asset build completed.
+- Web and SocketIO restart completed.
+- JavaScript syntax checks produced no reported errors.
+- Python compilation completed.
+- Git diff whitespace validation completed.
+
+Operator-reported browser checks: 10 of 10 passed.
+
+1. Customer autocomplete and direct profile opening.
+2. Overview and financial balances.
+3. Accounts and General Ledger.
+4. Recovery and follow-up dialog.
+5. Advanced commitments and agreements interface.
+6. Credit profile and credit request dialogs.
+7. Risk and aging reports.
+8. History section.
+9. Customer switching and data refresh.
+10. Search controls and checkbox rendering.
+
+Sidebar grouping and compact labels were additionally verified
+through browser screenshots.
+
+These checks are operator-reported UI verification, not an
+automated test suite or complete financial transaction regression.

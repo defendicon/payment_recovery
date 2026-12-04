@@ -59,3 +59,22 @@ workflow verification and operational acceptance.
 Fresh-install execution in a separate database remains unverified for
 this milestone. Existing-index installation and hook registration have
 been verified on the reference deployment.
+
+<!-- UI_UX_CONSOLIDATION_2026_12_04 -->
+## UI consolidation deployment
+
+The shared frontend assets are registered through application hooks:
+
+- public/js/customer_selector.js
+- public/js/workspace_panels.js
+- public/css/recovery_design.css
+
+Before deploying, back up the site. Run the standard site migration,
+application asset build and cache clearance. Restart web services
+using the deployment's process manager.
+
+Existing Custom Sidebar records may override updated standard
+navigation. Inspect and back up conflicting module-specific
+customizations before resetting them.
+
+Do not reset unrelated modules or users' customizations.
