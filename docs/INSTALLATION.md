@@ -3,6 +3,21 @@
 ## Prerequisites
 A working Frappe Bench with ERPNext v16, a configured site, database backups, working workers/Redis/scheduler, and administrator access. PDF rendering must work on the target installation; XLSX export uses openpyxl. Validate dependencies and versions on a disposable site first. Fresh installation and repeated supported migrations passed on the reference MariaDB stack; arbitrary legacy-version upgrades and other database engines remain unverified.
 
+## Verified compatibility scope
+
+| Environment | Versions | Evidence and remaining gate |
+|---|---|---|
+| Reference deployment | Frappe16.53.0, ERPNext16.52.1, Python3.14.10, MariaDB11.8 | Phases1–9 released; Phase10 full regression and final deployment remain separate gates. |
+| Private supported-release candidate | Frappe16.63.1 at the reviewed upstream tag, copied ERPNext16.52.1, Python3.14.10 | Python install/dependency checks, site-free tests and core Desk asset build pass. Native installation, accounting/permission/RQ/HTTP/browser/migration compatibility and dependency remediation remain release gates. |
+| Other framework combinations or database engines | Unverified | Do not infer support from a matching major version or a successful package install. |
+
+This matrix records verified scope, not permission to change the production
+framework. Preserve the selected site's framework, accounting settings and feature
+flags during routine app work. A framework upgrade needs its own reviewed scope,
+current verified backup and compatibility/deployment procedure. Consult
+[dependency review](DEPENDENCY_REVIEW.md) and [current status](DEVELOPMENT_STATUS.md)
+before selecting a release; a clean Python audit does not clear Node dependencies.
+
 ## Install on a test site
 From the bench directory (replace `your-site.example` with your site name):
 

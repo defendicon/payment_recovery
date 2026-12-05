@@ -61,3 +61,25 @@ and 151 site-free app tests pass on that runtime. Native installation/migration,
 authentication, upload/print, RQ and browser gates have not yet run there.
 The installed reference framework remains unchanged. A production framework
 upgrade requires its own reviewed authorization and release procedure.
+
+The candidate's frozen-lock JavaScript dependency audit is a separate gate from
+its Python audit. The 2026-12-05 scan reports118 dependency-path findings, representing
+62unique advisories:2critical,34high,24moderate and2low. These are candidate lockfile
+findings, not a claim that the installed production runtime has that exact set.
+The app introduces no Node package dependency. Ignoring package lifecycle scripts
+during isolated installation does not eliminate vulnerabilities in bundled code.
+
+The two critical paths are `launch-editor > shell-quote` and the Vue component
+compiler's `generic-names > loader-utils`. Source inspection finds the editor
+listener only in Frappe's build watch mode and its installed caller uses `parse()`;
+the upstream shell-quote finding concerns attacker-controlled operator objects
+passed to `quote()`. The installed generic-names caller uses `interpolateName()`;
+the loader-utils finding concerns `parseQuery()`. These are narrowed call-path
+observations, not blanket package clearances. Primary advisories:
+[shell-quote operator quoting](https://github.com/advisories/GHSA-w7jw-789q-3m8p),
+[loader-utils query parsing](https://github.com/advisories/GHSA-76p3-8jx3-jpfq).
+Runtime browser/editor/realtime dependencies including Quill, Showdown, Lodash
+and ws still require actual installed-version, call-path and supported-remediation
+review. A newer framework Python environment alone cannot close the entire
+framework dependency gate. Raw findings and the deduplicated inventory remain
+private; no exploit payload or automatic shared-package update was performed.

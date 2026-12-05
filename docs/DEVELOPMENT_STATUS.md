@@ -792,3 +792,44 @@ Private production backup/preservation/assets scripts are prepared/compiled ONLY
 with strict full-content comparisons and no inherited historical mismatch waivers.
 Dependency remediation/native compatibility, final ops/manual/version/artifact and
 selected safe deployment remain release gates. Do not publish a stable release.
+
+Reviewed implementation **4c08bf9** committed and pushed; local/origin/live remote
+hashes match. Canonical source archive412files fully read/hash verified privately.
+Final copied candidate source refreshed before its installer; no framework/shared
+checkout changed. A single tmux owner now runs full39 on the committed scoped source
+(`phase10-scoped-gate-driver.log` / `phase10-scoped-release-results.json`), then the
+supported candidate fresh installer and27native/race/RQ modules. Overall owner log:
+`phase10-scoped-release-sequence.log`; it stops on any failure. No competing DB suite.
+Private candidate-only frozen-lock frontend dependency installation also started
+at low priority; no shared Node packages/assets or production build are touched.
+Candidate HTTP/browser/migrations, native upload/auth/print, final dependency review
+and final operational/version/deployment gates remain open. Do not infer a release
+from source synchronization. Continue safe work; neither marker is warranted.
+
+Candidate frontend frozen-lock install PASS with lifecycle scripts disabled;
+private core Desk asset build is RUNNING and independent of DB suites. The candidate
+JavaScript audit adds a real review gate:118dependency paths/62unique advisories
+(2critical/34high/24moderate/2low). Initial source triage narrows the critical editor/
+loader paths but does not clear runtime browser/editor/realtime packages. See the
+sanitized dependency review; raw reports remain private. No shared Node installation,
+production asset build or framework update. Full39 continues sequentially.
+
+Private candidate core Desk build PASS:70asset manifest entries, exact private
+asset path/source guards, no lifecycle scripts, no banking-portal build or shared
+asset mutation. Current final39 has21PASS and is in dedicated RQ communication.
+Forecast9PASS318.598s during low-priority isolated build; analytics17PASS41.587s,
+strict250promise563queries/0.271s. All8forecast races PASS33.775s this run.
+Reference versions rechecked from actual source/runtime: Frappe16.53.0,
+ERPNext16.52.1, Python3.14.10; local MariaDB11.8.9 binary; app remains0.0.1.
+
+Queued guarded follow-ons wait for their predecessor to exit successfully: supported
+candidate fresh -> legitimate supported setup wizard (synthetic company, no financials,
+telemetry/API-key guards, native encryption bootstrap, scheduler paused) ->27native/
+race/RQ modules ->native WSGI login/private upload/image/PDF/Guest/two migrations
+->8actual loopback HTTP modules ->3named browser drivers ->two final migrations.
+Only copied test site/endpoint constants are adapted; product assertions remain.
+Candidate web is loopback18092 and serves private built assets; each owner stops
+only its own child web process. Every stage refuses failed/incomplete predecessors.
+Inspect exact logs/results before any restart; never run a competing DB suite.
+The source remains synchronized at implementation4c08bf9; these documentation
+updates record current checks and dependency limitations, not a release.
