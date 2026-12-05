@@ -113,7 +113,7 @@ existing keys remain unchanged. Composite uniqueness also protects simultaneous
 writers with different keys. Documented Phase8 reference/security/release gates
 pass; activation remains a separate owner decision.
 
-## Phase 9 sales hooks under verification
+## Phase 9 sales hooks released
 
 There is no new sales scheduler or transport. Policy checks execute synchronously
 in native submit/update/status-reopen transactions, including named-user RQ callers.

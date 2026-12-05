@@ -141,8 +141,9 @@ Final production runtime/worker/assets and preservation gates PASS; current rele
 baseline is Phase8. Existing owner settings, accounting contents, keys/history and
 activation states are preserved. Never run enabled production multi-company tests.
 Runtime/API/UI/job changes are covered by the final tests in DEVELOPMENT_STATUS.
-Phase9 source is under verification; its future deployment requires its own current
-verified backup and full release gate. Do not activate production sales enforcement.
+Phase9 selected deployment passes its own current verified backup, migration,
+build/cache, graceful reload and read-only preservation/asset gates. No production
+sales policy is created. Do not activate production sales enforcement.
 
 
 Company-job migrations preserve existing frequencies but replace seven registered

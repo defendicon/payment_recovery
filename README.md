@@ -17,8 +17,8 @@ Documentation baseline: commit `29ffc706786b4eb8bb6bf8ba9bfd86a5173a2afc` (2026-
 | Customer General Ledger, PDF, XLSX and print preview | Implemented |
 | Legacy automatic payment matching | Implemented; keep disabled pending further verification |
 | Communication and escalation | Released in Phase 6; separate automation gates OFF by default; live provider unavailable |
-| Reports and analytics | Released; five scoped native reports, current credit positions and bounded exports |
-| Sales blocking | Phase 9 under verification; separate policies default OFF; not released |
+| Reports and analytics | Released; six scoped native reports, current credit positions and bounded exports |
+| Sales blocking | Phase 9 released; separate policies default OFF; activation remains separate |
 | Multiple and recurring commitments | Implemented; configurable |
 
 ## Documentation
@@ -34,7 +34,7 @@ Documentation baseline: commit `29ffc706786b4eb8bb6bf8ba9bfd86a5173a2afc` (2026-
 - [Communication and escalation](docs/COMMUNICATIONS.md)
 - [Analytics development and metric definitions](docs/ANALYTICS.md)
 - [Multi-company management](docs/MULTI_COMPANY.md)
-- [Sales enforcement development](docs/SALES_ENFORCEMENT.md)
+- [Sales enforcement](docs/SALES_ENFORCEMENT.md)
 - [Security](docs/SECURITY.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [API reference](docs/API_REFERENCE.md)
@@ -111,9 +111,9 @@ selected production deployment/preservation gates pass. Availability does not ac
 any company policy. See [multi-company management](docs/MULTI_COMPANY.md) and
 [verified development status](docs/DEVELOPMENT_STATUS.md).
 
-## Phase 9 — under verification
+## Phase 9 — released
 
 Optional company sales policies, native lifecycle/reopen enforcement, approved
-one-document exceptions and immutable decision evidence are under verification.
+one-document exceptions and immutable decision evidence are released.
 No production policy is installed or activated; defaults are OFF. See
-[sales enforcement](docs/SALES_ENFORCEMENT.md) for scope and outstanding gates.
+[sales enforcement](docs/SALES_ENFORCEMENT.md) for supported scope and limitations.

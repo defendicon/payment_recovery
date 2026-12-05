@@ -157,7 +157,7 @@ On a new install, Recovery Configuration offers Configure Default Recovery Compa
 to an authorized settings manager; choose a native permitted company/receivable
 account through the Single. No operational feature is activated by this navigation.
 
-## Phase 9 sales workflow under verification
+## Phase 9 sales workflow released
 
 New company sales policies default OFF. In an authorized isolated deployment, save
 a draft Sales Order/Delivery Note/Sales Invoice and use Recovery → Request Recovery

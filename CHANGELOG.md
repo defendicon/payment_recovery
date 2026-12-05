@@ -1,6 +1,6 @@
 # Release history
 
-## Phase 9 — unreleased development
+## Phase 9 — released
 
 - Add separate company sales policies with three document modes defaulting OFF.
 - Add current native exposure, transaction locks, warning/block decisions,
@@ -15,8 +15,11 @@
   per-source enablement checks, fresh mutation checks and execution-local scope.
 - Verify native partial billing/amendment, workflow/import/update/bulk/status
   paths and independent current-draft/one-time-exception races in isolated QA.
-- Native/HTTP/race/browser and remaining release gates are recorded in development
-  status. No Phase9 production migration, policy creation or activation.
+- Complete ordered29-module isolated gate, six migrations and fresh installation
+  pass. Selected production migration/build/cache/graceful reload/assets pass.
+  Owner settings/financial values preserved; exact independently attributed native
+  draft saves, GL name finalization and scheduler timestamps are recorded privately.
+  No production policy creation or activation.
 
 ## Phase 8 — released
 

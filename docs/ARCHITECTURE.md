@@ -151,7 +151,7 @@ Native account identity is immutable with a composite unique constraint; migrati
 preflight rejects inconsistent history without repair. Final native/API/browser/
 job and deployment gates pass. See MULTI_COMPANY.md for the complete audit.
 
-## Phase 9 architecture under verification
+## Phase 9 architecture released
 
 `enforcement/` separates pure Decimal policy/exposure arithmetic, trusted current
 source readers, native access/controllers, transaction lifecycle/status extensions,

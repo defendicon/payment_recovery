@@ -194,7 +194,7 @@ company in an API request still resolves the default and can be denied. Choose t
 company explicitly. A new install uses Recovery Configuration's initial Single
 setup action, which is unavailable when an existing default is merely unauthorized.
 
-## Phase 9 operational diagnostics under verification
+## Phase 9 operational diagnostics released
 
 No production activation is authorized. A rejection's codes identify configured
 conditions; request a bounded document exception from a different approver rather

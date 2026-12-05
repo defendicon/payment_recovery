@@ -3,8 +3,7 @@
 Updated 2026-12-05. Phase 5 implementation commit: `a52af43`, synchronized with
 origin/main. Earlier baselines: UI consolidation `bfaa53c`, Phase 4 V2 `ec7c893`.
 
-`[████████░░] 80%` — Phases 1–8 released; Phase 9 in progress;
-Phase 10 follows its release gate. Ten equal release gates determine progress. Prior phase
+`[█████████░] 90%` — Phases 1–9 released; Phase10 product-wide review in progress. Ten equal release gates determine progress. Prior phase
 limitations remain explicit; this is not unrestricted product certification.
 
 ## Phase 5 release evidence
@@ -524,3 +523,46 @@ CSV/import coverage and privileged framework/raw SQL trust. No production policy
 will be created. NEXT: cohesive source commit/sync, current supported verified
 production backup, selected migration/build/cache/graceful worker reload and
 read-only full preservation/assets/health gate. Then close9 and begin10.
+
+Phase9 implementation **38a6fb9** committed and synchronized: local/origin/live
+remote IDs match; canonical committed source archive fully read/hash verified.
+Current production read-only baseline passes ten financial/sales contents, owner
+settings/accounts/keys/history, native sales/User/Contact permissions and OFF flags.
+Supported current database/public/private/config backup PASS: full SQL gzip, ten
+financial schemas, every regular tar member and exact site config bytes verified.
+Selected production migration is now running; build/cache/reloads/preservation/
+assets remain pending. No policy creation, activation, enabled production test or
+external message. Progress remains80% until the entire deployment gate passes.
+
+## Phase 9 released — current continuation
+
+Progress `[█████████░] 90%`. Implementation **38a6fb9** synchronized; source archive
+verified. Final29-module isolated gate PASS: Python135/Node33, DB102,19 races,36
+HTTP, four dedicated RQ modules, company/sales browsers,31model×2actor native
+import denial, fresh install and six migrations. Detailed scope/limits above.
+
+Selected production supported current backup fully verified; migrate/build/cache,
+separate web/scheduler reload and one warm TERM per RQ parent PASS. All seven
+processes RUNNING with fresh web/scheduler/RQ PIDs; nginx ping, five app assets
+(three versioned) and Guest communication/sales denial PASS. No sales policy or
+evidence, additional configuration, feature activation, enabled production test,
+QA accounting mutation or external message. Native sales/User/Contact permissions,
+existing recovery identities/history and owner settings/flags preserved.
+
+Preservation gate did NOT falsely assert identical raw accounting rows. Verified
+backup literal parsing reproduces original complete Sales Order/Item/GL hashes.
+An independently active user saved one existing draft twice during deployment;
+final differences are a cleared native read-only contact field and modified, plus
+four child modified/projected-quantity fields. Native Versions, unchanged actor,
+draft status and access-log save times match. No submitted order or financial
+value changes. Exactly two GL temporary names were finalized by ERPNext's normal
+completed RQ job: only name/modified/to_rename differ; every other field identical.
+Original baseline and exact private difference/attribution evidence retained.
+Normal last_sync/modified changes fall inside a separately completed recovery RQ
+cycle; no QA invocation or restored timestamps. All other accounting contents match.
+
+NEXT: synchronize release evidence; Phase10 fix/test Customer360 Journal Table
+permission behavior, complete prior-phase native financial concurrency/reliability,
+security/performance/dependency/ops/manual/activation review, final source release
+version/tag/Git conventions and full final release gates. No external blocker or
+COMPLETE/NEEDS_INPUT marker. Safe work remains.

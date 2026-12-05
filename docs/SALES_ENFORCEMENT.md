@@ -1,7 +1,7 @@
-# Optional Sales Enforcement — Phase 9 in progress
+# Optional Sales Enforcement — Phase 9 released
 
-This feature is under verification and is not released. Production activation is
-an owner decision. No production policy is created by installation or migration.
+This feature is released with the verification bounds below. Production activation
+is an owner decision. No production policy is created by installation or migration.
 Native ERPNext credit checks and sales controllers continue to execute normally.
 
 ## Configuration and conditions
@@ -123,5 +123,8 @@ with zero policies/accounts/configs/financial records, six reports, visible sale
 shortcuts, three protected models/indexes and OFF defaults. The final ordered
 29-module gate passes prior-phase and sales native/security/race/HTTP/RQ/browser/
 import/migration coverage. Source/security/performance and confidentiality reviews
-pass within these documented bounds. Production backup/deployment/preservation
-and source synchronization remain required before Phase9 release. Phase10 follows.
+pass within these documented bounds. Source synchronization and selected production
+backup/deployment/preservation/worker/assets gates pass. Native live draft saves,
+GL temporary-name finalization and scheduler timestamps are independently attributed
+in private evidence; no submitted financial value was changed by this release.
+Production has no sales policy or activation. Phase10 verification follows.

@@ -170,7 +170,7 @@ Settings sidebar now opens Recovery Configuration: a single permitted company
 redirects to its authoritative form; multiple companies use the constrained picker.
 Custom sidebar layers remain owner-managed. Native/API/legacy-share gates stay active.
 
-## Phase 9 security under verification
+## Phase 9 security released
 
 Sales policy management requires recovery settings capability and native company
 scope. Internal decisions read complete current company/customer sources without

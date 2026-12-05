@@ -339,7 +339,7 @@ named-browser driver and four supported migrations. Supplemental native Data Imp
 controller gate PASS all28 standalone models for Administrator and a named manager
 (56 combinations), before file/row processing. Deployment remains a separate gate.
 
-## Phase 9 active QA (not a release claim)
+## Phase 9 verification record
 
 Site-free `test_enforcement_policy` covers Decimal/native-basis decisions and
 boundaries. Guarded `integration_enforcement` imports only its three explicit
@@ -380,3 +380,10 @@ twice; ten complete accounting/sales parent-child contents and owner/settings/
 identity/history/evidence hashes match. Python135/Node33 and all JSON/JS/Python
 syntax/diff/confidentiality checks PASS. Logs preserve the original failures; only
 the final results establish success. Selected production deployment is still pending.
+
+Phase9 selected deployment also PASS: current supported verified backup, migration/
+build/cache/graceful workers, seven healthy services/fresh PIDs and five nginx assets.
+Private preservation evidence attributes exact live native draft saves, two normal
+GL temporary-name finalizations and normal scheduler timestamps. No submitted
+financial values, owner flags/roles or recovery identities/history were changed by
+QA. No production policies/enabled tests or external messages. See current status.

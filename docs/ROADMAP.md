@@ -10,7 +10,7 @@ Current baseline: recovery, credit monitoring, Customer 360, aging intelligence 
 | Communication and escalation | Released; activation separate; mock provider only |
 | Enterprise reporting and analytics | Released; bounded native reports and explicit financial definitions |
 | Multi-company | Phase 8 released; activation separate, separate-currency summaries |
-| Sales enforcement | Phase 9 under verification; OFF defaults, not released |
+| Sales enforcement | Phase 9 released; OFF defaults, activation separate |
 | Multiple/recurring commitments, installment scheduling and purpose-based allocation | Implemented in Phase 4 V2; configurable |
 
 Prioritize actual payment/cancellation regression, permissions, aging failure reporting, safe upgrades and installation testing. Forecasts should distinguish promised amounts from statistical estimates and actual receipts. Do not present planned features as available. No delivery dates are committed.
@@ -82,8 +82,8 @@ Keep feature availability separate from activation.
 <!-- PHASE5_HARDENING -->
 ## Current authoritative phase status
 
-Phases 1–8 are released. Phase 9 sales enforcement is under verification with
-separate OFF defaults; Phase 10 follows its full release gate. See
+Phases 1–9 are released. Phase10 product-wide verification is in progress.
+Sales enforcement has separate OFF defaults and remains unactivated. See
 [development status and progress](DEVELOPMENT_STATUS.md) and
 [sales enforcement scope](SALES_ENFORCEMENT.md). Production activation remains
 an owner decision. No delivery dates are committed.

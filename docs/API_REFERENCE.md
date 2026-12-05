@@ -228,7 +228,7 @@ remain management history, never additional cash. The standard native Report use
 the same runner and retains native export permissions; prepared reports/total rows
 are disabled. Company/date validation applies even to empty/disabled selections.
 
-## Phase 9 sales enforcement (under verification)
+## Phase 9 sales enforcement (released)
 
 All paths below use prefix `payment_recovery.enforcement.` and an enabled
 session/native company/customer/source permission. No production activation.

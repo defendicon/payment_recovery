@@ -107,14 +107,14 @@ activation is introduced. Existing restricted native export permissions remain.
 Phase 7 selected deployment, scoped security review and source synchronization pass;
 see [current evidence](DEVELOPMENT_STATUS.md) for the actual verified scope.
 
-## Phase 9 development boundary
+## Sales enforcement verification boundary
 
-Optional sales enforcement is under verification and defaults OFF. No production
+Optional sales enforcement is released and defaults OFF. No production
 policy or activation is introduced. Foreign-currency standalone delivery/billing
 ratios, source overflow and unavailable audit storage require management review.
 Native decision lists currently cap authorization history at1,000 candidates;
 the separate filtered history report/API supports at most 31 calendar days and
 2,000 fully authorized facts before pagination. Refine filters on overflow. Native
 workflow/import-row/bulk/update and fresh-install gates pass within the documented
-scope; final sequential regression, repeated migrations and deployment gates remain.
-See SALES_ENFORCEMENT and DEVELOPMENT_STATUS; Phase9 is not released.
+scope; final sequential regression, repeated migrations and selected deployment
+gates pass. See SALES_ENFORCEMENT and DEVELOPMENT_STATUS for exact limits.
