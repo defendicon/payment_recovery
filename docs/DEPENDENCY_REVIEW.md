@@ -57,8 +57,19 @@ native/app compatibility gates are still pending. The pinned resolution audits
 206 PyPI distributions with only the duplicate pdfkit record remaining; framework
 and two pinned VCS sources are explicitly excluded. The complete private framework
 environment and copied ERPNext/app install successfully, dependency checks pass,
-and 151 site-free app tests pass on that runtime. Native installation/migration,
-authentication, upload/print, RQ and browser gates have not yet run there.
+and157 site-free app tests pass on that runtime. Private fresh installation and
+legitimate owner setup,27 native/race/RQ modules,8 HTTP modules and3 named browser
+modules pass. Native authenticated private image upload/EXIF/optimization, generated
+PDF parsing and four same-version preservation migrations also pass. A subsequent
+controlled mobile-delay test reproduced an app chart lifecycle defect; after native
+chart disposal was added, that same strict browser check passes. These results alone do
+not prove an old-to-new framework upgrade. A separate synthetic namespace now
+passes the actual16.53.0->16.63.1 migration and one repeat, with original contents
+across47 financial/recovery/native scope tables, raw owner settings and User role
+rows unchanged. A supported pre-upgrade backup is fully verified. The native
+Flow migration adds one generated site-config secret; every original config value
+remains exact and the new config is stable on repeat. The initial strict-byte
+assertion failure and exact native provisioning provenance remain private.
 The installed reference framework remains unchanged. A production framework
 upgrade requires its own reviewed authorization and release procedure.
 

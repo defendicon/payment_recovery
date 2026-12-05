@@ -1,3 +1,45 @@
+# Current execution checkpoint — Phase 10 final gates
+
+Progress `[█████████░] 90%`; Phases 1–9 released; Phase 10 NOT RELEASED.
+Reviewed source **7d38c4e** is synchronized with origin; the inherited working
+changes to Customer 360, Forecast Center and their tests are preserved privately.
+Source version remains 0.0.1; no stable tag. No Phase 10 production migration,
+build, reload, package/framework/settings/accounting changes or external messages.
+
+- Reference157 Python/39 Node PASS. Final baseline first30 backend modules PASS;
+  focused company browser and remaining8 tail modules now PASS, completing the
+  composed39-module manifest. All original failures remain preserved. Server-day
+  defaults fix the real future-date417/modal failure; the browser explicitly
+  models a browser calendar one day ahead and requires ledger HTTP200.
+- The controlled300ms native mobile chunk delay reproduced two SVG removeChild
+  errors. Source maps resolve both to Frappe Charts BaseChart resize handling.
+  Forecast Center now owns/destroys charts before refresh/company change/hide.
+  Four meaningful Node lifecycle cases and the SAME strict controlled candidate
+  company browser PASS; no core monkeypatch or error filtering.
+- Private Frappe16.63.1/ERPNext16.52.1 candidate already passed fresh install,
+  legitimate wizard,157 Python, native/races/RQ27, HTTP8, browser3, native
+  login/private upload/image/PDF checks and four preservation migrations.
+- Actual private Frappe16.53.0->16.63.1 upgrade and one repeated migration PASS.
+  Original values/rows across47 financial/recovery/native scope tables, owner
+  settings and User role rows are exact. Named native journal1000/receipt75
+  statement remains925 after both. Supported pre-upgrade backup fully verified.
+  Initial strict config-byte assertion failed: the native after_migrate hook adds
+  a48-character Flow secret. Source-reviewed exact new-key provenance is recorded;
+  ALL original config values match and the resulting config is stable on repeat.
+  No old value, accounting content or app history was exempted. Initial failure
+  is retained. Authoritative `phase10-framework-upgrade-result.json` PASS.
+- Python remediation and 62 unique candidate Node advisories remain open. Native
+  candidate results still need reconciliation in DEPENDENCY_REVIEW.md, followed
+  by supported remediation, manuals/operations/version/artifact/source review.
+
+NEXT: finish runtime advisory applicability and supported remediation, native
+security compatibility, manuals/operations/version/artifact/source release gates. Only after essential gates pass:
+CURRENT supported verified production backup, selected authorized safe deployment,
+full preservation/assets/workers checks. A production framework upgrade requires
+separate reviewed authorization. No COMPLETE/NEEDS_INPUT; safe work remains.
+
+--- Detailed phase history and preserved verification evidence ---
+
 # Development status
 
 Updated 2026-12-05. Latest released boundary: `732ee23` (Phase9 evidence).

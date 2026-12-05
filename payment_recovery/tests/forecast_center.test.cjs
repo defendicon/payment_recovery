@@ -11,7 +11,7 @@ const deferred = () => {
     const promise = new Promise((yes, no) => { resolve = yes; reject = no; });
     return {promise, resolve, reject};
 };
-function setup() {
+function setup({serverDate, browserDate} = {}) {
     const elements = [];
     class Element {
         constructor(markup = '') {
@@ -34,12 +34,14 @@ function setup() {
         addClass() { return this; } toggleClass() { return this; } css() { return this; }
         hide() { return this; } show() { return this; }
     }
-    const alerts = [], errors = [], confirmations = [], calls = [];
+    const alerts = [], errors = [], confirmations = [], calls = [], dateMath = [];
     const frappe = {
         pages: {'recovery-forecast-center': {}},
         ui: {make_app_page: () => ({main: new Element()})},
         utils: {escape_html: String},
-        datetime: {get_today: () => '2026-01-01', add_days: () => '2025-12-01'},
+        boot: {server_date: serverDate},
+        datetime: {get_today: () => browserDate || '2026-01-01',
+            add_days: (date, days) => {dateMath.push({date, days}); return '2025-12-01';}},
         call: args => { const d = deferred(); calls.push({...d, ...args}); return d.promise; },
         confirm: (...args) => confirmations.push(args),
         show_alert: value => alerts.push(value), msgprint: value => errors.push(value),
@@ -58,13 +60,62 @@ function setup() {
     const Center = vm.runInContext(source + '\nPaymentRecoveryForecastCenter;', context);
     const wrapper = new Element();
     const center = new Center(wrapper);
-    return {center, wrapper, calls, elements, alerts, errors, confirmations};
+    return {center, wrapper, calls, elements, alerts, errors, confirmations, dateMath, frappe};
 }
 async function ready(s) {
     s.calls[0].resolve({message: {enabled: true, can_manage: true, snapshots: true, targets: false}});
     await new Promise(resolve => setImmediate(resolve));
     return s;
 }
+test('forecast chart releases resize observers before replacement and cached-page hide', async () => {
+    const s = await ready(setup());
+    const events = [];
+    s.frappe.Chart = class {
+        constructor() { events.push('create'); }
+        destroy() { events.push('destroy'); }
+    };
+    const html = s.center.content.html.bind(s.center.content);
+    s.center.content.html = value => { events.push('replace'); return html(value); };
+    const data = {summary: {}, daily: []};
+    s.center.render_forecast(data);
+    s.center.render_forecast(data);
+    assert.deepEqual(events, ['replace', 'create', 'destroy', 'replace', 'create']);
+    s.wrapper.trigger('hide');
+    assert.equal(events.at(-1), 'destroy');
+    assert.equal(s.center.chart, null);
+    s.wrapper.trigger('hide');
+    assert.equal(events.filter(event => event === 'destroy').length, 2);
+});
+for (const action of ['refresh', 'company', 'error']) {
+    test(`forecast ${action} releases the previous chart before clearing its content`, async () => {
+        const s = await ready(setup());
+        let destroyed = false;
+        s.center.chart = {destroy() { destroyed = true; }};
+        const html = s.center.content.html.bind(s.center.content);
+        const empty = s.center.content.empty.bind(s.center.content);
+        s.center.content.html = value => { assert.ok(destroyed); return html(value); };
+        s.center.content.empty = () => { assert.ok(destroyed); return empty(); };
+        if (action === 'company') s.center.select_company(null);
+        else if (action === 'error') s.center.show_error();
+        else {
+            const pending = s.center.refresh();
+            s.calls.at(-1).resolve({message: {status: 'DISABLED'}});
+            await pending;
+        }
+        assert.ok(destroyed);
+        assert.equal(s.center.chart, null);
+    });
+}
+test('performance uses the server day when the browser calendar is already tomorrow', async () => {
+    const s = await ready(setup({serverDate: '2026-12-05', browserDate: '2026-12-06'}));
+    s.center.tab = 'Performance';
+    const pending = s.center.refresh();
+    const request = s.calls.at(-1);
+    assert.equal(request.args.to_date, '2026-12-05');
+    assert.equal(s.dateMath.at(-1).date, '2026-12-05');
+    request.resolve({message: {status: 'DISABLED'}});
+    await pending;
+});
 test('cached company figures clear while fresh permission metadata is pending', async () => {
     const s = await ready(setup());
     s.center.content.html('Synthetic cached private company figures');

@@ -8,6 +8,8 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
     });
 
     const API = "payment_recovery.customer360.api.";
+    // Financial report dates must follow the backend business day.
+    const serverToday = () => frappe.boot?.server_date || frappe.datetime.get_today();
 
     // PR CUSTOMER 360 UI V1
 
@@ -272,7 +274,7 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
     function newAgingState() {
 
         return {
-            report_date: frappe.datetime.get_today(),
+            report_date: serverToday(),
             basis: "Due Date",
             payment_terms: 0,
             record_type: "All",
@@ -1956,7 +1958,7 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
 
     function newLedgerState() {
 
-        const end = frappe.datetime.get_today();
+        const end = serverToday();
 
         return {
             from_date: frappe.datetime.add_months(
@@ -2041,7 +2043,7 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
         const toInput = $("<input>")
             .attr({
                 type: "date",
-                max: frappe.datetime.get_today(),
+                max: serverToday(),
                 "aria-label": __("To date")
             })
             .addClass("form-control")
@@ -2128,7 +2130,7 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
                 !start
                 || !end
                 || start > end
-                || end > frappe.datetime.get_today()
+                || end > serverToday()
             ) {
 
                 frappe.msgprint(
@@ -2202,7 +2204,7 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
             const cursor = searchInput[0].selectionStart;
             // Retain the existing Apply Filters validation and preserve pending filter values.
             const from = fromInput.val(), to = toInput.val();
-            if (!from || !to || from > to || to > frappe.datetime.get_today()) return;
+            if (!from || !to || from > to || to > serverToday()) return;
             applyFilters();
             if (focused) {
                 const next = profileRoot.find('input[aria-label="' + __("Search voucher number") + '"]').last();
@@ -2984,7 +2986,7 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
             .addClass("form-control")
             .attr({
                 type: "date",
-                max: frappe.datetime.get_today(),
+                max: serverToday(),
                 "aria-label": __("Report date")
             })
             .val(agingState.report_date)
@@ -3019,7 +3021,7 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
 
                 if (
                     !value ||
-                    value > frappe.datetime.get_today()
+                    value > serverToday()
                 ) {
 
                     frappe.msgprint(

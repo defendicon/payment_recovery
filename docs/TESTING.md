@@ -390,6 +390,33 @@ QA. No production policies/enabled tests or external messages. See current statu
 
 ## Phase 10 focused verification — final release pending
 
+Latest continuation:157 Python and39 Node tests PASS. The composed ordered39-module
+reference gate passes:30 unchanged backend modules from the final run, the focused
+company browser correction, and the remaining8 browser/enforcement/import/migration
+modules. Original failures remain private. Customer 360's browser regression models
+a local calendar one day ahead of the server and checks actual ledger HTTP200 and
+ledger/aging server-date inputs without dismissing unexpected dialogs.
+
+A controlled300ms native mobile-chunk delay reproduced two detached-SVG errors.
+Source-map resolution identifies Frappe Charts `BaseChart.makeChartArea()` called
+by retained resize listeners. Forecast Center now owns its chart and calls native
+`destroy()` before content replacement/company change/hide. Four Node lifecycle
+cases verify disposal order; the same controlled candidate browser check now
+passes with zero JS/HTTP errors. No core/Chart monkeypatch or filtered error was
+used. The tests retain the actual viewport transitions and native mobile asset.
+
+A separate synthetic old-framework namespace now passes an actual Frappe16.53.0
+->16.63.1 migration and one repeat.47 original-column table hashes cover financial
+parents/children, all app models and native company/customer/account/scope records;
+raw recovery Single settings and User roles also match. Named native statement
+1000 minus75 remains925 after each migration. Supported SQL/files/config backup
+was fully verified first. The initial byte-identical site-config assertion failed
+because native Flow provisioning adds one generated secret: source-reviewed
+validation permits that single new key, preserves EVERY old value, and requires
+unchanged resulting bytes on repeat. The failure is retained; financial/settings/
+history assertions were never weakened. This private result does not authorize a
+production framework upgrade.
+
 Use the same guarded private socket-only QA sites directory and bench Python as
 above. Run DB suites sequentially. New modules are `integration_customer360`
 (5 cases), `concurrency_commitments` (4 independent-process races),

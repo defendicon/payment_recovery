@@ -14,7 +14,7 @@ const password = fs.readFileSync(process.env.PR_QA_ADMIN_PASSWORD_FILE, 'utf8').
         assert.equal(login.status(), 200);
         const page = await context.newPage();
         const errors = [], failures = [], requests = [];
-        page.on('pageerror', error => errors.push(error.message));
+        page.on('pageerror', error => errors.push(error.stack || error.message));
         page.on('response', response => {
             const url = new URL(response.url());
             if (url.origin === base && response.status() >= 400 && !url.pathname.startsWith('/socket.io/'))
@@ -37,6 +37,11 @@ const password = fs.readFileSync(process.env.PR_QA_ADMIN_PASSWORD_FILE, 'utf8').
             await page.getByRole('button', {name: 'Recovery', exact: true}).waitFor();
         }
         await selectCustomer();
+        // Model a user whose local calendar has crossed midnight before the
+        // backend. Report defaults and max dates must still match server_date.
+        await page.evaluate(() => {
+            frappe.datetime.get_today = () => frappe.datetime.add_days(frappe.boot.server_date, 1);
+        });
         let holding = false;
         const held = new Promise(resolve => {
             page.route('**/api/method/payment_recovery.customer360.api.get_overview?**', async route => {
@@ -63,10 +68,25 @@ const password = fs.readFileSync(process.env.PR_QA_ADMIN_PASSWORD_FILE, 'utf8').
         await page.locator('.pr-advanced').getByText('Recovery Scheduler USD QA', {exact: true}).waitFor();
         await page.getByRole('button', {name: 'Credit', exact: true}).click();
         await page.locator('.pr-credit-profile-v2').waitFor();
+        const ledgerResponse = page.waitForResponse(response =>
+            response.url().includes('customer360.ledger_api.get_statement'));
         await page.getByRole('button', {name: 'Accounts', exact: true}).click();
         await page.getByText('Customer General Ledger', {exact: true}).waitFor();
-        await page.getByRole('button', {name: 'Risk', exact: true}).click();
+        const ledger = await ledgerResponse;
+        assert.equal(ledger.status(), 200);
+        assert.equal(await page.getByLabel('To date', {exact: true}).inputValue(),
+            await page.evaluate(() => frappe.boot.server_date));
+        try {
+            await page.getByRole('button', {name: 'Risk', exact: true}).click();
+        } catch (error) {
+            console.error('Customer360 blocking-dialog diagnostic:', JSON.stringify({
+                dialogs: await page.locator('.modal:visible').allTextContents(), failures, errors
+            }));
+            throw error;
+        }
         await page.getByText('Receivable Aging', {exact: true}).waitFor();
+        assert.equal(await page.getByLabel('Report date', {exact: true}).inputValue(),
+            await page.evaluate(() => frappe.boot.server_date));
         const before = requests.length;
         await page.evaluate(() => {frappe.set_route('recovery-forecast-center');});
         await page.locator('.pr-fc-metrics').first().waitFor();

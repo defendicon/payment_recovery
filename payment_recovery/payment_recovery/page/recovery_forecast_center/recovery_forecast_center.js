@@ -18,6 +18,7 @@ class PaymentRecoveryForecastCenter {
         $(wrapper).on("hide", () => {
             this.active = false;
             ++this.sequence;
+            this.destroy_chart();
         }).on("show", () => {
             if (this.active) return;
             this.active = true;
@@ -54,6 +55,7 @@ class PaymentRecoveryForecastCenter {
 
     select_company(row) {
         ++this.sequence;
+        this.destroy_chart();
         this.company = row?.company;
         this.companyIsDefault = Boolean(row?.is_default);
         delete this.config;
@@ -125,6 +127,7 @@ class PaymentRecoveryForecastCenter {
     }
 
     show_error() {
+        this.destroy_chart();
         this.content.html(`
             <div class="pr-fc-empty">
                 ${__("Unable to load forecast. Check permissions and configuration.")}
@@ -219,6 +222,7 @@ class PaymentRecoveryForecastCenter {
         if (!this.active) return;
         const request = ++this.sequence;
 
+        this.destroy_chart();
         this.content.html(
             `<div class="pr-fc-empty">${__("Loading...")}</div>`
         );
@@ -318,7 +322,16 @@ class PaymentRecoveryForecastCenter {
         `;
     }
 
+    destroy_chart() {
+        // Charts retain ResizeObserver/window listeners after jQuery removes
+        // their SVG. Release them before replacing content or hiding Desk pages.
+        const chart = this.chart;
+        this.chart = null;
+        if (chart) chart.destroy();
+    }
+
     render_forecast(data) {
+        this.destroy_chart();
         const s = data.summary;
 
         this.content.html(`
@@ -489,7 +502,7 @@ class PaymentRecoveryForecastCenter {
         }
 
         if (frappe.Chart) {
-            new frappe.Chart(
+            this.chart = new frappe.Chart(
                 this.content.find(".pr-fc-chart")[0],
                 {
                     data: {
@@ -596,14 +609,15 @@ class PaymentRecoveryForecastCenter {
     }
 
     async render_performance(request) {
+        const end = frappe.boot?.server_date || frappe.datetime.get_today();
         const result = await this.call(
             "targets.get_performance",
             {
                 from_date: frappe.datetime.add_days(
-                    frappe.datetime.get_today(),
+                    end,
                     -(this.days - 1)
                 ),
-                to_date: frappe.datetime.get_today()
+                to_date: end
             }
         );
 
