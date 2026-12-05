@@ -11,20 +11,8 @@ def get_settings(company=None):
     if not settings.company or not settings.receivable_account:
         frappe.throw("Configure Payment Recovery Settings first.")
 
-    account = frappe.db.get_value(
-        "Account",
-        settings.receivable_account,
-        ["company", "account_type", "is_group"],
-        as_dict=True,
-    )
-
-    if (
-        not account
-        or account.company != settings.company
-        or account.account_type != "Receivable"
-        or account.is_group
-    ):
-        frappe.throw("Invalid recovery receivable account.")
+    # The registry has already revalidated the exact leaf Receivable/company/
+    # currency binding and native money precision. Do not repeat its SQL here.
 
     if flt(settings.minimum_balance) < 0:
         frappe.throw("Minimum balance cannot be negative.")

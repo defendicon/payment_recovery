@@ -435,3 +435,33 @@ for durable health success ->partial failure ->recovery with all12source financi
 contents/raw Singles unchanged. These complement the initial37-module gate.
 Actual health company/customer DB indexes pass on all four private namespaces;
 the migration gate checks their columns, not only DocField metadata.
+
+`integration_money_precision` adds four rollback-only native cases for explicit
+Currency Precision 0/3/6, per-currency formats, custom monetary field precision,
+default account currency, active sales facts and OFF-mode behavior. Twelve native
+financial parent/child hashes remain unchanged; Single/default/account/currency/
+property-setter hashes match after rollback. These cases use the existing private
+fresh-install namespace without a web watcher, creating only rollback-owned
+company/configuration fixtures and preserving its original empty state. Native
+client/default caches are cleared around uncommitted metadata; the resolver is
+not mocked. Fast suite now151Python/33Node PASS. The latest ordered39-module gate
+includes the earlier37 plus precision and legacy; its final result is pending.
+See [dependency review](DEPENDENCY_REVIEW.md) for the separate isolated candidate
+scope and four installed-framework requirement conflicts. Functional tests and a
+candidate audit do not clear the installed bench's advisory release gate.
+
+Phase10 transition regression: the current fast suite passes151Python/34Node tests.
+The sales dialog test models navigation during Bootstrap's opening transition,
+then native shown handling and listener disposal, without initiating a POST.
+The actual enforcement browser also passes the rapid navigation/zero stale POST,
+separate reviewer, history and mobile checks. Eight repeated supported migrations
+pass after the correction; the original browser failure is retained privately.
+The optimized precision first9-module rerun and supported framework candidate
+native gates remain pending; these results do not authorize a framework upgrade.
+
+The subsequent strict analytics rerun initially failed at1053queries/0.430s.
+A private query profile identified unrelated-customer permission scans. The
+customer-narrowed operational read context now passes17native cases, including
+nested native binding denial/restoration and next-execution revocation checks;
+250promises require563queries/0.242s against the unchanged <1000/<5s limits.
+Current fast suite:152Python/34Node PASS. Full final-source39 rerun remains pending.

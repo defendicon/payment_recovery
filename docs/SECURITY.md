@@ -17,6 +17,18 @@ Administrator and System Manager have broad capability access. Accounts Manager 
 
 Ledger/aging verify source scope and access; hidden financial rows can block a complete statement rather than silently report an incomplete balance. Internal reconciliation helpers are not public RPCs. Exports recheck source access and fingerprint; HTML escapes values and XLSX writes strings as strings. Browser requests remain authenticated.
 
+Operational money calculations also require the documented two-decimal native
+precision and company-currency account binding. This compatibility check does not
+grant access or replace source permissions. Unsupported precision fails before
+calculations; history and authorized settings remain available for review. See
+[limitations](LIMITATIONS.md) and the separate [dependency review](DEPENDENCY_REVIEW.md).
+
+Customer-filtered operational reports narrow their account permission scan to that
+customer within an explicit read-only execution. Native account and source checks
+still run. Nested customer scopes cannot switch to another customer, and identity
+memos are isolated/restored on return or failure. Mutation services do not enter
+this context; new report executions recheck assignments and user enablement.
+
 Use HTTPS, least privilege, regular backups and restricted administrator access. Do not publish production identifiers, statements, logs or secrets. Targeted pattern scans are not comprehensive security audits. Review existing repository metadata for contact information before public distribution. Report security issues privately to the repository maintainer, not with customer records in public issues.
 
 <!-- PHASE4_V2_DOCUMENTATION -->

@@ -12,8 +12,15 @@
 | UI old after deployment | Build assets, clear site cache, hard refresh, restart services if required. |
 | Commitments not updating | Legacy matching is disabled by design in current deployment; do not turn on without testing. |
 | Frappe v16 rejects SQL function strings | Use supported query-builder syntax or scoped parameterized SQL/Python aggregation in diagnostics. |
+| Two-decimal precision compatibility error | Review native Currency Precision, the selected number format and explicit precision on consumed amount fields. Keep affected automation/sales modes OFF. Do not change accounting settings or historical amounts to bypass the check. |
 
 Record error type, affected module, version and steps to reproduce. Remove customer identities, secrets and financial records before filing a public issue.
+
+Precision incompatibility is a configuration/compatibility error, not a transient
+transaction conflict. Repeated requests do not fix it. Native configuration and
+historical documents remain available for an authorized review. Dependency audit
+findings likewise require the [supported remediation gate](DEPENDENCY_REVIEW.md);
+an isolated candidate passing tests does not upgrade or clear the installed bench.
 
 <!-- PHASE4_V2_DOCUMENTATION -->
 ## Advanced commitment troubleshooting

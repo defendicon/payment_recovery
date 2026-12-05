@@ -15,6 +15,15 @@
   was OFF; document-stage policy remains authoritative.
 - Reconcile superseded documentation and review bench dependency advisories.
   Final source/fresh/migration/deployment/version/tag gates remain open.
+- Reject unsupported native currency/amount precision before recovery money
+  calculations and active sales facts; preserve OFF sales, native settings and
+  historical records. Validate the default receivable's company currency too.
+- Record dependency applicability and a private candidate's API/audit evidence;
+  supported framework remediation remains required before final release.
+- Dismiss sales exception dialogs after rapid navigation during their opening
+  transition and release their scoped route listeners on close.
+- Bound customer-filtered operations permission scans to the selected customer,
+  preserving native source checks and isolating nested read identity memos.
 
 ## Phase 9 — released
 

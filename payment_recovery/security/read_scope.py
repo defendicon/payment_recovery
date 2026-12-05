@@ -7,10 +7,35 @@ observes current assignments, permissions and user enablement. Mutation services
 must never opt into this context.
 """
 from contextvars import ContextVar
+from contextlib import contextmanager
 from functools import wraps
 
 ACCOUNT_SCOPE = ContextVar('analytics_read_account_scope', default=None)
 IDENTITY_FACTS = ContextVar('analytics_read_identity_facts', default=None)
+CUSTOMER_SCOPE = ContextVar('analytics_read_customer', default=None)
+
+
+@contextmanager
+def customer_read_scope(customer):
+    """Narrow an opted-in read to its validated customer filter, never widen it.
+
+    Native account/source checks still run. Isolate identity memos so a broader
+    parent execution cannot lend an unrelated customer's binding to this read.
+    """
+    if ACCOUNT_SCOPE.get() is None:
+        raise RuntimeError('Customer scope requires a read-only execution')
+    parent = CUSTOMER_SCOPE.get()
+    if parent and customer and parent != customer:
+        raise ValueError('Cannot change an existing read customer scope')
+    customer_token = CUSTOMER_SCOPE.set(customer or parent)
+    account_token = ACCOUNT_SCOPE.set({})
+    identity_token = IDENTITY_FACTS.set({})
+    try:
+        yield
+    finally:
+        IDENTITY_FACTS.reset(identity_token)
+        ACCOUNT_SCOPE.reset(account_token)
+        CUSTOMER_SCOPE.reset(customer_token)
 
 
 def identity_fact(key, read):

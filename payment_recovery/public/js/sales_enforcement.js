@@ -57,7 +57,15 @@
                     frappe.router.on(routeEvent, () => {
                         if (!current()) dialog.hide();
                     });
-                    dialog.onhide = () => frappe.router.off(routeEvent);
+                    // Bootstrap ignores hide during its opening transition.
+                    // Recheck after shown so rapid navigation cannot strand a
+                    // dialog on a different document.
+                    dialog.on_page_show = () => {
+                        if (!current()) dialog.hide();
+                    };
+                    // Frappe's emitter off() wraps its handler in a new function,
+                    // including when omitted. Remove only our jQuery namespace.
+                    dialog.onhide = () => frappe.router.jq.off(routeEvent);
                     dialog.show();
                 }, __('Recovery'));
             }

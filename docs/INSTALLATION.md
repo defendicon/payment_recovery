@@ -135,6 +135,15 @@ Single validation stays compatible before the new table exists. Additional-compa
 accounts must be leaf Receivable in the company's currency; foreign-currency
 receivable configuration remains unsupported. Cross-company currencies are separate.
 
+The operational monetary contract requires effective native Currency precision of
+two and compatible amount-field overrides. This uses Frappe's Currency Precision
+setting or its selected native/per-currency number format. Unsupported precision
+fails before recovery calculations and active sales policy facts. Native settings
+and historical records remain available for review; no owner value is rewritten.
+Keep affected automation/policies OFF and review compatibility rather than changing
+accounting precision to bypass this boundary. See [limitations](LIMITATIONS.md)
+and the pending [dependency release gate](DEPENDENCY_REVIEW.md).
+
 Four supported private migrations across existing and fresh namespaces preserve all
 raw Single rows and six accounting table contents. Final-source fresh installation and four supported isolated upgrades PASS.
 Final production runtime/worker/assets and preservation gates PASS; current released

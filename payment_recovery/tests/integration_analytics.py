@@ -535,6 +535,30 @@ class CollectionIntegration(unittest.TestCase):
         with self.assertRaises(frappe.PermissionError):
             forecast.run('targets', filters)
 
+    def test_customer_read_scope_rechecks_native_bindings_and_restores_broader_scope(self):
+        from payment_recovery.configuration.scope import authorized_company
+        from payment_recovery.security.read_scope import customer_read_scope, scoped_read
+        from payment_recovery.security.document_access import allowed_accounts, account_read_binding
+        frappe.set_user(self.fixture['manager'])
+        first, second = self.fixture['accounts']
+        @scoped_read
+        def read():
+            with authorized_company(self.fixture['company']):
+                self.assertIn(second, allowed_accounts())
+                self.assertIsNotNone(account_read_binding(second, frappe.session.user))
+                with customer_read_scope(self.fixture['customers'][0]):
+                    self.assertEqual(allowed_accounts(), [first])
+                    self.assertIsNotNone(account_read_binding(first, frappe.session.user))
+                    self.assertIsNone(account_read_binding(second, frappe.session.user))
+                    frappe.get_doc('Customer Recovery Account', first).check_permission('read')
+                    with self.assertRaises(frappe.PermissionError):
+                        frappe.get_doc('Customer Recovery Account', second).check_permission('read')
+                self.assertIn(second, allowed_accounts())
+                frappe.get_doc('Customer Recovery Account', second).check_permission('read')
+        baseline = self.checksum()
+        read()
+        self.assertEqual(self.checksum(), baseline)
+
     def test_populated_source_query_budget_full_totals_and_revocation(self):
         import time
         from payment_recovery.analytics import operations

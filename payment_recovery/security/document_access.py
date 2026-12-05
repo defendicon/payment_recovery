@@ -3,7 +3,7 @@ import frappe
 from payment_recovery.security.policies import can
 from payment_recovery.configuration.context import current_company
 from payment_recovery.configuration.scope import permitted_companies
-from payment_recovery.security.read_scope import identity_fact
+from payment_recovery.security.read_scope import CUSTOMER_SCOPE, identity_fact
 
 
 ACCOUNT = "Customer Recovery Account"
@@ -24,7 +24,7 @@ def allowed_accounts(user=None):
     cache = ACCOUNT_SCOPE.get()
     if cache is None:
         return _allowed_accounts_uncached(user)
-    key = (user, current_company())
+    key = (user, current_company(), CUSTOMER_SCOPE.get())
     if key not in cache:
         cache[key] = tuple(_allowed_accounts_uncached(user))
     return list(cache[key])
@@ -42,6 +42,8 @@ def _allowed_accounts_uncached(user=None):
         return []
 
     filters = {"company": ["in", companies]}
+    if CUSTOMER_SCOPE.get():
+        filters["customer"] = CUSTOMER_SCOPE.get()
 
     if not can("view_company_customers", user):
         filters["assigned_user"] = user

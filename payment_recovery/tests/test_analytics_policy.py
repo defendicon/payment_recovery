@@ -69,6 +69,36 @@ class FilterTests(unittest.TestCase):
 
 
 class ReadScopeTests(unittest.TestCase):
+    def test_customer_scope_only_narrows_and_restores_identity_memos_after_failure(self):
+        from payment_recovery.security.read_scope import (
+            ACCOUNT_SCOPE, CUSTOMER_SCOPE, IDENTITY_FACTS, customer_read_scope, scoped_read)
+        with self.assertRaises(RuntimeError):
+            with customer_read_scope('Synthetic A'):
+                self.fail('Mutation callers cannot opt into a customer read memo')
+
+        @scoped_read
+        def read():
+            ACCOUNT_SCOPE.get()['outer'] = 'broader identity'
+            IDENTITY_FACTS.get()['outer'] = 'broader binding'
+            with self.assertRaisesRegex(RuntimeError, 'synthetic'):
+                with customer_read_scope('Synthetic A'):
+                    self.assertEqual(ACCOUNT_SCOPE.get(), {})
+                    self.assertEqual(IDENTITY_FACTS.get(), {})
+                    self.assertEqual(CUSTOMER_SCOPE.get(), 'Synthetic A')
+                    with customer_read_scope(None):
+                        self.assertEqual(CUSTOMER_SCOPE.get(), 'Synthetic A')
+                    with self.assertRaises(ValueError):
+                        with customer_read_scope('Synthetic B'):
+                            self.fail('A nested read cannot switch customers')
+                    raise RuntimeError('synthetic read failure')
+            self.assertIsNone(CUSTOMER_SCOPE.get())
+            self.assertEqual(ACCOUNT_SCOPE.get(), {'outer': 'broader identity'})
+            self.assertEqual(IDENTITY_FACTS.get(), {'outer': 'broader binding'})
+        read()
+        self.assertIsNone(CUSTOMER_SCOPE.get())
+        self.assertIsNone(ACCOUNT_SCOPE.get())
+        self.assertIsNone(IDENTITY_FACTS.get())
+
     def test_identity_facts_are_fresh_outside_reports_and_reset_after_errors(self):
         from payment_recovery.security.read_scope import IDENTITY_FACTS, identity_fact, scoped_read
         calls = []

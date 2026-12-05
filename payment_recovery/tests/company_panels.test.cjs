@@ -95,3 +95,37 @@ test('company page clears cached figures and revokes old controllers before meta
     assert.equal(mounts[1].isCurrent(), true);
     assert.equal(mounts[0].isCurrent(), false);
 });
+
+test('sales dialog closes after opening-transition navigation and releases its router listener', async () => {
+    let refresh, open, dialog, route = ['Form', 'Sales Order', 'Synthetic Order'];
+    let transitioning = true, hidden = 0, posts = 0;
+    const listeners = new Map();
+    const frm = {doc: {name: route[2], company: 'Synthetic Company', customer: 'Synthetic Customer'},
+        is_new: () => false, is_dirty: () => false, add_custom_button: (_label, action) => {open = action;}};
+    const frappe = {
+        ui: {form: {on: (doctype, handlers) => {if (doctype === "Sales Order") refresh = handlers.refresh;}}, Dialog: class {
+            constructor(options) {Object.assign(this, options); dialog = this; this.fields_dict = {maximum_exposure: {}};}
+            show() {}
+            hide() {if (!transitioning) {hidden++; this.onhide();}}
+        }},
+        router: {on: (event, handler) => listeners.set(event, handler),
+            jq: {off: event => listeners.delete(event)}},
+        get_route: () => route, boot: {server_date: '2026-01-01'},
+        call: async request => {
+            if (request.type === 'POST') posts++;
+            return {message: {can_request: true, currency: 'PKR'}};
+        },
+    };
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../public/js/sales_enforcement.js'), 'utf8'),
+        {frappe, cur_frm: frm, __: value => value});
+    await refresh(frm); open();
+    assert.equal(listeners.size, 1);
+    route = ['List', 'Sales Order'];
+    for (const handler of listeners.values()) handler();
+    assert.equal(hidden, 0, 'Bootstrap ignores hide while opening');
+    transitioning = false;
+    dialog.on_page_show();
+    assert.equal(hidden, 1);
+    assert.equal(listeners.size, 0, 'the exact namespaced listener is removed');
+    assert.equal(posts, 0);
+});

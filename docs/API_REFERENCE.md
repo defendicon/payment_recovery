@@ -2,6 +2,13 @@
 
 Use authenticated Frappe RPC `/api/method/<dotted.method>`. GET for read-only endpoints and POST for mutations where declared. These endpoints are not anonymous APIs. Native permission and application capability checks apply. Examples below describe the current implementation, not a versioned stability guarantee.
 
+Operational financial calls can raise a validation error when native monetary
+precision differs from the supported two-decimal contract or the configured
+receivable uses another currency. Active sales facts use the same check; OFF
+sales modes retain their bypass of app evaluation. This is a compatibility error,
+not a retryable deadlock. The API does not rewrite accounting precision, amounts
+or feature flags. See [financial boundaries](LIMITATIONS.md).
+
 | Module prefix (`payment_recovery.`) | Methods |
 |---|---|
 | dashboard | get_dashboard; refresh_balances (POST) |

@@ -5,7 +5,7 @@ Open the Payment Recovery workspace from Desk. Available pages depend on role an
 ## Daily workflow
 1. Open the Recovery Command Center and review due or missed follow-ups, balances and priorities.
 2. Open a recovery account and inspect the customer history. Assign an eligible officer through Recovery Assignment Manager if authorized.
-3. Record contact method, outcome, remarks and next follow-up date. For a promise to pay, enter amount and promised date. Only one active commitment is supported per recovery account.
+3. Record contact method, outcome, remarks and next follow-up date. For a promise to pay, enter amount and promised date. The legacy follow-up path supports one active promise per account; enabled advanced commitments support multiple purpose-bound promises through Advanced Recovery Center.
 4. Use manual WhatsApp reminders where available; review the message before sending. In-app reminders and ToDo tasks are configurable.
 5. Open Credit Management Center to review exposure, policy status and open risks. Submit or decide requests only within assigned authority.
 6. Open Customer 360 to review invoices, payments, orders, deliveries, commitments, follow-ups, allocations, risks, aging and General Ledger.

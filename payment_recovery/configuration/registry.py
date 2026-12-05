@@ -63,6 +63,8 @@ def read_settings(company=None):
         if (not currency or account.account_currency != currency
                 or settings.company_currency != currency):
             frappe.throw(_('Recovery company currency configuration requires review.'))
+    from payment_recovery.configuration.precision import require_supported_precision
+    require_supported_precision(selected, account_currency=account.account_currency)
     return settings
 
 

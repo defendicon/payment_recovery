@@ -684,3 +684,111 @@ matrix, final exact-source/version/artifact gate. Only after critical release ga
 pass perform current supported verified backup, selected safe deployment and full
 read-only preservation/assets/workers. Availability does not authorize activation.
 No NEEDS_INPUT while safe review/compatibility work remains; quota belongs to runner.
+
+### Phase 10 continuation — precision and supported dependency candidate
+
+Progress `[█████████░] 90%`; Phases1–9 released. HEAD remains `b072c54`;
+new source/docs are UNCOMMITTED and must be preserved. No production migration,
+package/framework upgrade, settings/accounting write, activation or service reload.
+No external message and no COMPLETE/NEEDS_INPUT marker. Safe work remains.
+
+Implemented a native two-decimal compatibility boundary on operational registry
+reads and active sales facts. It checks native Currency precision/number formats
+and actual consumed amount-field overrides, rejects default-account FX mismatch,
+and preserves native settings/history and OFF sales. No amount or accounting
+setting is rewritten. Removed a duplicate Account query already covered by the
+registry's exact binding validation. Financial rates/quantities remain separate.
+
+Verified151Python/33Node, JSON/compile/diff and confidentiality checks PASS.
+Native precision4 PASS on the existing private fresh namespace, with real global
+0/3/6 precision, currency formats/explicit2 precedence, actual custom precision,
+FX mismatch and active/OFF sales. Each case owns rollback-only company/config
+fixtures; twelve financial hashes and all captured settings/default/account/
+currency/property-setter contents are preserved. Shared-QA cache failures are
+retained: the login watchdog repopulated committed metadata during uncommitted
+settings tests. No resolver mocks or weakened assertions were used to fix it.
+
+Ordered39-module gate has30PASS and is in the browser stage. Forecast9PASS402.745s
+exposed retention overhead; the guard now looks up the exact59consumed recovery
+amount fields plus native source fields.151Python PASS after optimization. Modules
+1–9 loaded the earlier guard, so a second tmux driver waits for all39success and
+then reruns those nine sequentially on final source. Its final39-result manifest
+is authoritative. Initial analytics16PASS967SQL/0.384s; final-source retention
+and unchanged1000query/5s analytics budgets remain pending. No parallel DB suite.
+
+[Dependency review](DEPENDENCY_REVIEW.md) records84original advisory records/
+10packages and eight isolated API probes. A nine-package candidate audits clean
+but conflicts with four installed framework pins. A private checkout of released
+Frappe16.63.1 (`042b58972f7c9292cbf629e4fbac336d29391195`) resolves206PyPI
+packages plus explicitly excluded framework/two VCS sources; only duplicate pdfkit
+records remain. Full private framework and copied ERPNext16.52.1/app installs,
+full pipcheck and151site-free app tests PASS. Installed-candidate audit agrees.
+Native compatibility remains unverified; a guarded fresh installer is queued to
+wait for BOTH original gate and final tail to succeed. Do not start competing DB
+work. No candidate database/site exists yet. Production framework remains16.53.0;
+its upgrade requires separate reviewed authorization, not routine app release.
+Read-only production precision preflight PASS; no enabled production tests ran.
+
+Manuals now distinguish legacy/advanced promises, describe precision errors and
+list the seven actual company scheduler paths instead of obsolete registrations.
+Private reviewed source checkpoints preserve all work; no private data is tracked.
+NEXT: inspect running gate/tail, fix actual failures, then inspect queued candidate
+fresh-install result and complete private native/framework compatibility. Finish
+ops/manual/version/artifact/source-sync gates. Only after essential gates pass:
+current supported verified backup, selected safe deployment and read-only full
+preservation/assets/workers. Do not activate features or publish a stable release
+while essential dependency/native compatibility gates remain open.
+
+### Phase 10 continuation — browser transition correction
+
+Progress `[█████████░] 90%`; Phases1–9 released; Phase10 remains unreleased.
+Read the complete master/private handover and inspected the actual dirty tree;
+all inherited work is preserved in a fully read/hash-verified private source archive.
+The ordered39 gate stopped at module37 after36PASS: rapid route navigation during
+Bootstrap's opening transition left a sales exception dialog visible. Preserve the
+original failure logs. Source now rechecks the route on the native shown callback
+and removes only its own router listener through the emitter's jQuery namespace;
+the installed emitter's `off()` wraps a fresh handler and cannot remove it.
+A durable transition/listener regression passes; both Node suites now34PASS.
+
+A guarded tmux driver is running the browser/import/eight-migration tail, followed
+by the optimized-precision first9 modules, then the previously prepared supported
+framework candidate fresh install. All database work remains sequential. Exact
+private log: `phase10-precision-repair-tail.log`; final-source manifest and candidate
+fresh verification remain pending. Do not start a competing DB suite or reinstall
+an existing namespace. No production migration/build/package/settings/accounting/
+service changes, activation or real message. Dependency/native compatibility,
+final source/docs/version/artifact sync and safe deployment gates remain open.
+
+### Phase 10 current checkpoint — strict performance gate corrected
+
+Progress `[█████████░] 90%`; Phases1–9 released; Phase10 NOT RELEASED.
+All inherited source changes remain preserved; source synchronization is next.
+No production migration/build/cache/reload, package/framework upgrade, accounting/
+settings mutation, activation or external message. No COMPLETE/NEEDS_INPUT.
+
+The repaired browser/import/eight-migration tail PASS. Final-source first8 modules
+PASS, including forecast9 in244.419s, but analytics exposed the unchanged strict
+query gate: correct250rows/500remaining,1053queries/0.430s exceeded <1000queries.
+Profiling reproduced1061queries;497 came from scanning unrelated permitted
+customers before applying the report's customer filter. Both failures retained.
+
+Implemented customer-narrowed operational read context: filter the native account
+scope before its per-customer checks, retain native source checks and per-source
+capability/user-enabled checks. No financial or authorization-result cache added.
+Nested scopes cannot switch customers; identity memos isolate/restore on failure.
+Focused analytics17 PASS37.050s with250promise gate563queries/0.242s. Includes actual
+native account binding denial inside a narrowed scope, broader-scope restoration,
+assignment revocation and user disablement on the next execution. Fast152Python/
+34Node PASS. JSON/compilation/diff/confidentiality/docs-link checks PASS.
+
+NEXT: synchronize reviewed source; reload only the exact private web and run the
+entire ordered39-module regression on final scoped source. Then supported private
+framework candidate fresh install and27native/race/RQ compatibility modules,
+sequentially, with candidate HTTP/browser/migrations still separate gates.
+Original candidate waiters safely stopped when the original gate failed; no
+candidate site exists yet. Refresh copied candidate source before proceeding.
+Private production backup/preservation/assets scripts are prepared/compiled ONLY,
+with strict full-content comparisons and no inherited historical mismatch waivers.
+Dependency remediation/native compatibility, final ops/manual/version/artifact and
+selected safe deployment remain release gates. Do not publish a stable release.

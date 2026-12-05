@@ -54,7 +54,8 @@ def before_sales(doc, method=None):
 
 
 def facts_for(customer, company, config, *, current=True):
-    currency = frappe.db.get_value('Company', company, 'default_currency')
+    from payment_recovery.configuration.precision import require_supported_precision
+    currency = require_supported_precision(company)
     result = current_exposure(customer, company, current=current)
     result.update(currency=currency, credit_hold=False, effective_approved_limit=None,
                   overdue_receivable=policy.ZERO, broken_promise_amount=policy.ZERO, risk_score=0)

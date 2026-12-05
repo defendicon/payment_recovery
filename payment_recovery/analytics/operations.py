@@ -15,7 +15,7 @@ from frappe.utils import today, now_datetime, get_datetime, getdate
 from payment_recovery.analytics import collections, metrics, policy
 from payment_recovery.forecasting import engine
 from payment_recovery.recovery import get_settings
-from payment_recovery.security.read_scope import scoped_read
+from payment_recovery.security.read_scope import customer_read_scope, scoped_read
 
 SOURCES = {
     'credit_positions': dict(doctype='Customer Recovery Account', date=None, status='status',
@@ -280,7 +280,7 @@ def run(dataset, values=None):
         filters = policy.parse_filters(dataset, {} if values is None else values, today=today())
     except ValueError as error:
         frappe.throw(_(str(error)))
-    with authorized_company(filters.company):
+    with authorized_company(filters.company), customer_read_scope(filters.customer):
         settings = get_settings()
         currency = engine.check_access(settings)
         if filters.company and filters.company != settings.company:

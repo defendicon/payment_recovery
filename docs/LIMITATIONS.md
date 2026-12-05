@@ -24,9 +24,15 @@ owner decision. [Development status](DEVELOPMENT_STATUS.md) records actual gates
   these are not immutable reconstructions of past portfolio/lifecycle membership.
   Statement fingerprints are request-time consistency checks, not saved snapshots.
 
-Core money decisions quantize to0.01 in the tested reference configuration. Broader
-currency/precision policies remain a final compatibility review item; separate
-currency summaries do not imply support for every native precision policy.
+Core money decisions use a two-decimal contract with explicit half-up rounding
+for derived recovery amounts; native submitted ERP amounts remain authoritative.
+Operational registry reads and active sales facts reject effective native Currency
+precision other than two, incompatible custom amount-field precision, and a
+receivable account outside company currency. Native configuration/history remain
+available for review. No accounting setting or amount is changed by the check.
+Zero- and three-decimal monetary policies require a separately implemented and
+verified compatibility extension; do not change native settings to bypass the
+guard. FX rates, quantities and percentages retain their separate precision.
 
 ## Sources, scope and scale
 
@@ -42,8 +48,9 @@ currency summaries do not imply support for every native precision policy.
   risks. Accounting mismatch persistence remains limited by eligibility guards.
 - Phase 10 excludes stale detections from current aging KPI amounts while retaining
   stored evidence and stale counts. Durable customer/company assessment health
-  now suppresses missing/failed/superseded observations in KPIs and alerts; native
-  verification passes and final HTTP/browser/RQ/release verification remains open. Legacy APPLY now delegates to the guarded
+  now suppresses missing/failed/superseded observations in KPIs and alerts;
+  native, HTTP, browser and dedicated RQ verification passes; final release remains
+  open. Legacy APPLY now delegates to the guarded
   named-actor coverage path; legacy preview remains available.
 - Analytics uses explicit source/date/page limits. Current credit positions cap
   at 100 accounts. The 250-promise query/time gate is measured; maximum supported
@@ -69,7 +76,8 @@ currency summaries do not imply support for every native precision policy.
   legacy-version database or other database engine. Framework administrators/raw
   SQL remain privileged trust boundaries.
 - The Phase 10 dependency scan reports advisory findings in bench-managed Python
-  packages; triage and supported remediation remain release gates. A clean `pip
+  packages; [applicability and isolated candidate evidence](DEPENDENCY_REVIEW.md)
+  are recorded, and supported remediation remains a release gate. A clean `pip
   check` verifies dependency consistency, not absence of vulnerabilities. No
   framework version or installed production package is changed by the app review.
 - PDF uses a generic company header. Custom letterhead and consolidated statements
@@ -77,7 +85,7 @@ currency summaries do not imply support for every native precision policy.
 
 ## Final release gates still open
 
-Phase 10 must finish health HTTP/browser/RQ/reliability verification, dependency/advisory
-triage, complete exact-source regression/fresh/migration and deployment checks,
+Phase 10 must finish supported dependency remediation, the latest precision
+regression gate, complete exact-source regression/migration and deployment checks,
 manual/activation review, confidentiality review, version/tag/artifact conventions
 and source synchronization. No stable final release or 100% completion is claimed.

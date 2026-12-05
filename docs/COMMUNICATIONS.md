@@ -126,7 +126,7 @@ A persistent resolved condition is not silently reopened by automation. Generic
 ToDos can be closed independently by their recipient; resolution retains task evidence. Reminder
 checks create/reuse one open generic ToDo and advance the next reminder timestamp.
 
-Every 15 minutes, `communication.automation.scheduled_communication_cycle` runs
+Every 15 minutes, `configuration.jobs.scheduled_communication_cycle` dispatches
 under a per-site Redis lock when configured. A cursor scans up to 20 accounts,
 with at most 20 active communication and 20 active escalation rules. Rule overflow
 raises an explicit configuration error. At most 2000 active promise/risk source records per account/customer are read;
