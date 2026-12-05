@@ -16,6 +16,12 @@ class Customer360HTTP(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        from payment_recovery.tests.integration_forecasting import setup_fixture
+        setup_fixture()
+        if not frappe.db.exists('Journal Entry', dict(
+                user_remark='SYNTHETIC browser receivable fixture; no production records', docstatus=1)):
+            from payment_recovery.tests.browser_fixture import main as browser_fixture
+            browser_fixture()
         auth.ForecastHTTPTests.setUpClass.__func__(cls)
         cls.customer = 'Recovery QA Browser Customer'
         assert frappe.db.exists('Journal Entry', dict(

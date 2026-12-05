@@ -477,3 +477,12 @@ advanced commitments only for the promise scenario/fixture, restoring the previo
 flag when that retained fixture is complete. Native candidate analytics17 PASS
 550queries/0.274s, communication11 PASS and committed mock outbox12 PASS. These
 are intermediate candidate results, not complete framework compatibility.
+
+Supported candidate now records27native/race/RQ modules, native login/private
+upload/EXIF/image/PDF parsing plus two preservation migrations, HTTP8 and browser3
+PASS. Initial browser DOM errors during rapid viewport changes remain preserved
+and require controlled cold/slow-mobile-chunk reproduction; they were absent on
+the full-stack rerun. Error assertions were not filtered. Native HTTP statement
+fixtures are self-contained and migration empty-state assertions follow the actual
+operational fixture SITE. These results do not certify an old-framework upgrade
+or clear the dependency findings. Final baseline39 on the late changes is pending.

@@ -101,6 +101,7 @@ def validate_reader_assignment(doc, method=None):
                 and frappe.session.user == "Administrator"
                 and doc.is_new()
                 and not doc.get("role_profile_name")
+                and not doc.get("role_profiles")
                 and "System Manager" in roles
                 and set(RECOVERY_ROLES).issubset(roles)
                 and not frappe.is_setup_complete()):

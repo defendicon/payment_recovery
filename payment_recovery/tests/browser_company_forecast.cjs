@@ -14,7 +14,7 @@ const password = fs.readFileSync(process.env.PR_QA_ADMIN_PASSWORD_FILE, 'utf8').
         assert.equal(login.status(), 200);
         const page = await context.newPage();
         const errors = [], failures = [], observed = [];
-        page.on('pageerror', error => errors.push(error.message));
+        page.on('pageerror', error => errors.push(error.stack || error.message));
         page.on('response', response => {
             const url = new URL(response.url());
             if (url.origin === base && response.status() >= 400 && !url.pathname.startsWith('/socket.io/')) {

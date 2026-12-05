@@ -6,7 +6,7 @@ from pathlib import Path
 import frappe
 from frappe.migrate import SiteMigration
 
-from payment_recovery.tests.integration_forecasting import guard, ROOT
+from payment_recovery.tests.integration_forecasting import guard, ROOT, SITE
 
 JOBS = ('recovery', 'credit', 'installment', 'matching', 'forecast', 'retention', 'communication')
 
@@ -93,7 +93,9 @@ def main():
                         'payment_recovery.forecasting.retention.scheduled_retention_cycle',
                         'payment_recovery.communication.automation.scheduled_communication_cycle'):
                 assert old not in scheduled, 'Legacy job would run a duplicate cycle'
-            if site != 'recovery-qa.invalid':
+            # The operational fixture may have enabled QA features and retained
+            # data; the other fresh namespaces must remain empty and OFF.
+            if site != SITE:
                 settings = frappe.get_single('Payment Recovery Settings')
                 assert not any(settings.get(field) for field in (
                     'enable_forecasting', 'enable_forecast_snapshots', 'enable_automatic_forecast',

@@ -908,3 +908,35 @@ were changed. Candidate partial actor/uppercase normalization inputs remain rese
 reference and exact isolated candidate package paths; Node34 remains PASS.
 Current single candidate owner continues at native aging/module13; source/docs
 late bootstrap/fixture changes still await reviewed commit and final baseline39.
+
+### Phase 10 current evidence — supported candidate native/HTTP/browser passes
+
+Implementation36ec442 synchronized; a further strict multi-profile guard and QA
+fixture/classification improvements are awaiting commit. Fast157Python PASS;
+Node34 unchanged. Candidate product source matches the tracked app apart from
+that stricter guard; test-only site/email/port adaptations remain explicit.
+
+All27candidate native/race/dedicated-RQ modules PASS. Native runtime checks PASS:
+persisted bootstrap owner roles, actual WSGI login, private PNG multipart upload,
+real EXIF removal/resizing/optimization, generated PDF parsed by updated pypdf,
+Guest denial and two supported migrations with complete financial/settings
+preservation. HTTP8 PASS, including named journal statements and real XLSX/PDF/
+inline-print parsing. Their missing populated-journal fixture is now seeded before
+constructing authenticated scope. Migration fixture classification uses its actual
+operational SITE; true fresh namespaces still require OFF/empty state.
+
+All3candidate named browser modules PASS on the rerun, including company/currency/
+stale responses, additional-only users, Customer360/journal/exports/mobile and
+sales request/independent review/history. The initial company browser emitted two
+native DOM removeChild errors during rapid mobile/desktop resizing. Only full
+error-stack observation was added; zero-error assertions were retained. The
+full-stack rerun did not reproduce them. Preserve the initial failure and perform
+a controlled cold/slow-native-mobile-chunk reproduction before treating that
+framework UI path as cleared. Final post-browser migration result is pending.
+
+The late bootstrap and fixture changes still need an exact final baseline39 on
+the installed reference framework. Dependency remediation and actual old-framework
+to candidate-framework upgrade preservation remain separate open gates; a fresh
+candidate plus migrations on its own version does not prove that upgrade path.
+No production deployment, package/framework/settings/accounting/service changes,
+activation or real external message. Progress90%; no marker is justified.

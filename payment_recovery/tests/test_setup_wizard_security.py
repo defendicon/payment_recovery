@@ -9,14 +9,15 @@ from payment_recovery.security.roles import MASTER_READER, RECOVERY_ROLES
 
 class SetupWizardSecurityTests(unittest.TestCase):
     def check(self, *, wizard=True, actor='Administrator', new=True,
-              complete=False, profile=None, roles=None, document_wizard=False):
+              complete=False, profile=None, profiles=None, roles=None, document_wizard=False):
         values = list(roles if roles is not None else (*RECOVERY_ROLES,
             'System Manager', 'Accounts Manager', MASTER_READER))
         rows = [frappe._dict(role=role) for role in values]
         doc = Mock()
         doc.flags = frappe._dict(in_setup_wizard=document_wizard)
         doc.get.side_effect = lambda field, default=None: {
-            'roles': rows, 'role_profile_name': profile}.get(field, default)
+            'roles': rows, 'role_profile_name': profile,
+            'role_profiles': profiles}.get(field, default)
         doc.is_new.return_value = new
         db = Mock()
         db.exists.return_value = False
@@ -40,6 +41,7 @@ class SetupWizardSecurityTests(unittest.TestCase):
     def test_normal_existing_profiled_and_post_setup_mixes_remain_rejected(self):
         for changes in ({'wizard': False}, {'actor': 'synthetic.owner@example.test'},
                         {'new': False}, {'complete': True}, {'profile': 'Synthetic Profile'},
+                        {'profiles': [dict(role_profile='Synthetic Profile')]},
                         {'roles': [MASTER_READER, 'System Manager']}):
             with self.subTest(changes=changes), self.assertRaises(frappe.PermissionError):
                 self.check(**changes)
