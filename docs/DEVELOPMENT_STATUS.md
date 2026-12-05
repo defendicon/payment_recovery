@@ -38,14 +38,14 @@ No real external message. Source/QA artifacts and original failures stay private
   the old environment waiter ended BEFORE creating/installing any environment.
 - Supported alternative Insights release v3.51.0 (pinned upstream SHA recorded
   privately) declares SQLGlot~30.22. The explicit11-local-root solve PASS.
-  `phase10_supported_all_apps_env_sequence.py` is now RUNNING in tmux, installing
-  a NEW private full-app environment before package consistency and site-free
-  recovery tests. No site, DB migration, hook activation or real send is queued.
-  Private AST-only lifecycle inventory is recorded; full hook/call-graph review
-  remains required before a native full-stack installation.
-  Inspect `phase10-supported-insights-sequence.log` and
-  `phase10-all-apps-supported-env-sequence.log`; never overwrite/reinstall existing
-  private namespaces. No live unrelated app source/package was modified.
+  NEW private11-app editable environment INSTALL/PIP CHECK/157Python PASS;
+  all11 module/source/installed-report identities verify private trusted roots.
+  Its owner has ENDED. No site, DB migration, hook activation or real send was
+  queued. Private AST-only lifecycle inventory is recorded; full hook/call-graph
+  review remains required before native full-stack installation. Authoritative
+  `phase10-all-apps-supported-env-result.json` and identities manifest PASS.
+  Never overwrite/reinstall existing private namespaces. No live unrelated app
+  source/package was modified; no DB/test owner is currently running.
 
 NEXT: finish the supported full-app solver/new environment; audit native app hooks
 before isolated11-app install/upgrade/compatibility tests. Review residual advisory

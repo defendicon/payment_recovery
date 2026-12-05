@@ -522,3 +522,12 @@ the full-stack rerun. Error assertions were not filtered. Native HTTP statement
 fixtures are self-contained and migration empty-state assertions follow the actual
 operational fixture SITE. These results do not certify an old-framework upgrade
 or clear the dependency findings. Final baseline39 on the late changes is pending.
+
+Full installed-app requirements review rejected an unbound framework substitution
+and an actual SQLGlot conflict, without installing either failed option. An explicit
+trusted11-root solve succeeds with a separately reviewed released analytics-app
+candidate. Its NEW private editable environment installs, passes `pip check` and
+157 recovery Python tests; all11 module/source origins are verified. Native
+11-app installation/upgrade/hook/financial preservation and wider application
+compatibility remain UNVERIFIED. This adds package-level evidence, not production
+framework authorization or full-stack release approval.

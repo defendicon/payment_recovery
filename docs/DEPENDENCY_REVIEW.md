@@ -182,6 +182,7 @@ an actual conflict: target Frappe requires SQLGlot~30.22.0, while the current
 analytics app requires<30.18. Declared broad Frappe compatibility is insufficient.
 The released [Insights v3.51.0](https://github.com/frappe/insights/releases/tag/v3.51.0)
 manifest uses SQLGlot~30.22.0; the explicit11-local-root alternative solve passes.
-Its native compatibility is unverified. A guarded NEW private environment is now
-installing for package consistency and site-free recovery checks; no native
+Its native compatibility is unverified. The NEW private11-app editable
+environment installs successfully, passes dependency checks and157 recovery unit
+tests, and verifies all11 module/source origins against trusted private roots; no native
 site install/hook activation or production upgrade is authorized by that waiter.
