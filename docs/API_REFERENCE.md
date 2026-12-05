@@ -167,7 +167,7 @@ and complete native financial/approval source visibility. It returns current app
 base/temporary limits, signed exposure components, hold review, utilization and
 availability. Sources are capped at 100 accounts; missing approved limits stay null.
 
-## Phase 8 selector metadata — development
+## Phase 8 selector metadata
 
 GET `payment_recovery.configuration.api.get_companies` has no arguments. Requires
 an authenticated, enabled user with `view_dashboard`; returns only registered
@@ -205,8 +205,8 @@ inherit the active scope. Signed webhook authentication remains bound to the URL
 configuration and its own policy company instead of an interactive company argument.
 Company jobs and Forecast Center selection have initial private verification;
 company-aware Desk/embedded selectors now have private browser verification;
-comprehensive reference paths and full Phase 8 release remain pending;
-production stays Phase 7. Wiring is not certification of every reference/export path.
+Phase 8 final isolated and selected production release gates pass, with detailed
+evidence in DEVELOPMENT_STATUS. This remains bounded verification of documented paths.
 
 Native default `Payment Recovery Settings` access additionally requires native scope
 to the persisted default company; an additional-only settings administrator cannot
@@ -227,3 +227,30 @@ or conversion. Disabled-company rows contain no financial fields. Promise amount
 remain management history, never additional cash. The standard native Report uses
 the same runner and retains native export permissions; prepared reports/total rows
 are disabled. Company/date validation applies even to empty/disabled selections.
+
+## Phase 9 sales enforcement (under verification)
+
+All paths below use prefix `payment_recovery.enforcement.` and an enabled
+session/native company/customer/source permission. No production activation.
+
+| Method | Path | Arguments | Result |
+|---|---|---|---|
+| GET | `api.get_document_state` | `sales_doctype`, `sales_document` | Mode, currency, can_request, own request statuses; no financial totals |
+| GET | `api.monitor_document` | Same source identity | Management/audit facts/decision from the same authorized request snapshot, or DISABLED; not a simulated submission |
+| POST | `exceptions.request_exception` | Source identity, maximum_exposure, valid_until, reason | Pending exception identity; saved draft and native write required |
+| POST | `exceptions.review_exception` | exception, Approved/Rejected decision, reason | Decision; separate authorized approver, unchanged current draft/policy, expiry |
+
+Native sales submit/update hooks enforce the company policy with OFF defaults;
+there is no public bypass argument. Exceptions are consumed transactionally only
+on submission, never inherited by amendment, and cannot suppress native credit
+validation. Owner code must roll back the entire failed sales transaction and
+rebuild on deadlock/timeout. Do not replay unknown network outcomes. See
+[Sales Enforcement](SALES_ENFORCEMENT.md) for definitions and outstanding gates.
+
+Phase9 additionally exposes GET `payment_recovery.enforcement.reporting.get_history`
+with JSON filters company/customer/sales_doctype/sales_document/outcome/from_date/
+to_date/page/page_size. It requires full-company audit capability and current native
+source authorization, bounds31calendar days/2000facts/page size1–100, and returns
+company,total_rows,page,page_size,records,accounting_writes=0. No money grand total.
+Native `Recovery Sales Decisions` reuses it and native export rights. Unknown
+approved limits remain null with `has_approved_limit=0` in immutable source evidence.

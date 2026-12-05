@@ -9,7 +9,8 @@ Current baseline: recovery, credit monitoring, Customer 360, aging intelligence 
 | Recovery forecasting | Released; activation remains separate |
 | Communication and escalation | Released; activation separate; mock provider only |
 | Enterprise reporting and analytics | Released; bounded native reports and explicit financial definitions |
-| Multi-company | Phase 8 company operations/UI/identity under QA; not released |
+| Multi-company | Phase 8 released; activation separate, separate-currency summaries |
+| Sales enforcement | Phase 9 under verification; OFF defaults, not released |
 | Multiple/recurring commitments, installment scheduling and purpose-based allocation | Implemented in Phase 4 V2; configurable |
 
 Prioritize actual payment/cancellation regression, permissions, aging failure reporting, safe upgrades and installation testing. Forecasts should distinguish promised amounts from statistical estimates and actual receipts. Do not present planned features as available. No delivery dates are committed.
@@ -81,11 +82,8 @@ Keep feature availability separate from activation.
 <!-- PHASE5_HARDENING -->
 ## Current authoritative phase status
 
-Phases 1–7 are released. Phases 8–10 remain in the approved order and start after the preceding phase gates pass. See [development status and progress](DEVELOPMENT_STATUS.md).
-
-Phase 8 configuration/native-selector foundations now have private unit/database/
-HTTP/race/migration/native-form evidence. Native read scopes,87explicit API company
-arguments and analytics filters are now wired with initial private integration/HTTP
-evidence. Company job isolation/races/RQ, Forecast Center switching and native
-consolidated currency summaries now have initial private evidence. Remaining Desk/
-reference coverage and the full release gate remain ahead; Phase 9 must wait. See DEVELOPMENT_STATUS.md.
+Phases 1–8 are released. Phase 9 sales enforcement is under verification with
+separate OFF defaults; Phase 10 follows its full release gate. See
+[development status and progress](DEVELOPMENT_STATUS.md) and
+[sales enforcement scope](SALES_ENFORCEMENT.md). Production activation remains
+an owner decision. No delivery dates are committed.

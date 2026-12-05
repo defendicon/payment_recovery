@@ -10,7 +10,7 @@ Permanent requests record proposed limit, credit days and reason. Temporary requ
 ## Risks
 Risk codes include missing policy, exceeded/reached/near credit limit, active hold, hold review due, temporary expiry, overdue sales orders, missing payment terms, balance differences and broken commitments. Severity: Critical, High, Warning, Review. Persistent register tracks first/last detection, resolution, reopening and occurrence count. Conservative review rules avoid resolving risks from incomplete observations.
 
-Approvals and holds are monitoring only. Native ERPNext credit configuration is not automatically updated. Sales blocking is disabled/not implemented. See [aging intelligence](AGING_INTELLIGENCE.md) for aging risk integration.
+Approvals and holds are monitoring only. Native ERPNext credit configuration is not automatically updated. Optional Phase9 sales enforcement is under verification with separate OFF policies; it is not released or activated. See [sales enforcement](SALES_ENFORCEMENT.md). See [aging intelligence](AGING_INTELLIGENCE.md) for aging risk integration.
 
 <!-- PHASE4_V2_DOCUMENTATION -->
 ## Integration with advanced commitments

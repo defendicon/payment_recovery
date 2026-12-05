@@ -146,7 +146,7 @@ company it opens that company's authoritative form directly. With several, choos
 a company and Open Company Settings; the additional configurations list remains
 available. A company selector does not activate automation.
 
-Phase8 company selectors (unreleased): choose a permitted company in Customer360,
+Phase8 company selectors (released): choose a permitted company in Customer360,
 Recovery, Credit, Advanced Recovery, Assignment or Communication Center before
 loading data. Customer360 retains that company through ledger/aging/export and
 embedded actions. Switching companies clears the previous profile and pending
@@ -156,3 +156,13 @@ Center Settings opens the default Single or the selected additional-company form
 On a new install, Recovery Configuration offers Configure Default Recovery Company
 to an authorized settings manager; choose a native permitted company/receivable
 account through the Single. No operational feature is activated by this navigation.
+
+## Phase 9 sales workflow under verification
+
+New company sales policies default OFF. In an authorized isolated deployment, save
+a draft Sales Order/Delivery Note/Sales Invoice and use Recovery → Request Recovery
+Exception. Specify maximum total company exposure, expiry within30days and a
+justification. A different authorized recovery credit approver reviews the native
+exception form. Approval is for one unchanged document/policy and one submission;
+it cannot override ERPNext's native validation. Current-position monitoring does
+not add a draft or simulate submission. Production activation remains separate.

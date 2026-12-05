@@ -746,3 +746,33 @@ for _pr_communication_form in ('Customer Recovery Account','Customer Payment Com
 # context; remaining Desk/reference verification is required before release.
 permission_query_conditions['Recovery Company Settings'] = 'payment_recovery.configuration.access.query'
 has_permission['Recovery Company Settings'] = 'payment_recovery.configuration.access.permission'
+
+# Phase 9 configuration/evidence are never shared or directly mutated as audits.
+# Initial native acceptance passes; complete Phase 9 release gates remain open.
+for _pr_sales_doctype, _pr_sales_query in {
+    'Recovery Sales Policy': 'policy_query',
+    'Recovery Sales Decision': 'decision_query',
+    'Recovery Sales Exception': 'exception_query',
+}.items():
+    permission_query_conditions[_pr_sales_doctype] = 'payment_recovery.enforcement.access.' + _pr_sales_query
+    has_permission[_pr_sales_doctype] = 'payment_recovery.enforcement.access.permission'
+doc_events.setdefault('DocShare', {}).setdefault('validate', []).append(
+    'payment_recovery.enforcement.access.prevent_share'
+)
+for _pr_sales_source in ('Sales Order', 'Delivery Note', 'Sales Invoice'):
+    for _pr_sales_event, _pr_sales_handler in (
+        ('before_submit', 'before_sales'), ('on_submit', 'after_sales'),
+        ('before_update_after_submit', 'before_sales'), ('on_update_after_submit', 'after_sales'),
+    ):
+        doc_events.setdefault(_pr_sales_source, {}).setdefault(_pr_sales_event, []).append(
+            'payment_recovery.enforcement.engine.' + _pr_sales_handler
+        )
+    doctype_js[_pr_sales_source] = 'public/js/sales_enforcement.js'
+
+extend_doctype_class = globals().get('extend_doctype_class', {})
+for _pr_sales_status_source in ('Sales Order', 'Delivery Note'):
+    extend_doctype_class.setdefault(_pr_sales_status_source, []).append(
+        'payment_recovery.enforcement.sales.SalesStatusEnforcementMixin'
+    )
+for _pr_migration_hooks in (after_install, after_migrate):
+    _pr_migration_hooks.append('payment_recovery.enforcement.indexes.ensure_indexes')

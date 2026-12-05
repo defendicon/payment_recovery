@@ -173,12 +173,18 @@ def account_read_binding(account_name, user):
     account = identity_fact(("account_binding", user, current_company(), account_name),
         lambda: frappe.db.get_value(ACCOUNT, account_name,
             ["company", "customer", "assigned_user"], as_dict=True))
-    if not account or not can("view_dashboard", user):
+    if not account:
         return None
     from payment_recovery.security.read_scope import ACCOUNT_SCOPE
     if ACCOUNT_SCOPE.get() is not None:
+        # allowed_accounts already establishes the dashboard capability for this
+        # user/company in the opted-in read execution. Native document_permission
+        # still checks enabled capability on every source. Do not repeat that
+        # identical lookup a second time for each of hundreds of source rows.
         allowed = account_name in allowed_accounts(user)
     else:
+        if not can("view_dashboard", user):
+            return None
         # Equivalent to _allowed_accounts_uncached, without any mutation memo.
         allowed = (account.company in permitted_companies(user)
             and (can("view_company_customers", user) or account.assigned_user == user)

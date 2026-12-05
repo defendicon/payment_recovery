@@ -1,0 +1,171 @@
+{
+  "doctype": "DocType",
+  "name": "Recovery Sales Decision",
+  "module": "Payment Recovery",
+  "engine": "InnoDB",
+  "autoname": "hash",
+  "track_changes": 1,
+  "allow_import": 0,
+  "field_order": [
+    "company",
+    "customer",
+    "sales_doctype",
+    "sales_document",
+    "policy",
+    "mode",
+    "outcome",
+    "reason_codes",
+    "currency",
+    "exposure",
+    "approved_limit",
+    "exception",
+    "actor",
+    "decided_on",
+    "policy_hash",
+    "action",
+    "has_approved_limit"
+  ],
+  "fields": [
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "search_index": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "customer",
+      "label": "Customer",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "sales_doctype",
+      "label": "Sales Doctype",
+      "fieldtype": "Link",
+      "options": "DocType",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "sales_document",
+      "label": "Sales Document",
+      "fieldtype": "Dynamic Link",
+      "options": "sales_doctype",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "policy",
+      "label": "Policy",
+      "fieldtype": "Link",
+      "options": "Recovery Sales Policy",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "mode",
+      "label": "Mode",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "outcome",
+      "label": "Outcome",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "reason_codes",
+      "label": "Reason Codes",
+      "fieldtype": "Small Text",
+      "read_only": 1
+    },
+    {
+      "fieldname": "currency",
+      "label": "Currency",
+      "fieldtype": "Link",
+      "options": "Currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "exposure",
+      "label": "Exposure",
+      "fieldtype": "Currency",
+      "read_only": 1,
+      "options": "currency"
+    },
+    {
+      "fieldname": "approved_limit",
+      "label": "Approved Limit",
+      "fieldtype": "Currency",
+      "read_only": 1,
+      "options": "currency"
+    },
+    {
+      "fieldname": "exception",
+      "label": "Exception",
+      "fieldtype": "Link",
+      "options": "Recovery Sales Exception",
+      "read_only": 1
+    },
+    {
+      "fieldname": "actor",
+      "label": "Actor",
+      "fieldtype": "Link",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "decided_on",
+      "label": "Decided On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "policy_hash",
+      "label": "Policy Hash",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "action",
+      "label": "Action",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "has_approved_limit",
+      "label": "Has Approved Limit",
+      "fieldtype": "Check",
+      "default": "0",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "report": 1
+    },
+    {
+      "role": "Payment Recovery Administrator",
+      "read": 1,
+      "report": 1
+    },
+    {
+      "role": "Payment Recovery Manager",
+      "read": 1,
+      "report": 1
+    },
+    {
+      "role": "Payment Recovery Auditor",
+      "read": 1,
+      "report": 1
+    }
+  ]
+}

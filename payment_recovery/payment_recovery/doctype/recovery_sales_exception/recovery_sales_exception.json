@@ -1,0 +1,171 @@
+{
+  "doctype": "DocType",
+  "name": "Recovery Sales Exception",
+  "module": "Payment Recovery",
+  "engine": "InnoDB",
+  "autoname": "hash",
+  "track_changes": 1,
+  "allow_import": 0,
+  "field_order": [
+    "company",
+    "customer",
+    "sales_doctype",
+    "sales_document",
+    "currency",
+    "maximum_exposure",
+    "valid_until",
+    "document_hash",
+    "status",
+    "request_reason",
+    "requested_by",
+    "requested_on",
+    "decided_by",
+    "decided_on",
+    "decision_reason",
+    "used_on",
+    "policy_hash"
+  ],
+  "fields": [
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "read_only": 1,
+      "options": "Company",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "customer",
+      "label": "Customer",
+      "fieldtype": "Link",
+      "read_only": 1,
+      "options": "Customer",
+      "reqd": 1
+    },
+    {
+      "fieldname": "sales_doctype",
+      "label": "Sales Doctype",
+      "fieldtype": "Link",
+      "read_only": 1,
+      "options": "DocType",
+      "reqd": 1
+    },
+    {
+      "fieldname": "sales_document",
+      "label": "Sales Document",
+      "fieldtype": "Dynamic Link",
+      "read_only": 1,
+      "options": "sales_doctype",
+      "reqd": 1
+    },
+    {
+      "fieldname": "currency",
+      "label": "Currency",
+      "fieldtype": "Link",
+      "read_only": 1,
+      "options": "Currency"
+    },
+    {
+      "fieldname": "maximum_exposure",
+      "label": "Maximum Exposure",
+      "fieldtype": "Currency",
+      "read_only": 1,
+      "reqd": 1,
+      "options": "currency"
+    },
+    {
+      "fieldname": "valid_until",
+      "label": "Valid Until",
+      "fieldtype": "Date",
+      "read_only": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "document_hash",
+      "label": "Document Hash",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "read_only": 1,
+      "options": "Pending\nApproved\nRejected\nUsed",
+      "default": "Pending"
+    },
+    {
+      "fieldname": "request_reason",
+      "label": "Request Reason",
+      "fieldtype": "Small Text",
+      "read_only": 1
+    },
+    {
+      "fieldname": "requested_by",
+      "label": "Requested By",
+      "fieldtype": "Link",
+      "read_only": 1,
+      "options": "User"
+    },
+    {
+      "fieldname": "requested_on",
+      "label": "Requested On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "decided_by",
+      "label": "Decided By",
+      "fieldtype": "Link",
+      "read_only": 1,
+      "options": "User"
+    },
+    {
+      "fieldname": "decided_on",
+      "label": "Decided On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "decision_reason",
+      "label": "Decision Reason",
+      "fieldtype": "Small Text",
+      "read_only": 1
+    },
+    {
+      "fieldname": "used_on",
+      "label": "Used On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "policy_hash",
+      "label": "Policy Hash",
+      "fieldtype": "Data",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "report": 1
+    },
+    {
+      "role": "Payment Recovery Administrator",
+      "read": 1,
+      "report": 1
+    },
+    {
+      "role": "Payment Recovery Manager",
+      "read": 1,
+      "report": 1
+    },
+    {
+      "role": "Payment Recovery Auditor",
+      "read": 1,
+      "report": 1
+    }
+  ]
+}

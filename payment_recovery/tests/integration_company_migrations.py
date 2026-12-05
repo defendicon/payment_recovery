@@ -13,8 +13,10 @@ JOBS = ('recovery', 'credit', 'installment', 'matching', 'forecast', 'retention'
 
 def contents():
     tables = ('Payment Entry', 'Journal Entry', 'Sales Invoice', 'Sales Order',
-              'GL Entry', 'Payment Ledger Entry', 'Recovery Company Settings',
-              'Customer Recovery Account', 'Recovery Assignment Log')
+              'GL Entry', 'Payment Ledger Entry', 'Sales Order Item',
+              'Delivery Note', 'Delivery Note Item', 'Sales Invoice Item', 'Recovery Company Settings',
+              'Customer Recovery Account', 'Recovery Assignment Log',
+              'Recovery Sales Policy', 'Recovery Sales Decision', 'Recovery Sales Exception')
     result = {name: frappe.db.sql(f'SELECT * FROM `tab{name}` ORDER BY name', as_dict=True)
               if frappe.db.table_exists(name) else [] for name in tables}
     result['owner'] = frappe.db.sql(
@@ -26,7 +28,10 @@ def main():
     guard()
     workspace_source = Path(__file__).resolve().parents[1] / 'payment_recovery/workspace/payment_recovery/payment_recovery.json'
     source_bytes = workspace_source.read_bytes()
-    for site in ('recovery-qa.invalid', 'recovery-fresh-phase6.invalid'):
+    sites = ['recovery-qa.invalid', 'recovery-fresh-phase6.invalid']
+    if (ROOT / 'sites' / 'recovery-fresh-phase9.invalid').is_dir():
+        sites.append('recovery-fresh-phase9.invalid')
+    for site in sites:
         assert (ROOT / 'sites' / site).is_dir() and site.endswith('.invalid')
         frappe.init(site)
         frappe.connect()
@@ -42,13 +47,30 @@ def main():
             from payment_recovery.account_identity import inspect_constraint, preflight
             assert inspect_constraint() == 'VALID'
             assert preflight()['duplicate_pairs'] == 0
+            from payment_recovery.enforcement.indexes import INDEXES
+            from payment_recovery.commitments.indexes import index_columns
+            for doctype, name, columns in INDEXES:
+                assert index_columns(doctype, name) == columns
+            for doctype in ('Recovery Sales Policy','Recovery Sales Decision','Recovery Sales Exception'):
+                assert frappe.db.table_exists(doctype) and not frappe.get_meta(doctype).allow_import
+                for field in frappe.get_meta(doctype).fields:
+                    if field.fieldtype == 'Currency':
+                        assert field.options == ('Company:company:default_currency'
+                            if doctype == 'Recovery Sales Policy' else 'currency')
+            for field in ('sales_order_mode','delivery_note_mode','sales_invoice_mode'):
+                assert frappe.get_meta('Recovery Sales Policy').get_field(field).default == 'OFF'
             scheduled = set(frappe.get_all('Scheduled Job Type', pluck='method'))
             for report in ('Recovery Collections', 'Recovery Operations', 'Recovery Portfolio',
-                           'Recovery Forecast Analytics', 'Recovery Consolidated Analytics'):
+                           'Recovery Forecast Analytics', 'Recovery Consolidated Analytics',
+                           'Recovery Sales Decisions'):
                 doc = frappe.get_doc('Report', report)
                 assert doc.report_type == 'Script Report' and not doc.prepared_report and not doc.add_total_row
             workspace = frappe.get_doc('Workspace', 'Payment Recovery')
             assert any(row.link_to == 'Recovery Consolidated Analytics' for row in workspace.shortcuts)
+            for target in ('Recovery Sales Decisions','Recovery Sales Policy','Recovery Sales Exception'):
+                assert any(row.link_to == target for row in workspace.shortcuts), target
+                assert any(row.get('data',{}).get('shortcut_name') == target
+                    for row in json.loads(workspace.content)), target
             assert frappe.db.exists('Page', 'recovery-configuration')
             for name in JOBS:
                 assert 'payment_recovery.configuration.jobs.scheduled_' + name + '_cycle' in scheduled
@@ -60,7 +82,7 @@ def main():
                         'payment_recovery.forecasting.retention.scheduled_retention_cycle',
                         'payment_recovery.communication.automation.scheduled_communication_cycle'):
                 assert old not in scheduled, 'Legacy job would run a duplicate cycle'
-            if site == 'recovery-fresh-phase6.invalid':
+            if site != 'recovery-qa.invalid':
                 settings = frappe.get_single('Payment Recovery Settings')
                 assert not any(settings.get(field) for field in (
                     'enable_forecasting', 'enable_forecast_snapshots', 'enable_automatic_forecast',
@@ -68,9 +90,10 @@ def main():
                     'enable_behavioral_forecast', 'enable_recurring_forecast'))
                 assert not frappe.db.count('Recovery Company Settings')
                 assert not frappe.db.count('Customer Recovery Account')
+                assert not frappe.db.count('Recovery Sales Policy')
             frappe.destroy()
             print('PASS private company migration', site, repeat + 1, flush=True)
-    print('PASS four supported migrations; complete settings/financial preservation; seven company jobs with no duplicate legacy registrations')
+    print('PASS',len(sites)*2,'supported migrations; complete settings/financial preservation; seven company jobs with no duplicate legacy registrations')
 
 
 if __name__ == '__main__':

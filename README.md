@@ -17,8 +17,8 @@ Documentation baseline: commit `29ffc706786b4eb8bb6bf8ba9bfd86a5173a2afc` (2026-
 | Customer General Ledger, PDF, XLSX and print preview | Implemented |
 | Legacy automatic payment matching | Implemented; keep disabled pending further verification |
 | Communication and escalation | Released in Phase 6; separate automation gates OFF by default; live provider unavailable |
-| Reports and analytics | Released; four scoped native reports, current credit positions and bounded exports |
-| Sales blocking | Not implemented |
+| Reports and analytics | Released; five scoped native reports, current credit positions and bounded exports |
+| Sales blocking | Phase 9 under verification; separate policies default OFF; not released |
 | Multiple and recurring commitments | Implemented; configurable |
 
 ## Documentation
@@ -33,6 +33,8 @@ Documentation baseline: commit `29ffc706786b4eb8bb6bf8ba9bfd86a5173a2afc` (2026-
 - [Automation](docs/AUTOMATION.md)
 - [Communication and escalation](docs/COMMUNICATIONS.md)
 - [Analytics development and metric definitions](docs/ANALYTICS.md)
+- [Multi-company management](docs/MULTI_COMPANY.md)
+- [Sales enforcement development](docs/SALES_ENFORCEMENT.md)
 - [Security](docs/SECURITY.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [API reference](docs/API_REFERENCE.md)
@@ -99,16 +101,19 @@ verification boundaries and troubleshooting.
 
 Forecasting, targets, immutable snapshots and audited retention are released with isolated regression and production deployment verification. Production activation remains separate. Read the [forecast guide](docs/FORECASTING.md) and [verified development status](docs/DEVELOPMENT_STATUS.md).
 
-## Phase 8 — in development
+## Phase 8 — released
 
-Additional-company configuration, constrained company/currency metadata and native
-settings permissions are implemented and tested privately. Company-aware settings,
-native read scopes, explicit operational API company arguments and analytics company
-filters are in development. Company scheduler isolation, Forecast Center switching
-and currency-separated consolidated analytics now have initial private evidence.
-Customer360 and all operational centers now have company selection and isolated
-browser evidence. Native pair identity, comprehensive references and final release
-verification are under QA. Phase 8 is not released or deployed. The default
-company retains its existing Single settings without copied values. See
-[Multi-company development](docs/MULTI_COMPANY.md) and
-[development status](docs/DEVELOPMENT_STATUS.md) for verified gates and remaining work.
+Company-aware configuration, native/API/report/job isolation, company selectors,
+immutable account pair identity and separate-currency consolidation are released.
+The default company retains its authoritative Single settings without copied values.
+Fresh installs, repeated migrations, isolated native/HTTP/RQ/browser/race tests and
+selected production deployment/preservation gates pass. Availability does not activate
+any company policy. See [multi-company management](docs/MULTI_COMPANY.md) and
+[verified development status](docs/DEVELOPMENT_STATUS.md).
+
+## Phase 9 — under verification
+
+Optional company sales policies, native lifecycle/reopen enforcement, approved
+one-document exceptions and immutable decision evidence are under verification.
+No production policy is installed or activated; defaults are OFF. See
+[sales enforcement](docs/SALES_ENFORCEMENT.md) for scope and outstanding gates.

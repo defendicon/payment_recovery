@@ -275,7 +275,8 @@ shared-DB suites sequentially. Site-free tests now116/Node26 pass; analytics16 r
 below its query/time budget (926SQL/about0.400s for250promises).
 Company job DB/race/RQ, Forecast Center company browser and consolidated native/HTTP
 checks now have initial evidence below. Comprehensive reference/Desk coverage and
-final Phase 8 release/deployment gates remain pending.
+these historical slice counts are superseded by the final Phase8 release evidence
+in DEVELOPMENT_STATUS; final isolated/deployment gates now pass.
 
 ### Company jobs and Forecast Center — current private slice
 
@@ -315,7 +316,7 @@ fixture context prevents that and checks source bytes; supported migration is sa
 A delayed-response browser probe must not await Frappe's AJAX-idle route promise
 while holding the response being awaited. No wider Phase8 release is implied.
 
-Phase8 native identity verification (unreleased):
+Phase8 native identity verification (released):
 `python -m payment_recovery.tests.integration_account_identity` runs four guarded
 private-site cases: arbitrary-key duplicate rejection, immutable company/customer/key
 through save/ignore_validate/db_set, same customer across companies and history/key
@@ -337,3 +338,45 @@ three actual dedicated RQ modules, authenticated HTTP29, combined Administrator/
 named-browser driver and four supported migrations. Supplemental native Data Import
 controller gate PASS all28 standalone models for Administrator and a named manager
 (56 combinations), before file/row processing. Deployment remains a separate gate.
+
+## Phase 9 active QA (not a release claim)
+
+Site-free `test_enforcement_policy` covers Decimal/native-basis decisions and
+boundaries. Guarded `integration_enforcement` imports only its three explicit
+schemas, runs native sales lifecycle with whole-case rollback, and checks complete
+existing financial/settings contents. `concurrency_enforcement` needs
+`PR_QA_SITE=<private .invalid site>` from the private socket sites directory; it
+retains fictional drafts/submitted orders/audit and restores temporary modes.
+`http_enforcement` uses the private loopback server and ephemeral tokens, restores
+modes, and checks existing accounting/settings hashes; run suites sequentially.
+Missing-limit rejection audit correction passes HTTP. Current evidence: native18,
+HTTP7, four independent-session cases, actual dedicated RQ, expanded request/reviewer/Workspace/history/mobile browser and
+four migrations (before newest report/workspace), Python135/Node33. Native history
+251/page50 completes in0.044s;2,001-row overflow fails closed. Native cases include
+partial billing/cancellation/amendment, update-items, workflow and CSV parsing plus
+actual native row insert/submit with caller-owned rollback. They do not certify the
+import batch loop/provider or custom workflow tasks. Complete parent/child sales
+contents and owner settings are hashed. Races include current-draft hashes after
+transaction-owner1020 retry, monitor consistency and exactly one consumed exception
+for the same draft. Monitor permissions/facts share one read-only snapshot; actual
+sales decisions retain current locks. Full final-source fresh/upgrade/browser/RQ,
+broader prior-phase/security/performance and release gates remain open. Private logs and
+credentials never belong in the repository. See SALES_ENFORCEMENT and current status.
+
+Final Phase9 gate rerun: the original ordered driver passed26 modules, then stopped
+on browser assertions. The currency assertion now waits for Bootstrap dialog
+readiness; a real retained-dialog navigation gap was fixed with route dismissal
+and listener cleanup. Resumed browser and native import gates PASS. The final six
+migrations are running sequentially. Expanded migration checks hash ten financial/
+sales parent/child tables, complete owner/company settings, account identities and
+assignment/sales evidence; currency metadata, reports, Workspace source bytes,
+OFF defaults and indexes are asserted. Deployment remains a separate gate.
+
+Final sequential Phase9 verification PASS all29 modules after the documented
+resumed browser tail:102 native DB cases,19 independent races,36 HTTP cases,
+four dedicated forked RQ modules, company/sales browser drivers,31model×2actor
+native import denials and six supported migrations. All three namespaces migrated
+twice; ten complete accounting/sales parent-child contents and owner/settings/
+identity/history/evidence hashes match. Python135/Node33 and all JSON/JS/Python
+syntax/diff/confidentiality checks PASS. Logs preserve the original failures; only
+the final results establish success. Selected production deployment is still pending.

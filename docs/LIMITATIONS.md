@@ -91,7 +91,7 @@ Communication audit deletion/retention is deliberately unavailable. Automatic
 selection is bounded and limited to 20 active rules per kind/company; overflow is
 reported. Promise/risk source reads also have an explicit 2000-record per-account/
 customer guard; overflow stops that selection rather than silently truncating it.
-Multi-company configuration remains Phase 8 work. Check
+Phase8 multi-company release gates pass with separate currency summaries and no FX. Check
 DEVELOPMENT_STATUS.md for exact verification evidence and the remaining roadmap. Production feature activation remains separate from release.
 
 
@@ -106,3 +106,15 @@ cash. No cross-currency consolidation, scheduled report delivery or production
 activation is introduced. Existing restricted native export permissions remain.
 Phase 7 selected deployment, scoped security review and source synchronization pass;
 see [current evidence](DEVELOPMENT_STATUS.md) for the actual verified scope.
+
+## Phase 9 development boundary
+
+Optional sales enforcement is under verification and defaults OFF. No production
+policy or activation is introduced. Foreign-currency standalone delivery/billing
+ratios, source overflow and unavailable audit storage require management review.
+Native decision lists currently cap authorization history at1,000 candidates;
+the separate filtered history report/API supports at most 31 calendar days and
+2,000 fully authorized facts before pagination. Refine filters on overflow. Native
+workflow/import-row/bulk/update and fresh-install gates pass within the documented
+scope; final sequential regression, repeated migrations and deployment gates remain.
+See SALES_ENFORCEMENT and DEVELOPMENT_STATUS; Phase9 is not released.

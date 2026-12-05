@@ -1,10 +1,11 @@
-# Multi-company management — Phase 8 in development
+# Multi-company management — Phase 8 released
 
-Phase 8 is not released. Production continues to use its existing configured
-company and Single settings. The configuration registry, native read scopes, explicit forecast API company routing
-and analytics filters are in development. Company jobs, Forecast Center switching
-and consolidated analytics have initial private verification; remaining Desk views
-and comprehensive reference/release checks are not complete; these changes have not been deployed to production.
+Implementation `8dbd367` and release evidence through `49920c4` are synchronized.
+The default company retains its authoritative Single; additional-company settings,
+scoped APIs/native reads/reports/jobs, all operational selectors and separate-currency
+consolidation have passed the recorded isolated and selected production release gates.
+No additional production configuration or feature activation was introduced. See
+DEVELOPMENT_STATUS for detailed evidence and remaining product-wide limitations.
 
 ## Completed source audit
 
@@ -106,7 +107,7 @@ before receiving the duplicate-source denial; validation never owns that retry.
 Run shared database suites sequentially. Full operational Phase8 gates remain ahead.
 
 
-## Operational read and forecast integration (unreleased)
+## Operational read and forecast integration (released)
 
 The internal settings resolver now uses the registry. Native account/child/allocation,
 credit, forecast and communication read hooks constrain registered/native companies
@@ -134,7 +135,7 @@ Additional-only managers use their native company settings form; they cannot rea
 rebind the default Single, including a forged ignore_permissions save. Legacy Single
 shares fail closed. Controller authorization does not depend on the new table.
 
-## Company jobs, Forecast Center and consolidation — unreleased
+## Company jobs, Forecast Center and consolidation — released
 
 Seven schedules now dispatch through configuration.jobs with independent company
 transactions and site/company locks. Durable child arguments bind to their stored
@@ -154,7 +155,7 @@ export rights remain active; disabled rows expose only availability metadata.
 There is no FX conversion or mixed-currency grand total. See DEVELOPMENT_STATUS
 for exact regression evidence, fresh install and outstanding release gates.
 
-## Recovery account identity — unreleased
+## Recovery account identity — released
 
 Company/customer pairs have a native composite unique constraint in addition to the
 legacy unique recovery key. Migration preflight stops on duplicate or incomplete
@@ -166,7 +167,7 @@ Native save, ignored validation and db_set cannot change an existing company, cu
 or recovery key. New accounts without a supplied key receive a bounded digest of the
 structured company/customer pair; all existing delimiter formats remain valid.
 
-## Customer and operational company selection — unreleased
+## Customer and operational company selection — released
 
 Customer 360, Recovery Center, Credit Management, Advanced Recovery and Assignment
 Manager now select from authorized company metadata. Customer 360 passes its company
@@ -179,4 +180,4 @@ company and invalidates old context/drafts on switches; native form navigation c
 the source document company. Administrator and additional-only named-session Chromium checks PASS across these
 views, including stale Customer360 profile/cached-return cases and mobile. Initial
 empty-registry setup metadata/native write are verified on a genuinely fresh site.
-Full release gates remain open; this is not a deployment claim.
+Full Phase8 release/deployment gates pass; detailed preservation evidence is in DEVELOPMENT_STATUS.

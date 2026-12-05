@@ -1,6 +1,24 @@
 # Release history
 
-## Phase 8 — unreleased development
+## Phase 9 — unreleased development
+
+- Add separate company sales policies with three document modes defaulting OFF.
+- Add current native exposure, transaction locks, warning/block decisions,
+  document/policy-bound maker-checker exceptions and full-rollback rejection audit.
+- Cover native submission/update and status reopen through supported extensions;
+  preserve native controllers/credit checks and reducing cancellation/return paths.
+- Add guarded request/review forms and scoped current-position monitoring.
+- Keep monitor facts in their authorized request snapshot while sales submissions
+  retain current locks. Add bounded native decision history, visible Workspace
+  links and authorized company initialization before native report refresh.
+- Remove a duplicated analytics identity capability lookup while retaining native
+  per-source enablement checks, fresh mutation checks and execution-local scope.
+- Verify native partial billing/amendment, workflow/import/update/bulk/status
+  paths and independent current-draft/one-time-exception races in isolated QA.
+- Native/HTTP/race/browser and remaining release gates are recorded in development
+  status. No Phase9 production migration, policy creation or activation.
+
+## Phase 8 — released
 
 - Add native additional-company configuration with all activation flags OFF, exact
   account/currency validation, immutable identity and native scoped permissions.
@@ -29,8 +47,9 @@
 - Add Customer360/embedded and Recovery/Credit/Advanced/Assignment/Communication
   company selection, explicit requests, stale-controller/dialog guards and cached
   permission reauthorization. Preserve a native initial Single setup route.
-- Comprehensive reference coverage and full release/deployment are pending.
-  Production stays Phase 7.
+- Complete isolated/fresh/repeated migration and selected production deployment
+  gates pass; owner settings, accounting contents, keys/history and activation
+  states are preserved. Release evidence synchronized at `49920c4`.
 
 ## Phase 7 — released
 

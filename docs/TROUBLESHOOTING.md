@@ -145,7 +145,7 @@ order, delivery, billing invoice or credit decision; grant only intended native
 rights. Multiple active temporary facilities need management review. Missing approved
 limits remain unknown even when a native ERPNext credit limit exists.
 
-## Phase 8 configuration diagnostics — development
+## Phase 8 configuration diagnostics
 
 - “Edit the default company” means that company is managed by the original Single;
   do not create a duplicate additional-company record.
@@ -159,10 +159,10 @@ limits remain unknown even when a native ERPNext credit limit exists.
 - MariaDB 1020/lock conflicts must reach the request/job owner, which rolls back and
   rebuilds the whole transaction before bounded retry. Savepoint retry is insufficient.
 
-Operational company switching and scheduler integration remain unreleased; do not
-troubleshoot those by activating flags or changing production accounting/settings.
+Operational company switching and scheduler integration are released. Diagnose
+issues using scoped read-only checks; preserve production flags and accounting/settings.
 
-Development company APIs deny an unauthorized default rather than silently choosing
+Company APIs deny an unauthorized default rather than silently choosing
 a different permitted company. Pass an explicit permitted company where supported;
 reports use Company in filters. Native Company and Customer User Permissions must
 both permit the shared customer/account. Do not remove scope checks to resolve a403.
@@ -193,3 +193,13 @@ An additional-company-only user sees only permitted selector metadata; omitting
 company in an API request still resolves the default and can be denied. Choose the
 company explicitly. A new install uses Recovery Configuration's initial Single
 setup action, which is unavailable when an existing default is merely unauthorized.
+
+## Phase 9 operational diagnostics under verification
+
+No production activation is authorized. A rejection's codes identify configured
+conditions; request a bounded document exception from a different approver rather
+than suppressing native checks. A changed draft/policy, expired request, revoked
+reviewer or insufficient maximum exposure requires a fresh request. Native ERPNext
+credit failure remains independent. Monitor private `recovery_sales` logs for
+`SALES_BLOCKED` and `SALES_REJECTION_AUDIT_FAILED`; a storage outage cannot guarantee
+DB audit persistence. Never commit the sales transaction after catching a rejection.

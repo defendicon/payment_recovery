@@ -115,7 +115,7 @@ Hidden ledger/order/delivery/approval sources fail closed; contributing accounti
 vouchers and linked billing invoices need native reads. Reasons never leave the
 adapter. Scope-context cleanup is tested on nested reads and exceptions.
 
-## Phase 8 configuration security — development
+## Phase 8 configuration security
 
 `Recovery Company Settings` requires `manage_settings`, standard native permissions
 and Company read without shares. Only System Manager and Payment Recovery
@@ -155,7 +155,7 @@ Forecast Center holds company state per controller, invalidates old responses an
 confirmations, and stops snapshot conflict replay after company changes. Consolidated
 reports authorize every selected company and each native financial source, require
 management portfolio capability and preserve native export denial. Full Phase8
-deployment verification remains pending. All28 standalone recovery models disallow
+deployment verification passes. All28 standalone recovery models disallow
 Data Import; the installed native controller denies all56 Administrator/named-manager
 model combinations before file parsing or row commits. Company selectors are
 metadata-only and never grant access. Cached figures clear before reauthorization;
@@ -169,3 +169,14 @@ SessionBootFailed crash without granting default settings access. The standard
 Settings sidebar now opens Recovery Configuration: a single permitted company
 redirects to its authoritative form; multiple companies use the constrained picker.
 Custom sidebar layers remain owner-managed. Native/API/legacy-share gates stay active.
+
+## Phase 9 security under verification
+
+Sales policy management requires recovery settings capability and native company
+scope. Internal decisions read complete current company/customer sources without
+returning them to ordinary sales writers. Monitoring additionally requires complete
+native source and field visibility. Evidence/native lists enforce current company,
+customer, source, export and legacy-share restrictions. Exceptions require a saved
+draft, separate current enabled approver, policy/document hashes, expiry and bounded
+exposure. New evidence/configuration models disallow Data Import and sharing;
+privileged raw SQL remains outside application controls. See SALES_ENFORCEMENT.

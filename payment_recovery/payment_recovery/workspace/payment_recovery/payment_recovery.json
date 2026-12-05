@@ -11,7 +11,7 @@
   "is_hidden": 0,
   "hide_custom": 0,
   "sequence_id": 1,
-  "content": "[{\"id\": \"pr-title\", \"type\": \"header\", \"data\": {\"text\": \"<span class='h4'>Payment Recovery Workspace</span>\", \"col\": 12}}, {\"id\": \"pr-shortcut-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Recovery Command Center\", \"col\": 4}}, {\"id\": \"pr-shortcut-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customer Workspace\", \"col\": 4}}, {\"id\": \"pr-shortcut-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Advanced Recovery\", \"col\": 4}}, {\"id\": \"pr-shortcut-4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Credit Management\", \"col\": 4}}, {\"id\": \"pr-shortcut-5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Assignment Manager\", \"col\": 4}}, {\"id\": \"pr-shortcut-6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Recovery Accounts\", \"col\": 4}}, {\"id\": \"pr-shortcut-communication\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Communications\", \"col\": 4}}, {\"id\": \"pr-shortcut-portfolio\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Recovery Portfolio\", \"col\": 4}}, {\"id\": \"pr-shortcut-collections\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Recovery Collections\", \"col\": 4}}, {\"id\": \"pr-shortcut-operations\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Recovery Operations\", \"col\": 4}}, {\"id\": \"pr-shortcut-forecast-analytics\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Recovery Forecast Analytics\", \"col\": 4}}, {\"id\": \"pr-shortcut-consolidated\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Recovery Consolidated Analytics\", \"col\": 4}}]",
+  "content": "[{\"id\": \"pr-title\", \"type\": \"header\", \"data\": {\"text\": \"<span class='h4'>Payment Recovery Workspace</span>\", \"col\": 12}}, {\"id\": \"pr-shortcut-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Recovery Command Center\", \"col\": 4}}, {\"id\": \"pr-shortcut-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customer Workspace\", \"col\": 4}}, {\"id\": \"pr-shortcut-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Advanced Recovery\", \"col\": 4}}, {\"id\": \"pr-shortcut-4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Credit Management\", \"col\": 4}}, {\"id\": \"pr-shortcut-5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Assignment Manager\", \"col\": 4}}, {\"id\": \"pr-shortcut-6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Recovery Accounts\", \"col\": 4}}, {\"id\": \"pr-shortcut-communication\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Communications\", \"col\": 4}}, {\"id\": \"pr-shortcut-portfolio\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Recovery Portfolio\", \"col\": 4}}, {\"id\": \"pr-shortcut-collections\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Recovery Collections\", \"col\": 4}}, {\"id\": \"pr-shortcut-operations\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Recovery Operations\", \"col\": 4}}, {\"id\": \"pr-shortcut-forecast-analytics\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Recovery Forecast Analytics\", \"col\": 4}}, {\"id\": \"pr-shortcut-consolidated\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Recovery Consolidated Analytics\", \"col\": 4}}, {\"id\": \"pr-shortcut-sales-decisions\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Recovery Sales Decisions\", \"col\": 4}}, {\"id\": \"pr-shortcut-sales-policy\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Recovery Sales Policy\", \"col\": 4}}, {\"id\": \"pr-shortcut-sales-exception\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Recovery Sales Exception\", \"col\": 4}}]",
   "roles": [
     {
       "role": "System Manager"
@@ -109,6 +109,24 @@
       "label": "Recovery Consolidated Analytics",
       "type": "Report",
       "link_to": "Recovery Consolidated Analytics",
+      "color": "Blue"
+    },
+    {
+      "label": "Recovery Sales Decisions",
+      "type": "Report",
+      "link_to": "Recovery Sales Decisions",
+      "color": "Blue"
+    },
+    {
+      "label": "Recovery Sales Policy",
+      "type": "DocType",
+      "link_to": "Recovery Sales Policy",
+      "color": "Blue"
+    },
+    {
+      "label": "Recovery Sales Exception",
+      "type": "DocType",
+      "link_to": "Recovery Sales Exception",
       "color": "Blue"
     }
   ],

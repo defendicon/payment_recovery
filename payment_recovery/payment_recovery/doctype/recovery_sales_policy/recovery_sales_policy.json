@@ -1,0 +1,138 @@
+{
+  "doctype": "DocType",
+  "name": "Recovery Sales Policy",
+  "module": "Payment Recovery",
+  "engine": "InnoDB",
+  "autoname": "hash",
+  "track_changes": 1,
+  "allow_import": 0,
+  "field_order": [
+    "company",
+    "sales_order_mode",
+    "delivery_note_mode",
+    "sales_invoice_mode",
+    "check_credit_hold",
+    "check_approved_limit",
+    "require_approved_limit",
+    "check_overdue_invoices",
+    "check_broken_promises",
+    "check_risk",
+    "overdue_days",
+    "overdue_threshold",
+    "broken_threshold",
+    "risk_severity"
+  ],
+  "fields": [
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "unique": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "sales_order_mode",
+      "label": "Sales Order Mode",
+      "fieldtype": "Select",
+      "options": "OFF\nWarning\nBlock",
+      "default": "OFF",
+      "reqd": 1
+    },
+    {
+      "fieldname": "delivery_note_mode",
+      "label": "Delivery Note Mode",
+      "fieldtype": "Select",
+      "options": "OFF\nWarning\nBlock",
+      "default": "OFF",
+      "reqd": 1
+    },
+    {
+      "fieldname": "sales_invoice_mode",
+      "label": "Sales Invoice Mode",
+      "fieldtype": "Select",
+      "options": "OFF\nWarning\nBlock",
+      "default": "OFF",
+      "reqd": 1
+    },
+    {
+      "fieldname": "check_credit_hold",
+      "label": "Check Credit Hold",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "check_approved_limit",
+      "label": "Check Approved Limit",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "require_approved_limit",
+      "label": "Require Approved Limit",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "check_overdue_invoices",
+      "label": "Check Overdue Invoices",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "check_broken_promises",
+      "label": "Check Broken Promises",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "check_risk",
+      "label": "Check Risk",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "overdue_days",
+      "label": "Overdue Days",
+      "fieldtype": "Int",
+      "default": "0"
+    },
+    {
+      "fieldname": "overdue_threshold",
+      "label": "Overdue Threshold",
+      "fieldtype": "Currency",
+      "default": "0",
+      "options": "Company:company:default_currency"
+    },
+    {
+      "fieldname": "broken_threshold",
+      "label": "Broken Threshold",
+      "fieldtype": "Currency",
+      "default": "0",
+      "options": "Company:company:default_currency"
+    },
+    {
+      "fieldname": "risk_severity",
+      "label": "Risk Severity",
+      "fieldtype": "Select",
+      "options": "Review\nWarning\nHigh\nCritical",
+      "default": "High",
+      "reqd": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "Payment Recovery Administrator",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    }
+  ]
+}

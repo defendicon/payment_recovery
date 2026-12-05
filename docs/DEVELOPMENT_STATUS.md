@@ -3,8 +3,8 @@
 Updated 2026-12-05. Phase 5 implementation commit: `a52af43`, synchronized with
 origin/main. Earlier baselines: UI consolidation `bfaa53c`, Phase 4 V2 `ec7c893`.
 
-`[███████░░░] 70%` — Phases 1–7 released; Phase 8 in development;
-Phases 9–10 follow in order. Ten equal release gates determine progress. Prior phase
+`[████████░░] 80%` — Phases 1–8 released; Phase 9 in progress;
+Phase 10 follows its release gate. Ten equal release gates determine progress. Prior phase
 limitations remain explicit; this is not unrestricted product certification.
 
 ## Phase 5 release evidence
@@ -311,3 +311,216 @@ defaults, native validations preserved, current projected exposure, scoped appro
 exceptions and auditable decisions. Phase9 requires isolated native/HTTP/browser/
 concurrency/fresh/migration and full release gates before Phase10. No external
 blocker; no markers.
+
+## Phase 9 in progress — exact continuation
+
+`[████████░░] 80%`; Phases1–8 released, boundary `49920c4` synchronized.
+Phase9 source/docs are UNCOMMITTED. Preserve every existing change. Updated
+README/CHANGELOG/mandatory guides also reconcile stale Phase8 release labels. No Phase9
+production migration/build/reload/configuration/activation or external messages.
+
+Implemented source: separate native company policy; Sales Order/Delivery Note/
+Sales Invoice OFF/Warning/Block modes; independent hold/approved-limit/missing-limit/
+overdue-invoice/broken-promise/risk conditions; bounded current locking native
+GL/order/delivery/billing exposure; Customer-serialized native submit/update hooks;
+supported status-reopen extension retaining native permission/controller checks;
+service-owned immutable decisions and one-draft/one-submission/expiry/amount/policy-
+bound maker-checker exceptions. Full-rollback callback writes rejected evidence
+through a separate same-site audit-only connection, never committing/swapping the
+business connection. Missing approved limit has an explicit flag, not a zero fiction.
+No ERP/source/settings writes by enforcement services. No new scheduler/transport.
+
+Added sales own-request metadata/status API, source/field-scoped current-position
+monitor (not simulated submit), request/review native dialogs/forms, company policy
+OFF defaults, and scoped paged sales-history API/native report. New source-only
+Workspace shortcuts added. Native audit lists retain1000-candidate safety cap;
+filtered history separately caps2000 current-authorized facts/31days without sums.
+Standalone foreign-currency delivery/billing ratios that mix native currencies are
+explicitly rejected. Other source/currency limits remain in SALES_ENFORCEMENT.md.
+
+Verified current evidence:
+
+- Python135 / Node33 PASS; changed JS syntax/compileall/diff checks PASS.
+- Native10 PASS: actual order/linked delivery/standalone invoice without double
+  exposure; warning/block and owner rollback/full existing financial/settings
+  hashes; preserved native credit checks; native reducing credit note/cancellation;
+  maker-checker and changed draft/policy/amount/expiry/revoked reviewer rejection;
+  status reopen cannot bypass hold; native direct/list/export/legacy-share/customer
+  revocation. Current251-row history/page50/unknown-limit/native report/revocation
+  gate PASS0.071s, no accounting writes.
+- True independent native race1 PASS: stale snapshots produce exactly1submitted100
+  and1blocked draft/attempt200; both durable audits, complete old accounting/settings
+  contents unchanged, temporary policy restored OFF. Predates latest report/guards.
+- Authenticated HTTP4 PASS: native submit/whole rollback and independent audit,
+  named writer/reviewer approval/consumption, POST-only, native immutable CRUD/share,
+  Company/Guest/disabled denial and no metadata finance leak; new filtered history/
+  native report and export403 PASS. Current status extension needs HTTP/bulk coverage.
+- Actual dedicated forked RQ PASS: named-user Block fails/rolls back with durable
+  evidence, Warning persists native order, repeated helper job is idempotent;
+  old complete accounting/settings hashes unchanged; no general queue consumed.
+- Chromium PASS: native sales request dialog, distinct real-session named reviewer
+  approves native form, immutable/mobile evidence, fresh policy three OFF defaults;
+  no sales submission/external messages. Temporary policy restored; dedicated named
+  browser user disabled finally. New history/workspace/current status UI not covered.
+- Native Data Import1 PASS: both Administrator and manager denied across31 models
+  (62 actor/model combinations), before parsing/importing/committing any row.
+- Four supported migrations PASS across original QA and prior fresh namespace:
+  full raw owner/company settings/accounts/history/six accounting contents unchanged;
+  three new schemas/three evidence indexes/default modes/no sales policies on empty
+  namespace, old identity/report/job/Workspace source gates preserved. PRECEDES new
+  report and shortcut additions, so final-source migrations/fresh install remain.
+
+Real QA fixes: canonical numeric draft hashes; missing-limit raw audit NULL failure
+corrected with explicit has_approved_limit/zero storage; rolled-back draft names may
+be reused, so evidence tests match full company/customer/source identity; nonexistent
+rolled-back Customer rows fail closed in native list authorization. Browser fixture
+selectors now use actual v16 menuitem/dialog nesting; all current browser checks pass.
+Initial HTTP watcher-startup connection refusals were infrastructure timing only.
+
+NEXT: native monitoring/overflow/company and extended native report security
+coverage, plus browser history/workspace/
+stale dialogs. Review status-reopen/updates/amendment/return/partial billing/native
+workflow/import/bulk/bypass paths and same-document exception races. Complete final
+prior-phase financial/security regressions, genuinely fresh source install/repeated
+migrations, docs/confidentiality/full release review and Git sync; only with all
+Phase9 gates pass create/verify current production backup and selected safe deploy/
+assets/graceful workers/read-only preservation, keeping policies absent/OFF. Then10.
+Private QA checkpoint contains commands/infrastructure. No external blocker and no
+COMPLETE/NEEDS_INPUT marker; substantial safe implementation remains.
+
+
+### Phase 9 continuation — expanded native gates and monitor consistency
+
+Progress `[████████░░] 80%`; Phases 1–8 released, Phase 9 remains unreleased.
+Existing source/docs preserved privately before edits. Production accounting,
+settings/services/flags untouched; all new work uses guarded fictional QA. No
+external messages, COMPLETE or NEEDS_INPUT marker. HEAD remains49920c4; all Phase9
+source/docs uncommitted and must be preserved.
+
+Verified latest continuation:
+
+- Native **18 PASS (17.331s)**: previous ten cases plus real partial billing
+  (40 ledger + 60 order = 100), cancellation/amendment; OFF/active/read-only monitor,
+  field/officer denials;2,001-row history/native-list overflow/refined filter;
+  native update-items and actual Workflow submission; native CSV parser plus actual
+  row insert/submit with caller-owned rollback (not the full committing batch loop).
+  Native Delivery Note reopen/hold also passes; actual foreign standalone delivery
+  rejects and a reduced source cap exercises fail-closed SQL/native Warning mode
+  without claiming maximum-volume10,000-source performance.
+  Full six financial tables AND sales parent/child contents/owner settings match
+  after every rollback. History251/page50 complete authorization0.044s.
+- Independent-session **4 PASS (15.590s)**: exactly1permitted native order and1BLOCK;
+  monitoring retains its authorized snapshot until a new transaction; exception
+  request fingerprints current parent+children after an independent draft edit and
+  owner-level1020 rollback/retry; same draft submits once and consumes exactly1
+  exception with exactly1EXCEPTION decision. Dedicated reviewer disabled finally;
+  temporary modes/hold flag restored, complete old financial/settings hashes match.
+- Authenticated HTTP **7 PASS (3.171s)**: earlier four plus scoped monitor, native
+  POST-only status reopen/full rollback/durableBLOCK, and actual native bulk action
+  failure list/whole rollback/durable evidence. No general queue or external sends.
+- Extended Chromium **PASS**: actual sales request, distinct real-session reviewer/
+  mobile, stale dialog dismissed on navigation with0POST, Workspace shortcut/native
+  populated history/unknown approved limit/mobile, all new policy modesOFF;0page
+  errors/unexpected HTTP failures. Dedicated named browser user disabled finally.
+- Final Python135/Node33 PASS (both JS test files required).
+  Compileall/JS syntax/diffcheck PASS. Genuinely fresh Phase9 install **PASS** in a
+  new private namespace: six reports, three sales models/indexes/visible shortcuts,
+  all three modesOFF, no policies/accounts/configs/financial records, seven forecast
+  flagsOFF/retention365, existing narrow Contact role/identity/jobs/bootstrap access;
+  scheduler explicitly paused. Never rerun installer against that namespace.
+
+Final UI review additionally bound native audit/exception Currency fields to
+stored currency, policy thresholds to Company currency, and the request dialog's
+native formatter to company currency (which can differ from the sales document's
+FX currency). Migration assertions and browser checks include this metadata. These
+UI-only refinements were made before the full driver's Phase9 modules; final
+native/browser/migration evidence is pending. No amount or accounting rule changed.
+
+Real fixes: monitor previously combined snapshot authorization with newer locking
+facts; it now reads the same authorized snapshot without FOR UPDATE. Actual sales
+retain current locks. Three Workspace shortcuts needed visible content blocks as
+well as child rows; added both and migration assertions. Native history required
+Company initialization; awaited scoped metadata now selects only an authorized
+company and constrains its Link query before initial native refresh. Browser waits
+for that refresh before changing async Link filters. No production settings change.
+
+Prior-phase full-driver run stopped at the existing analytics query budget:
+250promises reached1,001SQL/0.434s after retained synthetic company fixtures grew.
+Fixed a duplicated capability lookup in account binding ONLY inside the existing
+read-only identity context; native document permissions still check enabled user
+capability for every source, and mutation callers still use fresh checks. No new
+cache or permission bypass. Focused analytics16 **PASS19.549s**,250rows750SQL/0.342s,
+including assignment/user revocation and full accounting preservation; Python135
+PASS afterward. Initial driver log/results retained privately. Selected private
+web reload/readiness precedes the fresh full driver rerun; no production reload.
+
+RUNNING: a private ordered29-module full regression driver in the dedicated tmux
+QA window. It runs original Phase1–8 DB/security/concurrency/RQ/HTTP/company browser,
+then Phase9 native/races/HTTP/RQ/browser/native import and final six migrations
+(originalQA + retained fresh namespace + newPhase9 fresh namespace, twice each). Exact per-module logs/results
+are private. Do not run another DB suite concurrently or rerun the driver blindly.
+
+NEXT: inspect the running driver's result, diagnose any failure at its exact module,
+then complete final source/security/performance review. Actual framework versions
+reverified Frappe16.53.0/ERPNext16.52.1; fetch succeeds, HEAD/origin remain49920c4.
+Review all docs/confidentiality/Git sync, then current verified production backup,
+selected safe deployment/worker/assets/read-only gates before Phase9 release. Only
+then Phase10 product-wide review/release. No external blocker; safe work remains.
+
+Checkpoint: the restarted ordered full gate has **18/29 modules PASS**;
+current private driver stage is `http_forecasting`. All earlier
+six DB families plus analytics/communication/outbox and first company/identity/job
+races pass in this run. Analytics16 now750SQL/0.330s for250promises (17.964s suite).
+The gate remains running in tmux; no final all-module/migration/release claim.
+Sales-history initialization also handles a cleared/missing Company with a native
+selection message and zero finance request; extended browser assertion is pending
+in the running driver. Read-only production preservation/asset gate scripts are
+prepared privately but have NOT been executed; no backup/deployment/commit/push.
+
+### Phase 9 continuation — final gate review
+
+Progress `[████████░░] 80%`. Existing changes preserved in a fully read, verified
+private source archive. Full master/checkpoint and actual source reviewed. The
+ordered regression now has **26/29 modules PASS**, including company browser,
+18 native enforcement cases, four independent enforcement races, seven HTTP
+cases and actual forked enforcement RQ. Extended enforcement browser is running;
+final native import and six migrations follow. No concurrent DB suite started.
+Phase9 remains unreleased; no production backup/deployment or Git mutation yet.
+Reviewed transaction ownership, current exposure, audit-only rollback connection,
+source authorization, exception maker-checker/fingerprints and OFF defaults.
+Corrected stale limitations text to describe the implemented bounded history path.
+Next: finish exact running gate; reconcile final evidence/docs, confidentiality
+review and commit/sync, then current verified backup/selected deployment/preservation
+gates. Phase10 follows Phase9 release; prior Customer360 Journal Table permission
+behavior remains an explicit final review item. No external blocker or marker.
+
+The final browser exposed a real stale-dialog presentation gap after its initial
+currency assertion ran before Bootstrap's shown event. The test now waits for the
+visible control/current dialog. Native request dialogs now register a namespaced
+route listener that dismisses them when their source route changes and removes
+the listener on hide; the server/submit stale guard remains. First two failure
+logs preserved privately. Selected private web reloaded after exact command-line
+verification. Resume only the browser/import/six-migration tail; earlier26 module
+results remain intact. Migration preservation now also hashes Delivery Note and
+sales child rows in addition to the six financial parents/settings/history.
+Python135/Node33 and syntax/diff checks PASS this continuation.
+
+### Phase 9 current gate — isolated verification complete, deployment pending
+
+Progress `[████████░░] 80%`; Phase9 is not yet released. Final ordered29-module
+results all PASS after preserving and resolving the two browser failures above.
+Verified Python135/Node33, native DB102 cases,19 independent races,36 HTTP cases,
+four actual dedicated forked RQ modules, company/Customer360/all-center and sales
+request/reviewer/history/mobile browsers, native import denial31models×2actors,
+and six supported migrations across three private namespaces (each twice).
+Migration comparison includes ten accounting/sales parent-child tables, full
+owner/company settings, account keys/history and sales evidence. Fresh Phase9
+installation remains valid with OFF defaults/zero financials/policies/accounts.
+Analytics250promises750SQL/0.330s meets the unchanged1000query/5s gate.
+Final source security/transaction/permission review, all JSON/JS syntax/Python
+compilation/diff and56file confidentiality review PASS. Remaining limits include
+mock-only provider delivery, no FX consolidation, bounded sources/history, partial
+CSV/import coverage and privileged framework/raw SQL trust. No production policy
+will be created. NEXT: cohesive source commit/sync, current supported verified
+production backup, selected migration/build/cache/graceful worker reload and
+read-only full preservation/assets/health gate. Then close9 and begin10.

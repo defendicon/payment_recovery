@@ -83,7 +83,7 @@ fresh authorization. Existing recovery/credit/forecast/communication flags and j
 are retained; report availability does not authorize activation. Prepared reports
 remain disabled for all four analytics reports. See [Analytics](ANALYTICS.md).
 
-## Phase 8 company automation — unreleased
+## Phase 8 company automation — released
 
 Existing frequencies are preserved. Seven registered methods now live in
 `payment_recovery.configuration.jobs`: `scheduled_recovery_cycle`,
@@ -110,5 +110,14 @@ Every new configuration activation flag defaults OFF. Company DB/race/dedicated 
 migration tests are private synthetic checks, not permission to activate production.
 Native account creation now uses a bounded structured-pair digest for new keys;
 existing keys remain unchanged. Composite uniqueness also protects simultaneous
-writers with different keys. Full Phase 8 reference/security/release coverage is
-still required.
+writers with different keys. Documented Phase8 reference/security/release gates
+pass; activation remains a separate owner decision.
+
+## Phase 9 sales hooks under verification
+
+There is no new sales scheduler or transport. Policy checks execute synchronously
+in native submit/update/status-reopen transactions, including named-user RQ callers.
+A caller must fully roll back rejected operations; a savepoint cannot finalize
+rejection evidence or refresh a stale transaction. Query conflicts require owner
+rollback and a freshly rebuilt transaction; never replay an unknown network outcome.
+Modes default OFF. No production policy or activation is introduced.

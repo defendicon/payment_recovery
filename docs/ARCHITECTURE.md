@@ -119,7 +119,7 @@ latest permanent/hold decisions are ordered by decided_on and name. It emits one
 current position per recovery account and permits today only, without historical
 policy reconstruction, writes or sales enforcement.
 
-## Phase 8 configuration foundation — development
+## Phase 8 configuration architecture
 
 The registry is the union of the existing Single's configured company and native
 `Recovery Company Settings` records for additional companies. The Single remains
@@ -148,5 +148,16 @@ native sources with separate currency summaries. Customer360 binds embedded pane
 to an immutable company/lifecycle capability. Operational centers remount controllers
 on selection; old data/dialog actions and cleanup cannot affect the new context.
 Native account identity is immutable with a composite unique constraint; migration
-preflight rejects inconsistent history without repair. Remaining reference coverage
-and final release verification are still pending. See MULTI_COMPANY.md for the complete audit.
+preflight rejects inconsistent history without repair. Final native/API/browser/
+job and deployment gates pass. See MULTI_COMPANY.md for the complete audit.
+
+## Phase 9 architecture under verification
+
+`enforcement/` separates pure Decimal policy/exposure arithmetic, trusted current
+source readers, native access/controllers, transaction lifecycle/status extensions,
+scoped APIs, maker-checker document exceptions and audit ownership. Three new
+models hold company policy, immutable sales decisions and service-owned exceptions.
+Native before-submit locks Customer; after-submit observes final native links/GL.
+The full-rollback rejection connection writes only recovery audit, never swaps or
+commits the sales connection. Three recovery-only lookup indexes are migration hooks.
+No scheduler or accounting/source mutation is introduced. See SALES_ENFORCEMENT.
