@@ -223,8 +223,9 @@ No external input blocker; no COMPLETE/NEEDS_INPUT marker. Safe work remains.
 ## Phase 8 implementation verified — release pending deployment
 
 `[███████░░░] 70%`. Phases1–7 released; prior release boundary `1d71661`.
-Phase8 source is uncommitted pending the final documentation/confidentiality review.
-No production migration/build/reload or feature activation has occurred.
+Phase8 implementation `8dbd367` is committed and synchronized; local/origin/live
+remote IDs match. Selected production migration is running after verified backup.
+No feature activation or enabled production test has occurred.
 
 Delivered:
 
@@ -293,9 +294,10 @@ existing accounts/keys/history, User roles and Contact rights; no identity dupli
 incomplete records, forecasts OFF. Current supported DB/public/private/config backup
 VERIFIED by full SQL gzip decompression, six schemas, all regular tar files read and
 exact config bytes. No enabled/deletion/concurrency production tests or real sends.
-Remote fetch verified local/origin at the prior boundary; existing changes preserved.
+Final docs/confidentiality review and canonical committed source archive verified;
+all intended existing changes preserved. Implementation Git synchronization verified.
 
-NEXT: final docs/confidentiality review and cohesive Phase8 commit/sync. Then selected production migration/build/cache/graceful
+NEXT: finish selected production migration/build/cache/graceful
 worker/web reload/assets and read-only preservation gate; normal scheduler timestamp
 changes require independent evidence. Only after release-evidence sync advance Phase9
 with enforcement OFF by default, then Phase10. No external blocker; no markers.
