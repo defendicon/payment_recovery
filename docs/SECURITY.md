@@ -29,6 +29,13 @@ still run. Nested customer scopes cannot switch to another customer, and identit
 memos are isolated/restored on return or failure. Mutation services do not enter
 this context; new report executions recheck assignments and user enablement.
 
+Frappe's initial wizard assigns its new named administrator every installed role.
+During Administrator's trusted initial setup only, the User validator removes the
+dedicated Master Reader role from that new unprofiled owner when System Manager
+and all recovery roles are present. Setup must still be incomplete. It does not
+rewrite existing users or grant a role. Normal mixed-reader assignments, profiles,
+later setup, other actors and client-supplied document flags retain their denial.
+
 Use HTTPS, least privilege, regular backups and restricted administrator access. Do not publish production identifiers, statements, logs or secrets. Targeted pattern scans are not comprehensive security audits. Review existing repository metadata for contact information before public distribution. Report security issues privately to the repository maintainer, not with customer records in public issues.
 
 <!-- PHASE4_V2_DOCUMENTATION -->

@@ -236,6 +236,9 @@ class CommunicationIntegration(unittest.TestCase):
         from payment_recovery.commitments import service as commitments
         from payment_recovery.communication import escalation as e
         from payment_recovery.recovery import get_settings
+        settings=get_settings()
+        settings.update(dict(enable_advanced_commitments=1,enable_payment_matching=0))
+        settings.save()  # Owned by this case's rollback, including on a fresh site.
         request=commitments.validate_request('Synthetic communication event promise',
             'GENERAL_RECOVERY',200,today())
         name=commitments.create_commitment(self.account,request)['commitment']

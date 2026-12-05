@@ -16,6 +16,19 @@ class CollectionIntegration(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.fixture = setup_fixture()
+        # A genuinely fresh namespace has not run the HTTP suite yet. Keep this
+        # native permission fixture self-contained and limited to customer A.
+        partial = 'recovery.qa.http.partial@example.invalid'
+        if not frappe.db.exists('User', partial):
+            frappe.get_doc(dict(doctype='User', email=partial,
+                first_name='Synthetic Restricted Analyst', enabled=1,
+                send_welcome_email=0, roles=[dict(role=role) for role in
+                    ('Payment Recovery Administrator', 'Accounts User')])).insert()
+        for allow, value in (('Company', cls.fixture['company']),
+                             ('Customer', cls.fixture['customers'][0])):
+            if not frappe.db.exists('User Permission', dict(user=partial, allow=allow, for_value=value)):
+                frappe.get_doc(dict(doctype='User Permission', user=partial,
+                    allow=allow, for_value=value, apply_to_all_doctypes=1)).insert()
         from frappe.modules.import_file import import_file_by_path
         root = Path(__file__).resolve().parents[1] / 'payment_recovery' / 'report'
         for report in ('recovery_collections', 'recovery_operations', 'recovery_portfolio', 'recovery_forecast_analytics'):

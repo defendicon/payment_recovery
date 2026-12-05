@@ -47,8 +47,18 @@ def main():
     from payment_recovery.commitments import service as commitments
     if not frappe.db.exists('Customer Payment Commitment',dict(recovery_account=account,
             commitment_title='Synthetic communication browser context promise')):
-        request=commitments.validate_request('Synthetic communication browser context promise','GENERAL_RECOVERY','0.01',today())
-        commitments.create_commitment(account,request)
+        settings=frappe.get_single('Payment Recovery Settings')
+        if settings.enable_payment_matching:
+            raise RuntimeError('Private advanced browser fixture requires legacy matching OFF')
+        original_advanced=settings.enable_advanced_commitments
+        settings.enable_advanced_commitments=1
+        settings.save()
+        try:
+            request=commitments.validate_request('Synthetic communication browser context promise','GENERAL_RECOVERY','0.01',today())
+            commitments.create_commitment(account,request)
+        finally:
+            settings.enable_advanced_commitments=original_advanced
+            settings.save()
     from payment_recovery.communication.escalation import RULE
     if not frappe.db.exists(RULE,dict(company=company,title='Synthetic Browser Inactivity Escalation')):
         frappe.get_doc(dict(doctype=RULE,company=company,title='Synthetic Browser Inactivity Escalation',

@@ -833,3 +833,78 @@ only its own child web process. Every stage refuses failed/incomplete predecesso
 Inspect exact logs/results before any restart; never run a competing DB suite.
 The source remains synchronized at implementation4c08bf9; these documentation
 updates record current checks and dependency limitations, not a release.
+
+Dependency review now includes actual installed/candidate Node resolution and85
+candidate source-map observations. Reference Engine.IO resolves ws8.11.0; candidate
+server Engine.IO resolves8.23.1, but adapter/Node-client paths differ. A standalone
+ws8.23.0 zero-finding audit does not clear those paths: its API probe stopped at the
+adapter's incompatible `~8.11.0` pin before opening a socket. Original evidence is
+retained, no assertions weakened and no shared package/service changed. Runtime
+and bundled-editor applicability remains an explicit review gate.
+
+### Phase 10 latest verified outcome — committed source39 PASS
+
+Progress `[█████████░] 90%`; Phase10 remains unreleased. The complete ordered39
+module gate PASS on implementation4c08bf9: native money/legacy/company/financial/
+analytics/communication/aging, independent races, five dedicated RQ modules,
+authenticated HTTP, named desktop/mobile browsers,32models×2actors native import
+denial and eight supported migrations across four isolated namespaces. Final
+manifest39entries/all0. Analytics250promise563queries/0.271s passes the unchanged
+budget; all accounting/settings preservation assertions remain active.
+
+The single sequential owner advanced to supported Frappe16.63.1 candidate fresh
+installation. The candidate namespace can now exist: inspect its exact log/state
+before resuming; never rerun its fresh installer blindly. Native27, wizard/runtime/
+HTTP/browser/migrations remain queued and unverified until their actual results.
+Private machine checkpoint and complete handover are updated. Production remains
+unchanged this phase; no stable tag/release/COMPLETE/NEEDS_INPUT. Dependency review,
+reviewed framework remediation, final operational/version/artifact and selected
+safe deployment gates remain open. Safe independent compatibility work continues.
+
+### Phase 10 continuation — actual first-owner wizard defect corrected
+
+Source late fix is UNCOMMITTED: `security/sharing.py`, a new bootstrap security
+unit suite, and the analytics native fixture. Implementation4c08bf9/full39PASS
+remains valid historical evidence; a final baseline regression on the late fix
+is still required before release. Progress remains90%; production is unchanged.
+
+Candidate installation completed; its first verifier incorrectly expected32
+standalone models. Preserved that failure and verified the existing namespace
+without reinstall:31standalone+1Single,6reports, all financial/settings/identity/
+health indexes and seven jobs, empty financials/policies/accounts/configurations,
+forecast OFF/default365 and scheduler paused PASS. Candidate site-free152PASS.
+Newer Frappe rejects `.invalid` User email domains; only copied synthetic email
+fixtures were adapted to reserved `example.test` with original assertions intact.
+The site/socket/Redis identity guards still require the private `.invalid` site.
+
+The legitimate wizard then exposed a real app defect: its default first owner
+receives all roles, including the incompatible dedicated Master Reader. The User
+hook now removes only that reader role from a new, unprofiled first owner during
+Administrator's trusted initial wizard, requiring System Manager/all recovery
+roles and incomplete setup. Other mixed-role assignments, existing users, role
+profiles, later setup and forged document flags remain rejected. No existing
+User or production role is rewritten. Native candidate wizard now PASS with a
+synthetic setup company, zero financials, OFF features/policies and no telemetry.
+Fast157Python PASS; candidate unit157 rerun follows the reserved-domain adaptation.
+
+Candidate native first8 modules PASS; analytics initially failed solely because
+its partial actor depended on an earlier HTTP fixture. The native analytics setup
+now creates that restricted synthetic actor/company/customer-A permission itself
+when absent. No grant to customer B and no existing permission deletion. Resume
+starts exactly at native analytics, retaining first8 results and all initial
+failure evidence. Queued tail continues native27 ->native auth/upload/PDF/two
+migrations ->HTTP8 ->named browsers3 ->final two migrations, stopping on failures.
+Final original-source regression, dependency remediation, docs/source synchronization
+and safe production deployment remain open. No COMPLETE/NEEDS_INPUT marker.
+
+Candidate analytics17 now PASS550queries/0.274s, communication11 PASS5.862s,
+outbox12 PASS19.360s and native Customer360 PASS. Further fresh-fixture assumptions
+were corrected explicitly: communication's real promise case enables its advanced
+flag inside the case rollback; its retained browser promise temporarily enables
+advanced commitments and restores the previous value. A legacy-matching-ON fixture
+fails explicitly. No assertions, production settings or existing accounting rows
+were changed. Candidate partial actor/uppercase normalization inputs remain reserved
+`.test` and production-mode native validation stays active. Fast157Python PASS on
+reference and exact isolated candidate package paths; Node34 remains PASS.
+Current single candidate owner continues at native aging/module13; source/docs
+late bootstrap/fixture changes still await reviewed commit and final baseline39.

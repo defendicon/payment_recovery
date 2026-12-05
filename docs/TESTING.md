@@ -465,3 +465,15 @@ customer-narrowed operational read context now passes17native cases, including
 nested native binding denial/restoration and next-execution revocation checks;
 250promises require563queries/0.242s against the unchanged <1000/<5s limits.
 Current fast suite:152Python/34Node PASS. Full final-source39 rerun remains pending.
+
+Late first-owner wizard regression:157site-free Python tests pass on both reference
+and exact private candidate runtimes. The actual candidate native wizard passes
+with an Administrator-owned new first user, zero financial records and telemetry
+OFF after the narrowly guarded Master Reader omission. Units retain rejection for
+normal/existing/profiled/post-setup users and forged document flags. The original
+39-module PASS predates this late role fix; final baseline rerun remains required.
+Fresh-candidate native fixtures now seed their partial actor themselves and enable
+advanced commitments only for the promise scenario/fixture, restoring the previous
+flag when that retained fixture is complete. Native candidate analytics17 PASS
+550queries/0.274s, communication11 PASS and committed mock outbox12 PASS. These
+are intermediate candidate results, not complete framework compatibility.

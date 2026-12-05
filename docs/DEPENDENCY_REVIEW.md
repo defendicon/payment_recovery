@@ -83,3 +83,24 @@ and ws still require actual installed-version, call-path and supported-remediati
 review. A newer framework Python environment alone cannot close the entire
 framework dependency gate. Raw findings and the deduplicated inventory remain
 private; no exploit payload or automatic shared-package update was performed.
+
+Inspection of85generated candidate source maps observes advisory-bearing
+`quill`, `lodash-es`, `showdown` and `source-map-js` code in generated bundles.
+Absence from those maps is not an applicability clearance for Node services.
+Read-only installed-resolution checks show reference Engine.IO6.5.4 and its
+Node client6.5.3 resolve ws8.11.0; the candidate resolves Engine.IO6.6.13 to
+ws8.23.1, its Node client to8.21.3, and its adapter still to8.11.0. The adapter's
+observed path only calls `Sender.frame()` with an unmasked Buffer, while the
+Engine.IO server owns live WebSocket receivers. Treat these paths separately.
+The upstream [automatic-pong advisory](https://github.com/websockets/ws/security/advisories/GHSA-37g9-w4hg-h9qr)
+requires8.23.0 in that release family; the separate
+[close-reason disclosure](https://github.com/websockets/ws/security/advisories/GHSA-58qx-3vcg-4xpx)
+concerns a TypedArray passed to `close()`. No attack or production load test ran.
+
+A standalone private ws8.23.0 audit has zero findings, but the adapter declares
+`~8.11.0`: an attempted declared-range API probe correctly stopped at that pin
+conflict before opening a socket. It did not pass compatibility. Do not force a
+replacement package into that transitive pin or infer the reference realtime
+service is cleared by the candidate's different Engine.IO resolution. Supported
+framework/dependency remediation and complete native candidate verification remain
+required; no shared Node package, realtime process or production framework changed.

@@ -1,6 +1,6 @@
 import frappe
 
-from payment_recovery.security.roles import MASTER_READER
+from payment_recovery.security.roles import MASTER_READER, RECOVERY_ROLES
 from payment_recovery.security.master_access import restricted_reader
 
 
@@ -93,6 +93,20 @@ def validate_reader_assignment(doc, method=None):
     }
 
     if roles.intersection(incompatible_roles):
+
+        # Frappe's initial wizard gives a new owner every installed role. Keep
+        # its native administrator roles without the dedicated staff reader.
+        # Client document flags and later user edits cannot enter this path.
+        if (frappe.flags.get("in_setup_wizard")
+                and frappe.session.user == "Administrator"
+                and doc.is_new()
+                and not doc.get("role_profile_name")
+                and "System Manager" in roles
+                and set(RECOVERY_ROLES).issubset(roles)
+                and not frappe.is_setup_complete()):
+            doc.set("roles", [row for row in doc.get("roles", [])
+                              if row.role != MASTER_READER])
+            return
 
         reject(
             "Master Reader is intended for dedicated recovery "

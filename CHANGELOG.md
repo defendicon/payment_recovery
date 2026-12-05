@@ -24,6 +24,11 @@
   transition and release their scoped route listeners on close.
 - Bound customer-filtered operations permission scans to the selected customer,
   preserving native source checks and isolating nested read identity memos.
+- Complete the native first-owner setup wizard without assigning its broad
+  administrator the dedicated Master Reader role; preserve normal mixed-role
+  rejections and existing user roles.
+- Make fresh analytics and communication fixtures declare their required
+  restricted actor and advanced-promise settings explicitly.
 
 ## Phase 9 — released
 
