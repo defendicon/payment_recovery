@@ -520,6 +520,10 @@ class PaymentRecoveryForecastCenter {
                     },
                     type: "bar",
                     height: 240,
+                    // Native SMIL entry animation temporarily detaches the SVG;
+                    // a simultaneous mobile resize otherwise redraws that node.
+                    animate: false,
+                    disableEntryAnimation: true,
                     colors: ["#2563eb", "#14b8a6"],
                     barOptions: { stacked: 1 }
                 }

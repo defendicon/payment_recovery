@@ -5,7 +5,8 @@
 - Use the server business date for Customer 360 ledger/aging and Forecast Center
   performance defaults when the browser calendar is already on the next day.
 - Dispose Forecast Center chart resize observers/listeners before refreshing,
-  changing company or hiding the page; prevent detached-SVG mobile resize errors.
+  changing company or hiding the page. Disable native chart entry animation to
+  prevent SVG-swap races when a mobile viewport resizes during initial rendering.
 - Correct Customer360 Journal Entry Table field authorization; share the guarded
   table/child check with credit analytics.
 - Exclude stale aging evidence from current KPI amounts while retaining freshness

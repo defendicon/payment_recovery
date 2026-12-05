@@ -30,6 +30,14 @@ const password = fs.readFileSync(process.env.PR_QA_ADMIN_PASSWORD_FILE, 'utf8').
         await page.goto(base + '/app/recovery-forecast-center');
         const picker = page.getByLabel('Recovery company', {exact: true});
         await page.locator('.pr-fc-metrics').first().waitFor({timeout: 60000});
+        // Resize while the native chart's initial data update would be animating.
+        // Keep the real chart/observer and strict page-error assertion below.
+        for (let resize = 0; resize < 3; resize++) {
+            await page.setViewportSize({width: 390, height: 844});
+            await page.waitForTimeout(100);
+            await page.setViewportSize({width: 1365, height: 900});
+            await page.waitForTimeout(100);
+        }
         assert.equal(await picker.inputValue(), 'Recovery Integration QA');
         await page.getByRole('button', {name: 'Settings', exact: true}).click();
         await page.waitForFunction(() => window.cur_frm?.doc?.doctype === 'Payment Recovery Settings');

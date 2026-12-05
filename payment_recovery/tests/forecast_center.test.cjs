@@ -71,7 +71,11 @@ test('forecast chart releases resize observers before replacement and cached-pag
     const s = await ready(setup());
     const events = [];
     s.frappe.Chart = class {
-        constructor() { events.push('create'); }
+        constructor(parent, options) {
+            assert.equal(options.animate, false);
+            assert.equal(options.disableEntryAnimation, true);
+            events.push('create');
+        }
         destroy() { events.push('destroy'); }
     };
     const html = s.center.content.html.bind(s.center.content);
