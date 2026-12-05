@@ -35,3 +35,8 @@ customers refreshes the customer-specific view.
 
 Existing financial sections, reports and operational records
 remain accessible. See [UI/UX Guide](UI_UX_GUIDE.md).
+
+Ledger and aging date defaults/maxima follow the server business date. This keeps
+reports valid when a user's local calendar is already on the next day; it does
+not change posting dates or the site's timezone. Future statement/report dates
+remain rejected by the server.

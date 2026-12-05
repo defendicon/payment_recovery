@@ -1,42 +1,60 @@
 # Current execution checkpoint — Phase 10 final gates
 
-Progress `[█████████░] 90%`; Phases 1–9 released; Phase 10 NOT RELEASED.
-Reviewed source **7d38c4e** is synchronized with origin; the inherited working
-changes to Customer 360, Forecast Center and their tests are preserved privately.
-Source version remains 0.0.1; no stable tag. No Phase 10 production migration,
-build, reload, package/framework/settings/accounting changes or external messages.
+Progress `[█████████░] 90%`; Phases 1–9 RELEASED; Phase 10 NOT RELEASED.
+Implementation **c8a5140** is committed and synchronized with origin/main. Current
+source version0.0.1; no stable tag. Production framework/packages, migrations,
+build/cache/services, settings/accounting and feature activation remain unchanged.
+No real external message. Source/QA artifacts and original failures stay private.
 
-- Reference157 Python/39 Node PASS. Final baseline first30 backend modules PASS;
-  focused company browser and remaining8 tail modules now PASS, completing the
-  composed39-module manifest. All original failures remain preserved. Server-day
-  defaults fix the real future-date417/modal failure; the browser explicitly
-  models a browser calendar one day ahead and requires ledger HTTP200.
-- The controlled300ms native mobile chunk delay reproduced two SVG removeChild
-  errors. Source maps resolve both to Frappe Charts BaseChart resize handling.
-  Forecast Center now owns/destroys charts before refresh/company change/hide.
-  Four meaningful Node lifecycle cases and the SAME strict controlled candidate
-  company browser PASS; no core monkeypatch or error filtering.
-- Private Frappe16.63.1/ERPNext16.52.1 candidate already passed fresh install,
-  legitimate wizard,157 Python, native/races/RQ27, HTTP8, browser3, native
-  login/private upload/image/PDF checks and four preservation migrations.
-- Actual private Frappe16.53.0->16.63.1 upgrade and one repeated migration PASS.
-  Original values/rows across47 financial/recovery/native scope tables, owner
-  settings and User role rows are exact. Named native journal1000/receipt75
-  statement remains925 after both. Supported pre-upgrade backup fully verified.
-  Initial strict config-byte assertion failed: the native after_migrate hook adds
-  a48-character Flow secret. Source-reviewed exact new-key provenance is recorded;
-  ALL original config values match and the resulting config is stable on repeat.
-  No old value, accounting content or app history was exempted. Initial failure
-  is retained. Authoritative `phase10-framework-upgrade-result.json` PASS.
-- Python remediation and 62 unique candidate Node advisories remain open. Native
-  candidate results still need reconciliation in DEPENDENCY_REVIEW.md, followed
-  by supported remediation, manuals/operations/version/artifact/source review.
+- 157 Python/39 Node PASS. Composed reference39-module gate PASS (first30 unchanged
+  backend modules plus corrected company browser and remaining8 tail modules).
+- Customer360 ledger/aging and Forecast performance use the server business day.
+  Browser-ahead calendar regression requires actual ledger HTTP200. Native chart
+  disposal releases observers/listeners before refresh/company/hide. A later live
+  SMIL SVG-swap/resize race is fixed through supported no-animation options.
+  Browser resizes three times during initial rendering; reference16.53 browser,
+  three revised-dependency named browsers/native editor, and FINAL exact16.63
+  candidate300ms mobile-delay/initial-resize checks PASS with zero errors.
+- Exact private16.63.1 candidate: fresh install/legitimate wizard,157 Python,
+  native/races/RQ27, HTTP8, browser3, native login/upload/image/PDF and four
+  same-version preservation migrations PASS. Separate actual16.53.0->16.63.1
+  upgrade plus repeat PASS47 original-table hashes, owner settings/User roles,
+  named journal1000/receipt75 statement925. Supported backup fully verified.
+  Native Flow adds ONLY one generated site-config key; every old value matches,
+  resulting config stable on repeat. Initial strict-byte failure preserved.
+- Private Node remediation: unchanged-manifest refresh/build70/browsers3/editor
+  PASS; audit62->55->18unique. A separate private proposal removes ONLY the unused
+  legacy Vue2 compiler dependency after a three-app source-consumer scan. Its
+  build70/browsers3/native editor PASS;8unique advisories remain (6moderate/1low/
+  1high). Exact-tag/shared/production copies are unchanged. Original pins are not
+  forced. Private patch/hash evidence is prepared; residual applicability and
+  separate framework authorization remain open. Server ws8.23.1 ack/upgrade/room
+  broadcast PASS; Node-client ws8.21.3 is still a separate finding.
+- READONLY site inventory found11 installed apps; native candidate coverage
+  spans3. Additional app sources are copied privately. Initial unconstrained
+  dry-run proposed the unrelated PyPI frappe0.0.1: REJECTED, no install. Explicit
+  trusted11-root solve then found a REAL pin conflict: Frappe16.63.1 requires
+  SQLGlot~30.22; current Insights requires<30.18. Original failure preserved;
+  the old environment waiter ended BEFORE creating/installing any environment.
+- Supported alternative Insights release v3.51.0 (pinned upstream SHA recorded
+  privately) declares SQLGlot~30.22. The explicit11-local-root solve PASS.
+  `phase10_supported_all_apps_env_sequence.py` is now RUNNING in tmux, installing
+  a NEW private full-app environment before package consistency and site-free
+  recovery tests. No site, DB migration, hook activation or real send is queued.
+  Private AST-only lifecycle inventory is recorded; full hook/call-graph review
+  remains required before a native full-stack installation.
+  Inspect `phase10-supported-insights-sequence.log` and
+  `phase10-all-apps-supported-env-sequence.log`; never overwrite/reinstall existing
+  private namespaces. No live unrelated app source/package was modified.
 
-NEXT: finish runtime advisory applicability and supported remediation, native
-security compatibility, manuals/operations/version/artifact/source release gates. Only after essential gates pass:
-CURRENT supported verified production backup, selected authorized safe deployment,
-full preservation/assets/workers checks. A production framework upgrade requires
-separate reviewed authorization. No COMPLETE/NEEDS_INPUT; safe work remains.
+NEXT: finish the supported full-app solver/new environment; audit native app hooks
+before isolated11-app install/upgrade/compatibility tests. Review residual advisory
+reachability/mitigation and complete
+operations/manual/artifact/source gates. Production framework/analytics-app/Node-manifest scope
+requires separate reviewed authorization; prepare complete evidence first. Only
+then CURRENT verified backup, selected safe deployment and full preservation/
+assets/workers checks; final version/tag only after essential release gates.
+No COMPLETE/NEEDS_INPUT: safe independent compatibility/release work remains.
 
 --- Detailed phase history and preserved verification evidence ---
 

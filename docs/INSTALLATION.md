@@ -8,7 +8,7 @@ A working Frappe Bench with ERPNext v16, a configured site, database backups, wo
 | Environment | Versions | Evidence and remaining gate |
 |---|---|---|
 | Reference deployment | Frappe16.53.0, ERPNext16.52.1, Python3.14.10, MariaDB11.8 | Phases1–9 released; Phase10 full regression and final deployment remain separate gates. |
-| Private supported-release candidate | Frappe16.63.1 at the reviewed upstream tag, copied ERPNext16.52.1, Python3.14.10 | Python install/dependency checks, site-free tests, core Desk assets, native fresh installation and first-owner wizard pass. Full accounting/permission/RQ/HTTP/browser/migration compatibility and dependency remediation remain release gates. |
+| Private supported-release candidate | Frappe16.63.1 at the reviewed upstream tag, copied ERPNext16.52.1, Python3.14.10 | Install/dependency checks,157 Python tests, core Desk assets, native fresh/owner setup,27 native/race/RQ modules,8 HTTP and3 browser modules pass. Native upload/image/PDF and an actual synthetic16.53.0->16.63.1 upgrade/repeat preserve financial/history/settings/roles. Runtime dependency remediation and selected production deployment remain open gates. |
 | Other framework combinations or database engines | Unverified | Do not infer support from a matching major version or a successful package install. |
 
 This matrix records verified scope, not permission to change the production
@@ -231,3 +231,10 @@ Risk/KPI eligibility waits for a normally enabled verified cycle. Source loaded
 before schema returns SCHEMA_NOT_READY instead of applying aging risks without
 health storage. Follow the full selected-site migration/reload procedure; final
 Phase10 production deployment has not yet occurred.
+
+When evaluating a framework dependency update, solve EVERY installed app against
+explicit trusted local Frappe/ERPNext/app sources. Reject a resolver report that
+substitutes a similarly named PyPI package for the bench framework. Broad declared
+framework ranges do not prove shared-library compatibility: the private full-stack
+review found an SQLGlot pin conflict despite compatible Frappe major ranges. Use
+[dependency review](DEPENDENCY_REVIEW.md) for the current unresolved release gate.

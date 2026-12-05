@@ -177,3 +177,12 @@ previous-run health fails closed. No balances or exception bodies are duplicated
 owners roll back failures, persist sanitized failure health separately, then may
 continue independent alerts; those alerts exclude failed aging evidence. No service
 surprise commits, new job, automatic policy or activation is introduced.
+
+### Forecast chart lifetime
+
+Forecast Center owns its native Chart instance and destroys it before replacing
+content, changing company or hiding its cached Desk wrapper. Supported options
+also disable entry/update animation: native SMIL temporarily swaps the SVG and
+can race a mobile resize even while the chart is live. These are distinct cases;
+listener cleanup alone does not protect the animation window. Server business-day
+report defaults match backend date validation across browser timezone boundaries.

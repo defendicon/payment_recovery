@@ -115,3 +115,73 @@ replacement package into that transitive pin or infer the reference realtime
 service is cleared by the candidate's different Engine.IO resolution. Supported
 framework/dependency remediation and complete native candidate verification remain
 required; no shared Node package, realtime process or production framework changed.
+
+Further isolated runtime review uses the exact candidate's real Desk assets and
+normal login. Six synthetic markdown examples confirm native output sanitation
+removes active tags/event attributes and rejects unsafe link schemes while
+retaining tables; a native Quill control roundtrip and zero-page-error checks pass.
+The candidate markdown converter sanitizes AFTER Showdown parsing. This mitigates
+the observed output paths, not parser resource exhaustion. Quill2 native control
+reads its root HTML; no `getSemanticHTML()` call was found in candidate Desk source.
+The image plugin still imports a nested Quill1 and needs separate scope review.
+The upstream [Showdown parser advisory](https://github.com/advisories/GHSA-rmmh-p597-ppvv)
+and [Quill export advisory](https://github.com/advisories/GHSA-v3m3-f69x-jf25)
+remain findings; these limited examples are not universal XSS or DoS clearance.
+
+A concrete private compatible-range follow-up resolves Socket.IO4.8.4's declared
+adapter `~2.5.2` to adapter2.5.9, whose ws range is `^8.23.0`; both that adapter and
+the Engine.IO server now resolve ws8.23.1. Native local WebSocket acknowledgement,
+polling-to-WebSocket upgrade and two-client room broadcast pass without overriding
+any declared dependency range. Lodash/lodash-es4.18.1 also satisfy their original
+parent ranges. The standalone graph audit still reports five affected dependency
+nodes: the Quill/plugin chain and the Node Socket.IO client/Engine.IO/ws chain.
+Engine.IO-client6.6.8 retains `~8.21.0` and resolves ws8.21.3. This is a separate
+remaining pin; the server-side probe is not a clearance for that Node client.
+Frappe imports the browser client through its declared browser transport mapping,
+which differs from Node's ws transport. No shared package or realtime process was
+changed. The separate unchanged-manifest Desk build passes70bundles, all3named native
+browsers and the markdown/editor checks. Its full graph audit drops from62to55
+unique advisories; the revised lock is a proposed remediation layer, not the exact
+upstream tag. A further private within-range lock refresh/build/audit/browser gate
+is running; unpatched and incompatible-range cases stay explicit.
+
+The next unchanged-manifest refresh covers17 advisory-bearing packages/24 lock
+entries, builds70Desk bundles and passes all3named browsers plus native editor
+checks. It reduces the full graph to18unique advisories (one critical). Root
+PostCSS is patched, but the direct legacy `@vue/component-compiler`4.2.4 still
+requires PostCSS5/6, generic-names1, loader-utils0.2 and JSON50.5 through its old
+CSS-module compiler chain; the fixed major versions do not fit those constraints.
+No JS/TS/Vue source consumer of that legacy compiler was found across the copied
+Frappe/ERPNext/recovery apps. A separate PRIVATE manifest proposal removes ONLY
+that unused direct dependency. Its70-bundle build and audit pass, reducing the
+inventory to8unique advisories (six moderate, one low, one high); all3named native
+browser modules and native markdown/editor checks also pass. This changes the proposed framework manifest and requires
+separate review. The exact-tag candidate and production copies remain untouched.
+
+Remaining proposal findings are esbuild's development server, the two Quill
+versions, three Showdown findings, Node-client ws and glob. Browser source maps
+observe Quill in controls/web forms and Showdown in Desk. Server ws is patched;
+the Node-client pin is separate. Dev-server/glob build paths and editor/markdown
+input boundaries still require explicit applicability review. Removing an unused
+compiler is not a blanket clearance or authorization to deploy a framework fork.
+
+The selected site's READONLY installed-app inventory contains11 applications,
+while the native candidate described above contains3. Their declared framework
+ranges fit16.63.1, but a full-bench upgrade cannot be certified from those ranges
+or the recovery tests alone. Eight additional app sources are copied privately;
+a metadata/dependency dry-run is running against the private candidate environment
+without modifying it. Full installed-app compatibility and residual-advisory scope
+remain explicit gates before any framework authorization/deployment. The concrete
+private framework/Node patch proposal is prepared with hashed evidence; it is not
+an instruction to upgrade a live bench or activate new framework services.
+
+The first additional-app-only dry-run proposed an unrelated PyPI distribution
+named `frappe`0.0.1, because a local framework root was not explicit. That result
+was rejected; nothing was installed. The corrected11-local-root solve exposes
+an actual conflict: target Frappe requires SQLGlot~30.22.0, while the current
+analytics app requires<30.18. Declared broad Frappe compatibility is insufficient.
+The released [Insights v3.51.0](https://github.com/frappe/insights/releases/tag/v3.51.0)
+manifest uses SQLGlot~30.22.0; the explicit11-local-root alternative solve passes.
+Its native compatibility is unverified. A guarded NEW private environment is now
+installing for package consistency and site-free recovery checks; no native
+site install/hook activation or production upgrade is authorized by that waiter.

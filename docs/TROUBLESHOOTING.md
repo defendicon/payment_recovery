@@ -232,3 +232,15 @@ access as well as company/customer/account scope. Table fields are deliberately 
 from native scalar field lists; the shared helper checks them separately. Export
 fingerprints detect changed source facts. Monitoring labels describe this operation;
 actual sales modes follow the separate company/document policy.
+
+### Calendar mismatch or mobile forecast chart errors
+
+Customer 360 ledger/aging and Forecast Center performance use the boot server day
+for report dates. After deploying updated assets, reload Desk if a long-lived
+session still offers a future report date. Preserve the site's timezone and native
+posting dates; do not adjust accounting to match a browser clock.
+
+Forecast Center disposes its native chart before refresh, company changes and
+page hide. If mobile resize raises an SVG `removeChild` error, verify the deployed
+page source/asset version and collect the full stack. The isolated regression
+retains strict zero-error checks under a300ms native mobile-chunk delay.

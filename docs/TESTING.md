@@ -401,8 +401,17 @@ A controlled300ms native mobile-chunk delay reproduced two detached-SVG errors.
 Source-map resolution identifies Frappe Charts `BaseChart.makeChartArea()` called
 by retained resize listeners. Forecast Center now owns its chart and calls native
 `destroy()` before content replacement/company change/hide. Four Node lifecycle
-cases verify disposal order; the same controlled candidate browser check now
-passes with zero JS/HTTP errors. No core/Chart monkeypatch or filtered error was
+cases verify disposal order. A later broader-dependency browser run also reproduced
+a LIVE chart's SVG swap during native SMIL entry animation; lifecycle disposal alone
+does not protect that case. The chart now uses supported `animate: false` and
+`disableEntryAnimation: true` options. The real browser resizes both ways three
+times during initial data rendering and retains strict error assertions. All three
+broader-dependency named browser modules and the reference company browser pass.
+The final exact-candidate300ms mobile-delay/initial-resize check also passes.
+A private port preflight initially rejected TIME_WAIT before any web/test run;
+normal socket reuse fixed that infrastructure check while retaining rejection
+of active listeners. Asset manifests for different private benches use separate
+private cache namespaces; no production cache or test error filter was changed. No core/Chart monkeypatch or filtered error was
 used. The tests retain the actual viewport transitions and native mobile asset.
 
 A separate synthetic old-framework namespace now passes an actual Frappe16.53.0
