@@ -68,7 +68,7 @@ def run_companies(method, company=None):
         return results[selected[0]]
     # Keep the default company's existing result fields for legacy monitoring.
     result = dict(results.get(default) or {'status': 'DISABLED'})
-    if any(row.get('status') == 'FAILED' for row in results.values()):
+    if any(row.get('status') in ('FAILED', 'PARTIAL_FAILURE') for row in results.values()):
         result['status'] = 'PARTIAL_FAILURE'
     elif results and all(row.get('status') == 'DISABLED' for row in results.values()):
         result['status'] = 'DISABLED'

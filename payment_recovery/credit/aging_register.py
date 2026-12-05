@@ -26,7 +26,6 @@ from payment_recovery.credit.register import (
     REGISTER,
     LOCK_NAME,
     build_risk_records,
-    apply_action,
 )
 
 
@@ -322,17 +321,24 @@ def sync_aging_risks(
 
         frappe.throw("Invalid synchronization option.")
 
-    settings = check_credit_access()
-
-    require("manage_automation")
-
-    config = aging_risk.get_config(settings)
-
     if preview_disabled and not dry_run:
 
         frappe.throw(
             "Disabled feature override is preview-only."
         )
+
+    if not dry_run:
+        # Preserve the legacy entry point, but never apply its weaker net-only
+        # assessment. The guarded path requires the designated named actor and
+        # complete independent source coverage before detection or resolution.
+        from payment_recovery.credit.aging_sync import sync_scheduled_aging
+        return sync_scheduled_aging(dry_run=False)
+
+    settings = check_credit_access()
+
+    require("manage_automation")
+
+    config = aging_risk.get_config(settings)
 
     if (
         not config["enabled"]
@@ -343,20 +349,6 @@ def sync_aging_risks(
             "status": "DISABLED",
             "actions": [],
         }
-
-    # Initial implementation requires verified
-    # reconciliation for persistent aging records.
-
-    if (
-        not dry_run
-        and frappe.session.user != "Administrator"
-    ):
-
-        frappe.throw(
-            "Verified aging synchronization currently "
-            "requires Administrator.",
-            frappe.PermissionError,
-        )
 
     overview = collect_assessments(
         settings,
@@ -413,24 +405,15 @@ def sync_aging_risks(
         "review": 0,
     }
 
-    timestamp = now_datetime()
-
     for action in actions:
 
         summary[
             action["action"].lower()
         ] += 1
 
-        if not dry_run:
-
-            apply_action(
-                action,
-                timestamp,
-            )
-
     return {
         "status": "SUCCESS",
-        "mode": "PREVIEW" if dry_run else "APPLY",
+        "mode": "PREVIEW",
         "company": settings.company,
         "aging_enabled": config["enabled"],
         "summary": summary,

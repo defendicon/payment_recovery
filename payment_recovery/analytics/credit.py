@@ -63,12 +63,7 @@ def verify_financial_sources(company, customers):
             elif dt == 'Payment Entry':
                 required.update({'party_type', 'party'})
             else:
-                meta = frappe.get_meta(dt)
-                # Frappe's scalar field list deliberately omits Table fields.
-                # Check the table's actual permlevel and its child scalar fields.
-                if (meta.get_field('accounts').permlevel not in meta.get_permlevel_access('read', user=frappe.session.user)
-                        or not ledger.fields_readable('Journal Entry Account',
-                            {'account', 'party_type', 'party'}, parenttype=dt)):
+                if not ledger.table_readable(dt, 'accounts', {'account', 'party_type', 'party'}):
                     collections.deny()
             if not ledger.fields_readable(dt, required):
                 collections.deny()

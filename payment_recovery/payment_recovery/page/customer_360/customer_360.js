@@ -739,7 +739,7 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
                 ": " +
                 dateTime(overview.calculated_on) +
                 " | " +
-                __("Monitoring mode — sales blocking OFF")
+                __("Monitoring view — sales enforcement follows company policy")
             )
             .appendTo(header);
 

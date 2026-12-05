@@ -13,7 +13,7 @@ Application roles: Payment Recovery User, Officer, Supervisor, Manager, Auditor 
 | Audit | Manager, Auditor, Administrator |
 | Manage settings/automation | Administrator |
 
-Administrator and System Manager have broad capability access. Accounts Manager has limited legacy capabilities, not automatic approval or automation authority. A capability alone does not imply access to every underlying DocType. Reschedule capability exists but a complete rescheduling workflow is not established.
+Administrator and System Manager have broad capability access. Accounts Manager has limited legacy capabilities, not automatic approval or automation authority. A capability alone does not imply access to every underlying DocType. Controlled rescheduling is available through the maker-checker lifecycle workflow.
 
 Ledger/aging verify source scope and access; hidden financial rows can block a complete statement rather than silently report an incomplete balance. Internal reconciliation helpers are not public RPCs. Exports recheck source access and fingerprint; HTML escapes values and XLSX writes strings as strings. Browser requests remain authenticated.
 
@@ -50,9 +50,9 @@ financial state before changing reservations or allocations.
 Shared ledger locks may contend with accounting posting. Monitor
 lock waits and avoid unnecessary long-running transactions.
 
-Role and document-access checks were verified through Bench Console.
-Independent authenticated HTTP tests and complete concurrent service
-execution remain outstanding.
+Native/document and authenticated HTTP checks have recorded isolated evidence.
+Phase10 adds independent financial allocation races; exact coverage is recorded
+in DEVELOPMENT_STATUS.md rather than inferred from role definitions.
 
 <!-- UI_UX_CONSOLIDATION_2026_12_04 -->
 ## Shared workspace security
@@ -65,9 +65,9 @@ Customer contact lookup must respect field-level permissions.
 Customer-scoped panels must not be treated as a substitute for
 backend authorization.
 
-Restricted-user authenticated HTTP verification, comprehensive
-field-permission regression and enabled advanced-dialog transaction
-testing remain outstanding.
+Restricted-user HTTP and named-user browser checks are recorded in
+DEVELOPMENT_STATUS.md. Comprehensive advanced-dialog/theme/device combinations
+remain broader than the tested scope.
 
 <!-- PHASE5_HARDENING -->
 ## Phase 5 security hardening
@@ -180,3 +180,22 @@ customer, source, export and legacy-share restrictions. Exceptions require a sav
 draft, separate current enabled approver, policy/document hashes, expiry and bounded
 exposure. New evidence/configuration models disallow Data Import and sharing;
 privileged raw SQL remains outside application controls. See SALES_ENFORCEMENT.
+
+## Phase10 assessment health and dependency review (unreleased)
+
+Aging health is service-owned operational evidence with native company/customer
+scope, no user-editable states, no sharing/import/export and no copied financial
+amounts or error bodies. Internal company-run rows are excluded from native reads.
+Missing/review/failed/superseded health fails closed for current KPI/alert eligibility.
+User scope checks remain independent of successful health.
+
+The isolated `pip-audit` scan found84 advisory records in10 bench-managed Python
+packages; duplicate advisory IDs occur. This is an open triage/remediation gate,
+not a claim that every issue is exploitable through this app. The environment's
+`pip check` passes. Frappe/ERPNext and local editable distributions are not certified
+by a PyPI advisory scan. Several upstream pins exclude reported fixed releases;
+no production dependency or framework upgrade was performed. Preserve supported
+runtime compatibility and evaluate changes in isolation before approval/deployment.
+The app's PDF path uses escaped fixed HTML, fixed options, disabled JavaScript and
+local files, and the inspected Frappe wrapper suppresses HTML meta options. These
+mitigations do not resolve unrelated framework parser/upload/authentication paths.

@@ -1,7 +1,7 @@
 # Installation and configuration
 
 ## Prerequisites
-A working Frappe Bench with ERPNext v16, a configured site, database backups, working workers/Redis/scheduler, and administrator access. PDF rendering must work on the target installation; XLSX export uses openpyxl. Validate dependencies and versions on a disposable site first. Clean-install and upgrade regression coverage is incomplete.
+A working Frappe Bench with ERPNext v16, a configured site, database backups, working workers/Redis/scheduler, and administrator access. PDF rendering must work on the target installation; XLSX export uses openpyxl. Validate dependencies and versions on a disposable site first. Fresh installation and repeated supported migrations passed on the reference MariaDB stack; arbitrary legacy-version upgrades and other database engines remain unverified.
 
 ## Install on a test site
 From the bench directory (replace `your-site.example` with your site name):
@@ -138,7 +138,7 @@ receivable configuration remains unsupported. Cross-company currencies are separ
 Four supported private migrations across existing and fresh namespaces preserve all
 raw Single rows and six accounting table contents. Final-source fresh installation and four supported isolated upgrades PASS.
 Final production runtime/worker/assets and preservation gates PASS; current released
-baseline is Phase8. Existing owner settings, accounting contents, keys/history and
+baseline is Phase9. Existing owner settings, accounting contents, keys/history and
 activation states are preserved. Never run enabled production multi-company tests.
 Runtime/API/UI/job changes are covered by the final tests in DEVELOPMENT_STATUS.
 Phase9 selected deployment passes its own current verified backup, migration,
@@ -162,3 +162,48 @@ It reports aggregate counts without exposing customers. There is no automatic re
 A successful isolated upgrade adds a composite unique constraint and preserves all
 existing keys and assignment history. This DDL belongs only to installation/migration,
 never to a request or financial transaction. Phase8 production preservation gates pass.
+
+## Staged activation and incident handling
+
+Reference compatibility is Frappe16.53.0 / ERPNext16.52.1 / Python3.14 / MariaDB.
+The reference is tested, not a promise of compatibility with arbitrary patches,
+legacy databases, PostgreSQL or custom sales controllers. Review framework-pinned
+package advisories and staging results before changing the runtime.
+
+Release never authorizes activation. An owner-approved rollout should proceed in
+this order, validating one permitted company and named role set at each step:
+
+1. Configure company/receivable identity, exclusions and native Company/Customer
+   permissions. Verify direct/list/report/export denial outside scope.
+2. Reconcile read-only recovery, credit, aging and ledger views to native ERPNext.
+   Resolve discrepancies before enabling writes or automation.
+3. Exercise manual commitments, purpose allocation and independent lifecycle
+   approvals with authorized users. Keep legacy matching off when using advanced
+   processing. Review reversal behavior before enabling recurring generation.
+4. Enable company recovery/credit/recurrence jobs individually, with the intended
+   named actor, bounded batches, queue monitoring and failure recovery.
+5. Enable forecasts, targets and snapshots individually; verify date/currency/
+   attribution definitions. Enable retention separately only after reviewing
+   expiry/cutoff preview, backups and immutable audit preservation.
+6. Enable internal communication/escalation separately. Live customer delivery
+   requires a reviewed real adapter, credentials, consent/quiet hours and an
+   approved activation test; the shipped mock is isolated-only.
+7. Introduce sales policy Warning before Block after native workflow/import/RQ
+   acceptance. Verify independent exceptions and a documented way to set modes
+   OFF. Do not alter native ERPNext credit checks to bypass an app rejection.
+
+On an incident, stop or disable the affected company feature through its normal
+settings, preserve evidence and identify in-flight jobs before retrying. Unknown
+provider acceptance must be reconciled rather than resent. Restore neither an old
+production database nor accounting timestamps as routine rollback. Prefer a
+reviewed forward fix; source rollback must remain compatible with installed schema.
+Keep audit/settings/history records. Recheck flags, native permissions, process
+freshness and served asset bytes after recovery. Never run enabled production QA.
+
+
+Phase10 adds the service-owned Recovery Aging Health model and lookup fields. It
+preserves owner configuration and does not backfill invented successful assessments.
+Risk/KPI eligibility waits for a normally enabled verified cycle. Source loaded
+before schema returns SCHEMA_NOT_READY instead of applying aging risks without
+health storage. Follow the full selected-site migration/reload procedure; final
+Phase10 production deployment has not yet occurred.

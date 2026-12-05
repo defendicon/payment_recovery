@@ -16,7 +16,8 @@ def contents():
               'GL Entry', 'Payment Ledger Entry', 'Sales Order Item',
               'Delivery Note', 'Delivery Note Item', 'Sales Invoice Item', 'Recovery Company Settings',
               'Customer Recovery Account', 'Recovery Assignment Log',
-              'Recovery Sales Policy', 'Recovery Sales Decision', 'Recovery Sales Exception')
+              'Recovery Sales Policy', 'Recovery Sales Decision', 'Recovery Sales Exception',
+              'Journal Entry Account', 'Payment Entry Reference', 'Recovery Aging Health')
     result = {name: frappe.db.sql(f'SELECT * FROM `tab{name}` ORDER BY name', as_dict=True)
               if frappe.db.table_exists(name) else [] for name in tables}
     result['owner'] = frappe.db.sql(
@@ -31,6 +32,8 @@ def main():
     sites = ['recovery-qa.invalid', 'recovery-fresh-phase6.invalid']
     if (ROOT / 'sites' / 'recovery-fresh-phase9.invalid').is_dir():
         sites.append('recovery-fresh-phase9.invalid')
+    if (ROOT / 'sites' / 'recovery-fresh-phase10.invalid').is_dir():
+        sites.append('recovery-fresh-phase10.invalid')
     for site in sites:
         assert (ROOT / 'sites' / site).is_dir() and site.endswith('.invalid')
         frappe.init(site)
@@ -59,6 +62,12 @@ def main():
                             if doctype == 'Recovery Sales Policy' else 'currency')
             for field in ('sales_order_mode','delivery_note_mode','sales_invoice_mode'):
                 assert frappe.get_meta('Recovery Sales Policy').get_field(field).default == 'OFF'
+            assert frappe.db.table_exists('Recovery Aging Health')
+            health = frappe.get_meta('Recovery Aging Health')
+            assert not health.allow_import and not health.allow_rename
+            assert health.get_field('company').search_index and health.get_field('customer').search_index
+            assert all(not perm.get(right) for perm in health.permissions
+                       for right in ('create', 'write', 'delete', 'export', 'share'))
             scheduled = set(frappe.get_all('Scheduled Job Type', pluck='method'))
             for report in ('Recovery Collections', 'Recovery Operations', 'Recovery Portfolio',
                            'Recovery Forecast Analytics', 'Recovery Consolidated Analytics',
@@ -91,6 +100,7 @@ def main():
                 assert not frappe.db.count('Recovery Company Settings')
                 assert not frappe.db.count('Customer Recovery Account')
                 assert not frappe.db.count('Recovery Sales Policy')
+                assert not frappe.db.count('Recovery Aging Health')
             frappe.destroy()
             print('PASS private company migration', site, repeat + 1, flush=True)
     print('PASS',len(sites)*2,'supported migrations; complete settings/financial preservation; seven company jobs with no duplicate legacy registrations')

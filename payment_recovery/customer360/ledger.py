@@ -145,6 +145,26 @@ def fields_readable(doctype, required, parenttype=None):
     )
 
 
+def table_readable(doctype, fieldname, child_fields):
+    """Authorize a Table using its permlevel and the child's scalar fields.
+
+    Frappe intentionally excludes Table fields from permitted scalar fieldnames.
+    Parent document permission must still be checked by the caller. Shares do not
+    grant missing field-level access here.
+    """
+    meta = frappe.get_meta(doctype)
+    field = meta.get_field(fieldname)
+    return bool(
+        field
+        and field.fieldtype == "Table"
+        and field.options
+        and (field.permlevel or 0) in meta.get_permlevel_access(
+            "read", user=frappe.session.user
+        )
+        and fields_readable(field.options, child_fields, parenttype=doctype)
+    )
+
+
 def authorize(customer):
 
     settings = api.check_access()
@@ -295,16 +315,14 @@ def check_voucher_access(row, company, customer, cache):
 
         elif key[0] == "Journal Entry":
 
-            required.add("accounts")
-
-            if not fields_readable(
-                "Journal Entry Account",
+            if not table_readable(
+                "Journal Entry",
+                "accounts",
                 {
                     "account",
                     "party_type",
                     "party",
                 },
-                parenttype="Journal Entry",
             ):
 
                 api.deny()

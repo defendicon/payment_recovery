@@ -90,6 +90,45 @@ def setup_fixture():
         accounts=accounts, receivable_account=receivable, **users)
 
 
+def isolated_customer_fixture(fixture):
+    """Create rollback-owned customer scope; never change retained financials.
+
+    Caller must own a savepoint/transaction. Exact-total regressions must not
+    depend on an otherwise empty shared QA customer after committed race/RQ runs.
+    """
+    from uuid import uuid4
+    guard()
+    actor = frappe.session.user
+    frappe.set_user('Administrator')
+    try:
+        result = dict(fixture)
+        customers, accounts = [], []
+        for letter in ('A', 'B'):
+            name = 'Synthetic Isolated '+uuid4().hex[:12]+' '+letter
+            customer = frappe.get_doc(dict(doctype='Customer', customer_name=name,
+                customer_type='Company', customer_group='Recovery QA Customers',
+                territory='All Territories')).insert().name
+            account = frappe.get_doc(dict(doctype='Customer Recovery Account',
+                company=fixture['company'], customer=customer, customer_name=name,
+                recovery_key=fixture['company']+'::'+customer,
+                assigned_user=fixture['officer'], outstanding_balance=1000)).insert().name
+            customers.append(customer)
+            accounts.append(account)
+        users = [fixture['manager'], fixture['officer'], 'recovery.qa.http.partial@example.invalid']
+        for user in users:
+            if not frappe.db.exists('User', user):
+                continue
+            for customer in customers[:1] if user.endswith('.partial@example.invalid') else customers:
+                frappe.get_doc(dict(doctype='User Permission', user=user, allow='Customer',
+                    for_value=customer, apply_to_all_doctypes=1)).insert()
+            frappe.clear_cache(user=user)
+        result.update(customers=customers, accounts=accounts,
+                      scope_customers=list(fixture['scope_customers'])+customers)
+        return result
+    finally:
+        frappe.set_user(actor)
+
+
 class ForecastIntegration(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -98,6 +137,7 @@ class ForecastIntegration(unittest.TestCase):
     def setUp(self):
         frappe.set_user(self.fixture['manager'])
         frappe.db.savepoint('integration_case')
+        self.fixture = isolated_customer_fixture(type(self).fixture)
 
     def tearDown(self):
         frappe.db.rollback(save_point='integration_case')

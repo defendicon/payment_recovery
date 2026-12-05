@@ -116,6 +116,17 @@ def summarize_aging_records(rows):
         and row["risk_code"] in AGING_CODES
     ]
 
+    from payment_recovery.credit.aging_health import annotate
+    active = annotate(active)
+    current = now_datetime()
+    freshness = summarize_freshness(active, current)
+    stored_count = len(active)
+    # Historical risk evidence remains visible in the register. Current KPI
+    # amounts/counts must not imply stale observations are current exposure.
+    unverified = sum(row.get('assessment_health') != 'VERIFIED' for row in active)
+    active = [row for row in active if is_fresh_record(row, current)
+              and row.get('assessment_health') == 'VERIFIED']
+
     counts = Counter(
         row["risk_code"]
         for row in active
@@ -172,7 +183,10 @@ def summarize_aging_records(rows):
             review_customers.add(customer)
 
     return {
-        **summarize_freshness(active),
+        **freshness,
+        "stored_open_conditions": stored_count,
+        "unverified_conditions": unverified,
+        "amount_scope": "Verified recent detected conditions only",
         "open_conditions": len(active),
         "customers_at_risk": len({
             row["customer"]
@@ -272,17 +286,14 @@ def merge_alert_overview(overview):
 
         return merged
 
-    rows = risk_api.get_visible_records(
-        settings,
-        status="Open",
-    )
+    from payment_recovery.credit.aging_health import annotate
+    rows = annotate([row for row in risk_api.get_visible_records(settings, status="Open")
+                     if row['risk_code'] in AGING_CODES])
 
     customers = {
         row["customer"]: row
         for row in merged["customers"]
     }
-
-    eligible_aging = []
 
     classification_cache = {}
 
@@ -292,7 +303,7 @@ def merge_alert_overview(overview):
 
             continue
 
-        if not is_fresh_record(row):
+        if not is_fresh_record(row) or row.get('assessment_health') != 'VERIFIED':
 
             continue
 
@@ -363,8 +374,6 @@ def merge_alert_overview(overview):
             "message": row["risk_message"],
             "amount": row["risk_amount"],
         })
-
-        eligible_aging.append(row)
 
     rank = {
         "Critical": 4,
@@ -441,7 +450,7 @@ def merge_alert_overview(overview):
 
     merged["aging_summary"] = (
         summarize_aging_records(
-            eligible_aging
+            rows
         )
     )
 

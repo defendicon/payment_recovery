@@ -19,9 +19,9 @@ Scheduled assessment uses current-date Due Date aging without payment-term split
 
 Collectible overdue is a conservative estimate, bounded by positive overdue and net receivable after credits; it is not a promise or cash forecast. Only the highest applicable overdue tier is emitted. Separate accounting-review risks can coexist.
 
-Aging synchronization creates/updates/reopens verified risks, and resolves absent risks only with verified observation and applicable detector enabled. Historical risk records are retained. A 45-minute freshness window marks old conditions stale and excludes stale conditions from merged alert customer risks. Stored dashboard summaries can still contain stale amounts; alert aggregate freshness and immediate failed-assessment suppression require further hardening. Timestamp freshness does not prove the latest company-wide assessment succeeded.
+Aging synchronization creates/updates/reopens verified risks, and resolves absent risks only with verified observation and applicable detector enabled. Historical risk records are retained. A 45-minute freshness window marks old conditions stale and excludes stale conditions from merged alert customer risks. Phase10 current KPI amounts/counts exclude stale observations; stored_open_conditions and stale counts retain historical visibility. Durable assessment health now independently gates current KPI/alert amounts; final release checks remain in progress. Timestamp freshness does not prove the latest company-wide assessment succeeded.
 
-The legacy Administrator aging sync is not the scheduled guarded path; do not use it for production APPLY. See [limitations](LIMITATIONS.md).
+Phase10 legacy APPLY delegates to the scheduled guarded assessment path and requires its designated named actor and feature gates. Legacy preview remains available. Neither path bypasses independent source coverage. See [limitations](LIMITATIONS.md).
 
 <!-- PHASE4_V2_DOCUMENTATION -->
 ## Commitment and agreement context
@@ -35,8 +35,7 @@ receivable balances and their reconciliation.
 Overdue commitments and broken promises provide additional recovery
 signals without replacing aging risk calculation.
 
-Forecasting and further cross-module risk integration remain
-future development stages.
+Forecasting is released as a distinct projection layer and does not change aging.
 
 <!-- UI_UX_CONSOLIDATION_2026_12_04 -->
 ## Workspace integration
@@ -46,3 +45,30 @@ grouped customer workspace.
 
 Existing aging calculations, risk evaluation and freshness
 requirements remain applicable.
+
+## Durable assessment health (Phase10 unreleased)
+
+Recovery Aging Health stores only latest company/customer assessment scope, status,
+actor/time and sanitized error type. It is operational state, distinct from the
+retained risk register and immutable audit models. Verified customer health must
+belong to the latest completed company run and be at least as recent as detection.
+Missing, failed, review or superseded health suppresses current amounts and alerts;
+the native register retains the open risk and its original last detection. A new
+verified run restores eligibility. Forty-five-minute recency still applies.
+
+Health/risk changes commit together. A failed whole stage rolls back first; the
+transaction owner persists only sanitized company failure before alert calculation.
+If that health write fails, the cycle fails instead of sending unverified alerts.
+Per-customer failures remain review states; partial system failure is visible in
+company-job results. Preview writes no health. Migration creates an empty health
+table and activates nothing; old risks await the next normally enabled verified
+assessment, rather than receiving invented successful health. Do not run an enabled
+production test to populate it. Native health mutations/shares/import/export are
+restricted; failed evidence is not a reason to alter accounting or detection times.
+
+
+A held/unverified observation is not settlement. Management summary ToDos are not
+closed solely because aging evidence became unavailable; the operation reports
+ASSESSMENT REVIEW REQUIRED. Alert aggregates retain excluded-condition counts
+without including their financial amounts. KPI sums describe the verified recent
+subset, not a measured zero balance for an unverified customer.

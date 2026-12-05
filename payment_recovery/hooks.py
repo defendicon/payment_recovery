@@ -776,3 +776,7 @@ for _pr_sales_status_source in ('Sales Order', 'Delivery Note'):
     )
 for _pr_migration_hooks in (after_install, after_migrate):
     _pr_migration_hooks.append('payment_recovery.enforcement.indexes.ensure_indexes')
+
+# Durable aging health is internal, scoped and service-owned.
+permission_query_conditions['Recovery Aging Health'] = 'payment_recovery.credit.aging_health.query'
+has_permission['Recovery Aging Health'] = 'payment_recovery.credit.aging_health.permission'

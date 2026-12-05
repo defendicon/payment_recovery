@@ -3897,6 +3897,8 @@ window.payment_recovery_ui.mountCredit = function(options) {
         const hasSnapshot = Boolean(
             data.latest_detection
         );
+        const healthAware = data.amount_scope === "Verified recent detected conditions only";
+
 
         $("<div>")
             .addClass("text-muted small")
@@ -3908,12 +3910,12 @@ window.payment_recovery_ui.mountCredit = function(options) {
                         : __("Aging automation disabled")
                 )
                 + " | "
-                + __("Latest open-risk detection")
+                + (healthAware ? __("Latest verified risk detection") : __("Latest open-risk detection"))
                 + ": "
                 + (
                     hasSnapshot
                         ? riskDateTime(data.latest_detection)
-                        : __("No open-risk snapshot")
+                        : (healthAware ? __("No verified current risk snapshot") : __("No open-risk snapshot"))
                 )
             )
             .appendTo(section);
@@ -4019,12 +4021,23 @@ window.payment_recovery_ui.mountCredit = function(options) {
         );
 
         addCard(
-            "Open aging conditions",
+            healthAware ? "Verified current aging conditions" : "Open aging conditions",
             String(data.open_conditions || 0),
             String(data.customers_at_risk || 0)
                 + " " + __("unique customers"),
             "#4387c9"
         );
+
+        const unverifiedCount = Number(data.unverified_conditions || 0);
+        if (unverifiedCount > 0) {
+            $("<div>")
+                .addClass("alert alert-warning")
+                .css({marginTop: "12px", marginBottom: "8px"})
+                .text(__("Stored aging conditions awaiting verified assessment")
+                    + ": " + unverifiedCount + ". "
+                    + __("These conditions remain in history and are excluded from current amounts and aging alerts."))
+                .appendTo(section);
+        }
 
         // PR AGING FRESHNESS UI V1
 
@@ -4225,7 +4238,7 @@ window.payment_recovery_ui.mountCredit = function(options) {
                         result.latest_detection
                     )
                     + " | "
-                    + __("Sales blocking OFF")
+                    + __("Sales enforcement follows company policy")
                 );
 
                 cards.empty();

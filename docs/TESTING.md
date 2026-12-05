@@ -387,3 +387,42 @@ Private preservation evidence attributes exact live native draft saves, two norm
 GL temporary-name finalizations and normal scheduler timestamps. No submitted
 financial values, owner flags/roles or recovery identities/history were changed by
 QA. No production policies/enabled tests or external messages. See current status.
+
+## Phase 10 focused verification — final release pending
+
+Use the same guarded private socket-only QA sites directory and bench Python as
+above. Run DB suites sequentially. New modules are `integration_customer360`
+(5 cases), `concurrency_commitments` (4 independent-process races),
+`integration_aging` (4 native invoice/payment/cancellation/risk/health cases),
+`http_customer360` (2 authenticated statement/export cases), and
+`browser_customer360_driver` (real dedicated named login, populated journal,
+filter, actual Excel blob download and mobile). The browser driver uses the same
+private Playwright/runtime environment and disables its dedicated user in finally.
+
+Native statement and aging fixtures roll back and compare full financial/raw
+Single contents; statement checks include journal/payment children. Financial
+races intentionally retain fictional submitted receipts and immutable allocations,
+compare all twelve native accounting/sales parent-child contents and raw Singles,
+and restore temporary feature flags. Never run these modules on production.
+
+Forecast and analytics exact-total cases now create rollback-owned customer/account
+pairs, preserving earlier committed race/RQ fixtures. Their assertions remain exact;
+query/time gates are unchanged. Analytics16 PASS with250promises797SQL/0.322s.
+Latest site-free suites:147Python/33Node PASS. Native aging independently verifies
+invoice200, partial receipt75 ->125, standard cancellation ->200, full settlement
+->risk resolution, and unsupported journal coverage preserving an existing risk.
+
+Final Phase10 source/fresh/migration/deployment gates remain open. Private dependency
+advisory evidence is separate from passing functional tests. `pip check` passed;
+`pip-audit` found advisory records and does not certify local framework distributions.
+
+
+Final Phase10 ordered37-module gate PASS with preserved initial mobile report-render
+failure and a readiness fix that retains visible mobile validation. Late focused
+health native/RQ/HTTP/browser gates PASS after structured identity/owner binding and
+source-before-schema guards. A separate rollback-owned legacy-company suite passes2
+native cases; actual named HTTP PDF and print output is parsed and checked alongside
+XLSX. Eight migrations across4private namespaces preserve12financial parent/child
+contents plus settings/health/history/evidence. Fast tests147Python/33Node PASS.
+These functional results do not close the remaining runtime advisory, production
+release/version/deployment and final compatibility review gates.

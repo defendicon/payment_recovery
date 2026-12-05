@@ -402,7 +402,9 @@ def get_dashboard(company=None):
             "default_currency",
         ),
         "mode": "Monitoring",
+        # Legacy flag describes this monitoring operation, not company sales policy.
         "sales_blocking_enabled": False,
+        "enforcement_scope": "Monitoring operation only",
         "capabilities": get_capabilities(),
         "summary": summary,
         "customers": rows,

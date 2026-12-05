@@ -1,6 +1,6 @@
 # General Ledger and customer statements
 
-The ledger reads non-cancelled GL Entries for one customer and the configured company's leaf receivable accounts. It includes common and default finance-book entries, uses company currency, and checks complete permission coverage including source vouchers. Supported source types: Sales Invoice, Payment Entry, Journal Entry (complex live Journal Entry scenarios not yet validated).
+The ledger reads non-cancelled GL Entries for one customer and the configured company's leaf receivable accounts. It includes common and default finance-book entries, uses company currency, and checks complete permission coverage including source vouchers. Supported source types: Sales Invoice, Payment Entry, Journal Entry (matching customer/account lines; broader complex and foreign-currency cases remain outside the verified scope).
 
 ## Calculation
 Opening = debit minus credit before From Date. In-period movement includes opening invoices posted within the period. Closing = opening + period debit - period credit. Running balance follows posting date, creation and GL identity. Negative balances represent customer credit. Future entries are excluded even if marked opening.
@@ -42,3 +42,12 @@ Customer Workspace. Voucher filtering uses compact live search.
 
 Existing posting-date, opening balance, reconciliation, export
 and permission requirements remain applicable.
+
+## Phase 10 journal permission correction
+
+Journal tables are authorized using the native Table field read permlevel and
+child scalar fields, alongside parent document/company/customer access. A Table
+is intentionally absent from Frappe's scalar permitted-field list; that omission
+must not deny otherwise authorized statements. Isolated native statement/filter/
+pagination/fingerprint/cancellation tests, named HTTP/XLSX and actual named-browser
+Excel download/mobile checks pass. This change does not grant source permissions.

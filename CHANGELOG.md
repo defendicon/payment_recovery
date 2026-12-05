@@ -1,5 +1,21 @@
 # Release history
 
+## Phase 10 — unreleased
+
+- Correct Customer360 Journal Entry Table field authorization; share the guarded
+  table/child check with credit analytics.
+- Exclude stale aging evidence from current KPI amounts while retaining freshness
+  warnings and stored record counts. Delegate legacy APPLY to guarded coverage.
+- Add durable scoped assessment health and failed-stage suppression without
+  rewriting stored risk evidence; preserve nested partial job failures.
+- Add native statement/export/cancellation, authenticated HTTP and named-browser
+  checks, native invoice/payment aging lifecycle and independent allocation races.
+- Isolate exact-total test customers from retained committed race/RQ fixtures.
+- Correct legacy monitoring text that incorrectly claimed company sales blocking
+  was OFF; document-stage policy remains authoritative.
+- Reconcile superseded documentation and review bench dependency advisories.
+  Final source/fresh/migration/deployment/version/tag gates remain open.
+
 ## Phase 9 — released
 
 - Add separate company sales policies with three document modes defaulting OFF.

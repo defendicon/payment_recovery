@@ -102,6 +102,13 @@ def sync_scheduled_aging(dry_run=True):
             "applied_actions": 0,
         }
 
+    from payment_recovery.credit import aging_health
+    if not frappe.db.table_exists(aging_health.DT):
+        # Source can load before the selected migration (for example a naturally
+        # recycled worker). Never apply risks without durable health capability.
+        return {'status': 'SCHEMA_NOT_READY', 'actions': [], 'applied_actions': 0,
+                'company': settings.company}
+
     company = settings.company
 
     currency = frappe.db.get_value(
@@ -127,6 +134,8 @@ def sync_scheduled_aging(dry_run=True):
 
     statuses = Counter()
 
+    health_states = {}
+
     assessed = 0
 
     for row in customers:
@@ -146,6 +155,7 @@ def sync_scheduled_aging(dry_run=True):
             ):
 
                 excluded.append(customer)
+                health_states[customer] = ('EXCLUDED', None)
 
                 continue
 
@@ -200,6 +210,9 @@ def sync_scheduled_aging(dry_run=True):
             if assessment_verified(data):
 
                 verified.add(customer)
+                health_states[customer] = ('VERIFIED', None)
+            else:
+                health_states[customer] = ('REVIEW', None)
 
             statuses[
                 data["assessment_status"]
@@ -207,8 +220,13 @@ def sync_scheduled_aging(dry_run=True):
 
             assessed += 1
 
+        except (frappe.QueryDeadlockError, frappe.QueryTimeoutError):
+            # The transaction owner must restart; savepoints may be gone.
+            raise
+
         except Exception as exc:
 
+            health_states[customer] = ('FAILED', type(exc).__name__)
             errors.append({
                 "customer": customer,
                 "error_type": type(exc).__name__,
@@ -289,6 +307,12 @@ def sync_scheduled_aging(dry_run=True):
             )
 
             applied += 1
+
+    if not dry_run:
+        from payment_recovery.credit import aging_health
+        for customer, (state, error_type) in health_states.items():
+            aging_health.record(company, customer, state, timestamp, error_type=error_type)
+        aging_health.record(company, None, 'COMPLETED', timestamp)
 
     return {
         "status": (

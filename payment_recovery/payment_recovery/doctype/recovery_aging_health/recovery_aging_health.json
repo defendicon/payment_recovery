@@ -1,0 +1,90 @@
+{
+  "doctype": "DocType",
+  "name": "Recovery Aging Health",
+  "module": "Payment Recovery",
+  "custom": 0,
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "field_order": [
+    "company",
+    "assessment_scope",
+    "customer",
+    "assessment_status",
+    "assessed_on",
+    "verified_on",
+    "error_type"
+  ],
+  "fields": [
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "read_only": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "assessment_scope",
+      "label": "Assessment Scope",
+      "fieldtype": "Select",
+      "options": "Company\nCustomer",
+      "read_only": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "customer",
+      "label": "Customer",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "read_only": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "assessment_status",
+      "label": "Assessment Status",
+      "fieldtype": "Select",
+      "options": "VERIFIED\nREVIEW\nFAILED\nEXCLUDED\nCOMPLETED",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "assessed_on",
+      "label": "Assessed On",
+      "fieldtype": "Datetime",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "verified_on",
+      "label": "Verified On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "error_type",
+      "label": "Error Type",
+      "fieldtype": "Data",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Administrator",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Manager",
+      "read": 1
+    },
+    {
+      "role": "Payment Recovery Auditor",
+      "read": 1
+    }
+  ],
+  "track_changes": 0
+}

@@ -21,7 +21,7 @@ Native accounting records remain the financial source of truth.
 Recovery records represent operational payment promises and their
 allocation history.
 
-A repository-wide unified customer workspace is planned. Existing
+The repository-wide unified customer workspace is implemented. Existing
 separate pages remain available until their workflows are consolidated.
 
 <!-- UI_UX_CONSOLIDATION_2026_12_04 -->

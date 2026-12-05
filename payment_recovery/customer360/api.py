@@ -1004,7 +1004,9 @@ def get_overview(customer, company=None):
         "payment_matching_enabled": bool(
             settings.enable_payment_matching
         ),
+        # Legacy flag describes this monitoring operation, not company sales policy.
         "sales_blocking_enabled": False,
+        "enforcement_scope": "Monitoring operation only",
         "mode": "Monitoring",
     }
 

@@ -143,9 +143,22 @@ def run_credit_cycle(dry_run=False):
                         sync_scheduled_aging,
                         dry_run,
                     )
+                    if (result["aging"].get("errors")
+                            or result["aging"].get("status") == "SCHEMA_NOT_READY"):
+                        result["status"] = "PARTIAL_FAILURE"
 
                 except Exception as exc:
 
+                    if not dry_run:
+                        # execute_stage already rolled back the failed business
+                        # transaction. Persist only sanitized health before alerts.
+                        from payment_recovery.credit import aging_health
+                        from frappe.utils import now_datetime
+                        aging_health.record(settings.company, None, 'FAILED', now_datetime(),
+                                            error_type=type(exc).__name__)
+                        frappe.db.commit()
+
+                    result["status"] = "PARTIAL_FAILURE"
                     result["aging"] = {
                         "status": "FAILED",
                         "error_type": type(exc).__name__,

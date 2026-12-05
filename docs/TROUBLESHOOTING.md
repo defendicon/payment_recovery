@@ -203,3 +203,25 @@ reviewer or insufficient maximum exposure requires a fresh request. Native ERPNe
 credit failure remains independent. Monitor private `recovery_sales` logs for
 `SALES_BLOCKED` and `SALES_REJECTION_AUDIT_FAILED`; a storage outage cannot guarantee
 DB audit persistence. Never commit the sales transaction after catching a rejection.
+
+
+## Phase10 assessment health and statement diagnostics (unreleased)
+
+A pending-verification warning means stored aging risks are excluded from current
+KPI/alert amounts. Review latest customer/company assessment health and native source
+coverage; an old detection timestamp alone is insufficient. Missing/review/failed/
+superseded health is not settlement. Existing management review ToDos remain open
+when evidence is unavailable. Never clear or forge health/detection timestamps to
+hide a failed assessment; fix the source cause and use the normal authorized cycle.
+
+SCHEMA_NOT_READY during a source upgrade performs no aging risk writes. Complete
+the supported selected-site migration after verified backup, clear cache and reload
+fresh code through the documented deployment gate. Migration creates no successful
+health evidence or activation. Do not run an enabled production QA job to populate
+health. If sanitized failure health cannot persist, the stage/cycle must fail.
+
+A journal statement denial requires parent document, Table permlevel and child scalar
+access as well as company/customer/account scope. Table fields are deliberately absent
+from native scalar field lists; the shared helper checks them separately. Export
+fingerprints detect changed source facts. Monitoring labels describe this operation;
+actual sales modes follow the separate company/document policy.

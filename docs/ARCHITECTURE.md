@@ -61,7 +61,7 @@ migration. Index setup is idempotent and validates column order.
 
 The Advanced Recovery Center is a separate frontend consuming
 scoped backend services. Shared frontend architecture and unified
-navigation are planned for the next consolidation stage.
+navigation are implemented through the shared customer workspace.
 
 <!-- UI_UX_CONSOLIDATION_2026_12_04 -->
 ## Shared frontend architecture
@@ -161,3 +161,19 @@ Native before-submit locks Customer; after-submit observes final native links/GL
 The full-rollback rejection connection writes only recovery audit, never swaps or
 commits the sales connection. Three recovery-only lookup indexes are migration hooks.
 No scheduler or accounting/source mutation is introduced. See SALES_ENFORCEMENT.
+
+## Durable aging health (Phase10 unreleased)
+
+`credit/aging_health.py` and Recovery Aging Health separate current assessment
+success from retained risk detection. Names hash the structured company/customer pair;
+company-run records use a distinct explicit scope and no customer. Native Link
+defaults are cleared for that scope. Internal writes require the configured named
+automation actor and a document-bound capability. Readers prove company/customer
+scope; internal company-run rows are not native report facts. Current summaries
+join only already-authorized risk identities to health. Missing/review/failed or
+previous-run health fails closed. No balances or exception bodies are duplicated.
+
+`aging_sync` writes health and risk state in its caller's transaction. Credit stage
+owners roll back failures, persist sanitized failure health separately, then may
+continue independent alerts; those alerts exclude failed aging evidence. No service
+surprise commits, new job, automatic policy or activation is introduced.

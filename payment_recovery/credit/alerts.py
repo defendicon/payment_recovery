@@ -243,7 +243,7 @@ def render_alert(payload):
 
         parts.extend([
             "<h4>Receivable Aging Intelligence</h4>",
-            "<p>Open aging conditions: "
+            "<p>Verified current aging conditions: "
             + str(aging["open_conditions"])
             + "</p>",
             "<p>Collectible overdue: "
@@ -266,16 +266,19 @@ def render_alert(payload):
                 aging["accounting_review_customers"]
             )
             + "</p>",
-            "<p>Aging values are based on the last "
-            "stored assessment. Accounting credits "
+            "<p>Stored conditions awaiting health/recency review: "
+            + str(max(0, aging.get('stored_open_conditions', aging['open_conditions']) - aging['open_conditions']))
+            + "</p>",
+            "<p>Aging values include only verified recent "
+            "assessments. Accounting credits "
             "are not additional recovery demands.</p>",
         ])
 
     parts.extend([
         '<p><a href="/app/credit-management-center">'
         "Open Credit Management Center</a></p>",
-        "<p>Monitoring mode. No automatic "
-        "sales restrictions have been applied.</p>",
+        "<p>This monitoring alert does not change sales policy. "
+        "Existing company sales enforcement still applies.</p>",
     ])
 
     return "".join(parts)
@@ -299,7 +302,7 @@ def send_credit_notification(
 
     if not payload["actionable_customers"]:
 
-        return "NO ACTIONABLE RISKS"
+        return "ASSESSMENT REVIEW REQUIRED" if aging_review_pending(payload) else "NO ACTIONABLE RISKS"
 
     subject = notification_subject(payload)
 
@@ -370,6 +373,11 @@ def get_open_tasks(company, recipient):
     )
 
 
+def aging_review_pending(payload):
+    summary = payload.get('aging_summary') or {}
+    return summary.get('stored_open_conditions', 0) > summary.get('open_conditions', 0)
+
+
 def sync_credit_todo(
     payload,
     dry_run=True,
@@ -381,6 +389,10 @@ def sync_credit_todo(
     )
 
     if not payload["actionable_customers"]:
+
+        if aging_review_pending(payload):
+            # Missing assessment is not settlement. Preserve existing review work.
+            return "ASSESSMENT REVIEW REQUIRED"
 
         if not tasks:
 

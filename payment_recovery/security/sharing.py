@@ -18,6 +18,7 @@ PROTECTED_DOCTYPES = frozenset({
     "Temporary Credit Request",
     "Credit Hold Request",
     "Credit Risk Register",
+    "Recovery Aging Health",
     "Payment Recovery Settings",
     "Recovery Company Settings",
 })

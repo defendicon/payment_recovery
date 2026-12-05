@@ -1,7 +1,8 @@
 # Development status
 
-Updated 2026-12-05. Phase 5 implementation commit: `a52af43`, synchronized with
-origin/main. Earlier baselines: UI consolidation `bfaa53c`, Phase 4 V2 `ec7c893`.
+Updated 2026-12-05. Latest released boundary: `732ee23` (Phase9 evidence),
+local/origin/live main verified. Phase10 changes below are uncommitted. Earlier
+baselines include Phase5 `a52af43`, UI `bfaa53c`, Phase4V2 `ec7c893`.
 
 `[█████████░] 90%` — Phases 1–9 released; Phase10 product-wide review in progress. Ten equal release gates determine progress. Prior phase
 limitations remain explicit; this is not unrestricted product certification.
@@ -566,3 +567,116 @@ permission behavior, complete prior-phase native financial concurrency/reliabili
 security/performance/dependency/ops/manual/activation review, final source release
 version/tag/Git conventions and full final release gates. No external blocker or
 COMPLETE/NEEDS_INPUT marker. Safe work remains.
+
+## Phase 10 in progress — exact current checkpoint
+
+Progress `[█████████░] 90%`; Phases1–9 released. Boundary `732ee23` matches
+origin/main; tree was clean before Phase10. Preserve ALL current dirty/untracked
+source/docs. Private committed-source checkpoint exists. Full master/private
+handover read. No Phase10 production migration/settings/accounting/service change,
+feature activation or external message. No COMPLETE/NEEDS_INPUT marker.
+
+Implemented:
+
+- Shared native Table/child permission helper corrects Customer360 journal denial
+  without widening source, field, company or customer access; credit analytics
+  uses the same helper.
+- Aging current KPIs exclude stale evidence. Legacy APPLY delegates to guarded
+  named-actor independent source coverage; legacy preview remains compatible.
+- New service-owned `Recovery Aging Health` records current customer assessment
+  and company-run health without balances/error bodies. Missing/failed/review/
+  superseded health fails closed for current KPI/alert amounts. Risk status,
+  amount and last_detected evidence remain intact. Successful health and risk
+  actions share a transaction; whole-stage failure rolls back first, then owner
+  persists sanitized company failure before alerts. Partial failure propagates
+  through multi-company job results. Native create/write/db_set/delete/share/
+  rename/import/export restricted; company-run metadata is internal. Structured
+  pair identity and stored company/customer/scope binding fail closed. Pre-schema
+  source loading returns SCHEMA_NOT_READY before risk writes.
+- Workspace shows pending-verification warning and current verified condition
+  label. Health table has company/customer lookup indexes; no new cron/activation.
+- Exact-total forecasting/analytics/statement tests now use rollback-owned isolated
+  customers. Initial financial races mistakenly retained fixtures on the shared
+  QA customer; these fictional submitted rows are PRESERVED. New races use their
+  own retained customers. No source accounting edits/deletions or weakened totals.
+- Corrected misleading legacy UI sales-blocking-OFF text; monitoring views identify
+  the separate company sales policy and do not claim its modes.
+- Reconciled obsolete Phase8/9/manual limitations text and added staged activation/
+  incident procedure; final docs review still needed.
+
+Verified:
+
+- Latest147Python/33Node PASS, compileall/changed JS syntax/diffcheck PASS.
+- Sequential focused tmux driver all6modules PASS BEFORE the new health model:
+  forecast9, native statement5, independent financial races2, native aging2,
+  HTTP statement2, named populated statement/filter/actual XLSX/mobile browser.
+  Full native financial/settings hashes preserved around recovery operations;
+  fixtures rollback or intentionally retained synthetic race data.
+- Analytics16 PASS after isolation correction; unchanged250promise gate:
+  797SQL/0.322s (<1000/<5s). Earlier contaminated-fixture failure log retained.
+- LATEST health native4 PASS17.880s: actual invoice200, partial receipt75 ->125,
+  native cancellation ->200, full settlement ->risk resolution; unsupported
+  journal preserves risk; fresh failed/missing/company failure suppresses current
+  KPI AND merged alert aggregates without changing detection timestamp; native
+  mutation/share/role/customer denials. Unit ordering proves rollback -> sanitized
+  health-only commit -> alerts and partial result propagation. No real transport.
+- `pip check` PASS. Isolated audit-tool venv queried package advisories without
+  changing bench:84 advisory records across10 installed Python packages, including
+  duplicate IDs. Framework/local distributions skipped by PyPI audit. Raw report
+  retained privately. Framework pins conflict with several fixed major/exact
+  versions; supported remediation/applicability review remains an OPEN release
+  gate. App PDF route escapes source strings, disables JS/local files, uses fixed
+  options and Frappe's meta-option suppression; this is a mitigation review, not
+  a blanket dismissal of framework/runtime advisories.
+
+Final isolated outcomes:
+
+- Genuinely fresh Phase10 installation PASS:32 standalone models, six reports,
+  empty health/financial/account/policy/config state, previous native bootstrap/
+  Contact/identity/jobs/indexes and OFF/default365 gates. Scheduler paused.
+- Ordered37-module gate now all PASS after native mobile history data arrived
+  before Datatable visibility; fixed the test to await actual visible rendering,
+  retained its mobile assertion and preserved the initial failure evidence.
+  All DB families,28 independent races, five dedicated RQ modules, native/API/
+  company/source/disabled/Guest/share/export and actual named browsers included.
+  Final import gate32models×2actors PASS and eight supported migrations across
+  four namespaces (twice each) preserve12 financial parent/child contents and
+  settings/health/recovery identity/history/sales evidence. No silent exclusions.
+- Added prior-phase legacy workflow on a separate rollback-owned company:
+  native follow-up ->Legacy promise ->partial receipt matching ->idempotent repeat
+  ->native receipt cancellation/reversal; same-day review/second-promise rejection.
+  Two cases PASS19.342s, financial/Single hashes preserved. Legacy matching remains
+  unactivated in production and incompatible with advanced company history.
+- Actual named HTTP XLSX, PDF and inline print-format outputs PASS, including
+  parsed generated PDF pages/customer/voucher content and fingerprint denial.
+  Late monitoring metadata source change rechecked by native company scope13 PASS.
+- Canonical final health identity/owner-binding/pre-schema source guard has focused
+  native4 + dedicated real RQ success/failure/recovery + HTTP/native denials + named
+  populated journal/mobile/browser PASS. Whole-stage pending health writes roll
+  back; sanitized failure persists; no financial/settings writes from processing.
+- Four independent financial races PASS18.947s: receipt/promise caps, confirmed
+  future advance50 of receipt100 consumed exactly once, same approved agreement
+  creates one installment. Temporary flags restored; twelve source contents and
+  raw Singles unchanged around races. Initial shared-customer fixture pollution
+  remains retained and isolated, never repaired by accounting edits/deletion.
+- HTML/meta/script/image and spreadsheet formula injection regression2 PASS;
+  numeric spreadsheet amounts stay numeric. Final fast suite is147Python/33Node;
+  syntax/JSON/compile/diff/confidentiality pass. Source artifacts remain private.
+- No existing Git tags or GitHub releases found. App version remains0.0.1 until
+  final release/version gate; no stable tag/release/COMPLETE claim.
+
+The full gate and late runtime/browser tails completed. Final canonical-source
+eight-migration rerun PASS, preserving persisted health rows as well as old source
+contents. No DB suite remains running. Production
+is unchanged this phase: no migration/build/reload, settings/accounting mutation,
+activation or external message. Source is UNCOMMITTED pending cohesive reviewed
+checkpoint/synchronization; private artifacts retain all exact logs/results.
+
+NEXT: final source/archive/confidentiality/Git source checkpoint; triage bench
+package advisories and prepare a supported, reviewable compatibility/remediation
+option in private isolation without modifying production/framework packages. Review
+remaining money precision/unsupported currency boundaries and ops/manual/activation
+matrix, final exact-source/version/artifact gate. Only after critical release gates
+pass perform current supported verified backup, selected safe deployment and full
+read-only preservation/assets/workers. Availability does not authorize activation.
+No NEEDS_INPUT while safe review/compatibility work remains; quota belongs to runner.

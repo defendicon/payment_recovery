@@ -111,3 +111,12 @@ class CompanyJobTests(TestCase):
             unit('missing')
         self.assertEqual(seen, ['B', 'B'])
         self.assertIsNone(current_company())
+
+    def test_nested_partial_company_is_preserved_in_overall_result(self):
+        def unit():
+            return {'status': 'PARTIAL_FAILURE' if current_company() == 'B' else 'SUCCESS'}
+        with patch.object(frappe, 'get_attr', return_value=unit):
+            result = jobs.run_companies('synthetic.unit')
+        self.assertEqual(result['status'], 'PARTIAL_FAILURE')
+        self.assertEqual(result['companies']['A']['status'], 'SUCCESS')
+        self.assertEqual(result['companies']['B']['status'], 'PARTIAL_FAILURE')

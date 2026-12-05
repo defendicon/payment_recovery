@@ -213,7 +213,7 @@ to the persisted default company; an additional-only settings administrator cann
 read it. Saves require scope to both existing and proposed company, preventing a
 forged rebind. Use `Recovery Company Settings` for an additional company.
 
-### Consolidated company analytics — unreleased
+### Consolidated company analytics — released
 
 GET `payment_recovery.analytics.consolidated.get_consolidated(filters=None)` accepts
 a JSON object: `dataset` collections/portfolio/commitments; `companies` an optional
@@ -245,7 +245,7 @@ there is no public bypass argument. Exceptions are consumed transactionally only
 on submission, never inherited by amendment, and cannot suppress native credit
 validation. Owner code must roll back the entire failed sales transaction and
 rebuild on deadlock/timeout. Do not replay unknown network outcomes. See
-[Sales Enforcement](SALES_ENFORCEMENT.md) for definitions and outstanding gates.
+[Sales Enforcement](SALES_ENFORCEMENT.md) for definitions and verification boundaries.
 
 Phase9 additionally exposes GET `payment_recovery.enforcement.reporting.get_history`
 with JSON filters company/customer/sales_doctype/sales_document/outcome/from_date/
@@ -254,3 +254,23 @@ source authorization, bounds31calendar days/2000facts/page size1–100, and retu
 company,total_rows,page,page_size,records,accounting_writes=0. No money grand total.
 Native `Recovery Sales Decisions` reuses it and native export rights. Unknown
 approved limits remain null with `has_approved_limit=0` in immutable source evidence.
+
+
+### Phase10 aging summary semantics (unreleased)
+
+Existing aging risk summary/dashboard responses retain their scope checks.
+`open_conditions` and monetary KPI sums now describe verified recent observations;
+`stored_open_conditions` retains all open aging evidence, `stale_conditions` records
+expired observations, and `unverified_conditions` records missing/failed/review/
+superseded assessment health. These excluded counts can overlap. `amount_scope`
+identifies the measured subset. An excluded customer's amount is unavailable,
+not proven zero. Native register evidence and detection timestamps remain unchanged.
+Recovery Aging Health has no public mutation RPC, sharing/import/export or client
+activation switch. The normal named scheduler actor writes its operational state.
+
+
+Legacy credit/Customer360 `sales_blocking_enabled=false` describes the monitoring
+operation and is not a company-policy availability signal. `enforcement_scope`
+explicitly identifies that boundary. Actual document modes come from the scoped
+sales document-state API; a company can have different modes for different sales
+stages. Workspace monitoring text never asserts that configured sales policy is OFF.

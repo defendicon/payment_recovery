@@ -117,3 +117,13 @@ Optional company sales policies, native lifecycle/reopen enforcement, approved
 one-document exceptions and immutable decision evidence are released.
 No production policy is installed or activated; defaults are OFF. See
 [sales enforcement](docs/SALES_ENFORCEMENT.md) for supported scope and limitations.
+
+
+## Phase10 — final verification in progress
+
+Product-wide hardening adds corrected journal field authorization, independent
+allocation races and durable aging assessment health. Current KPI/alert amounts
+exclude stale or unverified aging evidence while retaining risk history. Final
+runtime advisory, exact-source regression/fresh/migration/deployment and release
+artifact gates remain open. Production activation is still separate. See
+[the exact continuation checkpoint](docs/DEVELOPMENT_STATUS.md).

@@ -31,6 +31,7 @@ class CollectionIntegration(unittest.TestCase):
         guard()
         frappe.set_user('Administrator')
         frappe.db.savepoint('analytics_case')
+        self.fixture = base.isolated_customer_fixture(type(self).fixture)
         self.filters = dict(from_date='2026-11-01', to_date='2026-11-30',
             as_of='2026-11-30', customer=self.fixture['customers'][0])
 

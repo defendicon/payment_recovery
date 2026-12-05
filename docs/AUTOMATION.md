@@ -121,3 +121,15 @@ A caller must fully roll back rejected operations; a savepoint cannot finalize
 rejection evidence or refresh a stale transaction. Query conflicts require owner
 rollback and a freshly rebuilt transaction; never replay an unknown network outcome.
 Modes default OFF. No production policy or activation is introduced.
+
+
+## Phase10 assessment health (unreleased)
+
+Aging writes current health and risk transitions atomically. Source conflict errors
+reach the transaction owner. A failed whole credit aging stage is rolled back;
+only sanitized failure health is committed before any independent alerts. If health
+cannot be persisted, the cycle fails. Missing/failed/review/superseded health and
+stale detection are excluded from alert amounts; retained risks are not resolved.
+Management review ToDos remain open when aging evidence is unavailable. Partial
+credit-stage/company outcomes propagate as PARTIAL_FAILURE. Preview writes no
+health; schema installation creates no successful assessment or activation.

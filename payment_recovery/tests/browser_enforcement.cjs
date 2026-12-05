@@ -93,6 +93,8 @@ assert.ok(order && process.env.PR_QA_REVIEWER && process.env.PR_QA_REVIEWER_PASS
         await page.waitForFunction(() => frappe.query_report.data?.some(row => row.outcome==='BLOCK' &&
             row.approved_limit===null));
         await page.setViewportSize({width:390,height:844});
+        // Native report data is assigned before async Datatable rendering.
+        await page.locator('.report-wrapper').waitFor({state:'visible'});
         assert.equal(await page.locator('.report-wrapper').isVisible(),true);
         let clearedCompanyRequests=0;
         const observeEmpty=request => {
