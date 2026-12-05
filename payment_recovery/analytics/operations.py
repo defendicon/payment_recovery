@@ -7,6 +7,7 @@ own permissions in addition to the current recovery portfolio boundary.
 from collections import Counter, defaultdict
 from datetime import datetime, time, timedelta
 
+from payment_recovery.configuration.scope import authorized_company
 import frappe
 from frappe import _
 from frappe.utils import today, now_datetime, get_datetime, getdate
@@ -279,34 +280,35 @@ def run(dataset, values=None):
         filters = policy.parse_filters(dataset, {} if values is None else values, today=today())
     except ValueError as error:
         frappe.throw(_(str(error)))
-    settings = get_settings()
-    currency = engine.check_access(settings)
-    if filters.company and filters.company != settings.company:
-        collections.deny()
-    accounts = collections.account_scope(settings, filters)
-    spec = SOURCES[dataset]
-    if dataset == 'credit_positions':
-        from payment_recovery.analytics import credit
-        records = credit.records(settings, accounts, filters, currency)
-    else:
-        records = normalize(source_rows(settings, accounts, filters, spec), accounts, filters, spec, currency)
-    summary = summarize(records, filters, spec)
-    if filters.group_by:
-        key = {'day': spec['date'], 'event': 'event_type', 'purpose': 'purpose_code'}.get(filters.group_by, filters.group_by)
-        groups = defaultdict(list)
-        for row in records:
-            value = str(row.get(key) or 'Unspecified')
-            groups[value[:10] if filters.group_by == 'day' else value].append(row)
-        records = [dict(dimension=key, **summarize(group, filters, spec), currency=currency)
-                   for key, group in sorted(groups.items())]
-    else:
-        records.sort(key=lambda row: row['reference'])
-    return dict(dataset=dataset, company=settings.company, currency=currency,
-        as_of=str(filters.as_of), from_date=str(filters.from_date), to_date=str(filters.to_date),
-        time_basis=filters.time_basis, officer_basis='Current authorized portfolio officer; no historical officer inference.',
-        summary=summary, total_rows=len(records), group_by=filters.group_by,
-        page=filters.page, page_size=filters.page_size,
-        records=records[filters.offset:filters.offset + filters.page_size], accounting_writes=0)
+    with authorized_company(filters.company):
+        settings = get_settings()
+        currency = engine.check_access(settings)
+        if filters.company and filters.company != settings.company:
+            collections.deny()
+        accounts = collections.account_scope(settings, filters)
+        spec = SOURCES[dataset]
+        if dataset == 'credit_positions':
+            from payment_recovery.analytics import credit
+            records = credit.records(settings, accounts, filters, currency)
+        else:
+            records = normalize(source_rows(settings, accounts, filters, spec), accounts, filters, spec, currency)
+        summary = summarize(records, filters, spec)
+        if filters.group_by:
+            key = {'day': spec['date'], 'event': 'event_type', 'purpose': 'purpose_code'}.get(filters.group_by, filters.group_by)
+            groups = defaultdict(list)
+            for row in records:
+                value = str(row.get(key) or 'Unspecified')
+                groups[value[:10] if filters.group_by == 'day' else value].append(row)
+            records = [dict(dimension=key, **summarize(group, filters, spec), currency=currency)
+                       for key, group in sorted(groups.items())]
+        else:
+            records.sort(key=lambda row: row['reference'])
+        return dict(dataset=dataset, company=settings.company, currency=currency,
+            as_of=str(filters.as_of), from_date=str(filters.from_date), to_date=str(filters.to_date),
+            time_basis=filters.time_basis, officer_basis='Current authorized portfolio officer; no historical officer inference.',
+            summary=summary, total_rows=len(records), group_by=filters.group_by,
+            page=filters.page, page_size=filters.page_size,
+            records=records[filters.offset:filters.offset + filters.page_size], accounting_writes=0)
 
 
 @frappe.whitelist(methods=['GET'])

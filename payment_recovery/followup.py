@@ -1,4 +1,5 @@
 from payment_recovery.security.policies import require, require_account
+from payment_recovery.configuration.scope import company_endpoint
 import frappe
 from frappe.utils import (
     flt, today, getdate, now_datetime
@@ -45,6 +46,7 @@ def check_access():
 
 
 @frappe.whitelist(methods=["POST"])
+@company_endpoint()
 def record_followup(
     recovery_account,
     contact_method,
@@ -53,6 +55,7 @@ def record_followup(
     remarks,
     promised_amount=0,
     promised_date=None,
+    company=None,
 ):
 
     check_access()

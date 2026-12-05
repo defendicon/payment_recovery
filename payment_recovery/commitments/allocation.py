@@ -4,6 +4,7 @@ import json
 from collections import defaultdict
 from contextvars import ContextVar
 
+from payment_recovery.configuration.scope import company_endpoint
 import frappe
 
 from frappe.utils import (
@@ -1262,10 +1263,12 @@ def public_result(prepared):
 
 
 @frappe.whitelist(methods=["POST"])
+@company_endpoint()
 def preview_allocation(
     payment_entry,
     allocations,
     reason,
+    company=None,
 ):
 
     return {
@@ -1548,6 +1551,10 @@ def apply(
 
         }
 
+    except (frappe.QueryDeadlockError, frappe.QueryTimeoutError):
+        # InnoDB may destroy savepoints; preserve the conflict for the owner.
+        raise
+
     except Exception:
 
         frappe.db.rollback(
@@ -1558,11 +1565,13 @@ def apply(
 
 
 @frappe.whitelist(methods=["POST"])
+@company_endpoint()
 def allocate_payment(
     payment_entry,
     allocations,
     reason,
     request_id,
+    company=None,
 ):
 
     return apply(
@@ -1581,9 +1590,11 @@ def allocate_payment(
 
 
 @frappe.whitelist(methods=["POST"])
+@company_endpoint()
 def reverse_allocation(
     allocation,
     reason,
+    company=None,
 ):
 
     settings = get_settings()
@@ -1732,6 +1743,10 @@ def reverse_allocation(
             **values,
 
         }
+
+    except (frappe.QueryDeadlockError, frappe.QueryTimeoutError):
+        # InnoDB may destroy savepoints; preserve the conflict for the owner.
+        raise
 
     except Exception:
 
@@ -2044,7 +2059,8 @@ def prepare_invoice_matching(payment_entry, lock=False):
 
 
 @frappe.whitelist(methods=["POST"])
-def preview_invoice_matching(payment_entry):
+@company_endpoint()
+def preview_invoice_matching(payment_entry, company=None):
 
     return {
 
@@ -2058,7 +2074,8 @@ def preview_invoice_matching(payment_entry):
 
 
 @frappe.whitelist(methods=["POST"])
-def match_invoice_payment(payment_entry):
+@company_endpoint()
+def match_invoice_payment(payment_entry, company=None):
 
     if frappe.db.exists(
         "Recovery Payment Instruction",
@@ -2141,7 +2158,8 @@ def match_invoice_payment(payment_entry):
 
 
 @frappe.whitelist(methods=["POST"])
-def reconcile_payment(payment_entry):
+@company_endpoint()
+def reconcile_payment(payment_entry, company=None):
 
     settings = get_settings()
 
@@ -2294,6 +2312,10 @@ def reconcile_payment(payment_entry):
 
         }
 
+    except (frappe.QueryDeadlockError, frappe.QueryTimeoutError):
+        # InnoDB may destroy savepoints; preserve the conflict for the owner.
+        raise
+
     except Exception:
 
         frappe.db.rollback(
@@ -2304,7 +2326,8 @@ def reconcile_payment(payment_entry):
 
 
 @frappe.whitelist(methods=["POST"])
-def refresh_commitment_status(commitment):
+@company_endpoint()
+def refresh_commitment_status(commitment, company=None):
 
     settings = get_settings()
 
@@ -2633,12 +2656,14 @@ def prepare_confirmed_purpose(
 
 
 @frappe.whitelist(methods=["POST"])
+@company_endpoint()
 def preview_confirmed_purpose(
     payment_entry,
     purpose_code,
     reason,
     recurring_agreement=None,
     target_commitment=None,
+    company=None,
 ):
 
     return {
@@ -2654,6 +2679,7 @@ def preview_confirmed_purpose(
 
 
 @frappe.whitelist(methods=["POST"])
+@company_endpoint()
 def allocate_confirmed_purpose(
     payment_entry,
     purpose_code,
@@ -2661,6 +2687,7 @@ def allocate_confirmed_purpose(
     request_id,
     recurring_agreement=None,
     target_commitment=None,
+    company=None,
 ):
 
     prepared = prepare_confirmed_purpose(

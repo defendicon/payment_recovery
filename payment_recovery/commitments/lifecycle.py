@@ -3,6 +3,7 @@ import json
 
 from contextvars import ContextVar
 
+from payment_recovery.configuration.scope import company_endpoint
 import frappe
 
 from frappe.utils import (
@@ -1039,11 +1040,13 @@ def request_payload(document):
 
 
 @frappe.whitelist(methods=["POST"])
+@company_endpoint()
 def preview_request(
     reference_doctype,
     reference_name,
     action,
     changes=None,
+    company=None,
 ):
 
     prepared = prepare(
@@ -1073,6 +1076,7 @@ def preview_request(
 
 
 @frappe.whitelist(methods=["POST"])
+@company_endpoint()
 def create_request(
     reference_doctype,
     reference_name,
@@ -1080,6 +1084,7 @@ def create_request(
     reason,
     expected_fingerprint,
     changes=None,
+    company=None,
 ):
 
     reason = service.text(
@@ -1363,11 +1368,13 @@ def execute_agreement(
 
 
 @frappe.whitelist(methods=["POST"])
+@company_endpoint()
 def review_request(
     request,
     decision,
     reason,
     expected_fingerprint,
+    company=None,
 ):
 
     if decision not in (
@@ -1588,6 +1595,10 @@ def review_request(
             "result": result,
 
         }
+
+    except (frappe.QueryDeadlockError, frappe.QueryTimeoutError):
+        # InnoDB may destroy savepoints; preserve the conflict for the owner.
+        raise
 
     except Exception:
 

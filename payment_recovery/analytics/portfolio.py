@@ -1,6 +1,7 @@
 """Current scoped workload with native ERPNext aging at an explicit posting cutoff."""
 from collections import defaultdict
 
+from payment_recovery.configuration.scope import authorized_company
 import frappe
 from frappe import _
 from frappe.desk import query_report
@@ -74,75 +75,76 @@ def run(values=None):
         filters = policy.parse_filters('portfolio', {} if values is None else values, today=today())
     except ValueError as error:
         frappe.throw(_(str(error)))
-    settings = get_settings()
-    currency = engine.check_access(settings)
-    if filters.company and filters.company != settings.company:
-        collections.deny()
-    accounts = collections.account_scope(settings, filters)
-    accounts = [row for row in accounts if (not filters.officer or row.assigned_user == filters.officer)
-                and (not filters.status or row.recovery_status == filters.status)]
-    positions = defaultdict(list)
-    for row in native_positions(settings, accounts, filters, currency):
-        positions[row['customer']].append(row)
-    promises = defaultdict(list)
-    if accounts:
-        rows = collections.bounded('Customer Payment Commitment', {
-            'company': settings.company, 'customer': ['in', [row.customer for row in accounts]],
-            'commitment_status': ['not in', ['Cancelled', 'Superseded']],
-        }, ['name', 'customer', 'company', 'recovery_account', 'promised_date', 'remaining_amount',
-            'received_amount', 'promised_amount', 'commitment_currency'])
-        account_map = {row.customer: row.name for row in accounts}
-        for row in rows:
-            if row.recovery_account != account_map[row.customer] or row.commitment_currency != currency:
-                collections.deny()
-            if metrics.positive(row.promised_amount) != metrics.positive(row.received_amount) + metrics.positive(row.remaining_amount):
-                frappe.throw(_('Commitment balance requires review.'))
-            promises[row.customer].append(row)
-    elif not frappe.has_permission('Customer Payment Commitment', 'read', ignore_share_permissions=True):
-        collections.deny()
-    records = []
-    for account in accounts:
-        record = dict(reference=account.name, customer=account.customer, officer=account.assigned_user or 'Unassigned',
-            status=account.recovery_status, priority=account.priority, currency=currency,
-            next_followup_date=account.next_followup_date, account_count=1)
-        record.update({field: metrics.ZERO for field in MONEY_FIELDS})
-        for row in positions[account.customer]:
-            amount = metrics.money(row['outstanding'])
-            record['gross_receivable'] += max(metrics.ZERO, amount)
-            record['unallocated_credit'] += max(metrics.ZERO, -amount)
-            record['net_outstanding'] += amount
-            if amount > 0:
-                if row['is_overdue']:
-                    record['positive_overdue'] += amount
-                if not row['due_date']:
-                    record['positive_unknown_due'] += amount
-                for bucket in aging.BUCKETS:
-                    record[bucket] += metrics.money(row['buckets'][bucket])
-        due = getdate(account.next_followup_date) if account.next_followup_date else None
-        record.update(overdue_followups=int(bool(due and due < filters.as_of)),
-            due_followups=int(due == filters.as_of), unscheduled_followups=int(due is None),
-            open_promises=0, overdue_promises=0)
-        for promise in promises[account.customer]:
-            remaining = metrics.positive(promise.remaining_amount)
-            if remaining:
-                record['open_promises'] += 1
-                record['promise_remaining'] += remaining
-                if getdate(promise.promised_date) < filters.as_of:
-                    record['overdue_promises'] += 1
-                    record['overdue_promise_remaining'] += remaining
-        records.append(record)
-    summary = summarize(records)
-    if filters.group_by:
-        groups = defaultdict(list)
-        for row in records:
-            groups[row[filters.group_by]].append(row)
-        records = [dict(dimension=key, currency=currency, **summarize(rows)) for key, rows in sorted(groups.items())]
-    else:
-        records.sort(key=lambda row: (row['customer'], row['reference']))
-    return dict(company=settings.company, currency=currency, as_of=str(filters.as_of),
-        time_basis=filters.time_basis, group_by=filters.group_by, summary=summary,
-        total_rows=len(records), page=filters.page, page_size=filters.page_size,
-        records=records[filters.offset:filters.offset + filters.page_size], accounting_writes=0)
+    with authorized_company(filters.company):
+        settings = get_settings()
+        currency = engine.check_access(settings)
+        if filters.company and filters.company != settings.company:
+            collections.deny()
+        accounts = collections.account_scope(settings, filters)
+        accounts = [row for row in accounts if (not filters.officer or row.assigned_user == filters.officer)
+                    and (not filters.status or row.recovery_status == filters.status)]
+        positions = defaultdict(list)
+        for row in native_positions(settings, accounts, filters, currency):
+            positions[row['customer']].append(row)
+        promises = defaultdict(list)
+        if accounts:
+            rows = collections.bounded('Customer Payment Commitment', {
+                'company': settings.company, 'customer': ['in', [row.customer for row in accounts]],
+                'commitment_status': ['not in', ['Cancelled', 'Superseded']],
+            }, ['name', 'customer', 'company', 'recovery_account', 'promised_date', 'remaining_amount',
+                'received_amount', 'promised_amount', 'commitment_currency'])
+            account_map = {row.customer: row.name for row in accounts}
+            for row in rows:
+                if row.recovery_account != account_map[row.customer] or row.commitment_currency != currency:
+                    collections.deny()
+                if metrics.positive(row.promised_amount) != metrics.positive(row.received_amount) + metrics.positive(row.remaining_amount):
+                    frappe.throw(_('Commitment balance requires review.'))
+                promises[row.customer].append(row)
+        elif not frappe.has_permission('Customer Payment Commitment', 'read', ignore_share_permissions=True):
+            collections.deny()
+        records = []
+        for account in accounts:
+            record = dict(reference=account.name, customer=account.customer, officer=account.assigned_user or 'Unassigned',
+                status=account.recovery_status, priority=account.priority, currency=currency,
+                next_followup_date=account.next_followup_date, account_count=1)
+            record.update({field: metrics.ZERO for field in MONEY_FIELDS})
+            for row in positions[account.customer]:
+                amount = metrics.money(row['outstanding'])
+                record['gross_receivable'] += max(metrics.ZERO, amount)
+                record['unallocated_credit'] += max(metrics.ZERO, -amount)
+                record['net_outstanding'] += amount
+                if amount > 0:
+                    if row['is_overdue']:
+                        record['positive_overdue'] += amount
+                    if not row['due_date']:
+                        record['positive_unknown_due'] += amount
+                    for bucket in aging.BUCKETS:
+                        record[bucket] += metrics.money(row['buckets'][bucket])
+            due = getdate(account.next_followup_date) if account.next_followup_date else None
+            record.update(overdue_followups=int(bool(due and due < filters.as_of)),
+                due_followups=int(due == filters.as_of), unscheduled_followups=int(due is None),
+                open_promises=0, overdue_promises=0)
+            for promise in promises[account.customer]:
+                remaining = metrics.positive(promise.remaining_amount)
+                if remaining:
+                    record['open_promises'] += 1
+                    record['promise_remaining'] += remaining
+                    if getdate(promise.promised_date) < filters.as_of:
+                        record['overdue_promises'] += 1
+                        record['overdue_promise_remaining'] += remaining
+            records.append(record)
+        summary = summarize(records)
+        if filters.group_by:
+            groups = defaultdict(list)
+            for row in records:
+                groups[row[filters.group_by]].append(row)
+            records = [dict(dimension=key, currency=currency, **summarize(rows)) for key, rows in sorted(groups.items())]
+        else:
+            records.sort(key=lambda row: (row['customer'], row['reference']))
+        return dict(company=settings.company, currency=currency, as_of=str(filters.as_of),
+            time_basis=filters.time_basis, group_by=filters.group_by, summary=summary,
+            total_rows=len(records), page=filters.page, page_size=filters.page_size,
+            records=records[filters.offset:filters.offset + filters.page_size], accounting_writes=0)
 
 
 @frappe.whitelist(methods=['GET'])

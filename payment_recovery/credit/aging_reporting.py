@@ -1,6 +1,7 @@
 from collections import Counter
 from copy import deepcopy
 
+from payment_recovery.configuration.scope import company_endpoint
 import frappe
 
 from frappe.utils import (
@@ -208,7 +209,8 @@ def summarize_aging_records(rows):
 
 
 @frappe.whitelist(methods=["GET"])
-def get_aging_risk_summary():
+@company_endpoint()
+def get_aging_risk_summary(company=None):
 
     settings = risk_api.check_risk_access()
 

@@ -134,11 +134,14 @@ class CommunicationIntegration(unittest.TestCase):
             frappe.get_doc(service.POLICY,self.policy.name).check_permission('read')
         with self.assertRaises(frappe.PermissionError):
             service.approve_template(self.template.name)
-        from unittest.mock import patch
-        from payment_recovery.communication import access
         doc=frappe.get_doc(service.MESSAGE,created['message'])
-        with patch.object(access,'allowed_accounts',return_value=[]):
-            with self.assertRaises(frappe.PermissionError):doc.check_permission('read')
+        # Revoke the actual synthetic assignment instead of mocking the former
+        # portfolio-scan implementation of a direct account permission check.
+        frappe.set_user('Administrator')
+        frappe.db.set_value('Customer Recovery Account', self.account, 'assigned_user', None)
+        frappe.set_user(self.fixture['officer'])
+        with self.assertRaises(frappe.PermissionError):doc.check_permission('read')
+        self.assertNotIn(doc.name, frappe.get_list(service.MESSAGE, pluck='name'))
         with self.assertRaises(frappe.PermissionError):
             frappe.get_doc(dict(doctype=service.MESSAGE,recovery_account=self.account,
                 company=self.company,customer=self.customer,status='Sent')).insert(ignore_permissions=True)

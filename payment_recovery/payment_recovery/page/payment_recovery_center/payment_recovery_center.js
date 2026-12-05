@@ -5,7 +5,7 @@ frappe.pages["payment-recovery-center"].on_page_load = function(wrapper) {
         title: __("Payment Recovery Center"),
         single_column: true
     });
-    const controller = window.payment_recovery_ui.mountRecovery({page});
+    const controller = window.payment_recovery_ui.mountCompanyPage({wrapper, page, mount: window.payment_recovery_ui.mountRecovery});
     wrapper.pr_reload = controller.reload;
 };
 

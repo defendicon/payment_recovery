@@ -98,3 +98,17 @@ verification boundaries and troubleshooting.
 ## Phase 5 — released
 
 Forecasting, targets, immutable snapshots and audited retention are released with isolated regression and production deployment verification. Production activation remains separate. Read the [forecast guide](docs/FORECASTING.md) and [verified development status](docs/DEVELOPMENT_STATUS.md).
+
+## Phase 8 — in development
+
+Additional-company configuration, constrained company/currency metadata and native
+settings permissions are implemented and tested privately. Company-aware settings,
+native read scopes, explicit operational API company arguments and analytics company
+filters are in development. Company scheduler isolation, Forecast Center switching
+and currency-separated consolidated analytics now have initial private evidence.
+Customer360 and all operational centers now have company selection and isolated
+browser evidence. Native pair identity, comprehensive references and final release
+verification are under QA. Phase 8 is not released or deployed. The default
+company retains its existing Single settings without copied values. See
+[Multi-company development](docs/MULTI_COMPANY.md) and
+[development status](docs/DEVELOPMENT_STATUS.md) for verified gates and remaining work.

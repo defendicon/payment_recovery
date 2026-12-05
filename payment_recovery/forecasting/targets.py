@@ -1,5 +1,7 @@
 from collections import defaultdict
 
+from payment_recovery.configuration.scope import company_endpoint
+from payment_recovery.security.read_scope import scoped_read
 import frappe
 from frappe.utils import getdate, today
 
@@ -219,7 +221,9 @@ def performance(settings, start_date, end_date):
 
 
 @frappe.whitelist()
-def get_performance(from_date, to_date):
+@company_endpoint(capability='manage_settings')
+@scoped_read
+def get_performance(from_date, to_date, company=None):
 
     settings = get_settings()
 

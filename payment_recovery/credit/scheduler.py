@@ -1,3 +1,4 @@
+from payment_recovery.configuration.jobs import company_lock_name
 import frappe
 
 from payment_recovery.recovery import get_settings
@@ -28,7 +29,7 @@ CYCLE_LOCK = "payment_recovery_credit_cycle"
 def execute_stage(lock_name, callback, dry_run):
 
     with frappe.cache.lock(
-        lock_name,
+        company_lock_name(lock_name),
         timeout=600,
         blocking_timeout=1,
     ):
@@ -60,9 +61,7 @@ def run_credit_cycle(dry_run=False):
 
         frappe.throw("Invalid dry-run option.")
 
-    initial = frappe.get_single(
-        "Payment Recovery Settings"
-    )
+    initial = get_settings()
 
     if not initial.enable_credit_automation:
 
@@ -74,7 +73,7 @@ def run_credit_cycle(dry_run=False):
     original_user = frappe.session.user
 
     with frappe.cache.lock(
-        CYCLE_LOCK,
+        company_lock_name(CYCLE_LOCK),
         timeout=1200,
         blocking_timeout=1,
     ):

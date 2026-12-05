@@ -1,7 +1,7 @@
 """Native communication scope checks, including legacy-share fail-closed rules."""
 import frappe
-from payment_recovery.security.policies import can
-from payment_recovery.security.document_access import allowed_accounts
+from payment_recovery.configuration.scope import permitted_companies
+from payment_recovery.security.document_access import allowed_accounts, account_read_binding
 
 CONFIG = frozenset({'Recovery Communication Policy', 'Recovery Communication Template', 'Recovery Escalation Rule', 'Recovery Communication Rule'})
 SCOPED = frozenset({'Recovery Contact Consent', 'Recovery Communication Message',
@@ -14,11 +14,8 @@ def deny():
 
 
 def company_allowed(company, user, manage=False):
-    configured = frappe.db.get_single_value('Payment Recovery Settings', 'company')
-    return bool(company and company == configured and can(
-        'manage_settings' if manage else 'view_dashboard', user
-    ) and frappe.has_permission('Company', 'read', doc=company, user=user,
-                               ignore_share_permissions=True))
+    return bool(company and company in permitted_companies(user, capability=(
+        'manage_settings' if manage else 'view_dashboard')))
 
 
 def reject_shares(doctype, user):
@@ -37,30 +34,42 @@ def permission(doc, user=None, ptype=None, permission_type=None, **kwargs):
         manage = doc.doctype == 'Recovery Communication Policy' or action not in ('read','select','report')
         company = doc.get('company')
         if action == 'create' and doc.is_new() and not company:
-            company = frappe.db.get_single_value('Payment Recovery Settings', 'company')
+            if not permitted_companies(user, capability=(
+                    'manage_settings' if manage else 'view_dashboard')):
+                deny()
+            # Only native new-form bootstrap. Controllers require exact company
+            # before saving; never infer an unauthorized default for this user.
+            return True
         if not company_allowed(company, user, manage=manage):
             deny()
     elif (action not in ('read','select','report')
-          or not company_allowed(doc.company, user)
-          or doc.recovery_account not in allowed_accounts(user)):
+          or not company_allowed(doc.company, user)):
         deny()
+    if doc.doctype in SCOPED:
+        account = account_read_binding(doc.recovery_account, user)
+        if not account or account.company != doc.company or account.customer != doc.customer:
+            deny()
     return True
 
 
 def query(doctype, user=None):
     user = user or frappe.session.user
     reject_shares(doctype, user)
-    company = frappe.db.get_single_value('Payment Recovery Settings', 'company')
-    manage = doctype == 'Recovery Communication Policy'
-    if not company_allowed(company, user, manage=manage):
+    companies = permitted_companies(user, capability=(
+        'manage_settings' if doctype == 'Recovery Communication Policy' else 'view_dashboard'))
+    if not companies:
         return '1=0'
-    base = f'`tab{doctype}`.company = ' + frappe.db.escape(company)
+    base = f'`tab{doctype}`.company IN (' + ','.join(
+        frappe.db.escape(company) for company in companies) + ')'
     if doctype in SCOPED:
         accounts = allowed_accounts(user)
         if not accounts:
             return '1=0'
         base += f' AND `tab{doctype}`.recovery_account IN (' + ','.join(
             frappe.db.escape(name) for name in accounts) + ')'
+        base += (' AND EXISTS (SELECT 1 FROM `tabCustomer Recovery Account` a'
+                 f' WHERE a.name = `tab{doctype}`.recovery_account'
+                 f' AND a.company = `tab{doctype}`.company AND a.customer = `tab{doctype}`.customer)')
     return base
 
 

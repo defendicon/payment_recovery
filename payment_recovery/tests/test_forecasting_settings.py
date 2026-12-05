@@ -82,8 +82,12 @@ class ForecastSettingsTests(unittest.TestCase):
         settings = Settings()
         with patch.object(controller, "get_config") as aging, patch.object(
             controller, "validate_forecasting_settings"
-        ) as forecasting:
+        ) as forecasting, patch.object(controller, "validate_legacy_identity") as identity, patch.object(
+            controller, "require_legacy_access"
+        ) as access:
             controller.PaymentRecoverySettings.validate(settings)
+        access.assert_called_once_with(settings)
+        identity.assert_called_once_with(settings)
         aging.assert_called_once_with(settings)
         forecasting.assert_called_once_with(settings)
 

@@ -3,6 +3,7 @@
 import frappe
 
 from payment_recovery.security.policies import can
+from payment_recovery.configuration.scope import permitted_companies
 from payment_recovery.security.document_access import allowed_accounts
 
 TARGET = "Recovery Target"
@@ -16,20 +17,8 @@ def management_allowed(user, company):
     if not can("manage_settings", user):
         return False
 
-    configured = frappe.db.get_single_value(
-        "Payment Recovery Settings", "company"
-    )
-
-    if not company or company != configured:
-        return False
-
-    return bool(frappe.has_permission(
-        "Company",
-        "read",
-        doc=company,
-        user=user,
-        ignore_share_permissions=True,
-    ))
+    return bool(company and company in permitted_companies(
+        user, capability="manage_settings"))
 
 
 def account_scope(user, company):
@@ -139,10 +128,10 @@ def target_permission(
         or (not doc.get("company") and not doc.get("customer")
             and not doc.get("assigned_user"))
     ):
-        company = doc.get("company") or frappe.db.get_single_value(
-            "Payment Recovery Settings", "company"
-        )
-        if not management_allowed(user, company):
+        company = doc.get("company")
+        allowed = (management_allowed(user, company) if company else bool(
+            permitted_companies(user, capability="manage_settings")))
+        if not allowed:
             deny_access()
         return True
 
@@ -172,53 +161,36 @@ def snapshot_permission(
 
 
 def target_query(user=None):
-
     user = user or frappe.session.user
-
-    company = frappe.db.get_single_value(
-        "Payment Recovery Settings", "company"
-    )
-
     reject_legacy_shares(TARGET, user)
-    if not management_allowed(user, company):
+    companies = permitted_companies(user, capability="manage_settings")
+    if not companies:
         deny_access()
-
     table = "`tabRecovery Target`"
-
-    company_sql = frappe.db.escape(company)
-
-    if full_company_scope(user, company):
-        return f"{table}.company = {company_sql}"
-
-    customers = account_scope(user, company)
-
-    if not customers:
-        return "1=0"
-
-    values = ", ".join(
-        frappe.db.escape(customer)
-        for customer in sorted(customers)
-    )
-
-    return (
-        f"{table}.company = {company_sql}"
-        f" AND {table}.target_scope = 'Customer'"
-        f" AND {table}.customer IN ({values})"
-    )
+    conditions = []
+    for company in companies:
+        company_sql = frappe.db.escape(company)
+        if full_company_scope(user, company):
+            conditions.append(f"{table}.company = {company_sql}")
+        else:
+            customers = account_scope(user, company)
+            if customers:
+                values = ", ".join(frappe.db.escape(customer) for customer in sorted(customers))
+                conditions.append(f"({table}.company = {company_sql}"
+                    f" AND {table}.target_scope = 'Customer' AND {table}.customer IN ({values}))")
+    return "(" + " OR ".join(conditions) + ")" if conditions else "1=0"
 
 
 def company_management_query(doctype, user=None):
     user = user or frappe.session.user
-    company = frappe.db.get_single_value(
-        "Payment Recovery Settings", "company"
-    )
     reject_legacy_shares(doctype, user)
-    if not (
-        management_allowed(user, company)
-        and full_company_scope(user, company)
-    ):
+    companies = [company for company in permitted_companies(user, capability="manage_settings")
+                 if full_company_scope(user, company)]
+    if not companies:
         deny_access()
-    return f"`tab{doctype}`.company = " + frappe.db.escape(company)
+    conditions = [f"`tab{doctype}`.company = " + frappe.db.escape(company)
+                  for company in companies]
+    return conditions[0] if len(conditions) == 1 else "(" + " OR ".join(conditions) + ")"
 
 
 def snapshot_query(user=None):

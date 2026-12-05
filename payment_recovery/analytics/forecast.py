@@ -2,6 +2,7 @@
 from collections import defaultdict
 from dataclasses import replace
 
+from payment_recovery.configuration.scope import authorized_company
 import frappe
 from frappe import _
 from frappe.utils import getdate, today
@@ -110,34 +111,35 @@ def run(dataset, values=None):
         filters = policy.parse_filters(dataset, {} if values is None else values, today=today())
     except ValueError as error:
         frappe.throw(_(str(error)))
-    settings = get_settings()
-    currency = engine.check_access(settings)
-    if filters.company and filters.company != settings.company:
-        collections.deny()
-    accounts = collections.account_scope(settings, filters)
-    records = (target_records if dataset == 'targets' else snapshot_records)(settings, accounts, filters, currency)
-    summary = dict(observations=len(records), basis='Overlapping target scopes and forecast observations must not be added as cash receipts.')
-    if filters.group_by:
-        groups = defaultdict(list)
-        for row in records:
-            groups[str(row.get(filters.group_by) or 'Unspecified')].append(row)
-        grouped = []
-        for dimension, observations in sorted(groups.items()):
-            result = dict(dimension=dimension, observations=len(observations), currency=currency)
-            if dataset == 'forecast_accuracy':
-                completed = [r for r in observations if r['period_completed']]
-                result['completed_observations'] = len(completed)
-                result['mean_absolute_error'] = metrics.money(sum((r['absolute_error'] for r in completed), metrics.ZERO) / len(completed)) if completed else None
-                result['mean_forecast_error'] = metrics.money(sum((r['forecast_error'] for r in completed), metrics.ZERO) / len(completed)) if completed else None
-            grouped.append(result)
-        records = grouped
-    else:
-        records.sort(key=lambda row: (row.get('forecast_date') or row['from_date'], row['reference']))
-    return dict(dataset=dataset, company=settings.company, currency=currency, as_of=str(filters.as_of),
-        from_date=str(filters.from_date), to_date=str(filters.to_date), time_basis=filters.time_basis,
-        summary=summary, group_by=filters.group_by, total_rows=len(records),
-        page=filters.page, page_size=filters.page_size,
-        records=records[filters.offset:filters.offset+filters.page_size], accounting_writes=0)
+    with authorized_company(filters.company):
+        settings = get_settings()
+        currency = engine.check_access(settings)
+        if filters.company and filters.company != settings.company:
+            collections.deny()
+        accounts = collections.account_scope(settings, filters)
+        records = (target_records if dataset == 'targets' else snapshot_records)(settings, accounts, filters, currency)
+        summary = dict(observations=len(records), basis='Overlapping target scopes and forecast observations must not be added as cash receipts.')
+        if filters.group_by:
+            groups = defaultdict(list)
+            for row in records:
+                groups[str(row.get(filters.group_by) or 'Unspecified')].append(row)
+            grouped = []
+            for dimension, observations in sorted(groups.items()):
+                result = dict(dimension=dimension, observations=len(observations), currency=currency)
+                if dataset == 'forecast_accuracy':
+                    completed = [r for r in observations if r['period_completed']]
+                    result['completed_observations'] = len(completed)
+                    result['mean_absolute_error'] = metrics.money(sum((r['absolute_error'] for r in completed), metrics.ZERO) / len(completed)) if completed else None
+                    result['mean_forecast_error'] = metrics.money(sum((r['forecast_error'] for r in completed), metrics.ZERO) / len(completed)) if completed else None
+                grouped.append(result)
+            records = grouped
+        else:
+            records.sort(key=lambda row: (row.get('forecast_date') or row['from_date'], row['reference']))
+        return dict(dataset=dataset, company=settings.company, currency=currency, as_of=str(filters.as_of),
+            from_date=str(filters.from_date), to_date=str(filters.to_date), time_basis=filters.time_basis,
+            summary=summary, group_by=filters.group_by, total_rows=len(records),
+            page=filters.page, page_size=filters.page_size,
+            records=records[filters.offset:filters.offset+filters.page_size], accounting_writes=0)
 
 
 @frappe.whitelist(methods=['GET'])

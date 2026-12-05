@@ -20,7 +20,7 @@ def lock_scope(name):
     # became inactive or automation was disabled while transport was in flight.
     from payment_recovery.recovery import get_settings
     account=frappe.get_doc('Customer Recovery Account',name,for_update=True)
-    settings=get_settings()
+    settings=get_settings(account.company)
     account.check_permission('read')
     if account.company!=settings.company:
         frappe.throw('Outbox company scope changed.',frappe.PermissionError)

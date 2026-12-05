@@ -1,4 +1,5 @@
 import hashlib
+from payment_recovery.configuration.scope import company_endpoint
 import frappe
 from frappe.utils import now_datetime, today, getdate
 from contextvars import ContextVar
@@ -121,7 +122,8 @@ def scan_account(account, settings):
     return {"review_records": found, "payment_scan_truncated": False}
 
 @frappe.whitelist(methods=["POST"])
-def scan(recovery_account):
+@company_endpoint()
+def scan(recovery_account, company=None):
     from payment_recovery.commitments import center
     settings, names = center.access(recovery_account)
     service.validate_feature_access(settings)
@@ -132,7 +134,8 @@ def scan(recovery_account):
     return scan_account(account, settings)
 
 @frappe.whitelist(methods=["POST"])
-def acknowledge(review, reason):
+@company_endpoint()
+def acknowledge(review, reason, company=None):
     from payment_recovery.commitments import center
     settings, names = center.access()
     service.validate_feature_access(settings)

@@ -245,6 +245,12 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
         .appendTo(page.main);
 
     let selectedCustomer = null;
+    let company = null;
+    let companyEpoch = 0;
+    let pageActive = true;
+    let pendingCustomer = null;
+    let resumeCustomer = null;
+    const ownedDialogs = new Set();
     let overview = null;
     let currentTab = "Overview";
 
@@ -352,14 +358,18 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
     }
 
     function rpc(method, args, success, failure) {
+        const epoch = companyEpoch;
+        if (!company || !pageActive) return;
+        const current = () => pageActive && epoch === companyEpoch;
 
         return frappe.call({
             method: API + method,
-            args: args || {},
+            args: {...args, company},
             type: "GET",
             freeze: false,
 
             callback(response) {
+                if (!current()) return;
 
                 if (!response.exc && response.message) {
 
@@ -372,7 +382,7 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
             },
 
             error() {
-
+                if (!current()) return;
                 if (failure) failure();
             }
         });
@@ -567,6 +577,8 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
 
 
     function selectCustomer(customer, preserveTab=false) {
+        if (!pageActive || !company) return;
+        closeDialogs();
 
         const sequence = ++profileSequence;
 
@@ -637,6 +649,7 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
         History: ["Lifecycle Approvals", "Commitment History", "Allocation History"]
     };
     function selectTab(label) {
+        closeDialogs();
         sectionSequence++;
         currentTab = label;
         sectionPage = 1;
@@ -780,13 +793,17 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
 
         const ui = window.payment_recovery_ui;
         const embeddedPage = {main: content};
+        const epoch = companyEpoch, revision = sectionSequence;
+        const embeddedOptions = {page: embeddedPage, customer: selectedCustomer, company,
+            isCurrent: () => pageActive && epoch === companyEpoch && revision === sectionSequence,
+            registerDialog: dialog => ownedDialogs.add(dialog)};
         if (currentTab === "Credit Profile") {
-            ui.mountCredit({page:embeddedPage, customer:selectedCustomer}).reload();
+            ui.mountCredit(embeddedOptions).reload();
         } else if (currentTab === "Recovery Actions") {
-            ui.mountRecovery({page:embeddedPage, customer:selectedCustomer}).reload();
+            ui.mountRecovery(embeddedOptions).reload();
         } else if (["Commitments","Agreements","Instructions","Allocations","Financial Reviews","Lifecycle Approvals"].includes(currentTab)) {
             const register = {"Financial Reviews":"Reviews","Lifecycle Approvals":"Approvals"}[currentTab] || currentTab;
-            ui.mountAdvanced({page:embeddedPage, customer:selectedCustomer, register}).reload();
+            ui.mountAdvanced({...embeddedOptions, register}).reload();
         } else if (currentTab === "Overview") {
 
             renderOverview(content);
@@ -1449,14 +1466,18 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
 
 
     function agingRpc(method, args, success, failure) {
+        const epoch = companyEpoch;
+        if (!company || !pageActive) return;
+        const current = () => pageActive && epoch === companyEpoch;
 
         return frappe.call({
             method: AGING_API + method,
-            args: args,
+            args: {...args, company},
             type: "GET",
             freeze: false,
 
             callback(response) {
+                if (!current()) return;
 
                 if (!response.exc && response.message) {
 
@@ -1469,7 +1490,7 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
             },
 
             error() {
-
+                if (!current()) return;
                 if (failure) failure();
             }
         });
@@ -2282,6 +2303,7 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
                 if (!active()) return;
 
                 const params = new URLSearchParams({
+                    company,
                     customer: result.customer,
                     from_date: result.from_date,
                     to_date: result.to_date,
@@ -2880,6 +2902,7 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
             type: "GET",
 
             args: {
+                company,
                 customer: customer,
                 from_date: ledgerState.from_date,
                 to_date: ledgerState.to_date,
@@ -3445,17 +3468,19 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
 
     page.add_inner_button(
         __("Credit Management"),
-        () => frappe.set_route(
-            "credit-management-center"
-        )
+        () => routeCompany('credit-management-center')
     );
 
     page.add_inner_button(
         __("Recovery Center"),
-        () => frappe.set_route(
-            "payment-recovery-center"
-        )
+        () => routeCompany('payment-recovery-center')
     );
+
+    function routeCompany(route) {
+        if (!pageActive || !company) return;
+        frappe.route_options = {company};
+        frappe.set_route(route);
+    }
 
     page.add_inner_button(
         __("Advanced Recovery"),
@@ -3464,35 +3489,63 @@ frappe.pages["customer-360"].on_page_load = function(wrapper) {
                 frappe.msgprint(__("Select a customer first."));
                 return;
             }
-            frappe.route_options = {advanced_customer: selectedCustomer};
+            frappe.route_options = {advanced_customer: selectedCustomer, company};
             frappe.set_route("advanced-recovery-center");
         }
     );
 
     wrapper.pr360_reload = function() {
-
+        pageActive = true;
         const options = frappe.route_options || {};
-
-        const incoming = options.customer;
-
-        if (incoming && typeof incoming === "string") {
-
-            delete options.customer;
-
-            selectCustomer(incoming);
-
-        } else if (selectedCustomer) {
-
-            selectCustomer(
-                selectedCustomer,
-                true
-            );
-
-        } else {
-
-            loadSearch();
-        }
+        pendingCustomer = typeof options.customer === 'string' ? options.customer : (selectedCustomer || resumeCustomer);
+        resumeCustomer = null;
+        const requestedCompany = typeof options.company === 'string' ? options.company : null;
+        delete options.customer;
+        delete options.company;
+        invalidateProfile();
+        companyPicker.reload(requestedCompany);
     };
+
+    function closeDialogs() {
+        ownedDialogs.forEach(dialog => dialog.hide());
+        ownedDialogs.clear();
+    }
+
+    function invalidateProfile() {
+        ++companyEpoch;
+        ++profileSequence;
+        ++sectionSequence;
+        closeDialogs();
+        selectedCustomer = null;
+        overview = null;
+        picker.close();
+        picker.setValue(null);
+        currentTab = 'Overview';
+        sectionPage = 1;
+        outstandingOnly = 0;
+        agingState = newAgingState();
+        ledgerState = newLedgerState();
+        message(profileRoot, 'Select a permitted company and customer.');
+    }
+
+    const companyPicker = window.payment_recovery_ui.companySelector({
+        parent: selector,
+        onChange(row) {
+            if (!pageActive) return;
+            invalidateProfile();
+            company = row?.company || null;
+            const customer = pendingCustomer;
+            pendingCustomer = null;
+            if (company && customer) selectCustomer(customer);
+        }
+    });
+    $(wrapper).on('hide', () => {
+        pageActive = false;
+        resumeCustomer = selectedCustomer;
+        pendingCustomer = null;
+        invalidateProfile();
+        company = null;
+    });
 
     message(
         profileRoot,

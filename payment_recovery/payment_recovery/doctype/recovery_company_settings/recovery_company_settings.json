@@ -1,0 +1,514 @@
+{
+  "doctype": "DocType",
+  "name": "Recovery Company Settings",
+  "module": "Payment Recovery",
+  "custom": 0,
+  "engine": "InnoDB",
+  "autoname": "field:company",
+  "allow_rename": 0,
+  "track_changes": 1,
+  "field_order": [
+    "enabled",
+    "company",
+    "receivable_account",
+    "company_currency",
+    "default_recovery_user",
+    "recovery_rules",
+    "minimum_balance",
+    "high_priority_balance",
+    "default_interval",
+    "high_priority_interval",
+    "exclude_employees",
+    "exclude_internal",
+    "excluded_customers",
+    "automation_section",
+    "enable_payment_matching",
+    "enable_notifications",
+    "enable_todo",
+    "morning_reminder",
+    "afternoon_reminder",
+    "evening_reminder",
+    "last_sync",
+    "credit_automation_section",
+    "enable_credit_automation",
+    "enable_credit_risk_register",
+    "enable_credit_notifications",
+    "enable_credit_todo",
+    "aging_risk_section",
+    "enable_aging_risk",
+    "aging_overdue_threshold",
+    "aging_30_threshold",
+    "aging_60_threshold",
+    "aging_90_threshold",
+    "aging_credit_threshold",
+    "aging_options_column",
+    "aging_detect_zero_net",
+    "aging_detect_mismatch",
+    "advanced_commitments_section",
+    "enable_advanced_commitments",
+    "enable_multiple_commitments",
+    "enable_recurring_commitments",
+    "enable_installment_generation",
+    "enable_installment_scheduler",
+    "installment_scheduler_user",
+    "enable_purpose_matching",
+    "enable_split_allocation",
+    "enable_advance_allocation",
+    "enable_commitment_status_sync",
+    "enable_auto_invoice_matching",
+    "enable_payment_instructions",
+    "enable_advanced_matching_scheduler",
+    "advanced_matching_scheduler_user",
+    "enable_commitment_lifecycle",
+    "enable_agreement_lifecycle",
+    "enable_commitment_amount_revision",
+    "enable_agreement_schedule_revision",
+    "enable_financial_review",
+    "forecasting_section",
+    "enable_forecasting",
+    "enable_recurring_forecast",
+    "enable_behavioral_forecast",
+    "enable_recovery_targets",
+    "enable_forecast_snapshots",
+    "enable_automatic_forecast",
+    "forecasting_column",
+    "forecast_horizon",
+    "forecast_history_days",
+    "forecast_retention_section",
+    "enable_forecast_retention",
+    "forecast_retention_days"
+  ],
+  "fields": [
+    {
+      "fieldname": "enabled",
+      "label": "Enable Recovery Automation",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "unique": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "receivable_account",
+      "label": "Receivable Account",
+      "fieldtype": "Link",
+      "options": "Account",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "company_currency",
+      "fieldtype": "Link",
+      "options": "Currency",
+      "label": "Company Currency",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "default_recovery_user",
+      "label": "Default Recovery Officer",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "recovery_rules",
+      "label": "Recovery Rules",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "minimum_balance",
+      "label": "Minimum Recovery Balance",
+      "fieldtype": "Currency",
+      "default": "100"
+    },
+    {
+      "fieldname": "high_priority_balance",
+      "label": "High Priority Balance",
+      "fieldtype": "Currency",
+      "default": "100000"
+    },
+    {
+      "fieldname": "default_interval",
+      "label": "Default Follow-up Days",
+      "fieldtype": "Int",
+      "default": "3"
+    },
+    {
+      "fieldname": "high_priority_interval",
+      "label": "High Priority Follow-up Days",
+      "fieldtype": "Int",
+      "default": "2"
+    },
+    {
+      "fieldname": "exclude_employees",
+      "label": "Exclude Employee Customers",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "exclude_internal",
+      "label": "Exclude Internal Customers",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "excluded_customers",
+      "label": "Additional Excluded Customer IDs",
+      "fieldtype": "Small Text",
+      "description": "One customer ID per line"
+    },
+    {
+      "fieldname": "automation_section",
+      "label": "Automation",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "enable_payment_matching",
+      "label": "Enable Automatic Payment Matching",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_notifications",
+      "label": "Enable System Notifications",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_todo",
+      "label": "Enable Automatic ToDo",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "morning_reminder",
+      "label": "Morning Reminder",
+      "fieldtype": "Time",
+      "default": "09:00:00"
+    },
+    {
+      "fieldname": "afternoon_reminder",
+      "label": "Afternoon Reminder",
+      "fieldtype": "Time",
+      "default": "12:00:00"
+    },
+    {
+      "fieldname": "evening_reminder",
+      "label": "Final Reminder",
+      "fieldtype": "Time",
+      "default": "16:00:00"
+    },
+    {
+      "fieldname": "last_sync",
+      "label": "Last Synchronization",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "credit_automation_section",
+      "label": "Credit Risk Automation",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "enable_credit_automation",
+      "label": "Enable Credit Risk Automation",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_credit_risk_register",
+      "label": "Enable Credit Risk Register Sync",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_credit_notifications",
+      "label": "Enable Credit Management Notifications",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_credit_todo",
+      "label": "Enable Credit Risk ToDo",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "aging_risk_section",
+      "label": "Aging Risk Intelligence",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "enable_aging_risk",
+      "label": "Enable Aging Risk Intelligence",
+      "fieldtype": "Check",
+      "default": "0",
+      "description": "Enable only after aging risk integration and safety verification."
+    },
+    {
+      "fieldname": "aging_overdue_threshold",
+      "label": "Minimum Collectible Overdue",
+      "fieldtype": "Currency",
+      "default": "10000"
+    },
+    {
+      "fieldname": "aging_30_threshold",
+      "label": "Over 30 Days Threshold",
+      "fieldtype": "Currency",
+      "default": "10000"
+    },
+    {
+      "fieldname": "aging_60_threshold",
+      "label": "Over 60 Days Threshold",
+      "fieldtype": "Currency",
+      "default": "5000"
+    },
+    {
+      "fieldname": "aging_90_threshold",
+      "label": "Over 90 Days Threshold",
+      "fieldtype": "Currency",
+      "default": "5000"
+    },
+    {
+      "fieldname": "aging_credit_threshold",
+      "label": "Unallocated Payment Credit Threshold",
+      "fieldtype": "Currency",
+      "default": "5000"
+    },
+    {
+      "fieldname": "aging_options_column",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "aging_detect_zero_net",
+      "label": "Detect Zero-Net Open Vouchers",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "aging_detect_mismatch",
+      "label": "Detect Accounting Reconciliation Mismatches",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "advanced_commitments_section",
+      "label": "Advanced Payment Commitments",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "enable_advanced_commitments",
+      "label": "Enable Advanced Commitments",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_multiple_commitments",
+      "label": "Allow Multiple Active Commitments",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_recurring_commitments",
+      "label": "Enable Recurring Payment Agreements",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_installment_generation",
+      "label": "Enable Installment Generation",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_installment_scheduler",
+      "label": "Enable Automatic Installment Generation",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "installment_scheduler_user",
+      "label": "Installment Scheduler User",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "enable_purpose_matching",
+      "label": "Enable Purpose-aware Payment Allocation",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_split_allocation",
+      "label": "Enable Split Payment Allocation",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_advance_allocation",
+      "label": "Enable Advance Commitment Allocation",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_commitment_status_sync",
+      "label": "Enable Advanced Commitment Status Sync",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_auto_invoice_matching",
+      "label": "Enable Automatic Invoice Matching",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_payment_instructions",
+      "label": "Enable Confirmed Payment Instructions",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_advanced_matching_scheduler",
+      "label": "Enable Advanced Matching Scheduler",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "advanced_matching_scheduler_user",
+      "label": "Advanced Matching Scheduler User",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "enable_commitment_lifecycle",
+      "label": "Enable Commitment Lifecycle Management",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_agreement_lifecycle",
+      "label": "Enable Agreement Lifecycle Management",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_commitment_amount_revision",
+      "label": "Enable Commitment Amount Revision",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_agreement_schedule_revision",
+      "label": "Enable Agreement Schedule Revision",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_financial_review",
+      "label": "Enable Financial Review Center",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "forecasting_section",
+      "fieldtype": "Section Break",
+      "label": "Payment Forecasting"
+    },
+    {
+      "fieldname": "enable_forecasting",
+      "fieldtype": "Check",
+      "label": "Enable Payment Forecasting",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_recurring_forecast",
+      "fieldtype": "Check",
+      "label": "Include Recurring Agreements",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_behavioral_forecast",
+      "fieldtype": "Check",
+      "label": "Enable Behavioral Forecast",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_recovery_targets",
+      "fieldtype": "Check",
+      "label": "Enable Recovery Targets",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_forecast_snapshots",
+      "fieldtype": "Check",
+      "label": "Enable Forecast Snapshots",
+      "default": "0"
+    },
+    {
+      "fieldname": "enable_automatic_forecast",
+      "fieldtype": "Check",
+      "label": "Automatic Forecast Generation",
+      "default": "0"
+    },
+    {
+      "fieldname": "forecasting_column",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "forecast_horizon",
+      "fieldtype": "Int",
+      "label": "Forecast Horizon (Days)",
+      "default": "30"
+    },
+    {
+      "fieldname": "forecast_history_days",
+      "fieldtype": "Int",
+      "label": "Historical Analysis (Days)",
+      "default": "90"
+    },
+    {
+      "fieldname": "forecast_retention_section",
+      "fieldtype": "Section Break",
+      "label": "Forecast Snapshot Retention"
+    },
+    {
+      "fieldname": "enable_forecast_retention",
+      "fieldtype": "Check",
+      "label": "Enable Automatic Snapshot Retention",
+      "default": "0",
+      "description": "Automatically remove expired completed forecast snapshots. Disabled by default."
+    },
+    {
+      "fieldname": "forecast_retention_days",
+      "fieldtype": "Int",
+      "label": "Snapshot Retention Days",
+      "default": "365",
+      "description": "Keep forecast snapshots for at least the specified number of days."
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "create": 1,
+      "write": 1,
+      "report": 1
+    },
+    {
+      "role": "Payment Recovery Administrator",
+      "read": 1,
+      "create": 1,
+      "write": 1,
+      "report": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

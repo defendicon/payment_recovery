@@ -149,9 +149,9 @@ class ForecastIntegration(unittest.TestCase):
         with self.assertRaises((frappe.PermissionError, frappe.ValidationError)):
             frappe.delete_doc(doc.doctype, doc.name)
 
-    def historical_snapshot(self):
+    def historical_snapshot(self, date='2020-01-01'):
         from payment_recovery.forecasting import snapshots
-        with patch.object(snapshots, 'today', return_value='2020-01-01'), patch('payment_recovery.forecasting.engine.today', return_value='2020-01-01'):
+        with patch.object(snapshots, 'today', return_value=date), patch('payment_recovery.forecasting.engine.today', return_value=date):
             return snapshots.create_snapshot(frappe.get_single('Payment Recovery Settings'), days=7)['snapshot']
 
     def test_04_completed_metrics(self):
@@ -164,9 +164,12 @@ class ForecastIntegration(unittest.TestCase):
         self.assertEqual(result['absolute_error'], abs(result['forecast_error']))
         self.assertEqual(result['accounting_writes'], 0)
 
-    def test_05_retention_atomicity(self):
+    @patch('payment_recovery.forecasting.retention.today', return_value='1902-01-01')
+    def test_05_retention_atomicity(self, _clock):
         from payment_recovery.forecasting.retention import run_retention
-        name = self.historical_snapshot()
+        # This test's clock namespace precedes retained race/job observations;
+        # exact one-snapshot atomicity must not depend on an empty shared site.
+        name = self.historical_snapshot('1900-01-01')
         count = frappe.db.count('Recovery Forecast Retention Event')
         with patch('payment_recovery.forecasting.retention_audit.record_deletion', side_effect=RuntimeError('injected audit failure')):
             with self.assertRaisesRegex(RuntimeError, 'injected audit failure'):
@@ -252,12 +255,13 @@ class ForecastIntegration(unittest.TestCase):
         self.assertEqual(snapshots.evaluate_snapshot(name)['actual'], 50)
         self.assertEqual(self.accounting_checksum(), before)
 
-    def test_07_retention_real_cutoff_batch_and_retry(self):
+    @patch('payment_recovery.forecasting.retention.today', return_value='1905-01-01')
+    def test_07_retention_real_cutoff_batch_and_retry(self, _clock):
         from frappe.utils import today, add_days
         from payment_recovery.forecasting import snapshots
         from payment_recovery.forecasting.retention import run_retention
         frappe.set_user('Administrator')
-        cutoff = add_days(today(), -365)
+        cutoff = add_days('1905-01-01', -365)
         names = []
         settings = frappe.get_single('Payment Recovery Settings')
         for index in range(101):
@@ -278,10 +282,11 @@ class ForecastIntegration(unittest.TestCase):
         self.assertEqual(frappe.db.count('Recovery Forecast Retention Event'),count+101)
         self.assertEqual(self.accounting_checksum(),before)
 
-    def test_08_retention_real_payload_tampering_fails_atomically(self):
+    @patch('payment_recovery.forecasting.retention.today', return_value='1902-01-01')
+    def test_08_retention_real_payload_tampering_fails_atomically(self, _clock):
         from payment_recovery.forecasting.retention import run_retention
         frappe.set_user('Administrator')
-        name = self.historical_snapshot()
+        name = self.historical_snapshot('1900-01-01')
         before = frappe.db.count('Recovery Forecast Retention Event')
         # Simulate storage corruption in this guarded synthetic database only.
         # This deliberately bypasses the controller to test integrity detection.

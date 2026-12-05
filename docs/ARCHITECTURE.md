@@ -118,3 +118,35 @@ exposure helper runs. It reuses temporary-facility resolution and hold semantics
 latest permanent/hold decisions are ordered by decided_on and name. It emits one
 current position per recovery account and permits today only, without historical
 policy reconstruction, writes or sales enforcement.
+
+## Phase 8 configuration foundation — development
+
+The registry is the union of the existing Single's configured company and native
+`Recovery Company Settings` records for additional companies. The Single remains
+its company's sole editable source, so upgrades copy no owner values. Duplicate
+sources/default rebind are rejected under a current Single-identity lock. Native
+additional-company identity is immutable; configuration is retained for history.
+Native permissions combine management capability and Company read scope, with
+legacy shares failing closed. Account/company/currency metadata is revalidated.
+
+`configuration.context` carries identity in a ContextVar with nested/error cleanup;
+`configuration.scope.authorized_company` adds native company authorization.
+`registry.read_settings` is internal selection, not a permission bypass or public
+payload. There is no cross-request registry/result cache. Transaction owners retain
+full rollback/retry responsibility for MariaDB conflicts. Native configuration and
+selector metadata, native read scopes, explicit API company routing and
+analytics filters are tested. `recovery.get_settings(company=None)` resolves the
+registry; it is internal selection rather than authorization. Business account
+checks resolve context/default, while native lists may span permitted companies.
+Additional-company sync stamps its own configuration metadata. Signed callbacks
+select policy-company settings; outbox claims select account-company settings.
+Read-only report/forecast API identity/share memos include user/company and reset on nested/error return;
+no financial values are memoized. Company job dispatchers now own independent
+transactions/locks and durable child bindings. Forecast Center has controller-local
+company selection and stale request guards. Consolidated analytics reuses the existing
+native sources with separate currency summaries. Customer360 binds embedded panels
+to an immutable company/lifecycle capability. Operational centers remount controllers
+on selection; old data/dialog actions and cleanup cannot affect the new context.
+Native account identity is immutable with a composite unique constraint; migration
+preflight rejects inconsistent history without repair. Remaining reference coverage
+and final release verification are still pending. See MULTI_COMPANY.md for the complete audit.

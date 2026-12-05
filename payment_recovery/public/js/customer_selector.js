@@ -3,6 +3,63 @@
 
 window.payment_recovery_ui = window.payment_recovery_ui || {};
 
+/* Each controller owns its company selection. No process-wide or browser-wide
+ * mutable company changes can retarget another page's requests or dialogs. */
+window.payment_recovery_ui.companySelector = function(options) {
+    const $ = window.jQuery;
+    const host = $('<label>').addClass('pr-company-picker').css({
+        display: 'inline-flex', flexDirection: 'column', gap: '4px',
+        maxWidth: '100%', marginBottom: '10px'
+    }).appendTo(options.parent);
+    $('<span>').text(__('Company')).appendTo(host);
+    const select = $('<select>').addClass('form-control').attr('aria-label', __('Recovery company'))
+        .css({maxWidth: '100%', width: '360px'}).appendTo(host);
+    const status = $('<span>').attr('role', 'status').addClass('text-muted').appendTo(host);
+    let rows = [], selected = null, sequence = 0, destroyed = false;
+
+    function choose(value) {
+        selected = rows.find(row => row.company === value) || null;
+        select.val(selected?.company || '');
+        options.onChange(selected, rows);
+    }
+
+    async function reload(requestedCompany) {
+        const request = ++sequence;
+        const previous = (typeof requestedCompany === 'string' && requestedCompany)
+            || selected?.company || options.company;
+        select.prop('disabled', true);
+        status.text(__('Loading companies...'));
+        try {
+            const response = await frappe.call({method: 'payment_recovery.configuration.api.get_companies', type: 'GET'});
+            if (destroyed || request !== sequence) return;
+            const data = response.message || {};
+            options.onMetadata?.(data);
+            rows = Array.isArray(data.companies) ? data.companies : [];
+            select.empty();
+            $('<option>').val('').text(__('Select company')).appendTo(select);
+            rows.forEach(row => $('<option>').val(row.company)
+                .text(row.company + ' (' + row.currency + ')').appendTo(select));
+            // A revoked/explicit unavailable identity must never silently fall
+            // back. A first visit may choose the permitted default/first entry.
+            const value = previous || data.default_company || rows[0]?.company;
+            status.text(rows.length ? '' : __('No permitted recovery companies.'));
+            select.prop('disabled', !rows.length);
+            choose(value);
+        } catch (error) {
+            if (destroyed || request !== sequence) return;
+            rows = [];
+            select.empty();
+            status.text(__('Unable to load permitted companies.'));
+            choose(null);
+        }
+    }
+    select.on('change', () => choose(select.val()));
+    const controller = {reload, select, getValue: () => selected,
+        destroy() { destroyed = true; ++sequence; host.remove(); }};
+    controller.ready = reload();
+    return controller;
+};
+
 window.payment_recovery_ui.customerSelector = function(options) {
 
     const $ = window.jQuery;

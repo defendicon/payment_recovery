@@ -1,6 +1,9 @@
 import frappe
 
 from payment_recovery.security.policies import can
+from payment_recovery.configuration.context import current_company
+from payment_recovery.configuration.scope import permitted_companies
+from payment_recovery.security.read_scope import identity_fact
 
 
 ACCOUNT = "Customer Recovery Account"
@@ -21,9 +24,10 @@ def allowed_accounts(user=None):
     cache = ACCOUNT_SCOPE.get()
     if cache is None:
         return _allowed_accounts_uncached(user)
-    if user not in cache:
-        cache[user] = tuple(_allowed_accounts_uncached(user))
-    return list(cache[user])
+    key = (user, current_company())
+    if key not in cache:
+        cache[key] = tuple(_allowed_accounts_uncached(user))
+    return list(cache[key])
 
 
 def _allowed_accounts_uncached(user=None):
@@ -33,19 +37,11 @@ def _allowed_accounts_uncached(user=None):
     if not can("view_dashboard", user):
         return []
 
-    company = frappe.db.get_single_value(
-        "Payment Recovery Settings", "company"
-    )
-
-    if not company:
+    companies = permitted_companies(user)
+    if not companies:
         return []
 
-    if not frappe.has_permission(
-        "Company", "read", doc=company, user=user
-    , ignore_share_permissions=True):
-        return []
-
-    filters = {"company": company}
+    filters = {"company": ["in", companies]}
 
     if not can("view_company_customers", user):
         filters["assigned_user"] = user
@@ -72,9 +68,7 @@ def query_condition(doctype, user=None):
 
     user = user or frappe.session.user
 
-    if user == "Administrator":
-        return ""
-
+    reject_legacy_shares(doctype, user)
     accounts = allowed_accounts(user)
 
     if not accounts:
@@ -91,17 +85,18 @@ def query_condition(doctype, user=None):
         return f"{table}.name IN ({values})"
 
     if doctype == "Recovery Payment Allocation":
-
         return (
-            f"{table}.commitment IN ("
-            "SELECT name "
-            "FROM `tabCustomer Payment Commitment` "
-            f"WHERE recovery_account IN ({values})"
-            ")"
+            "EXISTS (SELECT 1 FROM `tabCustomer Payment Commitment` c"
+            " JOIN `tabCustomer Recovery Account` a ON a.name = c.recovery_account"
+            f" WHERE c.name = {table}.commitment AND a.name IN ({values})"
+            " AND c.company = a.company AND c.customer = a.customer"
+            f" AND {table}.company = a.company AND {table}.customer = a.customer)"
         )
 
     return (
-        f"{table}.recovery_account IN ({values})"
+        "EXISTS (SELECT 1 FROM `tabCustomer Recovery Account` a"
+        f" WHERE a.name = {table}.recovery_account AND a.name IN ({values})"
+        f" AND {table}.company = a.company AND {table}.customer = a.customer)"
     )
 
 
@@ -136,14 +131,14 @@ def document_permission(
 
     action = ptype or permission_type or "read"
 
-    if user == "Administrator":
+    # Administrator retains native mutation authority for trusted services.
+    # Reads still obey configured company/context and reference scope.
+    if user == "Administrator" and action not in ("read", "select", "report"):
         return True
+    reject_legacy_shares(doc.doctype, user)
+    if not can("view_dashboard", user) or action not in ("read", "select", "report"):
+        deny_access()
 
-    if not can("view_dashboard", user):
-        return False
-
-    if action not in ("read", "select", "report"):
-        return False
 
     if doc.doctype == ACCOUNT:
 
@@ -151,20 +146,45 @@ def document_permission(
 
     elif doc.doctype == "Recovery Payment Allocation":
 
-        account_name = frappe.db.get_value(
-            "Customer Payment Commitment",
-            doc.commitment,
-            "recovery_account",
-        )
+        commitment = frappe.db.get_value("Customer Payment Commitment", doc.commitment,
+            ["recovery_account", "company", "customer"], as_dict=True)
+        if not commitment or any(doc.get(field) != commitment[field]
+                                 for field in ("company", "customer")):
+            deny_access()
+        account_name = commitment.recovery_account
 
     else:
 
         account_name = doc.recovery_account
 
-    return bool(
-        account_name
-        and account_name in allowed_accounts(user)
-    )
+    if not account_name:
+        deny_access()
+    account = account_read_binding(account_name, user)
+    if not account or any(doc.get(field) != account[field]
+                          for field in ("company", "customer")):
+        deny_access()
+    return True
+
+
+def account_read_binding(account_name, user):
+    """Current authorized account identity, without portfolio scans on direct reads."""
+    if not isinstance(account_name, str) or not account_name:
+        return None
+    account = identity_fact(("account_binding", user, current_company(), account_name),
+        lambda: frappe.db.get_value(ACCOUNT, account_name,
+            ["company", "customer", "assigned_user"], as_dict=True))
+    if not account or not can("view_dashboard", user):
+        return None
+    from payment_recovery.security.read_scope import ACCOUNT_SCOPE
+    if ACCOUNT_SCOPE.get() is not None:
+        allowed = account_name in allowed_accounts(user)
+    else:
+        # Equivalent to _allowed_accounts_uncached, without any mutation memo.
+        allowed = (account.company in permitted_companies(user)
+            and (can("view_company_customers", user) or account.assigned_user == user)
+            and frappe.has_permission("Customer", "read", doc=account.customer,
+                                      user=user, ignore_share_permissions=True))
+    return account if allowed else None
 
 
 def settings_permission(
@@ -174,7 +194,8 @@ def settings_permission(
 
     user = user or frappe.session.user
 
-    return can("manage_settings", user)
+    from payment_recovery.configuration.access import legacy_access_allowed
+    return legacy_access_allowed(doc, user)
 
 
 
@@ -195,3 +216,17 @@ def instruction_query(user=None):
 
 def lifecycle_query(user=None):
     return query_condition("Recovery Lifecycle Request", user)
+
+
+def deny_access():
+    frappe.throw("Recovery document scope access denied.", frappe.PermissionError)
+
+
+def reject_legacy_shares(doctype, user):
+    # Frappe ORs legacy shares around list conditions and retries direct read
+    # authorization via shares. Raise rather than return False; retain evidence.
+    from frappe.share import get_shared
+    if user != "Administrator" and identity_fact(
+            ("legacy_shares", user, current_company(), doctype),
+            lambda: bool(get_shared(doctype, user, limit=1))):
+        deny_access()

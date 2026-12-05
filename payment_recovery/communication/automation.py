@@ -8,6 +8,7 @@ from functools import wraps
 from zoneinfo import ZoneInfo
 
 import frappe
+from payment_recovery.configuration.jobs import company_lock_name
 from frappe.utils import now_datetime,add_to_date
 from payment_recovery.communication import service as s, policy, outbox
 from payment_recovery.communication.escalation import candidates,ESCALATION,RULE as ESCALATION_RULE,audit
@@ -179,7 +180,7 @@ def scheduled_communication_cycle():
     if frappe.session.user!='Administrator':
         frappe.throw('Communication automation requires scheduler context.',frappe.PermissionError)
     # Outbox commits its claim before transport, so never retry the whole cycle.
-    with frappe.cache.lock('pr-communication-cycle:'+frappe.local.site,timeout=900,blocking_timeout=1):
+    with frappe.cache.lock(company_lock_name('pr-communication-cycle:'+frappe.local.site),timeout=900,blocking_timeout=1):
         try:
             return _cycle(config)
         finally:

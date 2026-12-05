@@ -1,3 +1,4 @@
+from payment_recovery.configuration.scope import company_endpoint
 import frappe
 
 from frappe.utils import (
@@ -511,11 +512,13 @@ def section_response(
 
 
 @frappe.whitelist(methods=["GET"])
+@company_endpoint()
 def search_customers(
     search="",
     page=1,
     page_size=25,
     include_disabled=0,
+    company=None,
 ):
 
     settings = check_access()
@@ -825,7 +828,8 @@ def get_payment_summary(rows):
 
 
 @frappe.whitelist(methods=["GET"])
-def get_overview(customer):
+@company_endpoint()
+def get_overview(customer, company=None):
 
     settings = check_access()
 
@@ -1006,11 +1010,13 @@ def get_overview(customer):
 
 
 @frappe.whitelist(methods=["GET"])
+@company_endpoint()
 def get_invoices(
     customer,
     page=1,
     page_size=25,
     outstanding_only=0,
+    company=None,
 ):
 
     check_access()
@@ -1040,7 +1046,8 @@ def get_invoices(
 
 
 @frappe.whitelist(methods=["GET"])
-def get_payments(customer, page=1, page_size=25):
+@company_endpoint()
+def get_payments(customer, page=1, page_size=25, company=None):
 
     return section_response(
         customer,
@@ -1051,7 +1058,8 @@ def get_payments(customer, page=1, page_size=25):
 
 
 @frappe.whitelist(methods=["GET"])
-def get_orders(customer, page=1, page_size=25):
+@company_endpoint()
+def get_orders(customer, page=1, page_size=25, company=None):
 
     return section_response(
         customer,
@@ -1062,7 +1070,8 @@ def get_orders(customer, page=1, page_size=25):
 
 
 @frappe.whitelist(methods=["GET"])
-def get_deliveries(customer, page=1, page_size=25):
+@company_endpoint()
+def get_deliveries(customer, page=1, page_size=25, company=None):
 
     return section_response(
         customer,
@@ -1073,7 +1082,8 @@ def get_deliveries(customer, page=1, page_size=25):
 
 
 @frappe.whitelist(methods=["GET"])
-def get_commitments(customer, page=1, page_size=25):
+@company_endpoint()
+def get_commitments(customer, page=1, page_size=25, company=None):
 
     return section_response(
         customer,
@@ -1084,7 +1094,8 @@ def get_commitments(customer, page=1, page_size=25):
 
 
 @frappe.whitelist(methods=["GET"])
-def get_followups(customer, page=1, page_size=25):
+@company_endpoint()
+def get_followups(customer, page=1, page_size=25, company=None):
 
     return section_response(
         customer,
@@ -1095,7 +1106,8 @@ def get_followups(customer, page=1, page_size=25):
 
 
 @frappe.whitelist(methods=["GET"])
-def get_allocations(customer, page=1, page_size=25):
+@company_endpoint()
+def get_allocations(customer, page=1, page_size=25, company=None):
 
     return section_response(
         customer,
@@ -1106,7 +1118,8 @@ def get_allocations(customer, page=1, page_size=25):
 
 
 @frappe.whitelist(methods=["GET"])
-def get_risks(customer, page=1, page_size=25):
+@company_endpoint()
+def get_risks(customer, page=1, page_size=25, company=None):
 
     check_access()
 

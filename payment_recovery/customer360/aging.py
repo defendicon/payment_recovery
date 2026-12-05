@@ -1,3 +1,4 @@
+from payment_recovery.configuration.scope import company_endpoint
 import frappe
 
 from datetime import date, datetime
@@ -786,11 +787,13 @@ def summarize(rows):
 
 
 @frappe.whitelist(methods=["GET"])
+@company_endpoint()
 def get_aging_summary(
     customer,
     report_date=None,
     basis="Due Date",
     payment_terms=0,
+    company=None,
 ):
 
     data = load_aging(
@@ -810,6 +813,7 @@ def get_aging_summary(
 
 
 @frappe.whitelist(methods=["GET"])
+@company_endpoint()
 def get_aging_records(
     customer,
     report_date=None,
@@ -818,6 +822,7 @@ def get_aging_records(
     record_type="All",
     page=1,
     page_size=25,
+    company=None,
 ):
 
     authorize(customer)
@@ -893,6 +898,7 @@ def get_aging_records(
 
 
 @frappe.whitelist(methods=["GET"])
+@company_endpoint()
 def get_unallocated_credits(
     customer,
     report_date=None,
@@ -900,6 +906,7 @@ def get_unallocated_credits(
     payment_terms=0,
     page=1,
     page_size=25,
+    company=None,
 ):
 
     result = get_aging_records(
@@ -921,11 +928,13 @@ def get_unallocated_credits(
 
 
 @frappe.whitelist(methods=["GET"])
+@company_endpoint()
 def get_aging_reconciliation(
     customer,
     report_date=None,
     basis="Due Date",
     payment_terms=0,
+    company=None,
 ):
 
     # Raw company-wide ledger totals are deliberately

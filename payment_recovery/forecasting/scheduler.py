@@ -1,6 +1,7 @@
 """Automatic daily forecast snapshot generation."""
 
 import frappe
+from payment_recovery.configuration.jobs import company_lock_name
 from frappe.utils import today, add_days, cint
 
 from payment_recovery.recovery import get_settings
@@ -43,7 +44,7 @@ def scheduled_forecast_cycle():
     )
 
     with frappe.cache.lock(
-        lock_name,
+        company_lock_name(lock_name),
         timeout=1800,
         blocking_timeout=1,
     ):

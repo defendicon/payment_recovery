@@ -144,3 +144,52 @@ if over 100 accounts. A native source access denial can mean a hidden GL voucher
 order, delivery, billing invoice or credit decision; grant only intended native
 rights. Multiple active temporary facilities need management review. Missing approved
 limits remain unknown even when a native ERPNext credit limit exists.
+
+## Phase 8 configuration diagnostics — development
+
+- “Edit the default company” means that company is managed by the original Single;
+  do not create a duplicate additional-company record.
+- “Existing configuration source” prevents rebinding the Single onto a company that
+  already has an authoritative additional-company record. Do not bypass validation
+  or delete configuration history to resolve this.
+- Receivable/currency configuration errors require a company-exact leaf Receivable
+  account in company currency. Current account metadata is checked again on reads.
+- Missing selector companies can reflect native Company permission or execution
+  scope; guessed IDs, customer sharing and unauthorized defaults confer no access.
+- MariaDB 1020/lock conflicts must reach the request/job owner, which rolls back and
+  rebuilds the whole transaction before bounded retry. Savepoint retry is insufficient.
+
+Operational company switching and scheduler integration remain unreleased; do not
+troubleshoot those by activating flags or changing production accounting/settings.
+
+Development company APIs deny an unauthorized default rather than silently choosing
+a different permitted company. Pass an explicit permitted company where supported;
+reports use Company in filters. Native Company and Customer User Permissions must
+both permit the shared customer/account. Do not remove scope checks to resolve a403.
+Company context conflicts require a new correctly scoped request, not fallback.
+
+- Company job PARTIAL_FAILURE: inspect the company-keyed results and sanitized
+  Error Log. Completed companies remain committed; investigate the failing company
+  rather than replaying an entire communication cycle. An empty registry is DISABLED.
+- Old/new scheduled methods together: complete the supported selected-site migration
+  and verify hooks/job synchronization; do not manually invoke enabled production jobs.
+- Forecast company unavailable after permission revocation: the picker stays empty
+  and clears old financial content. It never silently switches a revoked identity.
+- Consolidated amounts stay separate by currency. Blank disabled rows are unavailable;
+  do not add currencies or treat blanks as measured zero. Refine selections above20.
+
+Private QA metadata setup must use the guarded fixture-context helper or supported
+migration. A direct developer-mode Workspace import can invoke native source export/
+delete hooks; preserve/review the source checkpoint and verify Workspace bytes.
+A Desk API token does not establish the normal browser session lifecycle: use a
+real synthetic login for browser checks. Neither issue justifies production settings
+changes or enabled production tests.
+
+If Phase8 identity migration reports duplicate pairs or incomplete identities, stop
+the deployment and review the aggregate gate privately. Do not delete/merge accounts
+or rewrite recovery keys to pass it; historical references require a separately
+reviewed decision. Native account company/customer/key are immutable after creation.
+An additional-company-only user sees only permitted selector metadata; omitting
+company in an API request still resolves the default and can be denied. Choose the
+company explicitly. A new install uses Recovery Configuration's initial Single
+setup action, which is unavailable when an existing default is merely unauthorized.

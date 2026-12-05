@@ -82,3 +82,33 @@ cache refresh job or external transport. Native Script Reports run on demand wit
 fresh authorization. Existing recovery/credit/forecast/communication flags and jobs
 are retained; report availability does not authorize activation. Prepared reports
 remain disabled for all four analytics reports. See [Analytics](ANALYTICS.md).
+
+## Phase 8 company automation — unreleased
+
+Existing frequencies are preserved. Seven registered methods now live in
+`payment_recovery.configuration.jobs`: `scheduled_recovery_cycle`,
+`scheduled_credit_cycle`, `scheduled_installment_cycle`, `scheduled_matching_cycle`,
+`scheduled_forecast_cycle`, `scheduled_retention_cycle`, and
+`scheduled_communication_cycle`. Supported migration replaces legacy registrations;
+verify there is only one method for each schedule, never both old and new paths.
+
+Only Administrator scheduler context can enumerate configurations. Each company owns
+an isolated transaction boundary and site/company/job lock. Existing explicit credit
+stage/outbox commits stay durable. Failure rolls back pending work and separately
+commits sanitized error evidence. Other companies continue with PARTIAL_FAILURE in the
+result; a one-company failure propagates to RQ. Empty/unconfigured sites are DISABLED.
+Validators and business services never perform surprise transaction retries/commits.
+
+Installment/matching child jobs explicitly carry company; old queued jobs resolve the
+stored source identity and reject mismatching company arguments/context. Named scheduler
+users still require their native permissions. Their bounded whole-transaction retry
+rebuilds documents after conflicts; generation/allocation/lifecycle preserve conflicts
+instead of masking destroyed savepoints. Communication cycles never replay transport;
+outbox claims/callbacks retain their own policy/account-company settings.
+
+Every new configuration activation flag defaults OFF. Company DB/race/dedicated RQ and
+migration tests are private synthetic checks, not permission to activate production.
+Native account creation now uses a bounded structured-pair digest for new keys;
+existing keys remain unchanged. Composite uniqueness also protects simultaneous
+writers with different keys. Full Phase 8 reference/security/release coverage is
+still required.

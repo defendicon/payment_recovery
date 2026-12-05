@@ -3,6 +3,7 @@ import json
 
 from decimal import Decimal
 
+from payment_recovery.configuration.scope import company_endpoint
 import frappe
 
 from frappe.utils import (
@@ -286,6 +287,7 @@ def build_response(
 
 
 @frappe.whitelist(methods=["GET"])
+@company_endpoint()
 def get_statement(
     customer,
     from_date=None,
@@ -296,6 +298,7 @@ def get_statement(
     page=1,
     page_size=25,
     expected_fingerprint=None,
+    company=None,
 ):
 
     ledger.authorize(customer)

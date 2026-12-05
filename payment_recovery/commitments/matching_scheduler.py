@@ -1,3 +1,5 @@
+from payment_recovery.forecasting.transactions import retry_job_transaction
+from payment_recovery.configuration.jobs import bound_company_job
 import frappe
 
 from frappe.utils import today
@@ -35,7 +37,9 @@ def scheduler_identity(settings):
     return user
 
 
-def process_account(recovery_account):
+@retry_job_transaction
+@bound_company_job('Customer Recovery Account', 'recovery_account')
+def process_account(recovery_account, company=None):
 
     settings = get_settings()
 
@@ -348,6 +352,7 @@ def scheduled_matching_cycle():
             "process_account",
             queue="default",
             recovery_account=name,
+            company=settings.company,
             job_id=f"payment-recovery-matching-{name}",
             deduplicate=True,
             enqueue_after_commit=True,

@@ -1,5 +1,8 @@
+from payment_recovery.forecasting.transactions import retry_job_transaction
+from payment_recovery.configuration.jobs import bound_company_job
 import hashlib
 
+from payment_recovery.configuration.scope import company_endpoint
 import frappe
 
 from frappe.utils import (
@@ -635,7 +638,8 @@ def preview_result(prepared):
 
 
 @frappe.whitelist(methods=["POST"])
-def preview_generation(agreement, limit=25):
+@company_endpoint()
+def preview_generation(agreement, limit=25, company=None):
 
     return {
 
@@ -909,6 +913,10 @@ def generate(agreement, limit=25, source="Manual"):
 
         }
 
+    except (frappe.QueryDeadlockError, frappe.QueryTimeoutError):
+        # InnoDB may destroy savepoints; preserve the conflict for the owner.
+        raise
+
     except Exception:
 
         frappe.db.rollback(save_point=savepoint)
@@ -917,7 +925,8 @@ def generate(agreement, limit=25, source="Manual"):
 
 
 @frappe.whitelist(methods=["POST"])
-def generate_installments(agreement, limit=25):
+@company_endpoint()
+def generate_installments(agreement, limit=25, company=None):
 
     return generate(
 
@@ -952,7 +961,9 @@ def scheduler_identity(settings):
     return user
 
 
-def generate_for_scheduler(agreement):
+@retry_job_transaction
+@bound_company_job('Recurring Payment Agreement', 'agreement')
+def generate_for_scheduler(agreement, company=None):
 
     settings = get_settings()
 
@@ -1031,6 +1042,7 @@ def scheduled_installment_cycle():
             queue="default",
 
             agreement=name,
+            company=settings.company,
 
             job_id=f"payment-recovery-installment-{name}",
 

@@ -1,5 +1,6 @@
 from payment_recovery.security.policies import require, require_account
 import re
+from payment_recovery.configuration.scope import company_endpoint
 import frappe
 
 from frappe.utils import flt
@@ -35,7 +36,8 @@ def normalize_mobile(value):
 
 
 @frappe.whitelist()
-def get_whatsapp_data(recovery_account):
+@company_endpoint()
+def get_whatsapp_data(recovery_account, company=None):
 
     require("whatsapp_reminder")
 

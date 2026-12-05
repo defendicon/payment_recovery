@@ -166,3 +166,64 @@ Current `credit_positions` requires today as As Of, company-wide recovery capabi
 and complete native financial/approval source visibility. It returns current approved
 base/temporary limits, signed exposure components, hold review, utilization and
 availability. Sources are capped at 100 accounts; missing approved limits stay null.
+
+## Phase 8 selector metadata — development
+
+GET `payment_recovery.configuration.api.get_companies` has no arguments. Requires
+an authenticated, enabled user with `view_dashboard`; returns only registered
+companies for which native Company read permission is granted without shares.
+Response `message` contains `default_company` (null when unauthorized or outside
+an active execution scope) and `companies`, an array of `{company, currency,
+is_default}`. Boolean `can_initialize_default` is true only when no default exists
+and the actor has management and native Single write rights; it supports initial
+configuration without revealing an unauthorized default identity. It returns no
+financial totals or settings values. PKR/USD records
+remain separate; there is no exchange-rate/consolidation policy. Guest, disabled
+and users without capability are denied. Metadata is refreshed per request.
+
+Example: `{"default_company": null, "companies": [{"company": "Example Company B",
+"currency": "USD", "is_default": false}]}`. Native `/api/resource/Recovery Company
+Settings` requires settings management capability, standard DocType permissions
+and Company scope; new and legacy shares are denied. No export/delete/share rights
+are granted by this model.
+
+Development forecast endpoints now accept optional `company`: `get_forecast`,
+`get_forecast_configuration`, `preview_forecast`, `get_customer_forecast_panel`
+(in forecasting.api), `save_forecast_snapshot`, `list_forecast_snapshots`,
+`evaluate_snapshot` (in forecasting.snapshots), `get_performance` (in
+forecasting.targets) and `get_retention_preview` (in forecasting.retention).
+Existing arguments/method restrictions remain. Omission resolves active context,
+then the legacy default; an unauthorized default is denied, never replaced by
+another permitted company. Explicit unconfigured/unauthorized companies and nested
+scope conflicts fail closed. Snapshot name/company mismatches remain denied.
+Analytics `filters.company` selects an authorized exact company for all four reports.
+Currencies remain separate. The other78 whitelisted recovery, credit, Customer360,
+commitment/allocation/recurrence and communication endpoints now also accept optional
+`company` and enter authorized execution scope, while retaining their existing
+method restrictions and finer capability/reference checks. Internal nested calls
+inherit the active scope. Signed webhook authentication remains bound to the URL
+configuration and its own policy company instead of an interactive company argument.
+Company jobs and Forecast Center selection have initial private verification;
+company-aware Desk/embedded selectors now have private browser verification;
+comprehensive reference paths and full Phase 8 release remain pending;
+production stays Phase 7. Wiring is not certification of every reference/export path.
+
+Native default `Payment Recovery Settings` access additionally requires native scope
+to the persisted default company; an additional-only settings administrator cannot
+read it. Saves require scope to both existing and proposed company, preventing a
+forged rebind. Use `Recovery Company Settings` for an additional company.
+
+### Consolidated company analytics — unreleased
+
+GET `payment_recovery.analytics.consolidated.get_consolidated(filters=None)` accepts
+a JSON object: `dataset` collections/portfolio/commitments; `companies` an optional
+distinct list (maximum20); and source date/customer/officer/priority/status filters.
+An empty native MultiSelectList selects all permitted companies within the cap.
+Every explicit identity is authorized before facts are read; denied identities fail
+the whole request. Requires view_company_customers and native recovery report/source
+rights. `records` contains company/currency/availability and full filtered summaries;
+`currency_totals` contains separate currency dictionaries. There is no grand total
+or conversion. Disabled-company rows contain no financial fields. Promise amounts
+remain management history, never additional cash. The standard native Report uses
+the same runner and retains native export permissions; prepared reports/total rows
+are disabled. Company/date validation applies even to empty/disabled selections.

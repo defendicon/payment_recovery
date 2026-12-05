@@ -33,24 +33,59 @@ class RecoveryCommunicationCenter {
             select.on('change',() => { this[label==='Status' ? 'statusFilter' : 'channel']=select.val(); this.start=0; this.refresh(); });
         });
         $(wrapper).on('hide',() => { this.active = false; ++this.sequence; this.dialog?.hide(); }).on('show',() => {
-            if (!this.active) { this.active = true; this.refresh(); }
+            if (!this.active) { this.active = true; this.reloadCompanies(); }
+        });
+        this.companyPicker = window.payment_recovery_ui.companySelector({parent: this.root,
+            onChange: row => {
+                if (!this.active) return;
+                ++this.sequence;
+                this.company = row?.company;
+                this.customer = this.pendingCustomer || null;
+                this.commitment = this.pendingCommitment || null;
+                this.pendingCustomer = this.pendingCommitment = null;
+                this.picker.close();
+                this.picker.setValue(this.customer, this.customer);
+                this.start = 0;
+                this.refresh();
+            }
+        });
+        $(wrapper).on('hide', () => {
+            this.pendingCustomer = this.customer;
+            this.pendingCommitment = this.commitment;
+            this.content.empty();
+            this.company = null;
         });
         this.consumeRoute();
-        this.refresh();
+    }
+
+    reloadCompanies(company) {
+        ++this.sequence;
+        this.dialog?.hide();
+        this.company = null;
+        this.content.empty();
+        this.picker.close();
+        this.picker.setValue(null);
+        this.status.text(__('Loading permitted companies...'));
+        return this.companyPicker.reload(company);
     }
 
     consumeRoute() {
         const route = frappe.route_options || {};
-        if (!route.communication_customer) return;
-        this.customer = route.communication_customer;
-        this.commitment = route.communication_commitment || null;
-        this.picker.setValue(this.customer,this.customer);
+        if (!route.communication_customer && !route.company) return;
+        this.pendingCustomer = route.communication_customer || null;
+        this.pendingCommitment = route.communication_commitment || null;
+        const company = route.company;
+        delete route.company;
         delete route.communication_customer; delete route.communication_commitment;
-        this.start = 0; this.refresh();
+        this.reloadCompanies(company);
     }
 
     async call(method,args={}) {
-        const response = await frappe.call({method: 'payment_recovery.communication.' + method,args});
+        const company = this.company;
+        if (!company || !this.active) throw new Error('No active recovery company');
+        const response = await frappe.call({method: 'payment_recovery.communication.' + method,
+            args: {...args, company}});
+        if (!this.active || company !== this.company) throw new Error('Recovery company changed');
         return response.message;
     }
 
@@ -60,6 +95,7 @@ class RecoveryCommunicationCenter {
         const current = () => this.active && sequence === this.sequence && document.documentElement.contains(this.root[0]);
         this.status.text(__('Loading communications...'));
         this.content.empty();
+        if (!this.company || !this.active) return;
         try {
             const data = await this.call('center.get_center',{customer:this.customer,start:this.start,status:this.statusFilter,channel:this.channel});
             if (!current()) return;

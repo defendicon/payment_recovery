@@ -108,3 +108,51 @@ credit decision datasets to review request history. A hold review date requests
 review and never releases the hold automatically. Blank limit/utilization values
 mean no applicable approved facility. Filter by customer if the 100-account current
 credit cap is exceeded. Customer limits are separate facilities, not pooled credit.
+
+## Multi-company configuration — in development
+
+The default company continues to use Payment Recovery Settings. Additional companies
+have a native Recovery Company Settings form for authorized settings administrators.
+Choose the company and its leaf Receivable account; currency follows Company. Saved
+company identity is fixed. All new activation flags start OFF. Native account choices
+are filtered by company; the server also verifies binding and currency. Settings
+records are retained for history; disable automation instead of deleting them.
+
+This form/metadata foundation is verified privately. Operational company selectors,
+financial views and per-company jobs now have isolated QA evidence; Phase 8 is not
+released. Keep using the existing single-company workflow until the release gate.
+
+Development APIs accept an optional authorized company; reports use their Company
+filter. Omitted company retains the current/default company and an unauthorized
+default is denied. A shared ERPNext customer has distinct recovery accounts per
+company. Currency results stay separate. In development, Forecast Center offers a
+permitted company selector and opens that company's settings form. Other Desk views
+are still being integrated; no activation is implied by configuration.
+
+A manager permitted only an additional company uses Recovery Company Settings.
+The default Single is restricted to managers permitted its default company; changing
+its company also requires native permission to the proposed company.
+
+In the unreleased development build, Recovery Consolidated Analytics compares
+collections, current portfolio or promises across up to20 permitted companies.
+Select companies and dates, then read each company's currency and availability.
+Summary cards remain separate by currency. Blank disabled-company amounts are
+unavailable, not measured zeros. Promise amounts are not cash. Report exports
+require native export permission. Other Desk pages still need company integration;
+continue to treat Phase8 as unavailable in production until its release gate.
+
+The development Settings sidebar opens Recovery Configuration. With one permitted
+company it opens that company's authoritative form directly. With several, choose
+a company and Open Company Settings; the additional configurations list remains
+available. A company selector does not activate automation.
+
+Phase8 company selectors (unreleased): choose a permitted company in Customer360,
+Recovery, Credit, Advanced Recovery, Assignment or Communication Center before
+loading data. Customer360 retains that company through ledger/aging/export and
+embedded actions. Switching companies clears the previous profile and pending
+dialogs; select the customer again. Returning to a cached page rechecks permission
+before showing figures. Center navigation carries the selected company. Recovery
+Center Settings opens the default Single or the selected additional-company form.
+On a new install, Recovery Configuration offers Configure Default Recovery Company
+to an authorized settings manager; choose a native permitted company/receivable
+account through the Single. No operational feature is activated by this navigation.

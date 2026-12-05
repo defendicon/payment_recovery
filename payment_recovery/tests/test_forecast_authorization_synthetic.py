@@ -46,6 +46,11 @@ class ForecastAuthorizationTests(unittest.TestCase):
             'frappe.share': module('frappe.share', get_shared=self.shared),
             'frappe.utils': module('frappe.utils', today=lambda: '2026-02-01', now_datetime=Mock(), getdate=lambda v: date.fromisoformat(str(v))),
             'payment_recovery.security.policies': module('policies', can=self.can),
+            'payment_recovery.configuration.scope': module('scope', company_endpoint=lambda **kw: lambda fn: fn, permitted_companies=lambda user, capability: (
+                ['Example Co'] if self.can(capability, user) and self.frappe.has_permission('Company', 'read',
+                    doc='Example Co', user=user, ignore_share_permissions=True) else [])),
+            'payment_recovery.configuration.registry': module('registry', default_company=lambda: 'Example Co'),
+            'payment_recovery.configuration.context': module('context', current_company=lambda: None),
             'payment_recovery.security.document_access': module('document_access', allowed_accounts=self.allowed),
             'payment_recovery.recovery': module('recovery', get_settings=lambda: self.settings),
             'payment_recovery.forecasting.api': module('api', build_forecast=Mock()),

@@ -45,7 +45,14 @@ function setup() {
         show_alert: value => alerts.push(value), msgprint: value => errors.push(value),
         set_route: () => {}
     };
-    const context = vm.createContext({frappe, $: value => value instanceof Element ? value : new Element(value),
+    // The shared selector has its own HTTP/browser coverage; drive its callback
+    // synchronously here to retain deterministic page request lifecycle tests.
+    const window = {payment_recovery_ui: {companySelector(options) {
+        const load = () => options.onChange({company: 'Synthetic Default', is_default: true});
+        load();
+        return {reload: load};
+    }}};
+    const context = vm.createContext({frappe, window, $: value => value instanceof Element ? value : new Element(value),
         __: value => value, format_currency: String, setTimeout,
         document: {documentElement: {contains: element => element.attached}}});
     const Center = vm.runInContext(source + '\nPaymentRecoveryForecastCenter;', context);
@@ -58,6 +65,16 @@ async function ready(s) {
     await new Promise(resolve => setImmediate(resolve));
     return s;
 }
+test('cached company figures clear while fresh permission metadata is pending', async () => {
+    const s = await ready(setup());
+    s.center.content.html('Synthetic cached private company figures');
+    s.center.companyPicker.reload = () => {};
+    s.wrapper.trigger('hide');
+    s.wrapper.trigger('show');
+    assert.equal(s.center.content.value, '');
+    assert.equal(s.center.config, undefined);
+    assert.match(s.center.status.value, /Loading permitted companies/);
+});
 for (const reject of [false, true]) {
     test(`configuration ${reject ? 'failure' : 'success'} ignored across cached hide/show`, async () => {
         const s = setup();
@@ -194,6 +211,48 @@ test('snapshot conflict retries a complete request and returns duplicate success
     assert.equal(retry.args.days, 7);
     retry.resolve({message:{status:'ALREADY_EXISTS',snapshot:'synthetic'}});
     assert.equal((await pending).snapshot, 'synthetic');
+});
+
+test('company switch discards the old currency response and sends explicit new company', async () => {
+    const s = await ready(setup());
+    const rendered = [];
+    s.center.render_forecast = data => rendered.push(data.currency);
+    const pending = s.center.refresh();
+    const oldCall = s.calls.at(-1);
+    assert.equal(oldCall.args.company, 'Synthetic Default');
+    s.center.select_company({company: 'Synthetic USD', is_default: false});
+    const config = s.calls.at(-1);
+    assert.equal(config.args.company, 'Synthetic USD');
+    config.resolve({message: {enabled: true, currency: 'USD'}});
+    await new Promise(resolve => setImmediate(resolve));
+    const fresh = s.calls.at(-1);
+    fresh.resolve({message: {currency: 'USD'}});
+    await new Promise(resolve => setImmediate(resolve));
+    oldCall.resolve({message: {currency: 'PKR'}});
+    await pending;
+    assert.deepEqual(rendered, ['USD']);
+});
+
+test('company switch before snapshot confirmation prevents writing in either company', async () => {
+    const s = await ready(setup());
+    await s.center.save_snapshot();
+    s.center.select_company({company: 'Synthetic USD', is_default: false});
+    const count = s.calls.length;
+    await s.confirmations[0][1]();
+    assert.equal(s.calls.length, count);
+    assert.equal(s.center.saving, false);
+});
+
+test('company switch during conflict backoff cancels automatic snapshot replay', async () => {
+    const s = await ready(setup());
+    const pending = s.center.call('snapshots.save_forecast_snapshot', {days: 7});
+    const rejected = assert.rejects(pending);
+    s.calls.at(-1).reject({responseJSON: {exc_type: 'QueryDeadlockError'}});
+    await new Promise(resolve => setImmediate(resolve));
+    s.center.select_company({company: 'Synthetic USD', is_default: false});
+    const count = s.calls.length;
+    await rejected;
+    assert.equal(s.calls.length, count);
 });
 
 for (const failure of [Error('network'), {responseJSON:{exc_type:'PermissionError'}}]) {

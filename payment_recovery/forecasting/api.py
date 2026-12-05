@@ -1,3 +1,5 @@
+from payment_recovery.configuration.scope import company_endpoint
+from payment_recovery.security.read_scope import scoped_read
 import frappe
 
 from payment_recovery.recovery import get_settings
@@ -61,7 +63,9 @@ def build_forecast(settings, days=None, customer=None,
 
 
 @frappe.whitelist()
-def get_forecast(days=None, customer=None):
+@company_endpoint(capability='view_dashboard')
+@scoped_read
+def get_forecast(days=None, customer=None, company=None):
 
     return build_forecast(
         get_settings(),
@@ -71,7 +75,9 @@ def get_forecast(days=None, customer=None):
 
 
 @frappe.whitelist()
-def get_forecast_configuration():
+@company_endpoint(capability='view_dashboard')
+@scoped_read
+def get_forecast_configuration(company=None):
 
     from payment_recovery.forecasting.engine import check_access
     from payment_recovery.security.policies import can
@@ -96,7 +102,9 @@ def get_forecast_configuration():
 
 
 @frappe.whitelist()
-def preview_forecast(days=None):
+@company_endpoint(capability='manage_settings')
+@scoped_read
+def preview_forecast(days=None, company=None):
 
     from payment_recovery.security.policies import require
 
@@ -116,7 +124,9 @@ def preview_forecast(days=None):
 # Phase 5 Customer Workspace Forecast API
 
 @frappe.whitelist()
-def get_customer_forecast_panel(customer, days=None):
+@company_endpoint(capability='view_dashboard')
+@scoped_read
+def get_customer_forecast_panel(customer, days=None, company=None):
 
     from frappe.utils import cint
     from payment_recovery.forecasting.engine import (

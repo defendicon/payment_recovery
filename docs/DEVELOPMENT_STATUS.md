@@ -1,9 +1,9 @@
 # Development status
 
-Updated 2026-12-04. Phase 5 implementation commit: `a52af43`, synchronized with
+Updated 2026-12-05. Phase 5 implementation commit: `a52af43`, synchronized with
 origin/main. Earlier baselines: UI consolidation `bfaa53c`, Phase 4 V2 `ec7c893`.
 
-`[███████░░░] 70%` — Phases 1–7 released; Phase 8 is next;
+`[███████░░░] 70%` — Phases 1–7 released; Phase 8 in development;
 Phases 9–10 follow in order. Ten equal release gates determine progress. Prior phase
 limitations remain explicit; this is not unrestricted product certification.
 
@@ -219,3 +219,83 @@ all activation states. Multi-company changes require same-customer/two-company
 fixtures, native/API/report/export/job isolation, separate currency totals and their
 own full release gate before Phase 9. Private QA checkpoint carries exact commands.
 No external input blocker; no COMPLETE/NEEDS_INPUT marker. Safe work remains.
+
+## Phase 8 implementation verified — release pending deployment
+
+`[███████░░░] 70%`. Phases1–7 released; prior release boundary `1d71661`.
+Phase8 source is uncommitted pending the final documentation/confidentiality review.
+No production migration/build/reload or feature activation has occurred.
+
+Delivered:
+
+- Authoritative default Single plus additional-company settings with OFF defaults,
+  exact native account/currency binding and no owner-value copying.
+- Execution-local authorized company contexts, explicit operational API arguments,
+  native list/direct/reference/share/export scopes and user/company identity memos
+  confined to read-only execution. Signed callbacks/outbox select their own company.
+- Seven independently locked company job transaction boundaries, isolated failures,
+  sanitized durable failure evidence, source-bound durable child jobs and bounded
+  transaction-owner conflict retry. No communication transport replay.
+- Immutable native account company/customer/key and composite pair uniqueness.
+  Migration preflight stops on duplicate/incomplete identities without repair;
+  legacy keys/history are unchanged. New absent keys use a bounded structured digest.
+- Company selectors in Forecast/Customer360/Recovery/Credit/Advanced/Assignment/
+  Communication centers. Customer360 binds all embedded panels/ledger/aging/export;
+  company/page changes invalidate requests/dialogs/cleanup, and cached figures clear
+  before metadata reauthorization. Navigation/settings retain selected company.
+- Consolidated native collections/portfolio/commitments, all-company authorization,
+  separate currency summaries and native export checks; no FX/grand total.
+- Native initial Single setup remains reachable only with management/native write
+  rights when no default exists. Additional-only Desk boot does not expose default
+  settings; forged saves and legacy shares still fail closed.
+
+Final verified isolated gates:
+
+- Python127, Node33, changed-JS syntax/compileall/diff checks PASS.
+- Sequential DB84 cases PASS: configuration10, identity4, operational scope13,
+  company jobs5, consolidated4, forecasting9, analytics16, communication11, outbox12.
+  Full owner/settings/account/history/six financial contents checked as applicable;
+  standard allocation/cancellation/reversal, retention atomicity/cutoff/batch pass.
+  Analytics250promises:970SQL/0.373s, below1000-query/5s gate.
+- True independent races15 PASS: identity2, configuration2, company jobs3, forecast8.
+  Separate native/raw different-key writers leave exactly one company/customer pair.
+- Three actual dedicated forked RQ modules PASS: company work, forecast/retention,
+  communication/internal tasks; explicit company, wrapped conflict retry, durable
+  separate-currency persistence, dedup and restored flags. No general queue worker.
+- Authenticated HTTP29 PASS: configuration3, company scope7, forecast7, analytics5,
+  communication7. Native/API/report/export/Guest/disabled/legacy-share/revocation
+  and unauthorized-default denial remain active.
+- Final Chromium driver PASS Administrator and additional-only real-session user:
+  Forecast/consolidated, same-customer/two-company Customer360, delayed stale profile,
+  cached-return reauthorization, explicit ledger/aging/embedded panels, all standalone
+  center company requests/mobile/settings/configuration navigation. Zero JS or
+  unexpected HTTP errors. Initial-setup UI uses synthetic metadata without saves;
+  genuine empty-registry server/native write rights verified on the fresh site.
+  Temporary flags restored; named browser user disabled in finally.
+- Four final supported migrations PASS across original QA and retained prior fresh
+  site. Full owner/company settings/account/history/six financial hashes unchanged;
+  exact pair constraint, five reports/configuration Page/seven jobs and no legacy
+  registrations; source Workspace bytes unchanged using guarded metadata imports.
+- Genuinely fresh final-source Frappe/ERPNext/app install PASS in a new namespace:
+  five reports, configuration Page, exact pair uniqueness, zero accounts/configs/
+  policies/financial records, seven jobs DISABLED, seven forecast flags OFF and
+  retention365. Initial Single access/setup metadata correct; scheduler paused.
+
+Native Data Import review: all28 standalone recovery models disallow import; the
+actual installed Data Import controller gate PASS for Administrator
+and a named manager (one case/56 protected model-actor combinations) without parsing/importing rows or committing business data.
+Known limits remain: provider delivery is mock-only/unactivated; no FX; no complete
+certification of maximum-volume/native-source combinations or privileged raw SQL.
+Prior standard journal receivable coverage does not claim general journal cash matching.
+
+Production read-only baseline preserves full owner settings, six financial contents,
+existing accounts/keys/history, User roles and Contact rights; no identity duplicates/
+incomplete records, forecasts OFF. Current supported DB/public/private/config backup
+VERIFIED by full SQL gzip decompression, six schemas, all regular tar files read and
+exact config bytes. No enabled/deletion/concurrency production tests or real sends.
+Remote fetch verified local/origin at the prior boundary; existing changes preserved.
+
+NEXT: final docs/confidentiality review and cohesive Phase8 commit/sync. Then selected production migration/build/cache/graceful
+worker/web reload/assets and read-only preservation gate; normal scheduler timestamp
+changes require independent evidence. Only after release-evidence sync advance Phase9
+with enforcement OFF by default, then Phase10. No external blocker; no markers.

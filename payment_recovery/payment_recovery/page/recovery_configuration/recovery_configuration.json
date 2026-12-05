@@ -1,0 +1,10 @@
+{
+ "doctype": "Page",
+ "name": "recovery-configuration",
+ "page_name": "recovery-configuration",
+ "title": "Recovery Configuration",
+ "module": "Payment Recovery",
+ "standard": "Yes",
+ "system_page": 0,
+ "roles": [{"role": "System Manager"}, {"role": "Payment Recovery Administrator"}]
+}

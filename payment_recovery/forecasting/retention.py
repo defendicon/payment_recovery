@@ -3,6 +3,8 @@
 from contextvars import ContextVar
 from uuid import uuid4
 
+from payment_recovery.configuration.scope import company_endpoint
+from payment_recovery.security.read_scope import scoped_read
 import frappe
 
 from frappe.utils import today, add_days
@@ -162,7 +164,9 @@ def run_retention(dry_run=True):
 
 
 @frappe.whitelist()
-def get_retention_preview():
+@company_endpoint(capability='manage_settings')
+@scoped_read
+def get_retention_preview(company=None):
 
     return run_retention(dry_run=True)
 

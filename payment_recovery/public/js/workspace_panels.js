@@ -6,12 +6,93 @@ window.payment_recovery_ui.makeDialog = function(options) {
     return dialog;
 };
 
+// Embedded panels carry the parent's immutable company and lifecycle capability.
+// A hidden/replaced panel cannot submit a retained dialog or expose late data.
+window.payment_recovery_ui.panelRequest = function(options, alive, request) {
+    if (!alive()) {
+        if (request.error) request.error({stale: true});
+        return Promise.resolve({});
+    }
+    return frappe.call({...request,
+        args: {...request.args, ...(options.company ? {company: options.company} : {})},
+        callback(response) {
+            if (alive()) request.callback?.(response);
+            else request.error?.({stale: true});
+        },
+        error(error) { if (alive()) request.error?.(error); },
+        always(...args) { if (alive()) request.always?.(...args); }
+    });
+};
+
+window.payment_recovery_ui.panelDialog = function(options, alive, definition) {
+    const action = definition.primary_action;
+    const dialog = window.payment_recovery_ui.makeDialog({...definition,
+        primary_action(...args) {
+            if (!alive()) { dialog.hide(); return; }
+            return action?.apply(this, args);
+        }
+    });
+    const show = dialog.show.bind(dialog);
+    dialog.show = (...args) => { if (alive()) return show(...args); };
+    options.registerDialog?.(dialog);
+    return dialog;
+};
+
+window.payment_recovery_ui.mountCompanyPage = function({wrapper, page, mount}) {
+    const root = $('<div>').appendTo(page.main);
+    const companyHost = $('<div>').appendTo(root);
+    const body = $('<div>').appendTo(root);
+    let active = true, epoch = 0;
+    const dialogs = new Set();
+    function clear() {
+        ++epoch;
+        dialogs.forEach(dialog => dialog.hide());
+        dialogs.clear();
+        body.empty();
+        page.clear_actions();
+        page.clear_inner_toolbar();
+        page.clear_menu();
+    }
+    const picker = window.payment_recovery_ui.companySelector({parent: companyHost,
+        onChange(row) {
+            if (!active) return;
+            clear();
+            if (!row) { body.text(__('No permitted recovery company selected.')); return; }
+            const revision = epoch;
+            const scopedPage = Object.create(page);
+            scopedPage.main = body;
+            const controller = mount({page: scopedPage, company: row.company,
+                isDefaultCompany: Boolean(row.is_default),
+                isCurrent: () => active && revision === epoch,
+                registerDialog: dialog => dialogs.add(dialog)});
+            controller.reload();
+        }
+    });
+    function reload() {
+        active = true;
+        clear();
+        const company = frappe.route_options?.company;
+        if (company) delete frappe.route_options.company;
+        picker.reload(company);
+    }
+    $(wrapper).on('hide', () => {active = false; clear();});
+    return {reload};
+};
+
 
 window.payment_recovery_ui.mountAdvanced = function(options) {
 
     const embedded = Boolean(options.customer);
     const page = options.page;
-    const alive = () => !embedded || document.documentElement.contains(page.main[0]);
+    const alive = () => (!options.isCurrent || options.isCurrent())
+        && (!embedded || document.documentElement.contains(page.main[0]));
+    const makeDialog = definition => window.payment_recovery_ui.panelDialog(options, alive, definition);
+    const panelCall = request => window.payment_recovery_ui.panelRequest(options, alive, request);
+    const route = (...args) => {
+        if (!alive()) return;
+        if (options.company) frappe.route_options = {...frappe.route_options, company: options.company};
+        return frappe.set_route(...args);
+    };
 
 
     const BASE = "payment_recovery.commitments.";
@@ -137,7 +218,7 @@ window.payment_recovery_ui.mountAdvanced = function(options) {
 
         return new Promise((resolve, reject) => {
 
-            frappe.call({
+            panelCall({
 
                 method,
 
@@ -219,6 +300,7 @@ window.payment_recovery_ui.mountAdvanced = function(options) {
     }
 
     function errorMessage() {
+        if (!alive()) return;
 
         frappe.show_alert({
             message: __("Recovery operation failed. Review the server response."),
@@ -258,7 +340,7 @@ window.payment_recovery_ui.mountAdvanced = function(options) {
             }
             fields.forEach(restrict);
         }
-        const d = window.payment_recovery_ui.makeDialog({
+        const d = makeDialog({
 
             title: __(title),
 
@@ -322,7 +404,7 @@ window.payment_recovery_ui.mountAdvanced = function(options) {
 
     function previewDialog(title, result, submit) {
 
-        const d = window.payment_recovery_ui.makeDialog({
+        const d = makeDialog({
 
             title: __(title),
 
@@ -376,7 +458,7 @@ window.payment_recovery_ui.mountAdvanced = function(options) {
 
     function showDetails(result) {
 
-        const d = window.payment_recovery_ui.makeDialog({
+        const d = makeDialog({
 
             title: __("Recovery Record Details"),
 
@@ -2524,7 +2606,7 @@ window.payment_recovery_ui.mountAdvanced = function(options) {
 
     page.add_menu_item(
         __("Payment Recovery Center"),
-        () => frappe.set_route(
+        () => route(
             "payment-recovery-center"
         )
     );
@@ -2537,7 +2619,15 @@ window.payment_recovery_ui.mountCredit = function(options) {
 
     const embedded = Boolean(options.customer);
     const page = options.page;
-    const alive = () => !embedded || document.documentElement.contains(page.main[0]);
+    const alive = () => (!options.isCurrent || options.isCurrent())
+        && (!embedded || document.documentElement.contains(page.main[0]));
+    const makeDialog = definition => window.payment_recovery_ui.panelDialog(options, alive, definition);
+    const panelCall = request => window.payment_recovery_ui.panelRequest(options, alive, request);
+    const route = (...args) => {
+        if (!alive()) return;
+        if (options.company) frappe.route_options = {...frappe.route_options, company: options.company};
+        return frappe.set_route(...args);
+    };
 
 
     const API = "payment_recovery.credit.api.";
@@ -2987,7 +3077,7 @@ window.payment_recovery_ui.mountCredit = function(options) {
 
     function rpc(method, args, type, callback, done) {
 
-        frappe.call({
+        panelCall({
             method: API + method,
             args: args || {},
             type: type || "GET",
@@ -3546,7 +3636,7 @@ window.payment_recovery_ui.mountCredit = function(options) {
 
     function riskRpc(method, args, success, failure) {
 
-        return frappe.call({
+        return panelCall({
             method: RISK_API + method,
             args: args || {},
             type: "GET",
@@ -4337,7 +4427,7 @@ window.payment_recovery_ui.mountCredit = function(options) {
             {name},
             function(row) {
 
-                const dialog = window.payment_recovery_ui.makeDialog({
+                const dialog = makeDialog({
                     title: __("Credit Risk Details"),
                     size: "large",
                     fields: [{
@@ -4716,7 +4806,7 @@ window.payment_recovery_ui.mountCredit = function(options) {
 
     function showCustomerRiskHistory(customer) {
 
-        const dialog = window.payment_recovery_ui.makeDialog({
+        const dialog = makeDialog({
             title: __("Customer Risk History"),
             size: "extra-large",
             fields: [{
@@ -4874,7 +4964,7 @@ window.payment_recovery_ui.mountCredit = function(options) {
         if (!alive()) return;
         if (embedded && (profile.customer !== options.customer || currentTab === "Approvals")) return;
 
-        const dialog = embedded ? {hide(){},show(){},fields_dict:{profile:{$wrapper:content.empty()}}} : window.payment_recovery_ui.makeDialog({
+        const dialog = embedded ? {hide(){},show(){},fields_dict:{profile:{$wrapper:content.empty()}}} : makeDialog({
             title: profile.customer_name,
             size: "extra-large",
             fields: [
@@ -5075,7 +5165,7 @@ window.payment_recovery_ui.mountCredit = function(options) {
 
                         dialog.hide();
 
-                        frappe.set_route(
+                        route(
                             "Form",
                             "Sales Order",
                             order.name
@@ -5179,7 +5269,7 @@ window.payment_recovery_ui.mountCredit = function(options) {
                     customer: profile.customer
                 };
 
-                frappe.set_route("customer-360");
+                route("customer-360");
             },
             true
         );
@@ -5207,7 +5297,7 @@ window.payment_recovery_ui.mountCredit = function(options) {
         buildArgs
     ) {
 
-        const dialog = window.payment_recovery_ui.makeDialog({
+        const dialog = makeDialog({
             title: __(title),
             fields,
 
@@ -5521,7 +5611,7 @@ window.payment_recovery_ui.mountCredit = function(options) {
         }
 
         const dialog =
-            window.payment_recovery_ui.makeDialog(options);
+            makeDialog(options);
 
         const parent =
             dialog.fields_dict.details.$wrapper;
@@ -5662,7 +5752,7 @@ window.payment_recovery_ui.mountCredit = function(options) {
 
     page.add_inner_button(
         __("Permanent Requests"),
-        () => frappe.set_route(
+        () => route(
             "List", "Credit Limit Request"
         ),
         __("Credit History")
@@ -5670,7 +5760,7 @@ window.payment_recovery_ui.mountCredit = function(options) {
 
     page.add_inner_button(
         __("Temporary Requests"),
-        () => frappe.set_route(
+        () => route(
             "List", "Temporary Credit Request"
         ),
         __("Credit History")
@@ -5678,7 +5768,7 @@ window.payment_recovery_ui.mountCredit = function(options) {
 
     page.add_inner_button(
         __("Hold & Release History"),
-        () => frappe.set_route(
+        () => route(
             "List", "Credit Hold Request"
         ),
         __("Credit History")
@@ -5686,7 +5776,7 @@ window.payment_recovery_ui.mountCredit = function(options) {
 
     page.add_inner_button(
         __("Recovery Center"),
-        () => frappe.set_route(
+        () => route(
             "payment-recovery-center"
         )
     );
@@ -5699,7 +5789,15 @@ window.payment_recovery_ui.mountRecovery = function(options) {
 
     const embedded = Boolean(options.customer);
     const page = options.page;
-    const alive = () => !embedded || document.documentElement.contains(page.main[0]);
+    const alive = () => (!options.isCurrent || options.isCurrent())
+        && (!embedded || document.documentElement.contains(page.main[0]));
+    const makeDialog = definition => window.payment_recovery_ui.panelDialog(options, alive, definition);
+    const panelCall = request => window.payment_recovery_ui.panelRequest(options, alive, request);
+    const route = (...args) => {
+        if (!alive()) return;
+        if (options.company) frappe.route_options = {...frappe.route_options, company: options.company};
+        return frappe.set_route(...args);
+    };
 
 
     const root = $("<div>")
@@ -5709,7 +5807,7 @@ window.payment_recovery_ui.mountRecovery = function(options) {
     $('<button>').attr('type','button').addClass('btn btn-default btn-sm')
         .text(__('Communications')).on('click',() => {
             frappe.route_options={communication_customer:options.customer || null};
-            frappe.set_route('recovery-communication-center');
+            route('recovery-communication-center');
         }).appendTo(root);
 
     if (!document.getElementById("pr-recovery-dashboard-css")) $("<style>",{id:"pr-recovery-dashboard-css"}).text(`
@@ -5838,7 +5936,7 @@ window.payment_recovery_ui.mountRecovery = function(options) {
 
     function shortcut(label, doctype) {
         button(links, label, () => {
-            frappe.set_route("List", doctype);
+            route("List", doctype);
         });
     }
 
@@ -5850,9 +5948,8 @@ window.payment_recovery_ui.mountRecovery = function(options) {
         links,
         "Recovery Settings",
         () => {
-            frappe.set_route(
-                "Form", "Payment Recovery Settings"
-            );
+            if (!options.company || options.isDefaultCompany) route('Form', 'Payment Recovery Settings');
+            else route('Form', 'Recovery Company Settings', options.company);
         }
     );
 
@@ -6047,7 +6144,7 @@ window.payment_recovery_ui.mountRecovery = function(options) {
                 .appendTo($("<td>").appendTo(tr));
 
             button(actions, "Open", () => {
-                frappe.set_route(
+                route(
                     "Form",
                     "Customer Recovery Account",
                     row.name
@@ -6071,7 +6168,7 @@ window.payment_recovery_ui.mountRecovery = function(options) {
 
     function openFollowup(row) {
 
-        const dialog = window.payment_recovery_ui.makeDialog({
+        const dialog = makeDialog({
             title: __("Record Payment Follow-up"),
             size: "large",
             fields: [
@@ -6170,7 +6267,7 @@ window.payment_recovery_ui.mountRecovery = function(options) {
 
             primary_action(values) {
 
-                frappe.call({
+                panelCall({
                     method: "payment_recovery.followup.record_followup",
                     type: "POST",
                     btn: dialog.get_primary_btn(),
@@ -6214,7 +6311,7 @@ window.payment_recovery_ui.mountRecovery = function(options) {
 
     function openWhatsApp(row) {
 
-        frappe.call({
+        panelCall({
             method: "payment_recovery.whatsapp.get_whatsapp_data",
             args: {
                 recovery_account: row.name
@@ -6291,7 +6388,7 @@ window.payment_recovery_ui.mountRecovery = function(options) {
                         signature;
                 }
 
-                const dialog = window.payment_recovery_ui.makeDialog({
+                const dialog = makeDialog({
                     title: __("WhatsApp Payment Reminder"),
                     size: "large",
 
@@ -6427,7 +6524,7 @@ window.payment_recovery_ui.mountRecovery = function(options) {
 
     function loadDashboard() {
 
-        frappe.call({
+        panelCall({
             method: "payment_recovery.dashboard.get_dashboard",
             freeze: true,
             freeze_message: __("Loading Recovery Center..."),
@@ -6467,7 +6564,7 @@ window.payment_recovery_ui.mountRecovery = function(options) {
                                 "Refresh recovery balances from Payment Ledger?",
                                 function() {
 
-                                    frappe.call({
+                                    panelCall({
                                         method: "payment_recovery.dashboard.refresh_balances",
                                         type: "POST",
                                         freeze: true,
@@ -6515,7 +6612,7 @@ window.payment_recovery_ui.mountRecovery = function(options) {
 
     page.add_menu_item(
         __("Advanced Recovery Center"),
-        () => frappe.set_route(
+        () => route(
             "advanced-recovery-center"
         )
     );
@@ -6525,7 +6622,7 @@ window.payment_recovery_ui.mountRecovery = function(options) {
         .addClass("btn btn-primary btn-sm")
         .text(__("Advanced Recovery"))
         .on("click", function() {
-            frappe.set_route(
+            route(
                 "advanced-recovery-center"
             );
         })
@@ -6551,6 +6648,14 @@ window.payment_recovery_ui.mountForecast = function(options) {
 
     const parent = options.page.main;
     const customer = options.customer;
+    const alive = () => (!options.isCurrent || options.isCurrent())
+        && document.documentElement.contains(parent[0]);
+    const panelCall = request => window.payment_recovery_ui.panelRequest(options, alive, request);
+    const route = (...args) => {
+        if (!alive()) return;
+        if (options.company) frappe.route_options = {...frappe.route_options, company: options.company};
+        return frappe.set_route(...args);
+    };
 
     if (!customer) return;
 
@@ -6615,6 +6720,7 @@ window.payment_recovery_ui.mountForecast = function(options) {
 
     async function loadForecast() {
 
+        if (!alive()) return;
         const request = ++sequence;
 
         content.empty();
@@ -6624,7 +6730,7 @@ window.payment_recovery_ui.mountForecast = function(options) {
 
         try {
 
-            const response = await frappe.call({
+            const response = await panelCall({
                 method:
                     "payment_recovery.forecasting.api."
                     + "get_customer_forecast_panel",
@@ -6636,7 +6742,7 @@ window.payment_recovery_ui.mountForecast = function(options) {
 
             if (
                 request !== sequence ||
-                !document.documentElement.contains(root[0])
+                !alive() || !document.documentElement.contains(root[0])
             ) return;
 
             const data = response.message;

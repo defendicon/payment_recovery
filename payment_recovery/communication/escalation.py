@@ -1,6 +1,7 @@
 """Independent, scoped internal escalation lifecycle; never sends a message."""
 from hashlib import sha256
 
+from payment_recovery.configuration.scope import company_endpoint
 import frappe
 from frappe.utils import today,getdate,now_datetime,add_to_date
 from payment_recovery.communication.service import (
@@ -95,7 +96,8 @@ def audit(document,previous,reason):
 
 
 @frappe.whitelist()
-def preview_escalation(recovery_account,rule):
+@company_endpoint()
+def preview_escalation(recovery_account,rule, company=None):
     account,settings=authorize_account(recovery_account)
     configuration=require_enabled(account.company)
     if not configuration.enable_escalation:
@@ -106,7 +108,8 @@ def preview_escalation(recovery_account,rule):
 
 
 @frappe.whitelist(methods=['POST'])
-def open_escalation(recovery_account,rule,reference,reason):
+@company_endpoint()
+def open_escalation(recovery_account,rule,reference,reason, company=None):
     reason=text(reason)
     with atomic():
         account,settings=authorize_account(recovery_account,lock=True)
@@ -138,7 +141,8 @@ def open_escalation(recovery_account,rule,reference,reason):
 
 
 @frappe.whitelist(methods=['POST'])
-def review_escalation(escalation,action,reason):
+@company_endpoint()
+def review_escalation(escalation,action,reason, company=None):
     if action not in ('Acknowledge','Resolve','Reopen'):
         frappe.throw('Invalid escalation action.')
     reason=text(reason)
@@ -176,7 +180,8 @@ def review_escalation(escalation,action,reason):
 
 
 @frappe.whitelist()
-def get_escalation_actions(escalation):
+@company_endpoint()
+def get_escalation_actions(escalation, company=None):
     document=frappe.get_doc(ESCALATION,escalation)
     document.check_permission('read')
     from payment_recovery.recovery import get_settings

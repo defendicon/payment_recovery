@@ -1,3 +1,4 @@
+from payment_recovery.configuration.scope import company_endpoint
 import frappe
 
 from frappe.utils import cint, getdate, today
@@ -293,7 +294,8 @@ def bounded_integer(value, minimum, maximum):
 
 
 @frappe.whitelist(methods=["GET"])
-def get_context(recovery_account=None):
+@company_endpoint()
+def get_context(recovery_account=None, company=None):
 
     settings, names = access(
         recovery_account
@@ -368,6 +370,7 @@ def get_context(recovery_account=None):
 
 
 @frappe.whitelist(methods=["GET"])
+@company_endpoint()
 def list_register(
     register,
     recovery_account=None,
@@ -375,6 +378,7 @@ def list_register(
     search=None,
     page=1,
     page_size=25,
+    company=None,
 ):
 
     if register not in REGISTERS:
@@ -535,7 +539,8 @@ def list_register(
 
 
 @frappe.whitelist(methods=["GET"])
-def get_summary(recovery_account=None):
+@company_endpoint()
+def get_summary(recovery_account=None, company=None):
 
     settings, names = access(
         recovery_account
@@ -702,7 +707,8 @@ def get_summary(recovery_account=None):
 
 
 @frappe.whitelist(methods=["GET"])
-def get_details(register, name):
+@company_endpoint()
+def get_details(register, name, company=None):
 
     if register not in REGISTERS:
 

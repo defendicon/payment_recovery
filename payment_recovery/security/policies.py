@@ -161,19 +161,14 @@ def require(capability):
 
 def can_access_company(company):
 
-    if not company:
-        return False
+    from payment_recovery.configuration.context import current_company
+    from payment_recovery.configuration.registry import default_company
+    from payment_recovery.configuration.scope import permitted_companies
 
-    if not can("view_dashboard"):
-        return False
-
-    return bool(
-        frappe.has_permission(
-            "Company",
-            "read",
-            doc=company,
-         ignore_share_permissions=True)
-    )
+    # Business services without an explicit context preserve the legacy default.
+    # Native list/document hooks may span all permitted configured companies.
+    selected = current_company() or default_company()
+    return bool(company and company == selected and company in permitted_companies())
 
 
 def can_access_account(account):

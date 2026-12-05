@@ -1,9 +1,11 @@
+from payment_recovery.configuration.scope import company_endpoint
 import frappe
 
 from payment_recovery.commitments import service
 
 
 @frappe.whitelist(methods=["POST"])
+@company_endpoint()
 def preview_commitment(
     recovery_account,
     commitment_title,
@@ -13,6 +15,7 @@ def preview_commitment(
     purpose_invoice=None,
     purpose_description=None,
     remarks=None,
+    company=None,
 ):
 
     request = service.validate_request(
@@ -31,6 +34,7 @@ def preview_commitment(
 
 
 @frappe.whitelist(methods=["POST"])
+@company_endpoint()
 def create_commitment(
     recovery_account,
     commitment_title,
@@ -40,6 +44,7 @@ def create_commitment(
     purpose_invoice=None,
     purpose_description=None,
     remarks=None,
+    company=None,
 ):
 
     request = service.validate_request(

@@ -1,3 +1,4 @@
+from payment_recovery.configuration.scope import company_endpoint
 import frappe
 
 from frappe.utils import flt
@@ -155,7 +156,8 @@ def get_visible_requests(doctype, company, status=None):
 
 
 @frappe.whitelist(methods=["GET"])
-def get_dashboard():
+@company_endpoint()
+def get_dashboard(company=None):
 
     settings = check_credit_access()
 
@@ -409,7 +411,8 @@ def get_dashboard():
 
 
 @frappe.whitelist(methods=["GET"])
-def get_customer_profile(customer):
+@company_endpoint()
+def get_customer_profile(customer, company=None):
 
     check_credit_access()
 
@@ -421,9 +424,11 @@ def get_customer_profile(customer):
 
 
 @frappe.whitelist(methods=["GET"])
+@company_endpoint()
 def get_credit_requests(
     request_type,
     status=None,
+    company=None,
 ):
 
     settings = check_credit_access()
@@ -444,11 +449,13 @@ def get_credit_requests(
 
 
 @frappe.whitelist(methods=["POST"])
+@company_endpoint()
 def submit_permanent_request(
     customer,
     requested_limit,
     requested_credit_days,
     reason,
+    company=None,
 ):
 
     check_credit_access()
@@ -466,12 +473,14 @@ def submit_permanent_request(
 
 
 @frappe.whitelist(methods=["POST"])
+@company_endpoint()
 def submit_temporary_request(
     customer,
     additional_limit,
     valid_from,
     valid_until,
     reason,
+    company=None,
 ):
 
     check_credit_access()
@@ -490,12 +499,14 @@ def submit_temporary_request(
 
 
 @frappe.whitelist(methods=["POST"])
+@company_endpoint()
 def submit_hold_request(
     customer,
     action,
     category,
     reason,
     review_date=None,
+    company=None,
 ):
 
     check_credit_access()
@@ -514,11 +525,13 @@ def submit_hold_request(
 
 
 @frappe.whitelist(methods=["POST"])
+@company_endpoint()
 def decide_request(
     request_type,
     request,
     decision,
     reason,
+    company=None,
 ):
 
     settings = check_credit_access()

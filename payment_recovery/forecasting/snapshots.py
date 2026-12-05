@@ -3,6 +3,8 @@ import json
 
 from contextvars import ContextVar
 
+from payment_recovery.configuration.scope import company_endpoint
+from payment_recovery.security.read_scope import scoped_read
 import frappe
 
 from frappe.utils import today, now_datetime, getdate
@@ -319,7 +321,8 @@ def create_snapshot(settings, days=None, preview=False):
 
 
 @frappe.whitelist(methods=["POST"])
-def save_forecast_snapshot(days=None):
+@company_endpoint(capability='manage_settings')
+def save_forecast_snapshot(days=None, company=None):
 
     return create_snapshot(
         get_settings(),
@@ -328,7 +331,9 @@ def save_forecast_snapshot(days=None):
 
 
 @frappe.whitelist()
-def list_forecast_snapshots():
+@company_endpoint(capability='manage_settings')
+@scoped_read
+def list_forecast_snapshots(company=None):
 
     settings = get_settings()
 
@@ -355,7 +360,9 @@ def list_forecast_snapshots():
 
 
 @frappe.whitelist()
-def evaluate_snapshot(name):
+@company_endpoint(capability='manage_settings')
+@scoped_read
+def evaluate_snapshot(name, company=None):
 
     settings = get_settings()
 

@@ -1,4 +1,5 @@
 from payment_recovery.security.policies import can, require, can_access_company
+from payment_recovery.configuration.scope import company_endpoint
 import frappe
 from frappe.utils import flt, today, getdate
 from payment_recovery.recovery import (
@@ -20,7 +21,8 @@ def check_access():
 
 
 @frappe.whitelist()
-def get_dashboard():
+@company_endpoint()
+def get_dashboard(company=None):
 
     check_access()
 
@@ -124,7 +126,8 @@ def get_dashboard():
 
 
 @frappe.whitelist(methods=["POST"])
-def refresh_balances():
+@company_endpoint()
+def refresh_balances(company=None):
 
     check_access()
 

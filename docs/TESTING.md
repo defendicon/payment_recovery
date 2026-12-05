@@ -232,3 +232,108 @@ field denial and unchanged complete accounting hashes around reads. The scope me
 has nested/error cleanup coverage. Latest maintained results: 103 Python, 26 Node,
 16 analytics database and five analytics HTTP cases; consult the status checkpoint
 for release/deployment boundaries.
+
+## Phase 8 configuration foundation — private verification
+
+Current results: 113 site-free unit tests, 26 Node regressions, nine native configuration database cases,
+two independent-session configuration races, three authenticated loopback HTTP cases
+and Chromium native configuration desktop/mobile checks PASS. Nine existing forecasting and sixteen existing
+analytics DB regressions also PASS (250 promises: 633 queries/about 0.3 seconds).
+Four supported isolated migrations preserve complete raw Single settings and six
+accounting full-content hashes. Configuration DB/race checks hash the same contents
+before/after operations; rollback is not their sole evidence. No production tests
+or real messages. Run database suites sequentially: overlapping chart creation and
+fixture metadata mutation can legitimately conflict under MariaDB snapshot isolation.
+
+Commands use the bench env Python. Site-free: `python -m unittest discover -s
+payment_recovery/tests -q`. From guarded private QA `sites` directory:
+`python -m payment_recovery.tests.integration_company_configuration`, then
+`PR_QA_SITE=recovery-qa.invalid python -m
+payment_recovery.tests.concurrency_company_configuration`, then
+`python -m payment_recovery.tests.http_company_configuration`. Follow the private
+infrastructure checkpoint for interpreter/credential paths; never use production.
+The browser script is `payment_recovery/tests/browser_company_configuration.cjs`
+with the existing private Playwright/password environment. It reads the fixture
+created by the HTTP suite and exercises an unsaved native form; no form is saved.
+
+Coverage: default Single authority/duplicate rejection, explicit/context resolution,
+PKR/USD separation, current account metadata, flags/thresholds/intervals, enabled users,
+restricted native create/save/list/direct read, revocation, old/new sharing denial,
+immutable identity/db_set/deletion guards and native UI account/currency switching.
+Independent races verify exactly one native registration and stale default editor
+rollback/retry followed by the intended validation denial. No default rebind commits.
+Additional guarded suites: `python -m payment_recovery.tests.integration_company_scope`
+and `python -m payment_recovery.tests.http_company_scope`. The former checks twelve
+same-customer/two-company native/forecast/analytics/sync cases and compares full raw
+Single/six financial contents before rollback and afterward. It includes a normally
+submitted USD journal, authorized promise and Customer360/credit/dashboard checks.
+The latter verifies
+actual Frappe HTTP argument filtering, unauthorized-default denial, native lists and
+separate USD results plus operational dashboard/Customer360/credit/ledger/aging/
+communication routing, restoring temporary synthetic activation afterward. Run ALL
+shared-DB suites sequentially. Site-free tests now116/Node26 pass; analytics16 remains
+below its query/time budget (926SQL/about0.400s for250promises).
+Company job DB/race/RQ, Forecast Center company browser and consolidated native/HTTP
+checks now have initial evidence below. Comprehensive reference/Desk coverage and
+final Phase 8 release/deployment gates remain pending.
+
+### Company jobs and Forecast Center — current private slice
+
+124 site-free Python and30 Forecast Center Node tests pass, including company
+transaction isolation/durable identity and stale company responses/confirmation/
+conflict backoff. Initial company DB5, independent races3 and dedicated forked RQ
+pass. Four supported migrations preserve raw owner/company settings and six complete
+financial tables and replace seven schedules without old duplicates. Fresh installation
+passes the final corrected no-company DISABLED check. Chromium passes desktop/mobile
+Forecast Center company selection, explicit requests, delayed PKR-versus-USD response
+isolation and own settings form. New consolidated DB4 and company HTTP6 pass for
+separate currency/native/source scope, disabled metadata and export denial. Final
+reruns after fixture/conflict refinements and remaining Desk/reference gates are
+tracked in DEVELOPMENT_STATUS; these results do not constitute Phase8 release.
+
+Run these shared-DB modules sequentially from the private synthetic sites directory:
+`payment_recovery.tests.integration_company_jobs`,
+`payment_recovery.tests.concurrency_company_jobs` (requires PR_QA_SITE),
+`payment_recovery.tests.queue_company_jobs`,
+`payment_recovery.tests.integration_company_migrations`,
+`payment_recovery.tests.integration_company_consolidated`.
+The updated `http_company_scope` includes consolidated native/API/export checks.
+`browser_company_forecast.cjs` uses the private Playwright runtime and a temporary
+synthetic scheduler-company fixture; preserve/restore activation around it. Never
+use production or general notification queues for these tests.
+
+Final current slice:124 Python/30Node,79 sequential DB cases, company races3 plus
+original forecast races8, dedicated real company RQ, company HTTP7 and both actual
+administrator/additional-only Chromium flows PASS. Final four supported migrations
+preserve owner/company settings/six financial contents, five native reports, new
+configuration Page and exact Workspace source bytes. The guarded
+`python -m payment_recovery.tests.browser_company_driver` restores activation and
+uses an ephemeral real named-user session, disabling that QA user afterward.
+Use `tests.metadata.import_metadata` for private metadata setup: direct Workspace
+imports in developer mode can trigger native source export/delete hooks. Its native
+fixture context prevents that and checks source bytes; supported migration is safe.
+A delayed-response browser probe must not await Frappe's AJAX-idle route promise
+while holding the response being awaited. No wider Phase8 release is implied.
+
+Phase8 native identity verification (unreleased):
+`python -m payment_recovery.tests.integration_account_identity` runs four guarded
+private-site cases: arbitrary-key duplicate rejection, immutable company/customer/key
+through save/ignore_validate/db_set, same customer across companies and history/key
+preservation, and a raw-insert constraint bypass attempt.
+`PR_QA_SITE=<isolated.invalid> python -m payment_recovery.tests.concurrency_account_identity`
+runs two true independent writer races with different keys; native and raw insertion
+each leave exactly one company/customer pair. Both suites PASS. Repeated constraint
+DDL and four supported migrations preserve exact account/history/settings and six
+financial table contents. Python127 PASS. Node33 PASS includes detached panel data,
+late cleanup and retained-dialog mutation denial. Combined company/Customer360 and all-center browser
+verification PASS for Administrator and an additional-only named real session; no production enabled tests or migration were run.
+
+A genuinely fresh final-source isolated namespace also PASS: composite unique
+account identity, five reports, configuration Page, no registered company/default,
+authorized initial Single write/setup metadata, seven company jobs DISABLED, default
+retention365 and all seven forecast flags OFF; no accounts/policies/financial rows.
+The final ordered full server gate driver PASS all23 modules: DB84 cases, races15,
+three actual dedicated RQ modules, authenticated HTTP29, combined Administrator/
+named-browser driver and four supported migrations. Supplemental native Data Import
+controller gate PASS all28 standalone models for Administrator and a named manager
+(56 combinations), before file/row processing. Deployment remains a separate gate.

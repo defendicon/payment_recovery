@@ -1,6 +1,7 @@
 import hashlib
 import json
 
+from payment_recovery.configuration.scope import company_endpoint
 import frappe
 
 from payment_recovery.assignment_log import insert_assignment_log
@@ -137,7 +138,8 @@ def validate_officer(user, company, customer=None):
 
 
 @frappe.whitelist()
-def get_assignment_data():
+@company_endpoint()
+def get_assignment_data(company=None):
 
     settings = check_access()
 
@@ -214,12 +216,14 @@ def get_assignment_data():
 
 
 @frappe.whitelist(methods=["POST"])
+@company_endpoint()
 def assign_customers(
     recovery_accounts,
     new_officer,
     reason,
     dry_run=True,
     expected_versions=None,
+    company=None,
 ):
 
     settings = check_access()

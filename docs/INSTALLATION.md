@@ -125,3 +125,40 @@ deployment has passed those gates; new deployments still require their own check
 or build through a QA assets symlink. Private upgrade checks preserve full raw
 settings and accounting contents; fresh-install verification is recorded separately
 in [Development status](DEVELOPMENT_STATUS.md). Source presence is not deployment.
+
+## Phase 8 configuration upgrade — development only
+
+New schema `Recovery Company Settings` stores additional companies. The legacy
+Single is directly registered as its existing company: no owner settings copy,
+activation, account backfill or financial mutation occurs during migration. Native
+Single validation stays compatible before the new table exists. Additional-company
+accounts must be leaf Receivable in the company's currency; foreign-currency
+receivable configuration remains unsupported. Cross-company currencies are separate.
+
+Four supported private migrations across existing and fresh namespaces preserve all
+raw Single rows and six accounting table contents. Final-source fresh installation and four supported isolated upgrades PASS.
+Production runtime/worker/assets and deployment preservation remain gated.
+Do not infer Phase 8 release from this development schema or run enabled production
+multi-company tests. The current production release remains Phase 7.
+
+Current development additionally changes runtime settings resolution/native read
+scopes and optional API company arguments; reports accept authorized company filters.
+These runtime changes need their own final upgrade/worker/browser/export/company-job
+checks. The previous four migrations certify the configuration foundation only.
+
+Company-job migrations preserve existing frequencies but replace seven registered
+method paths with `configuration.jobs.scheduled_*_cycle`; verify obsolete methods
+are absent to avoid duplicate cycles. Four private supported migrations preserve
+complete owner/company settings and six financial tables. A separate genuinely
+fresh Phase8 namespace installs current company schema, five reports and seven
+company jobs with no accounts/configurations/policies/financial transactions, OFF
+forecast flags and default retention365. Its final check found and fixed an empty
+registry returning SUCCESS instead of DISABLED. Final exact-source upgrade/build/
+worker/assets/production verification remains a release gate.
+
+Phase8 identity upgrade preflight is read-only and stops before migration when
+recovery accounts contain duplicate company/customer pairs or incomplete identities.
+It reports aggregate counts without exposing customers. There is no automatic repair.
+A successful isolated upgrade adds a composite unique constraint and preserves all
+existing keys and assignment history. This DDL belongs only to installation/migration,
+never to a request or financial transaction. Production deployment remains gated.

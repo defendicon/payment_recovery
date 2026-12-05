@@ -2,6 +2,7 @@ import frappe
 from frappe.model.document import Document
 from frappe.utils import getdate
 from payment_recovery.recovery import get_settings
+from payment_recovery.configuration.scope import authorized_company
 from payment_recovery.security.policies import (
     require, can_access_company, require_account,
 )
@@ -11,6 +12,10 @@ from payment_recovery.forecasting.engine import money, ZERO
 class RecoveryTarget(Document):
 
     def validate(self):
+        with authorized_company(self.company, capability="manage_settings"):
+            self.validate_company()
+
+    def validate_company(self):
 
         require("manage_settings")
 

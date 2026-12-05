@@ -1,3 +1,4 @@
+from payment_recovery.configuration.scope import company_endpoint
 import frappe
 
 from collections import Counter
@@ -259,7 +260,8 @@ def get_visible_records(
 
 
 @frappe.whitelist(methods=["GET"])
-def get_risk_summary():
+@company_endpoint()
+def get_risk_summary(company=None):
 
     settings = check_risk_access()
 
@@ -374,6 +376,7 @@ def get_risk_summary():
 
 
 @frappe.whitelist(methods=["GET"])
+@company_endpoint()
 def get_risk_records(
     status="Open",
     severity=None,
@@ -382,6 +385,7 @@ def get_risk_records(
     search=None,
     page=1,
     page_size=25,
+    company=None,
 ):
 
     settings = check_risk_access()
@@ -450,11 +454,13 @@ def get_risk_records(
 
 
 @frappe.whitelist(methods=["GET"])
+@company_endpoint()
 def get_customer_risks(
     customer,
     status="All",
     page=1,
     page_size=25,
+    company=None,
 ):
 
     check_risk_access()
@@ -470,7 +476,8 @@ def get_customer_risks(
 
 
 @frappe.whitelist(methods=["GET"])
-def get_risk_details(name):
+@company_endpoint()
+def get_risk_details(name, company=None):
 
     settings = check_risk_access()
 
@@ -514,7 +521,8 @@ def get_risk_details(name):
 
 
 @frappe.whitelist(methods=["GET"])
-def get_top_exposure(limit=10):
+@company_endpoint()
+def get_top_exposure(limit=10, company=None):
 
     settings = check_risk_access()
 

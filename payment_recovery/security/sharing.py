@@ -19,6 +19,7 @@ PROTECTED_DOCTYPES = frozenset({
     "Credit Hold Request",
     "Credit Risk Register",
     "Payment Recovery Settings",
+    "Recovery Company Settings",
 })
 
 MASTER_DOCTYPES = frozenset({

@@ -6,6 +6,7 @@ increase cash. Source overflow fails closed instead of returning partial totals.
 """
 from collections import defaultdict
 
+from payment_recovery.configuration.scope import authorized_company
 import frappe
 from frappe import _
 from frappe.utils import today
@@ -135,37 +136,38 @@ def run(values=None):
         filters = policy.parse_filters('collections', {} if values is None else values, today=today())
     except ValueError as error:
         frappe.throw(_(str(error)))
-    settings = get_settings()
-    currency = engine.check_access(settings)
-    if filters.company and filters.company != settings.company:
-        deny()
-    accounts = account_scope(settings, filters)
-    receipts = historical_receipts(settings, accounts, filters, currency)
-    use_purpose = filters.group_by == 'purpose' or filters.purpose_code
-    facts = purpose_rows(settings, accounts, receipts, currency) if use_purpose else receipts
-    if filters.purpose_code:
-        facts = [row for row in facts if row['purpose'] == filters.purpose_code]
-    group = filters.group_by
-    dimensions = {'officer': 'historical_officer', 'day': 'date', 'payment_mode': 'payment_mode'}
-    if group:
-        totals = defaultdict(lambda: metrics.ZERO)
-        identities = defaultdict(set)
-        for row in facts:
-            key = row.get(dimensions.get(group, group)) or 'Unspecified'
-            totals[key] += row['amount']
-            identities[key].add(row['reference'])
-        records = [dict(dimension=key, amount=totals[key], receipt_count=len(identities[key]), currency=currency)
-                   for key in sorted(totals)]
-    else:
-        records = sorted(facts, key=lambda row: (row['date'], row['reference'], row.get('purpose', '')))
-    amount = sum((row['amount'] for row in facts), metrics.ZERO)
-    return dict(company=settings.company, currency=currency, as_of=str(filters.as_of),
-        from_date=str(filters.from_date), to_date=str(filters.to_date),
-        time_basis=filters.time_basis, group_by=group,
-        definition='Submitted non-opening Customer Receive Payment Entries on the configured receivable account; base_received_amount. Current authorized portfolio. Purpose confirmations partition cash; applications are not extra receipts.',
-        total_amount=amount, receipt_count=len({row['reference'] for row in facts}),
-        total_rows=len(records), page=filters.page, page_size=filters.page_size,
-        records=records[filters.offset:filters.offset + filters.page_size], accounting_writes=0)
+    with authorized_company(filters.company):
+        settings = get_settings()
+        currency = engine.check_access(settings)
+        if filters.company and filters.company != settings.company:
+            deny()
+        accounts = account_scope(settings, filters)
+        receipts = historical_receipts(settings, accounts, filters, currency)
+        use_purpose = filters.group_by == 'purpose' or filters.purpose_code
+        facts = purpose_rows(settings, accounts, receipts, currency) if use_purpose else receipts
+        if filters.purpose_code:
+            facts = [row for row in facts if row['purpose'] == filters.purpose_code]
+        group = filters.group_by
+        dimensions = {'officer': 'historical_officer', 'day': 'date', 'payment_mode': 'payment_mode'}
+        if group:
+            totals = defaultdict(lambda: metrics.ZERO)
+            identities = defaultdict(set)
+            for row in facts:
+                key = row.get(dimensions.get(group, group)) or 'Unspecified'
+                totals[key] += row['amount']
+                identities[key].add(row['reference'])
+            records = [dict(dimension=key, amount=totals[key], receipt_count=len(identities[key]), currency=currency)
+                       for key in sorted(totals)]
+        else:
+            records = sorted(facts, key=lambda row: (row['date'], row['reference'], row.get('purpose', '')))
+        amount = sum((row['amount'] for row in facts), metrics.ZERO)
+        return dict(company=settings.company, currency=currency, as_of=str(filters.as_of),
+            from_date=str(filters.from_date), to_date=str(filters.to_date),
+            time_basis=filters.time_basis, group_by=group,
+            definition='Submitted non-opening Customer Receive Payment Entries on the configured receivable account; base_received_amount. Current authorized portfolio. Purpose confirmations partition cash; applications are not extra receipts.',
+            total_amount=amount, receipt_count=len({row['reference'] for row in facts}),
+            total_rows=len(records), page=filters.page, page_size=filters.page_size,
+            records=records[filters.offset:filters.offset + filters.page_size], accounting_writes=0)
 
 
 @frappe.whitelist(methods=['GET'])

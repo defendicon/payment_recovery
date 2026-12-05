@@ -2,6 +2,7 @@ import hashlib
 
 from contextvars import ContextVar
 
+from payment_recovery.configuration.scope import company_endpoint
 import frappe
 
 from frappe.utils import now_datetime, getdate
@@ -242,6 +243,7 @@ def confirmed_limit(capacity, invoice=None):
 
 
 @frappe.whitelist(methods=["POST"])
+@company_endpoint()
 def confirm_payment(
     payment_entry,
     purpose_code,
@@ -249,6 +251,7 @@ def confirm_payment(
     reason,
     recurring_agreement=None,
     target_commitment=None,
+    company=None,
 ):
 
     settings = get_settings()
@@ -646,13 +649,15 @@ def process_instruction(name):
 
 
 @frappe.whitelist(methods=["POST"])
-def apply_instruction(instruction):
+@company_endpoint()
+def apply_instruction(instruction, company=None):
 
     return process_instruction(instruction)
 
 
 @frappe.whitelist(methods=["POST"])
-def revoke_instruction(instruction, reason):
+@company_endpoint()
+def revoke_instruction(instruction, reason, company=None):
 
     settings = get_settings()
 

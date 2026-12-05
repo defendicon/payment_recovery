@@ -5,7 +5,7 @@ frappe.pages["advanced-recovery-center"].on_page_load = function(wrapper) {
         title: __("Advanced Recovery Center"),
         single_column: true
     });
-    const controller = window.payment_recovery_ui.mountAdvanced({page});
+    const controller = window.payment_recovery_ui.mountCompanyPage({wrapper, page, mount: window.payment_recovery_ui.mountAdvanced});
     wrapper.pr_advanced_reload = controller.reload;
 };
 

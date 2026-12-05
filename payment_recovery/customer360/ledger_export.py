@@ -1,6 +1,7 @@
 from html import escape
 from io import BytesIO
 
+from payment_recovery.configuration.scope import company_endpoint
 import frappe
 
 from frappe.utils import now_datetime
@@ -618,12 +619,14 @@ def build_pdf(statement):
 
 
 @frappe.whitelist(methods=["GET"])
+@company_endpoint()
 def export_statement(
     customer,
     from_date,
     to_date,
     expected_fingerprint,
     export_format="pdf",
+    company=None,
 ):
 
     if export_format not in (

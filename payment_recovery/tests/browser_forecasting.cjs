@@ -32,7 +32,11 @@ const password = fs.readFileSync(process.env.PR_QA_ADMIN_PASSWORD_FILE, 'utf8').
             page.locator('.pr-fc-horizon').selectOption('7')
         ]);
         const forecast = await context.request.get(base+'/api/method/payment_recovery.forecasting.api.get_forecast?days=7');
-        assert.equal((await forecast.json()).message.summary.committed,250,'Populated synthetic promise missing');
+        assert.ok((await forecast.json()).message.summary.committed >= 250,'Populated synthetic promise missing from company total');
+        const fixtureForecast = await context.request.get(base + '/api/method/payment_recovery.forecasting.api.get_forecast?' +
+            new URLSearchParams({days: '7', customer: 'Recovery QA Browser Customer'}));
+        assert.equal(fixtureForecast.status(), 200);
+        assert.equal((await fixtureForecast.json()).message.summary.committed, 250, 'Exact populated customer promise missing');
         let saved;
         for (let attempt=0; attempt<2; attempt++) {
             await page.getByRole('button',{name:'Save Forecast',exact:true}).click();

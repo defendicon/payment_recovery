@@ -21,7 +21,7 @@ RECEIPT='Recovery Webhook Receipt'
 def apply_status(configuration,body,timestamp,nonce,signature):
     """Caller owns transaction. Authentication precedes any body interpretation."""
     config=frappe.get_doc(s.POLICY,configuration)
-    settings=get_settings()
+    settings=get_settings(config.company)
     if (not settings.enabled or settings.company != config.company
             or not config.enabled or not config.enable_external_delivery):
         frappe.throw('Provider callback unavailable.',frappe.PermissionError)

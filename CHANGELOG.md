@@ -1,5 +1,37 @@
 # Release history
 
+## Phase 8 — unreleased development
+
+- Add native additional-company configuration with all activation flags OFF, exact
+  account/currency validation, immutable identity and native scoped permissions.
+- Retain the existing Single as the default company's only editable source; no
+  owner-value copying, financial writes or default activation during migration.
+- Add execution-local authorized company scope and constrained selector metadata.
+- Verify unit/native/HTTP/race/migration/native-form foundation gates privately.
+- Wire exact settings resolution, native account/credit/forecast/communication reads,
+  explicit forecast API company arguments and authorized analytics company filters.
+- Reject malformed child/allocation/communication account bindings and legacy shares.
+  Key report scope identities by user/company and discard them after each execution.
+- Stamp additional-company sync metadata on its configuration, preserving the Single;
+  callbacks/outbox resolve settings from their own policy/account company.
+- Add company transaction/lock dispatchers for seven existing schedules; durable
+  child-job company bindings, named-user scope and bounded transaction-owner retry.
+- Preserve InnoDB conflicts across recurring/allocation/lifecycle savepoint cleanup.
+- Add Forecast Center company selection with stale-response/confirmation/retry guards,
+  clearing cached figures before permission revalidation.
+- Avoid additional-only Desk boot failure on default Single permission probes;
+  retain native denial/forged-save/legacy-share protection and add company-aware
+  Settings sidebar navigation.
+- Add native consolidated collections/portfolio/commitment comparisons and separate
+  currency summaries; no FX or mixed-currency grand total.
+- Enforce immutable native company/customer/key identity and composite uniqueness,
+  with migration preflight and no rewriting of existing account keys or history.
+- Add Customer360/embedded and Recovery/Credit/Advanced/Assignment/Communication
+  company selection, explicit requests, stale-controller/dialog guards and cached
+  permission reauthorization. Preserve a native initial Single setup route.
+- Comprehensive reference coverage and full release/deployment are pending.
+  Production stays Phase 7.
+
 ## Phase 7 — released
 
 - Added scoped native collection and operational Script Reports in source.

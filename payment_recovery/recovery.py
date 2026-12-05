@@ -2,8 +2,11 @@ import frappe
 from frappe.utils import flt, today, now_datetime
 
 
-def get_settings():
-    settings = frappe.get_single("Payment Recovery Settings")
+def get_settings(company=None):
+    # Internal settings selection is not authorization. Native/API/service
+    # boundaries must still check capabilities, company/customer and references.
+    from payment_recovery.configuration.registry import read_settings
+    settings = read_settings(company)
 
     if not settings.company or not settings.receivable_account:
         frappe.throw("Configure Payment Recovery Settings first.")
@@ -384,9 +387,6 @@ def sync_customer_balances(dry_run=True):
 
             values.update({
                 "doctype": "Customer Recovery Account",
-                "recovery_key": (
-                    settings.company + "|" + customer
-                ),
                 "company": settings.company,
                 "customer": customer,
                 "recovery_status": "Active",
@@ -441,10 +441,10 @@ def sync_customer_balances(dry_run=True):
     )
 
     if not dry_run:
-        frappe.db.set_single_value(
-            "Payment Recovery Settings",
-            "last_sync",
-            now_datetime(),
-        )
+        if settings.doctype == "Payment Recovery Settings":
+            frappe.db.set_single_value(settings.doctype, "last_sync", now_datetime())
+        else:
+            # Internal sync metadata only; never stamp another company's Single.
+            frappe.db.set_value(settings.doctype, settings.name, "last_sync", now_datetime())
 
     return summary

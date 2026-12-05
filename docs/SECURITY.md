@@ -114,3 +114,58 @@ natively readable identities before invoking the existing ERPNext exposure helpe
 Hidden ledger/order/delivery/approval sources fail closed; contributing accounting
 vouchers and linked billing invoices need native reads. Reasons never leave the
 adapter. Scope-context cleanup is tested on nested reads and exceptions.
+
+## Phase 8 configuration security — development
+
+`Recovery Company Settings` requires `manage_settings`, standard native permissions
+and Company read without shares. Only System Manager and Payment Recovery
+Administrator have native create/read/write roles; no export/share/delete grant.
+Native list/direct/create/save are tested with restricted company users, revocation,
+disabled users, Guest and synthesized legacy shares. Before-validation checks and
+a db_set guard protect configuration writes; direct SQL/framework superuser access
+remains an administrative boundary. Additional-company identity cannot change and
+records cannot be deleted through the model. The default company can only be edited
+through its original Single, with no competing editable copy.
+
+Company contexts restrict identity; they do not grant customer/account/source access.
+The selector endpoint returns only authorized company/currency identities and hides
+an unauthorized default. Operational multi-company scopes have the isolated native/
+API/HTTP/browser coverage described in TESTING.md; this does not certify arbitrary
+privileged scripts or all possible native-source combinations.
+Native account/credit/forecast/communication read hooks now constrain registered,
+natively permitted companies and active company context. Child/allocation/message
+reads verify account-company-customer bindings; legacy recovery/credit shares fail
+closed without deletion. Forecast endpoints authorize their explicit company and
+preserve method/capability/source restrictions. Analytics filters scope the entire
+read execution. Identity/share memoization is local to read-only report/forecast API calls, includes
+company/user and is discarded on exit/error; mutations remain fresh.
+
+The development Single settings permission/controller now requires native scope for
+both its persisted default company and any proposed company. Additional-only managers
+cannot read the default Single or forge a rebind using ignore_permissions. Existing
+native roles still apply, and pre-schema validation has no new-table dependency.
+Legacy Single shares fail closed. Internal settings selection remains distinct from
+native/API authorization; it is not an alternate whitelisted settings endpoint.
+
+Company job enumeration is internal and requires Administrator scheduler identity;
+this does not elevate configured named installment/matching users. Durable source
+bindings and native account/company/customer permissions remain mandatory. Error
+logs contain method/company/error type, avoiding private exception body text.
+Forecast Center holds company state per controller, invalidates old responses and
+confirmations, and stops snapshot conflict replay after company changes. Consolidated
+reports authorize every selected company and each native financial source, require
+management portfolio capability and preserve native export denial. Full Phase8
+deployment verification remains pending. All28 standalone recovery models disallow
+Data Import; the installed native controller denies all56 Administrator/named-manager
+model combinations before file parsing or row commits. Company selectors are
+metadata-only and never grant access. Cached figures clear before reauthorization;
+retained dialogs cannot submit against a replaced company/customer/page. Native
+account company/customer/key changes are denied even through ignore_validate or
+db_set; database uniqueness closes arbitrary-key concurrent creation races.
+
+Desk sidebar permission probes now receive False for an unauthorized default Single,
+while controller saves and legacy-share denials still raise. This prevents a native
+SessionBootFailed crash without granting default settings access. The standard
+Settings sidebar now opens Recovery Configuration: a single permitted company
+redirects to its authoritative form; multiple companies use the constrained picker.
+Custom sidebar layers remain owner-managed. Native/API/legacy-share gates stay active.

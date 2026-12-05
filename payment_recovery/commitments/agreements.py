@@ -4,6 +4,7 @@ import json
 
 from contextvars import ContextVar
 
+from payment_recovery.configuration.scope import company_endpoint
 import frappe
 
 from frappe.utils import (
@@ -705,7 +706,8 @@ def prepare(
 
 
 @frappe.whitelist(methods=["POST"])
-def preview_agreement(recovery_account, configuration):
+@company_endpoint()
+def preview_agreement(recovery_account, configuration, company=None):
 
     if isinstance(configuration, str):
 
@@ -733,10 +735,12 @@ def preview_agreement(recovery_account, configuration):
 
 
 @frappe.whitelist(methods=["POST"])
+@company_endpoint()
 def create_agreement(
     recovery_account,
     configuration,
     expected_fingerprint,
+    company=None,
 ):
 
     if isinstance(configuration, str):
@@ -886,11 +890,13 @@ def reviewer_account(document, settings, lock=False):
 
 
 @frappe.whitelist(methods=["POST"])
+@company_endpoint()
 def transition_agreement(
     agreement,
     action,
     expected_fingerprint,
     reason,
+    company=None,
 ):
 
     reason = service.text(

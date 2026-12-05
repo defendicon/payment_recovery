@@ -6,6 +6,21 @@ frappe.pages["recovery-assignment-manager"].on_page_load = function(wrapper) {
         single_column: true
     });
 
+    const controller = window.payment_recovery_ui.mountCompanyPage({wrapper, page, mount: mountRecoveryAssignment});
+    wrapper.recovery_assignment_reload = controller.reload;
+};
+
+function mountRecoveryAssignment(options) {
+    const page = options.page;
+    const alive = options.isCurrent;
+    const panelCall = request => window.payment_recovery_ui.panelRequest(options, alive, request);
+    const makeDialog = definition => window.payment_recovery_ui.panelDialog(options, alive, definition);
+    const route = (...args) => {
+        if (!alive()) return;
+        frappe.route_options = {...frappe.route_options, company: options.company};
+        return frappe.set_route(...args);
+    };
+
     const root = $("<div>")
         .addClass("pr-assignment pr-ui-surface")
         .css("padding", "16px 0")
@@ -338,7 +353,7 @@ frappe.pages["recovery-assignment-manager"].on_page_load = function(wrapper) {
 
                     event.preventDefault();
 
-                    frappe.set_route(
+                    route(
                         "Form",
                         "Customer Recovery Account",
                         row.name
@@ -401,7 +416,7 @@ frappe.pages["recovery-assignment-manager"].on_page_load = function(wrapper) {
             return;
         }
 
-        const dialog = window.payment_recovery_ui.makeDialog({
+        const dialog = makeDialog({
             title: __("Confirm Customer Assignment"),
             size: "large",
 
@@ -423,7 +438,7 @@ frappe.pages["recovery-assignment-manager"].on_page_load = function(wrapper) {
                 dialog.get_primary_btn()
                     .prop("disabled", true);
 
-                frappe.call({
+                panelCall({
                     method:
                         "payment_recovery.assignment.assign_customers",
                     type: "POST",
@@ -588,7 +603,7 @@ frappe.pages["recovery-assignment-manager"].on_page_load = function(wrapper) {
 
         setBusy(true);
 
-        frappe.call({
+        panelCall({
             method:
                 "payment_recovery.assignment.assign_customers",
             type: "POST",
@@ -620,7 +635,7 @@ frappe.pages["recovery-assignment-manager"].on_page_load = function(wrapper) {
 
         setBusy(true);
 
-        frappe.call({
+        panelCall({
             method:
                 "payment_recovery.assignment.get_assignment_data",
 
@@ -714,7 +729,7 @@ frappe.pages["recovery-assignment-manager"].on_page_load = function(wrapper) {
     page.add_inner_button(
         __("Assignment History"),
         function() {
-            frappe.set_route(
+            route(
                 "List",
                 "Recovery Assignment Log"
             );
@@ -724,14 +739,14 @@ frappe.pages["recovery-assignment-manager"].on_page_load = function(wrapper) {
     page.add_inner_button(
         __("Command Center"),
         function() {
-            frappe.set_route(
+            route(
                 "payment-recovery-center"
             );
         }
     );
 
-    wrapper.recovery_assignment_reload = loadData;
-};
+    return {reload: loadData};
+}
 
 frappe.pages["recovery-assignment-manager"].on_page_show = function(wrapper) {
 

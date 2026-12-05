@@ -194,6 +194,7 @@ class AssignmentLogTests(unittest.TestCase):
         self.db.rollback.side_effect = RuntimeError('savepoint destroyed')
         with (
             patch.object(assignment, 'check_access', return_value=frappe._dict(company=self.account.company)),
+            patch('payment_recovery.configuration.scope.authorize_company', return_value=self.account.company),
             patch.object(assignment, 'validate_officer'),
         ):
             with self.assertRaises(frappe.QueryDeadlockError):
@@ -208,6 +209,7 @@ class AssignmentLogTests(unittest.TestCase):
         account.save = Mock()
         with (
             patch.object(assignment, "check_access", return_value=frappe._dict(company=account.company)),
+            patch('payment_recovery.configuration.scope.authorize_company', return_value=account.company),
             patch.object(assignment, "require_account"),
             patch.object(assignment, "validate_officer"),
             patch.object(frappe, "get_doc", return_value=account),

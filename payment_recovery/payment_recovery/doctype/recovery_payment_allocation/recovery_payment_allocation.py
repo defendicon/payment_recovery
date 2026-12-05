@@ -9,7 +9,7 @@ class RecoveryPaymentAllocation(Document):
 
         from payment_recovery.recovery import get_settings
 
-        settings = get_settings()
+        settings = get_settings(self.company)
 
         if settings.enable_purpose_matching:
 

@@ -8,6 +8,7 @@ from hashlib import sha256
 from uuid import uuid4
 from urllib.parse import urlencode
 
+from payment_recovery.configuration.scope import company_endpoint
 import frappe
 from frappe.model import get_permitted_fields
 from frappe.utils import now_datetime
@@ -121,7 +122,8 @@ def transition(message, status, reason):
 
 
 @frappe.whitelist(methods=['POST'])
-def approve_template(template):
+@company_endpoint()
+def approve_template(template, company=None):
     require('manage_settings')
     document = frappe.get_doc(TEMPLATE, template, for_update=True)
     if not company_allowed(document.company, frappe.session.user, manage=True):
@@ -139,7 +141,8 @@ def approve_template(template):
 
 
 @frappe.whitelist(methods=['POST'])
-def record_contact(recovery_account, channel, contact_field, consented, opted_out, reason):
+@company_endpoint()
+def record_contact(recovery_account, channel, contact_field, consented, opted_out, reason, company=None):
     """Record explicit consent for an approved native Customer contact field."""
     from payment_recovery.forecasting.settings import _integer
     consented = _integer(consented, 'Consent', 0, 1)
@@ -219,7 +222,8 @@ def prepare_manual(account, settings, template, commitment=None, lock_policy=Fal
 
 
 @frappe.whitelist()
-def preview_manual(recovery_account, template, commitment=None):
+@company_endpoint()
+def preview_manual(recovery_account, template, commitment=None, company=None):
     account, settings = authorize_account(recovery_account)
     document, contact, destination, body = prepare_manual(account,settings,template,commitment)
     return {'status':'PREVIEW','body':body,'channel':document.channel,
@@ -227,7 +231,8 @@ def preview_manual(recovery_account, template, commitment=None):
 
 
 @frappe.whitelist(methods=['POST'])
-def create_manual_draft(recovery_account, template, request_id, commitment=None):
+@company_endpoint()
+def create_manual_draft(recovery_account, template, request_id, commitment=None, company=None):
     request_id = text(request_id,140)
     with atomic():
         account, settings = authorize_account(recovery_account, lock=True)
@@ -313,7 +318,8 @@ def frequency_reason(message, configuration):
 
 
 @frappe.whitelist(methods=['POST'])
-def initiate_manual(message):
+@company_endpoint()
+def initiate_manual(message, company=None):
     """Return a user-operated compose link; record Initiated, never Sent."""
     with atomic():
         original = frappe.get_doc(MESSAGE,message)
@@ -347,7 +353,8 @@ def initiate_manual(message):
 
 
 @frappe.whitelist(methods=['POST'])
-def acknowledge_manual(message, reason):
+@company_endpoint()
+def acknowledge_manual(message, reason, company=None):
     with atomic():
         original = frappe.get_doc(MESSAGE,message)
         original.check_permission('read')
@@ -365,7 +372,8 @@ def acknowledge_manual(message, reason):
 
 
 @frappe.whitelist(methods=['POST'])
-def queue_manual(message):
+@company_endpoint()
+def queue_manual(message, company=None):
     """Explicit provider send request; availability does not activate delivery."""
     with atomic():
         original=frappe.get_doc(MESSAGE,message)
@@ -391,7 +399,8 @@ def queue_manual(message):
 
 
 @frappe.whitelist(methods=['POST'])
-def cancel_message(message,reason):
+@company_endpoint()
+def cancel_message(message,reason, company=None):
     reason=text(reason)
     with atomic():
         original=frappe.get_doc(MESSAGE,message)
@@ -408,7 +417,8 @@ def cancel_message(message,reason):
 
 
 @frappe.whitelist()
-def get_message_actions(message):
+@company_endpoint()
+def get_message_actions(message, company=None):
     document=frappe.get_doc(MESSAGE,message)
     document.check_permission('read')
     # An auditor can inspect the message, with no mutation controls.

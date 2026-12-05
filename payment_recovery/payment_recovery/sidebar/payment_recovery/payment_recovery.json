@@ -152,8 +152,8 @@
     {
       "label": "Settings",
       "type": "Link",
-      "link_type": "DocType",
-      "link_to": "Payment Recovery Settings",
+      "link_type": "Page",
+      "link_to": "recovery-configuration",
       "child": 1
     }
   ]

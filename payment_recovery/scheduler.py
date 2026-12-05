@@ -1,3 +1,4 @@
+from payment_recovery.configuration.jobs import company_lock_name
 from payment_recovery.team_notifications import run_team_reminders
 
 import frappe
@@ -21,15 +22,13 @@ from payment_recovery.notifications import (
 
 def run_recovery_cycle():
 
-    settings = frappe.get_single(
-        "Payment Recovery Settings"
-    )
+    settings = get_settings()
 
     if not settings.enabled:
         return {"status": "DISABLED"}
 
     with frappe.cache.lock(
-        "payment_recovery_balance_sync",
+        company_lock_name("payment_recovery_balance_sync"),
         timeout=600,
         blocking_timeout=1,
     ):

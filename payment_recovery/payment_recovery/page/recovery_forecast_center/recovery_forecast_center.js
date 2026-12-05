@@ -21,12 +21,19 @@ class PaymentRecoveryForecastCenter {
         }).on("show", () => {
             if (this.active) return;
             this.active = true;
-            if (this.config) this.refresh();
-            else this.initialize();
+            // Reauthorize before exposing a cached company's figures again.
+            ++this.sequence;
+            delete this.config;
+            this.content.empty();
+            this.toolbar.empty();
+            this.tabs.empty();
+            this.status.text(__('Loading permitted companies...'));
+            this.companyPicker.reload();
         });
 
         this.root = $(`
             <div class="pr-forecast-center">
+                <div class="pr-fc-company"></div>
                 <div class="pr-fc-toolbar"></div>
                 <div class="pr-fc-status"></div>
                 <div class="pr-fc-tabs"></div>
@@ -39,7 +46,23 @@ class PaymentRecoveryForecastCenter {
         this.tabs = this.root.find(".pr-fc-tabs");
         this.content = this.root.find(".pr-fc-content");
 
-        this.initialize();
+        this.companyPicker = window.payment_recovery_ui.companySelector({
+            parent: this.root.find('.pr-fc-company'),
+            onChange: row => this.select_company(row)
+        });
+    }
+
+    select_company(row) {
+        ++this.sequence;
+        this.company = row?.company;
+        this.companyIsDefault = Boolean(row?.is_default);
+        delete this.config;
+        this.content.empty();
+        this.toolbar.empty();
+        this.tabs.empty();
+        this.status.empty();
+        if (row && this.active) this.initialize();
+        else this.show_error();
     }
 
     escape(value) {
@@ -54,6 +77,7 @@ class PaymentRecoveryForecastCenter {
     }
 
     async call(method, args = {}) {
+        const company = this.company;
         // Each HTTP attempt owns a fresh transaction. Never retry an unknown
         // network failure: only a confirmed, rolled-back database conflict on
         // the idempotent snapshot endpoint is safe to replay automatically.
@@ -61,15 +85,17 @@ class PaymentRecoveryForecastCenter {
             try {
                 const response = await frappe.call({
                     method: "payment_recovery.forecasting." + method,
-                    args
+                    type: method === 'snapshots.save_forecast_snapshot' ? 'POST' : 'GET',
+                    args: {...args, company}
                 });
                 return response.message;
             } catch (error) {
                 const conflict = ["QueryDeadlockError", "QueryTimeoutError"]
                     .includes(error?.responseJSON?.exc_type);
                 if (method !== "snapshots.save_forecast_snapshot" ||
-                    !conflict || attempt >= 2 || !this.active) throw error;
+                    !conflict || attempt >= 2 || !this.active || company !== this.company) throw error;
                 await new Promise(resolve => setTimeout(resolve, 150 * (attempt + 1)));
+                if (!this.active || company !== this.company) throw error;
             }
         }
     }
@@ -144,9 +170,8 @@ class PaymentRecoveryForecastCenter {
                 .text(__("Settings"))
                 .appendTo(this.toolbar)
                 .on("click", () => {
-                    frappe.set_route(
-                        "Form", "Payment Recovery Settings"
-                    );
+                    if (this.companyIsDefault) frappe.set_route('Form', 'Payment Recovery Settings');
+                    else frappe.set_route('Form', 'Recovery Company Settings', this.company);
                 });
 
             if (

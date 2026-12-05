@@ -69,6 +69,37 @@ class FilterTests(unittest.TestCase):
 
 
 class ReadScopeTests(unittest.TestCase):
+    def test_identity_facts_are_fresh_outside_reports_and_reset_after_errors(self):
+        from payment_recovery.security.read_scope import IDENTITY_FACTS, identity_fact, scoped_read
+        calls = []
+
+        def read():
+            calls.append(1)
+            return len(calls)
+
+        self.assertEqual(identity_fact(('user', 'company'), read), 1)
+        self.assertEqual(identity_fact(('user', 'company'), read), 2)
+
+        @scoped_read
+        def nested():
+            self.assertEqual(identity_fact(('user', 'company'), read), 4)
+            raise ValueError('Synthetic nested failure')
+
+        @scoped_read
+        def run():
+            self.assertEqual(identity_fact(('user', 'company'), read), 3)
+            self.assertEqual(identity_fact(('user', 'company'), read), 3)
+            with self.assertRaises(ValueError):
+                nested()
+            self.assertEqual(identity_fact(('user', 'company'), read), 3)
+            self.assertEqual(identity_fact(('user', 'other company'), read), 5)
+            raise RuntimeError('Synthetic report failure')
+
+        with self.assertRaises(RuntimeError):
+            run()
+        self.assertIsNone(IDENTITY_FACTS.get())
+        self.assertEqual(identity_fact(('user', 'company'), read), 6)
+
     def test_execution_scope_is_discarded_on_error_and_nested_runs_are_isolated(self):
         from payment_recovery.security.read_scope import ACCOUNT_SCOPE, scoped_read
         @scoped_read

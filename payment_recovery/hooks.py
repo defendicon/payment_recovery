@@ -287,9 +287,9 @@ recovery_cron = scheduler_events.setdefault("cron", {})
 
 recovery_jobs = recovery_cron.setdefault("*/15 * * * *", [])
 
-if "payment_recovery.scheduler.run_recovery_cycle" not in recovery_jobs:
+if "payment_recovery.configuration.jobs.scheduled_recovery_cycle" not in recovery_jobs:
     recovery_jobs.append(
-        "payment_recovery.scheduler.run_recovery_cycle"
+        "payment_recovery.configuration.jobs.scheduled_recovery_cycle"
     )
 
 
@@ -447,7 +447,7 @@ scheduler_events.setdefault(
 ).setdefault(
     "5,20,35,50 * * * *", []
 ).append(
-    "payment_recovery.credit.scheduler.scheduled_credit_cycle"
+    "payment_recovery.configuration.jobs.scheduled_credit_cycle"
 )
 
 
@@ -455,7 +455,7 @@ scheduler_events.setdefault(
 scheduler_events.setdefault("cron", {}).setdefault(
     "*/15 * * * *", []
 ).append(
-    "payment_recovery.commitments.generation."
+    "payment_recovery.configuration.jobs."
     "scheduled_installment_cycle"
 )
 
@@ -464,7 +464,7 @@ scheduler_events.setdefault("cron", {}).setdefault(
 scheduler_events.setdefault("cron", {}).setdefault(
     "5,20,35,50 * * * *", []
 ).append(
-    "payment_recovery.commitments.matching_scheduler."
+    "payment_recovery.configuration.jobs."
     "scheduled_matching_cycle"
 )
 
@@ -504,6 +504,11 @@ after_migrate = [
     "payment_recovery.security.setup.ensure_master_permissions",
     "payment_recovery.commitments.indexes.ensure_indexes",
 ]
+
+# Abort unsafe upgrades before metadata/DDL; preserve all legacy account keys.
+before_migrate = ["payment_recovery.account_identity.preflight"]
+for _pr_identity_hooks in (after_install, after_migrate):
+    _pr_identity_hooks.append("payment_recovery.account_identity.ensure_constraint")
 
 
 # PHASE 4G DOCUMENT SHARING POLICY
@@ -578,7 +583,7 @@ if _pr_css_url not in app_include_css:
 # PHASE 5 AUTOMATIC FORECAST SCHEDULER
 
 _pr_forecast_job = (
-    "payment_recovery.forecasting.scheduler."
+    "payment_recovery.configuration.jobs."
     "scheduled_forecast_cycle"
 )
 
@@ -674,7 +679,7 @@ if _pr_forecast_share_hook not in _pr_share_hooks:
 # PHASE 5 SNAPSHOT RETENTION SCHEDULER
 
 _pr_retention_job = (
-    "payment_recovery.forecasting.retention."
+    "payment_recovery.configuration.jobs."
     "scheduled_retention_cycle"
 )
 
@@ -725,7 +730,7 @@ for _pr_migration_hooks in (after_install, after_migrate):
     _pr_migration_hooks.append('payment_recovery.communication.indexes.ensure_indexes')
 
 scheduler_events.setdefault('cron',{}).setdefault('*/15 * * * *',[]).append(
-    'payment_recovery.communication.automation.scheduled_communication_cycle'
+    'payment_recovery.configuration.jobs.scheduled_communication_cycle'
 )
 
 # Dedicated master readers get Contact read/select only, constrained to every
@@ -736,3 +741,8 @@ has_permission['Contact']='payment_recovery.security.master_access.contact_permi
 doctype_js=globals().get('doctype_js',{})
 for _pr_communication_form in ('Customer Recovery Account','Customer Payment Commitment'):
     doctype_js[_pr_communication_form]='public/js/communication_actions.js'
+
+# Phase 8 native configuration scope. Registry/API/jobs use explicit company
+# context; remaining Desk/reference verification is required before release.
+permission_query_conditions['Recovery Company Settings'] = 'payment_recovery.configuration.access.query'
+has_permission['Recovery Company Settings'] = 'payment_recovery.configuration.access.permission'

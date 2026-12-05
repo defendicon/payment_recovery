@@ -1,4 +1,5 @@
 """Bounded role-scoped communication and SLA dashboard reads."""
+from payment_recovery.configuration.scope import company_endpoint
 import frappe
 from frappe.utils import get_datetime,now_datetime
 from payment_recovery.communication import service,policy
@@ -9,7 +10,8 @@ from payment_recovery.security.policies import require,can,can_access_company
 
 
 @frappe.whitelist()
-def get_center(customer=None,status=None,channel=None,start=0):
+@company_endpoint()
+def get_center(customer=None,status=None,channel=None,start=0, company=None):
     require('view_dashboard')
     settings=get_settings()
     if not settings.enabled or not can_access_company(settings.company):
@@ -53,7 +55,8 @@ def get_center(customer=None,status=None,channel=None,start=0):
 
 
 @frappe.whitelist()
-def search_customers(search='',page=1,page_size=20):
+@company_endpoint()
+def search_customers(search='',page=1,page_size=20, company=None):
     require('view_dashboard')
     settings=get_settings()
     if not settings.enabled or not can_access_company(settings.company):
