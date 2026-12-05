@@ -64,14 +64,35 @@ setuptools. Filelock's reported 4.3.0 fix exceeds the framework pin. Reviewed na
 callers use synchronous Linux FileLock; transitive soft-lock fallbacks and actual
 directory ownership still require review. No package was forced/replaced.
 
-RUNNING: one old-version eleven-app native installer in another NEW private
-namespace, preparing the actual full-stack upgrade fixture. All 11 imported source
-identities are private; the existing reference Python environment is read-only.
-An immutable Git source archive supplies old Frappe, with no live core changes.
-Do not rerun installers against either existing/partial namespace.
+Old-version eleven-app native installation, wizard and 1,183 controller imports
+also PASS in a separate NEW private namespace. The initial wizard exhausted the
+private Redis 64 MB limit; only that socket-only instance was raised to 128 MB.
+Native rollback left setup incomplete/company count zero. The successful retry
+preserves the one original infrastructure Error Log byte-for-byte, with no new
+errors. All imported app sources are private; the reference Python environment
+is read-only. Neither namespace may be reinstalled.
 
-NEXT: inspect the single old-version installer and preserve any partial namespace;
-finish populated full-stack upgrade/preservation and native compatibility tests.
+Committed synthetic full-stack upgrade fixtures now include journal 1,000,
+receipt 75, statement 925, assignment history/snapshot and user-owned Insights
+workbook/query/chart/dashboard/folder. A separate read-only process exits0 and
+verifies all 60 original table hashes, raw Singles, site config and statement.
+A clean native backup process exits0; complete gzip/12 financial+5 Insights
+schemas/all regular tar members/exact config bytes are verified privately.
+
+The original combined fixture/backup process exited-6 during Python shutdown;
+this failure is retained. Site-free probes reproduce it with DuckDB1.4.5 plus
+`gc.freeze()`, without any site or accounting operation. Frappe's default fork
+optimization reaches this boundary on BOTH reference and candidate versions.
+Stopping the owned Redis thread did not fix it. Clean separate backup ownership
+passes, and the documented private `FRAPPE_TUNE_GC=0` fork experiments exit0 on
+both versions. No production environment/core setting was changed. Worker and
+long-lived-process implications remain an explicit runtime gate.
+
+NEXT: audit the proposed Insights upgrade patches, including legacy-v2 blocking,
+retired settings/permission columns and share/visibility transformations, before
+the actual full-stack migration. Then verify populated upgrade/repeat, preservation,
+native recovery/RQ and combined assets/browser compatibility. No migration or
+other DB suite is currently running. Continue the runtime GC compatibility review.
 Review residual advisory
 reachability/mitigation and complete
 operations/manual/artifact/source gates. Production framework/analytics-app/Node-manifest scope

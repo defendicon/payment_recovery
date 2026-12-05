@@ -215,3 +215,23 @@ requires complete-document output, while the
 table parsing. Post-parse sanitation is not a mitigation for parser exhaustion.
 Neither the two Quill versions nor Showdown receives a blanket clearance from
 the existing six synthetic browser examples.
+
+Full-stack native compatibility exposed another runtime boundary: with the
+installed DuckDB1.4.5/Python3.14 combination, `import duckdb; gc.collect();
+gc.freeze()` reproducibly reaches a fatal interpreter-shutdown error. No site is
+needed. Importing DuckDB/Frappe followed by a benign child with `preexec_fn`
+reproduces it on both reference and candidate Frappe. Import-only and a child
+without `preexec_fn` exit normally in the recorded probes. Native
+[Frappe GC optimization](https://github.com/frappe/frappe/blob/e8d41dd0061a32ee781caefe5d0b0d2bb7c15362/frappe/_optimizations.py)
+registers the freeze before a fork; Python documents that
+[freeze retains tracked objects in a permanent generation](https://docs.python.org/3.14/library/gc.html#gc.freeze).
+This is observed compatibility evidence, not a claimed upstream diagnosis or
+security advisory. Stopping Redis's owned invalidator thread does not fix it.
+
+The supported backup succeeds with exit0 in a clean separate process which never
+imports DuckDB, and its artifacts are fully verified. Benign fork probes with
+Frappe's documented `FRAPPE_TUNE_GC=0` environment option also exit0 on both
+framework versions. Those private experiments neither authorize changing a live
+worker environment nor certify every analytics/worker shutdown path. No core,
+DuckDB package or production environment setting was modified. Keep this runtime
+gate alongside the package audit and the full-stack upgrade preservation gates.

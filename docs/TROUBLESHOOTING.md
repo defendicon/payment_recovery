@@ -244,3 +244,17 @@ Forecast Center disposes its native chart before refresh, company changes and
 page hide. If mobile resize raises an SVG `removeChild` error, verify the deployed
 page source/asset version and collect the full stack. The isolated regression
 retains strict zero-error checks under a300ms native mobile-chunk delay.
+
+### Full-stack backup exits after writing artifacts
+
+Treat a nonzero process exit as a failure even if it printed PASS or wrote files.
+Retain the original log and validate the complete SQL gzip, every regular archive
+member and exact configuration separately. Never replay a committed fixture or
+reinstall a namespace to obtain a clean exit.
+
+Private full-stack QA reproduced `gilstate_tss_set` at interpreter shutdown with
+DuckDB1.4.5/Python3.14 and GC freezing. A fresh supported backup owner which does
+not load analytics controllers exits normally; closing Redis's owned listener
+alone does not fix the mixed-process failure. The documented GC tuning option
+passes limited private fork probes, but requires review before any live worker
+configuration change. See [runtime evidence and limits](DEPENDENCY_REVIEW.md).

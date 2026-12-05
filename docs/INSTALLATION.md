@@ -238,3 +238,16 @@ substitutes a similarly named PyPI package for the bench framework. Broad declar
 framework ranges do not prove shared-library compatibility: the private full-stack
 review found an SQLGlot pin conflict despite compatible Frappe major ranges. Use
 [dependency review](DEPENDENCY_REVIEW.md) for the current unresolved release gate.
+
+Full-stack native fresh installation and controller imports are verified privately,
+but an analytics/framework upgrade has additional migration effects: legacy-v2
+content can block it; newer Insights retires a site permission switch and published
+content's permission-user columns, and transforms shares/visibility. Audit the
+exact patches and preserve synthetic content/settings/roles before proposing a
+production upgrade. Fresh installation alone does not validate those changes.
+
+Run supported backups in a clean command/process and verify the exit code as well
+as artifact contents. Private Python3.14/DuckDB1.4.5 checks found a fatal shutdown
+after GC freezing in a mixed analytics/backup process. Keep the clean-process
+backup boundary; any framework GC environment change needs its own reviewed
+compatibility and worker checks. Existing production runtime settings stay as found.
