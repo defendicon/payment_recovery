@@ -220,11 +220,11 @@ fixtures, native/API/report/export/job isolation, separate currency totals and t
 own full release gate before Phase 9. Private QA checkpoint carries exact commands.
 No external input blocker; no COMPLETE/NEEDS_INPUT marker. Safe work remains.
 
-## Phase 8 implementation verified — release pending deployment
+## Phase 8 released — exact continuation
 
-`[███████░░░] 70%`. Phases1–7 released; prior release boundary `1d71661`.
+`[████████░░] 80%`. Phases1–8 released; prior release boundary `1d71661`.
 Phase8 implementation `8dbd367` is committed and synchronized; local/origin/live
-remote IDs match. Selected production migration is running after verified backup.
+remote IDs match. Selected production migration/build/cache and graceful reload pass.
 No feature activation or enabled production test has occurred.
 
 Delivered:
@@ -297,7 +297,17 @@ exact config bytes. No enabled/deletion/concurrency production tests or real sen
 Final docs/confidentiality review and canonical committed source archive verified;
 all intended existing changes preserved. Implementation Git synchronization verified.
 
-NEXT: finish selected production migration/build/cache/graceful
-worker/web reload/assets and read-only preservation gate; normal scheduler timestamp
-changes require independent evidence. Only after release-evidence sync advance Phase9
-with enforcement OFF by default, then Phase10. No external blocker; no markers.
+Production release gates PASS: selected supported migration/build/cache clear;
+web/scheduler reload and warm worker drain, all seven processes RUNNING with
+refreshed worker PIDs. Read-only preservation gate confirms full owner settings,
+six financial contents, existing account keys/history, User roles and Contact rights
+unchanged, exact identity constraint/seven new jobs/no old duplicates, no additional
+configuration and forecast flags OFF. No operational timestamp differences required
+an exception. Final loopback nginx ping/Guest denial and four assets (three
+versioned) match deployed source. Private evidence retained; no real messages.
+
+NEXT: implement Phase9 optional company/document/action enforcement with OFF
+defaults, native validations preserved, current projected exposure, scoped approved
+exceptions and auditable decisions. Phase9 requires isolated native/HTTP/browser/
+concurrency/fresh/migration and full release gates before Phase10. No external
+blocker; no markers.
