@@ -45,10 +45,34 @@ No real external message. Source/QA artifacts and original failures stay private
   review remains required before native full-stack installation. Authoritative
   `phase10-all-apps-supported-env-result.json` and identities manifest PASS.
   Never overwrite/reinstall existing private namespaces. No live unrelated app
-  source/package was modified; no DB/test owner is currently running.
+  source/package was modified. That environment-install owner has ended.
 
-NEXT: finish the supported full-app solver/new environment; audit native app hooks
-before isolated11-app install/upgrade/compatibility tests. Review residual advisory
+Native eleven-app fresh installation, legitimate setup wizard and all 1,200
+standard DocType controller imports PASS in a NEW private namespace. Zero import
+failures, Error Logs or Python network attempts; financial tables remain empty,
+all recovery flags OFF, scheduler PAUSED. Lifecycle review covers 32 source files;
+HRMS creates defaults/roles, while Insights can delete unshipped standard workbooks,
+which must be covered by populated upgrade preservation. No hook was bypassed.
+The long private bench path initially prevented native Flow's Unix socket startup;
+the original failure is preserved. A short private bench alias fixes the path and
+the unchanged native daemon now answers its health probe; no provider/model ran.
+Private MariaDB and independent Redis databases isolate this site completely.
+
+The actual eleven-app Python audit covers 240 PyPI distributions (13 local/VCS
+exclusions) and finds filelock 4.2.12 (30 advisory records), pdfkit and bootstrap
+setuptools. Filelock's reported 4.3.0 fix exceeds the framework pin. Reviewed native
+callers use synchronous Linux FileLock; transitive soft-lock fallbacks and actual
+directory ownership still require review. No package was forced/replaced.
+
+RUNNING: one old-version eleven-app native installer in another NEW private
+namespace, preparing the actual full-stack upgrade fixture. All 11 imported source
+identities are private; the existing reference Python environment is read-only.
+An immutable Git source archive supplies old Frappe, with no live core changes.
+Do not rerun installers against either existing/partial namespace.
+
+NEXT: inspect the single old-version installer and preserve any partial namespace;
+finish populated full-stack upgrade/preservation and native compatibility tests.
+Review residual advisory
 reachability/mitigation and complete
 operations/manual/artifact/source gates. Production framework/analytics-app/Node-manifest scope
 requires separate reviewed authorization; prepare complete evidence first. Only

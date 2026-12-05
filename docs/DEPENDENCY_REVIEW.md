@@ -186,3 +186,32 @@ Its native compatibility is unverified. The NEW private11-app editable
 environment installs successfully, passes dependency checks and157 recovery unit
 tests, and verifies all11 module/source origins against trusted private roots; no native
 site install/hook activation or production upgrade is authorized by that waiter.
+
+The subsequent independent audit of the actual eleven-app environment covers
+240 PyPI distributions and excludes 13 local/VCS sources. It finds filelock 4.2.12
+(30 advisory records), pdfkit 1.0.0 and bootstrap setuptools 80.9.0. This is a
+different resolved environment from the earlier 206-distribution audit. The
+reported filelock remediation is 4.3.0, outside Frappe's `~=4.2.4` requirement;
+no package was forced or replaced. The reports distinguish Windows native-lock,
+SQLite reader/writer, soft/strict-soft and asynchronous lock paths. Reviewed
+Frappe synchronization and scheduler callers use synchronous `FileLock` on Linux,
+with site/bench lock paths; that observation does not clear every transitive
+consumer or deployment directory. Review those consumers and actual directory
+ownership before accepting applicability or proposing a supported backport.
+The raw per-advisory descriptions, excluded sources and exact resolution remain
+private. No stable security clearance follows from the fresh-install gate.
+
+For the residual JavaScript findings, Frappe's reviewed asset builder calls
+`esbuild.build()` and uses `fast-glob`; the separately reported npm `glob` is a
+different dependency. The [esbuild advisory](https://github.com/advisories/GHSA-67mh-4wv8-2f99)
+concerns its HTTP development server, and the
+[glob advisory](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g) concerns absolute
+ignore rules under roots containing braces. These are narrowed source-path
+observations; transitive consumers and other installed apps remain in scope.
+Frappe's native markdown converter enables tables and sanitizes generated HTML.
+The [metadata-title finding](https://github.com/advisories/GHSA-cr32-g25g-vxjj)
+requires complete-document output, while the
+[table-header finding](https://github.com/advisories/GHSA-22g5-r2x5-97cx) affects
+table parsing. Post-parse sanitation is not a mitigation for parser exhaustion.
+Neither the two Quill versions nor Showdown receives a blanket clearance from
+the existing six synthetic browser examples.
