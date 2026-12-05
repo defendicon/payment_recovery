@@ -1,7 +1,8 @@
 # Development status
 
-Updated 2026-12-05. Latest released boundary: `732ee23` (Phase9 evidence),
-local/origin/live main verified. Phase10 changes below are uncommitted. Earlier
+Updated 2026-12-05. Latest released boundary: `732ee23` (Phase9 evidence).
+Phase10 implementation `cfdc6b1` is committed and synchronized with origin/main;
+final release remains pending. Earlier
 baselines include Phase5 `a52af43`, UI `bfaa53c`, Phase4V2 `ec7c893`.
 
 `[█████████░] 90%` — Phases 1–9 released; Phase10 product-wide review in progress. Ten equal release gates determine progress. Prior phase
@@ -570,9 +571,9 @@ COMPLETE/NEEDS_INPUT marker. Safe work remains.
 
 ## Phase 10 in progress — exact current checkpoint
 
-Progress `[█████████░] 90%`; Phases1–9 released. Boundary `732ee23` matches
-origin/main; tree was clean before Phase10. Preserve ALL current dirty/untracked
-source/docs. Private committed-source checkpoint exists. Full master/private
+Progress `[█████████░] 90%`; Phases1–9 released at boundary `732ee23`.
+Phase10 implementation `cfdc6b1` is committed and local/origin/live hashes were
+verified equal. Existing changes preserved in reviewed source checkpoint. Full master/private
 handover read. No Phase10 production migration/settings/accounting/service change,
 feature activation or external message. No COMPLETE/NEEDS_INPUT marker.
 
@@ -669,11 +670,14 @@ The full gate and late runtime/browser tails completed. Final canonical-source
 eight-migration rerun PASS, preserving persisted health rows as well as old source
 contents. No DB suite remains running. Production
 is unchanged this phase: no migration/build/reload, settings/accounting mutation,
-activation or external message. Source is UNCOMMITTED pending cohesive reviewed
-checkpoint/synchronization; private artifacts retain all exact logs/results.
+activation or external message. Implementation source is committed/synchronized at `cfdc6b1`; this documentation
+checkpoint records verification and remaining release gates. Private artifacts
+retain exact logs/results and a fully read/hash-verified408-file source archive.
 
-NEXT: final source/archive/confidentiality/Git source checkpoint; triage bench
-package advisories and prepare a supported, reviewable compatibility/remediation
+Actual native health company/customer DB indexes verified in all four private
+namespaces, in addition to migration metadata; durable assertions added.
+
+NEXT: triage bench package advisories and prepare a supported, reviewable compatibility/remediation
 option in private isolation without modifying production/framework packages. Review
 remaining money precision/unsupported currency boundaries and ops/manual/activation
 matrix, final exact-source/version/artifact gate. Only after critical release gates

@@ -426,3 +426,12 @@ XLSX. Eight migrations across4private namespaces preserve12financial parent/chil
 contents plus settings/health/history/evidence. Fast tests147Python/33Node PASS.
 These functional results do not close the remaining runtime advisory, production
 release/version/deployment and final compatibility review gates.
+
+
+`integration_legacy_recovery` covers the prior-phase legacy follow-up/matching path
+on its own rollback-owned company. `http_aging_health` adds native REST/set-value
+scope/mutation denials. `queue_aging_health` uses a dedicated real forked RQ queue
+for durable health success ->partial failure ->recovery with all12source financial
+contents/raw Singles unchanged. These complement the initial37-module gate.
+Actual health company/customer DB indexes pass on all four private namespaces;
+the migration gate checks their columns, not only DocField metadata.

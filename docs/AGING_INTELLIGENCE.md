@@ -48,7 +48,8 @@ requirements remain applicable.
 
 ## Durable assessment health (Phase10 unreleased)
 
-Recovery Aging Health stores only latest company/customer assessment scope, status,
+Recovery Aging Health uses a structured company/customer pair hash and checks
+stored ownership before accepting health. It stores only latest company/customer assessment scope, status,
 actor/time and sanitized error type. It is operational state, distinct from the
 retained risk register and immutable audit models. Verified customer health must
 belong to the latest completed company run and be at least as recent as detection.

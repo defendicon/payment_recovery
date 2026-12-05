@@ -66,6 +66,8 @@ def main():
             health = frappe.get_meta('Recovery Aging Health')
             assert not health.allow_import and not health.allow_rename
             assert health.get_field('company').search_index and health.get_field('customer').search_index
+            for field in ('company', 'customer'):
+                assert index_columns('Recovery Aging Health', field) == (field,)
             assert all(not perm.get(right) for perm in health.permissions
                        for right in ('create', 'write', 'delete', 'export', 'share'))
             scheduled = set(frappe.get_all('Scheduled Job Type', pluck='method'))
