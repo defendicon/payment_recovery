@@ -1,6 +1,7 @@
 """Native Frappe precision compatibility; rollback-owned private socket QA only."""
 import hashlib
 import json
+import os
 import unittest
 from pathlib import Path
 from uuid import uuid4
@@ -9,23 +10,24 @@ import frappe
 
 from payment_recovery.configuration.precision import require_supported_precision
 from payment_recovery.recovery import get_settings
-from payment_recovery.tests.integration_forecasting import ROOT
+from payment_recovery.tests.integration_forecasting import ROOT, SITES_ROOT, private_redis_urls
 
-SITE = 'recovery-fresh-phase10.invalid'
+SITE = os.environ.get('PR_QA_PRECISION_SITE', os.environ.get('PR_QA_SITE', 'recovery-fresh-phase10.invalid'))
 
 
 def guard():
     # The shared QA web watchdog visits /login and populates native global caches.
     # Uncommitted metadata/cache tests require their own existing namespace.
-    if Path.cwd().resolve() != ROOT / 'sites':
+    if not SITES_ROOT.is_relative_to(ROOT) or Path.cwd().resolve() != SITES_ROOT:
         raise RuntimeError('Private QA sites directory required')
+    if Path(SITE).name != SITE or not SITE.endswith('.invalid'):
+        raise RuntimeError('Private QA .invalid site name required')
     config = {}
-    for path in (ROOT / 'sites/common_site_config.json', ROOT / 'sites' / SITE / 'site_config.json'):
+    for path in (SITES_ROOT / 'common_site_config.json', SITES_ROOT / SITE / 'site_config.json'):
         config.update(json.loads(path.read_text()))
     if Path(config.get('db_socket', '')).resolve().parent != ROOT:
         raise RuntimeError('Private QA database socket required')
-    if any(config.get(key) != 'unix://' + str(ROOT / 'redis.sock')
-           for key in ('redis_cache', 'redis_queue', 'redis_socketio')):
+    if any(config.get(key) != url for key, url in private_redis_urls().items()):
         raise RuntimeError('Private QA Redis sockets required')
     if getattr(frappe.local, 'site', None) and frappe.local.site != SITE:
         raise RuntimeError('Unexpected initialized site')
@@ -48,7 +50,7 @@ class MoneyPrecisionIntegration(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         guard()
-        frappe.init(site=SITE, sites_path=str(ROOT / 'sites'))
+        frappe.init(site=SITE, sites_path=str(SITES_ROOT))
         frappe.connect()
         frappe.set_user('Administrator')
         if 'payment_recovery' not in frappe.get_installed_apps():

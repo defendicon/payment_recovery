@@ -14,19 +14,38 @@ from unittest.mock import patch
 import frappe
 
 ROOT = Path(os.environ.get('PR_QA_ROOT', Path.cwd().parent)).resolve()
-SITE = 'recovery-qa.invalid'
+SITES_ROOT = Path(os.environ.get('PR_QA_SITES_PATH', ROOT / 'sites')).resolve()
+SITE = os.environ.get('PR_QA_SITE', 'recovery-qa.invalid')
+
+
+def private_redis_urls():
+    """Require exact private socket URLs, with optional explicit isolated DBs.
+
+    Distinct benches must not share Frappe's global asset-manifest cache key.
+    Omitting this option retains the original DB0 QA contract.
+    """
+    roles = ('redis_cache', 'redis_queue', 'redis_socketio')
+    databases = json.loads(os.environ.get('PR_QA_REDIS_DATABASES', '{}'))
+    if not isinstance(databases, dict) or (databases and set(databases) != set(roles)):
+        raise RuntimeError('Specify all three private QA Redis databases')
+    if any(type(value) is not int or not 0 <= value <= 15 for value in databases.values()):
+        raise RuntimeError('Private QA Redis databases must be integers from 0 through 15')
+    socket_url = 'unix://' + str(ROOT / 'redis.sock')
+    return {key: socket_url + (f'?db={databases[key]}' if databases else '') for key in roles}
 
 
 def guard():
-    if Path.cwd().resolve() != ROOT / 'sites':
+    if not SITES_ROOT.is_relative_to(ROOT) or Path.cwd().resolve() != SITES_ROOT:
         raise RuntimeError('Run only from private QA sites directory')
+    if Path(SITE).name != SITE or not SITE.endswith('.invalid'):
+        raise RuntimeError('Private QA .invalid site name required')
     config = {}
-    for path in (ROOT / 'sites/common_site_config.json', ROOT / 'sites' / SITE / 'site_config.json'):
+    for path in (SITES_ROOT / 'common_site_config.json', SITES_ROOT / SITE / 'site_config.json'):
         config.update(json.loads(path.read_text()))
-    if not SITE.endswith('.invalid') or Path(config.get('db_socket', '')).resolve().parent != ROOT:
+    if Path(config.get('db_socket', '')).resolve().parent != ROOT:
         raise RuntimeError('Private QA MariaDB socket required')
-    for key in ('redis_cache', 'redis_queue', 'redis_socketio'):
-        if config.get(key) != 'unix://' + str(ROOT / 'redis.sock'):
+    for key, url in private_redis_urls().items():
+        if config.get(key) != url:
             raise RuntimeError('Private QA Redis socket required')
     if getattr(frappe.local, 'site', None) and frappe.local.site != SITE:
         raise RuntimeError('Unexpected initialized site')
@@ -36,7 +55,7 @@ def setup_fixture():
     """Return committed company/customers/accounts/receivable_account/manager/officer."""
     guard()
     if not getattr(frappe.local, 'site', None):
-        frappe.init(site=SITE, sites_path=str(ROOT / 'sites'))
+        frappe.init(site=SITE, sites_path=str(SITES_ROOT))
         frappe.connect()
     if 'payment_recovery' not in frappe.get_installed_apps():
         raise RuntimeError('Payment Recovery installation incomplete')

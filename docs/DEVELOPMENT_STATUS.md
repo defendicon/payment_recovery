@@ -85,14 +85,77 @@ this failure is retained. Site-free probes reproduce it with DuckDB1.4.5 plus
 optimization reaches this boundary on BOTH reference and candidate versions.
 Stopping the owned Redis thread did not fix it. Clean separate backup ownership
 passes, and the documented private `FRAPPE_TUNE_GC=0` fork experiments exit0 on
-both versions. No production environment/core setting was changed. Worker and
-long-lived-process implications remain an explicit runtime gate.
+both versions. No production environment/core setting was changed. A subsequent
+private check passes on BOTH versions: three independent RQ horses each execute
+a real DuckDB query through native Frappe `execute_job`, then the owner exits0
+with `FRAPPE_TUNE_GC=0`. Raw Singles and Error Log counts remain unchanged. The
+first driver failed because a private helper's module was not an installed app;
+the corrected driver passes its callable through the supported native interface.
+Original logs remain private. The next candidate check also passes native
+`FrappeWorker`: scheduler thread owns its private bench lock, an explicit
+paused-site scheduler tick runs, three real DuckDB/native job horses finish,
+raw Singles/Error Logs remain unchanged and owner exits0. Gunicorn remains a
+separate runtime boundary; no production environment changed.
 
-NEXT: audit the proposed Insights upgrade patches, including legacy-v2 blocking,
-retired settings/permission columns and share/visibility transformations, before
-the actual full-stack migration. Then verify populated upgrade/repeat, preservation,
-native recovery/RQ and combined assets/browser compatibility. No migration or
-other DB suite is currently running. Continue the runtime GC compatibility review.
+The Insights patch source review now covers all30 new entries, targeted callees,
+native config normalization, permission/share changes and lifecycle cleanup. Its
+scope is the existing private synthetic fixture: no legacy-v2 data, public content,
+alerts, variables, restrictions or cross-workbook sources. Expected native changes
+are recorded BEFORE migration: retire the chart-derived empty cache, drop two
+null permission-user columns, compact the empty dashboard, retire one Insights
+setting and populate native export/data-store defaults. Every other original
+value must preserve exactly. The immutable60-table baseline is reverified;
+an additional private original-row snapshot permits precise field comparisons.
+
+The supported eleven-app native migration EXITED0 with private sources/sockets,
+PAUSED scheduler, network audit guard, short Flow alias and private GC option.
+Independent preservation FAILS on five tables/groups: Custom Field, Has Role,
+Property Setter, User and Singles. All original financial/recovery contents,
+named source query/workbook/chart/dashboard/folder (with exact reviewed Insights
+transforms), original site-config values, Error Logs and statement925 pass.
+The first verifier's voucher assertion used today's date after the fixture's
+posting day; the corrected range includes the actual original posting date.
+Both failures and exact original/observed rows remain private. NEVER reinstall,
+restore, recreate this fixture or rerun the first migration to hide evidence.
+
+New findings:216 existing custom fields change only creation/modified/idx;
+five property setters change timestamps. Twelve standard Page/Report role-child
+rows are regenerated with equivalent grants, plus two new native Flow workspace
+roles; every original User/Role Profile grant remains semantically identical.
+Core patches clear the factory timezone only for Administrator/Guest, change
+native snapshot-report frequency Daily->Weekly, and populate classic dashboard/
+chart settings. Additional native Single timestamps and Flow search default
+change. This is NOT raw-settings preservation. Trace precise native provenance
+and decide a reviewed preservation procedure before any repeat or upgrade gate
+clearance; do not blanket-exclude these tables or rewrite original baselines.
+No production setting, timezone, role or framework changed.
+
+RUNNING independent work: existing fresh eleven-app namespace now hosts the
+27-module recovery/native/race/RQ gate, one tmux owner. Three maintained QA helper
+changes allow an explicit simple `.invalid` site, its own sites directory under
+the private root and exact private per-role Redis URLs. Defaults retain DB0 and
+the original sites path. The private source copy also substitutes synthetic test
+email spelling `.test` for `.invalid`, which the new native User validator rejects;
+no native validation or permission bypass. The first attempts exposed module
+discovery from another bench's `apps.txt`, then reserved email rejection. All
+failure logs stay private. Native module maps were rebuilt only in private Redis12.
+The corrected own-sites run passes precision4, legacy recovery2, company/scope/
+forecast/analytics/communication/outbox/ledger/aging modules and real account,
+configuration, company-job and forecasting races (including all8 forecast cases).
+Remaining communication/commitment races and RQ modules are RUNNING.
+Candidate uses12/13/14, PAUSED scheduler and a Python network
+audit inherited by spawned writers. Updated157 Python and private/default/invalid
+Redis guard probes PASS. No other DB suite runs; upgraded namespace is retained
+for read-only diagnosis. The independent frozen Insights frontend dependency
+install PASS with lifecycle scripts OFF and original lock/manifest hashes intact.
+Its separate audit reports72 registry records/57 unique advisories:1critical,
+33high,18moderate,5low. This is an additional graph, not clearance from the earlier
+framework graph's8 residual findings. Native private SPA build PASS; two-island
+build is RUNNING after reviewed patches. The native Reka UI patch applies with a
+2.10.1->2.10.4 version warning, retained as a runtime verification requirement.
+Build outputs stay private and the supported offline-build option suppresses
+Redis invalidation/publish. No production Node/package/source changed.
+Combined assets/HTTP/browser and long-lived runtime compatibility remain.
 Review residual advisory
 reachability/mitigation and complete
 operations/manual/artifact/source gates. Production framework/analytics-app/Node-manifest scope

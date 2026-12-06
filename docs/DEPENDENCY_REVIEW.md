@@ -235,3 +235,26 @@ framework versions. Those private experiments neither authorize changing a live
 worker environment nor certify every analytics/worker shutdown path. No core,
 DuckDB package or production environment setting was modified. Keep this runtime
 gate alongside the package audit and the full-stack upgrade preservation gates.
+
+Further private runtime checks pass with that environment option on both
+framework versions: three independent RQ horses execute a real DuckDB query
+through native Frappe job transactions, with unchanged raw Singles and Error Logs
+and clean owner exits. The candidate's native FrappeWorker also passes with its
+scheduler thread holding the private bench lock and an explicit paused-site
+scheduler tick. Gunicorn remains a separate unverified boundary. The populated
+eleven-app native migration exits0, but independent preservation detects native
+metadata/role-row regeneration, factory user-timezone cleanup and native settings
+changes, including snapshot-report frequency. That preservation gate has NOT
+passed; no repeat migration or production upgrade follows from a native exit0.
+
+The supported Insights release has its own frontend graph. A private frozen-lock
+installation succeeds with lifecycle scripts disabled and unchanged manifests/
+lock. Its audit reports72 registry records, deduplicated by advisory URL into57
+findings:1critical,33high,18moderate,5low. Multiple package-major records explain
+the difference; dependency-path counts are a third measure. These findings are
+additional scope beyond the framework proposal's8 residual advisories, with
+browser/editor/parser, realtime and build-tool consumers still to review.
+No automatic remediation or production package change occurred. Native frontend
+patches apply privately; the framework's Reka UI patch reports2.10.1->2.10.4
+version mismatch despite successful application, requiring runtime verification.
+Build success alone will not clear that warning or the advisory gate.

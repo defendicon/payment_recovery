@@ -1,5 +1,19 @@
 # Testing and verification
 
+Private native QA may select its existing isolated site with `PR_QA_SITE`;
+precision QA also accepts `PR_QA_PRECISION_SITE` to retain a separate namespace.
+Both require a simple `.invalid` name and the existing private MariaDB/socket
+guards. `PR_QA_SITES_PATH` may select the bench's own `sites` directory under the
+private QA root; run from that exact directory. This keeps its installed-app
+module discovery separate from other benches' `apps.txt` files.
+For independent benches, `PR_QA_REDIS_DATABASES` accepts an explicit JSON
+object such as `{"redis_cache":12,"redis_queue":13,"redis_socketio":14}`.
+All three roles are mandatory when specified; values must be integers 0–15 and
+the configured URLs must match the exact private Unix socket plus selected DB.
+Without it the original DB0 URL contract remains. Provision and verify namespaces
+before testing; these options do not create sites, flush Redis or permit TCP.
+Separate cache DBs prevent benches from sharing Frappe's global asset manifest.
+
 Observed development checks on the v16 deployment (not a portable automated test suite or unique test count):
 
 | Area | Observed result |

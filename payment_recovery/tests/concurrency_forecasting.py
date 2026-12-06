@@ -16,15 +16,16 @@ from unittest.mock import patch
 
 def connect_qa():
     import frappe
+    from payment_recovery.tests.integration_forecasting import guard, ROOT, SITES_ROOT
+    guard()
     site = os.environ.get('PR_QA_SITE', '')
     if not site.endswith('.invalid'):
         raise RuntimeError('PR_QA_SITE must identify an isolated .invalid site')
-    root = Path.cwd().resolve()
-    config = json.loads((root/site/'site_config.json').read_text())
+    config = json.loads((SITES_ROOT/site/'site_config.json').read_text())
     socket = Path(config.get('db_socket', '')).resolve()
-    if socket.parent != root.parent or not socket.is_socket():
+    if socket.parent != ROOT or not socket.is_socket():
         raise RuntimeError('QA requires its own local socket beside sites; TCP/production refused')
-    frappe.init(site)
+    frappe.init(site, sites_path=str(SITES_ROOT))
     frappe.connect()
     frappe.set_user('Administrator')
     return frappe

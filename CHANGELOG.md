@@ -34,6 +34,8 @@
   rejections and existing user roles.
 - Make fresh analytics and communication fixtures declare their required
   restricted actor and advanced-promise settings explicitly.
+- Let guarded native QA select its private bench sites directory and exact
+  per-role Redis databases, preserving the original defaults and socket checks.
 
 ## Phase 9 — released
 
