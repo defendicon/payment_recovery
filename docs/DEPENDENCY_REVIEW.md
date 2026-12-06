@@ -80,6 +80,26 @@ findings, not a claim that the installed production runtime has that exact set.
 The app introduces no Node package dependency. Ignoring package lifecycle scripts
 during isolated installation does not eliminate vulnerabilities in bundled code.
 
+Later residual Insights call-path review preserves all five proposal findings.
+The exact ESLint -> flat-cache -> rimraf edge supplies `glob:false`. An instrumented
+nonexistent-path probe observes zero glob matching calls and zero deletion calls:
+only sentinel existence is adapted, native lstat sees ENOENT, and deletion functions
+are denied. This narrows that edge of the
+[glob ignore advisory](https://github.com/isaacs/node-glob/security/advisories/GHSA-c6wh-w8c3-cv3g),
+without clearing other glob consumers. Vue language-core's consuming module has
+three direct minimatch calls for compiler data/html attribute patterns and no
+escape call; this distinguishes its observed path from the
+[escape advisory](https://github.com/isaacs/minimatch/security/advisories/GHSA-c859-jr93-m5j4).
+Attacker-controlled build sources/configuration remain relevant to the
+[pattern amplification advisory](https://github.com/isaacs/minimatch/security/advisories/GHSA-g3hv-75wg-m249).
+Typography calls the pinned selector parser on theme/config CSS selectors during
+build. Upstream distinguishes trusted build inputs from untrusted synchronous
+request parsing in its
+[selector parser advisory](https://github.com/postcss/postcss-selector-parser/security/advisories/GHSA-rj75-hqrm-r3gf).
+These are bounded source/edge observations:15source/manifest hashes are retained,
+locks/packages unchanged, no adversarial load, package replacement or Node ws
+clearance. The original audit inventory and remediation gates remain open.
+
 The two critical paths are `launch-editor > shell-quote` and the Vue component
 compiler's `generic-names > loader-utils`. Source inspection finds the editor
 listener only in Frappe's build watch mode and its installed caller uses `parse()`;

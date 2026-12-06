@@ -2,10 +2,39 @@
 
 Progress `[█████████░] 90%`; Phases1–9 RELEASED; Phase10 NOT RELEASED.
 Product implementation **c8a5140** remains unchanged. QA isolation helpers
-**5724810** are committed and synchronized with origin/main. Version0.0.1;
+**5724810** are committed; latest reviewed checkpoint **ca57c4b** is synchronized
+with origin/main. Version0.0.1;
 no stable tag. No production framework/package/schema/settings/accounting,
 service, cache, activation or external-message changes in this continuation.
 Private originals, failed checks, backups and source archives are retained.
+
+Latest native Lending review: a PRIVATE candidate requires an explicit company,
+native source/Company/chart permissions, permission-filtered parent lists and
+per-document reads for children/security/prices. It fails on row-limit overflow.
+The empty-data gate passes27checks/61exact preservation groups. Populated native
+validation passes12exact results, four cross-company refusals for a new scoped
+Loan Reporter with Accounts User/Dashboard Manager, the original chart ACL
+refusal and an actual row-limit refusal. Two existing synthetic companies have
+distinct expected results; unchanged native code instead combines their values
+despite the company filter. All68preservation groups restore exactly on rollback,
+including encrypted Auth, users/grants, naming series and financial/settings rows.
+Native validated draft status-shaped fixtures are NOT a submitted loan workflow.
+No commit or after-commit callback runs; all new fixtures/grants/chart roll back.
+Initial fixture permission/mandatory-field and callback-counter failures remain
+retained; their final verifier is corrected without weakening native checks.
+Native/shared source is unchanged. Candidate HTTP, scale, partial price visibility
+and asymmetric assignment/release visibility still need review; no adoption or
+broader installed-app security clearance is claimed.
+
+Residual Insights source review narrows three build-time edges without clearing
+the five findings: Vue language-core calls minimatch directly for compiler
+attribute patterns; no escape call occurs in that consuming module. Typography
+parses theme/config selectors at build time. The exact flat-cache -> rimraf edge
+passes glob:false; an instrumented nonexistent-path check observes zero glob
+matching/deletion calls. Only sentinel existence is adapted; native lstat returns
+ENOENT and all deletion functions are denied. Fifteen source/manifest files are
+hashed; package graphs/locks remain unchanged. This is bounded applicability
+evidence, not an advisory count reduction or Node ws clearance.
 
 Latest continuation: private cache-source v4 passes28no-cache input checks,
 42normal/refresh comparisons across seven consumers/three actors,36populated
@@ -38,7 +67,8 @@ copy, not unattended periodic execution or enabled first-upgrade preservation.
 Resource guards remain unchanged; free disk about720MiB is below the existing
 800MiB fresh-installer gate. Safe independent review remains; no marker warranted.
 
-NEXT: finish Lending/native consumer authorization and scope review, residual
+NEXT: finish Lending candidate HTTP/partial-visibility/scale review and wider
+native consumer authorization; residual
 Node/Python advisory applicability/remediation and enabled first-upgrade proof;
 keep the original populated-upgrade failure and missing old-layout evidence.
 Bounded report selection/copy is now covered; unattended periodic execution stays

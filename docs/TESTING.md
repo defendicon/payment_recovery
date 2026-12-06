@@ -744,6 +744,22 @@ for Administrator and a role without native assignment read. Native body and v4
 produce the same empty data;61groups remain exact. No fixtures/grants/commits.
 This is an OPEN scope gate, not a populated disclosure or permission PASS.
 
+The follow-up PRIVATE Lending candidate passes27native empty-data/denial/input
+checks with61groups exact. A separate rollback-only populated run passes12exact
+results and four native cross-company denials using a new scoped Loan Reporter
+with Accounts User/Dashboard Manager. Original native chart ACL and row-limit
+refusals also pass. Both companies contain distinct synthetic quantities/prices;
+the unchanged native chart combines them despite the supplied company filter,
+while the proposal returns each company's exact expected values. All68groups,
+including encrypted Auth, roles, User Permissions, naming series and accounting/
+settings rows, restore exactly. No commits or after-commit callback execution.
+All fixture documents use native insert validation and roll back; draft rows
+with chart-consumed statuses do not certify a submitted lending workflow.
+Initial fixture/native-permission/mandatory-field and QA callback-counter failures
+are retained. No native/shared source changes or deployment authorization.
+HTTP, large scopes, price visibility and asymmetric parent visibility remain
+unverified; this candidate is not a full Lending security clearance.
+
 Native report-driven snapshot selection/copy passes on the retained synthetic
 ledger fixture. Six real report references deduplicate to GL Entry and Payment
 Ledger Entry;54rows and every consumed column/value match. Native latest-complete

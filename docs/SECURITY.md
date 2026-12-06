@@ -218,3 +218,13 @@ runtime compatibility and evaluate changes in isolation before approval/deployme
 The app's PDF path uses escaped fixed HTML, fixed options, disabled JavaScript and
 local files, and the inspected Frappe wrapper suppresses HTML meta options. These
 mitigations do not resolve unrelated framework parser/upload/authentication paths.
+
+Native installed-app chart review found two separate scope boundaries: the shared
+chart-name cache can return before consumer authorization, and Lending's pledged
+securities consumer discards its company filter and uses unrestricted aggregates.
+Private proposals recompute through consumers and replace that Lending path with
+explicit company/native list/document permissions. Synthetic populated results
+and restricted company denials pass; native sources remain unchanged. Partial
+visibility of prices or different assignment/release subsets can also change
+financial meaning and remains a review gate. These proposals are not installed,
+and recovery permission tests do not certify all installed-app chart endpoints.
