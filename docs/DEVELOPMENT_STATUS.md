@@ -1,14 +1,48 @@
 # Current execution checkpoint — Phase 10 final gates
 
-Progress `[█████████░] 90%`; Phases1–9 RELEASED; Phase10 NOT RELEASED.
+Progress `[█████████░] 90%`; Phases 1–9 RELEASED; Phase 10 NOT RELEASED.
 Product implementation **c8a5140** remains unchanged. QA isolation helpers
-**5724810** are committed; prior reviewed checkpoint **1eab541** is synchronized
-with origin/main. Version0.0.1;
+**5724810** are committed; prior reviewed checkpoint **de01962** is synchronized
+with origin/main. Version 0.0.1;
 no stable tag. No production framework/package/schema/settings/accounting,
 service, cache, activation or external-message changes in this continuation.
 Private originals, failed checks, backups and source archives are retained.
 
-Current continuation: two new rollback-only moratorium accounting gates PASS using
+Current continuation: native moratorium capitalization schedule PASS against an
+independent Decimal oracle for all 14 rows: 362.96 deferred interest,12362.96 scheduled
+principal,804.61 subsequent interest,1098 EMI. Native disbursement/cancellation and
+28 chart/two GL checks pass; all 1120 database/configuration groups and general queues
+restore exactly,1348 callbacks discarded. This is contractual schedule proof only.
+The Add-to-first schedule also matches all 14 rows,12000 principal/1143.81 interest.
+Its native first-payment reconciliation FAILS: 481.32 interest demanded versus 118.36
+accrued, leaving the full 362.96 deferred interest unaccrued. Capitalization's separate
+first-payment gate FAILS: 121.94 demanded versus 118.36 accrued, gap 3.58. Both retain
+exact failure evidence and rollback/queue preservation. The PRIVATE selector is
+active; these failures remain open and no financial correction is adopted. Static
+review hashes five native modules and distinguishes deferred-interest suppression
+from the prior-balance lookup before the first capitalized installment.
+
+Native Line-of-Credit simultaneous schedules PASS 32 chart/four GL checks: two 6000
+disbursements leave BOTH schedules Active with 6000 principal each. Private selector
+returns both or the exact requested disbursement; native 12000 limit usage and its
+6000/0 cancellation steps restore correctly. Separate per-tranche accounting
+PASS 36 chart/eight GL checks: two independently rounded 1.97 accruals total 3.94,
+repeat and specific-tranche calls create no duplicates, native cancellations net
+both vouchers to zero. Each restores all 1120 groups/general queues and original
+functions/source hashes;1369/1402 callbacks discarded, both processes exit 0.
+No native/shared source adoption, production change or original failure clearance.
+Native Loan Manager scope PASS: a NEW native user with Loan Manager/Accounts User
+and own-company User Permission (no System Manager) creates/repeats both accruals.
+Both other-company process attempts raise native PermissionError with exact
+process/accrual/GL counts. Same 36 chart/eight GL checks,1120 groups/queues/functions/
+sources exact;1409 callbacks discarded, process 0. All new QA owners ended.
+This covers that role pair and company scope only; no HTTP/every-role clearance.
+Progress 90%; Phase 10 NOT RELEASED. NEXT: retain both new moratorium reconciliation
+failures; remaining settlement/repayment, native caller scope, dependency/upgrade/
+periodic/operational/deployment gates remain. No COMPLETE/NEEDS_INPUT; safe work
+remains. Do not replay finished gates absent a new coverage cause.
+
+Previous continuation: two new rollback-only moratorium accounting gates PASS using
 the existing unadopted PRIVATE selector. Principal moratorium accrues three daily
 Actual/Actual amounts of 3.93 across Feb28/29/Mar1 2024. EMI moratorium creates no
 accrual/GL rows on four pre-end cutoffs, then three daily 3.93 amounts from its

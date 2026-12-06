@@ -1,5 +1,35 @@
 # Testing and verification
 
+Latest isolated Phase 10 evidence: EMI moratorium capitalization's full 14-row
+contractual schedule matches an independent Decimal oracle, including 362.96
+capitalized interest and 12362.96 scheduled principal. The Add-to-first treatment's
+14-row oracle also matches. Native first-payment reconciliation remains FAILED:
+Add-to-first demands 481.32 interest but accrues 118.36 (gap 362.96); capitalization
+demands 121.94 but accrues 118.36 (gap 3.58). Both failure transactions restore every
+1120 database/configuration group and general queue IDs. These use the PRIVATE
+unadopted selector; no original-selector clearance or financial patch is claimed.
+The separate capitalization schedule-only gate passes 28 chart/two GL checks and
+native cancellation,1120 groups exact,1348 callbacks discarded.
+
+Line-of-Credit native two-tranche lifecycle PASS: both 6000 principal schedules stay
+Active; private selector includes both or the requested disbursement only; native
+12000 limit utilization and cancellation restoration match. Schedule-only 32 chart/
+four GL checks and separate accounting 36 chart/eight GL checks pass. Actual interest
+is independently rounded per tranche: 1.97 + 1.97 = 3.94; whole-loan rounding 3.95 is not
+substituted. Repeats and specific-tranche calls create no duplicates; synchronous
+native GL cancellations net each voucher to zero. Each restores 1120 groups/general
+queues/native functions and full source hashes,1369/1402 callbacks discarded.
+Native in_test/in_import remain false. Commits, email and RQ execution are denied;
+only native after-commit registrations are allowed and then discarded. Existing
+settings remain unchanged. No full repayment/settlement, executed deferred jobs,
+proposal adoption, full installed-app security or production release clearance.
+Native Loan Manager/Accounts User operator scope also PASS: one NEW native user
+with own-company User Permission, no System Manager, creates/repeats both 1.97
+accruals; two other-company process attempts raise native PermissionError with
+unchanged process/accrual/GL counts. Same 36 chart/eight GL checks/1120 groups exact,
+1409 callbacks discarded and process 0. User/grants are rolled back; no
+permission mocks or HTTP/every-role/full installed-app security clearance.
+
 Private native QA may select its existing isolated site with `PR_QA_SITE`;
 precision QA also accepts `PR_QA_PRECISION_SITE` to retain a separate namespace.
 Both require a simple `.invalid` name and the existing private MariaDB/socket

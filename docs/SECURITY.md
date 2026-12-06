@@ -1,5 +1,23 @@
 # Security and permissions
 
+Phase 10 moratorium/Line-of-Credit verification remains isolated and rollback-only.
+Native capitalization and Add-to-first contractual schedules match independent
+Decimal oracles, but native first-payment demand/accrual reconciliation fails for
+both treatments. All failure database/configuration hashes and queue IDs restore
+exactly; the failures remain release gates. No proposed interest-recognition or
+capitalization correction is adopted. Simultaneously active Line-of-Credit schedule
+selection, per-tranche interest/repeat behavior, native limit utilization and
+synchronous GL reversal pass with 1120 preservation groups exact. Existing settings,
+permissions and native/shared source files are unchanged. Commit/sendmail/RQ
+execution are denied; registered after-commit callbacks are discarded. These
+bounded passes confer no all-role, settlement, installed-app or production clearance.
+Native Loan Manager/Accounts User operator scope also PASS: one NEW native user
+with own-company User Permission, no System Manager, creates/repeats both 1.97
+accruals; two other-company process attempts raise native PermissionError with
+unchanged process/accrual/GL counts. Same 36 chart/eight GL checks/1120 groups exact,
+1409 callbacks discarded and process 0. User/grants are rolled back; no
+permission mocks or HTTP/every-role/full installed-app security clearance.
+
 Application roles: Payment Recovery User, Officer, Supervisor, Manager, Auditor and Administrator (each prefixed `Payment Recovery`). Capabilities are checked in `security/policies.py` in addition to native Frappe read permissions and company/customer scope.
 
 | Capability | Dedicated roles |
