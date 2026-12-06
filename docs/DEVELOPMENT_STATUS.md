@@ -7,6 +7,13 @@ no stable tag. No production framework/package/schema/settings/accounting,
 service, cache, activation or external-message changes in this continuation.
 Private originals, failed checks, backups and source archives are retained.
 
+Latest native compatibility checks PASS on the retained private eleven-app site:
+persisted Desk Dashboard/Chart/Number Card bindings and form previews,14 restricted/
+Guest chart checks, independent DuckDB reader/import overlap and29 native JSON/
+JSONL/unsupported-format/file-ownership/preview/import permission checks. All45
+accounting/recovery/raw-Single/config groups remain exact. No original creation or
+import replay, permission grants or production changes. Detailed scope below.
+
 - Reference157 Python/39 Node and composed39-module gate PASS. The original
   concurrency1020 and browser setup problems remain fixed. Server business-day
   defaults, chart disposal and supported no-animation/initial-resize behavior
@@ -252,19 +259,58 @@ lock and explicit paused-site tick; owner exit0 and all 54 groups exact. Both
 probes use only the supported private FRAPPE_TUNE_GC=0 option. Default fatal
 shutdown evidence remains; production runtime configuration is unchanged.
 
-All new QA owners have ended; original services and continuation runner remain.
-Broader analytics/placement/formats, original populated-upgrade reconciliation,
-residual dependency review and operational/release gates remain open. Progress90%; Phase10 NOT RELEASED.
+Latest persisted Desk placements PASS through native routing/rendering. Show in
+Desk creates and reuses actual synthetic Dashboard Chart and Number Card records;
+the classic Dashboard renders both native shadow-root islands, with exact count3.
+A separate persisted Dashboard claim renders the retained Insights dashboard.
+Native route changes destroy old widget groups; mobile, chart/card form previews,
+Open in Insights links and return navigation pass with zero unexpected JS/HTTP
+errors. Fourteen named restricted/Guest direct/list/config/row/claim checks pass
+without new grants. The initial wrong-container timeout and a fixture-path typo
+remain private QA failures; resume reuses all retained documents.
 
-NEXT SAFE WORK: complete remaining native analytics/placement/format compatibility and reconcile the original populated upgrade with the separately
-verified preservation procedure; finish residual frontend/core/Python
-advisory reachability/remediation and full
-Insights workload/placement scope. Resolve exact populated upgrade/settings preservation before its
-repeat. Complete operations/manual/source/artifact/version gates. A production
-framework/Insights/Node/environment change requires separate concrete reviewed
-scope authorization; prepare complete evidence first. Only then current verified
-backup, selected safe deployment, full preservation/assets/graceful-worker checks
-and final release/version/tag. No COMPLETE/NEEDS_INPUT: safe independent work remains.
+Independent native DuckDB processes also PASS reader/write overlap. A native CSV
+import into a proven-unused synthetic table remains pending for two observed
+seconds while a reader owns the file, then finishes after release (2.142s total).
+Both processes exit0. New10rows verify exactly; original10000rows/10labels and
+input-file hashes remain unchanged. No original table is reimported or overwritten.
+
+Native JSON and JSONL imports each produce exact10rows;29 checks include private
+file ownership, restricted/Guest preview/import refusal and unsupported-extension
+rejection. An initial TXT fixture unexpectedly retained the JSON filename because
+native save_file deduplicated identical contents. That failed observation remains;
+resume verifies the retained files/tables and adds only a distinct TXT payload.
+No File metadata rewrite or import-filter bypass. XLSX import remains unverified:
+native engine inventory finds no Excel extension, and the official version-pinned
+artifact request returns HTTP403. No extension is installed/loaded. The first
+read-only metadata probe was correctly denied by native filesystem restrictions;
+an in-memory inventory probe succeeds without weakening that source connection.
+All45 financial/recovery/raw-Single/config hash groups stay exact after these gates.
+
+Rollback-only native System Settings saves PASS Daily/Weekly/Daily/OFF snapshot
+registration. Each enabled stage has one native scheduler event/job with exact
+cron and actual native next-due/boundary results; OFF removes only the uncommitted
+registration. Full rollback restores all49 captured financial/recovery/raw-Single/
+default/job/Error Log/config groups exactly. No commit, enqueue or sync execution;
+scheduler remains PAUSED throughout. This does not verify an enabled first upgrade
+or the snapshot synchronization workload.
+
+All new QA owners have ended; original services and continuation runner remain.
+Broader analytics/placements/formats, original populated-upgrade reconciliation,
+residual dependency review and operational/release gates remain open. Progress90%;
+Phase10 NOT RELEASED.
+
+NEXT SAFE WORK: verify remaining native XLSX/ETL and relevant broader placements;
+reconcile the original populated upgrade with the independently verified scoped
+preservation procedure, retaining the original failure and missing old-layout
+evidence. Enabled-upgrade snapshot preservation and actual synchronization remain untested.
+Native registration/due-time checks now pass separately. Finish residual
+frontend/core/Python advisory applicability/remediation and installed-app scope,
+then operations/manual/source/artifact/version gates. Production framework/Insights/
+Node/environment changes require separate concrete reviewed scope authorization;
+prepare complete evidence first. Only then current verified backup, selected safe
+deployment, full preservation/assets/graceful-worker checks and final release/
+version/tag. No COMPLETE/NEEDS_INPUT: safe independent work remains.
 
 --- Detailed phase history and preserved verification evidence ---
 

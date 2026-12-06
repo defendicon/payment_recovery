@@ -602,3 +602,40 @@ recovery, identity, Auth, role, setting, Error Log and config groups remain exac
 Private FRAPPE_TUNE_GC=0 is the only runtime mitigation; production stays unchanged.
 This expands the earlier synthetic SELECT42 probe to real native file workload,
 without claiming every analytics format, placement or deployment configuration.
+
+
+The next native compatibility gate passes persisted Desk Dashboard, Dashboard Chart
+and Number Card links through native routing/rendering, including Show in Desk
+reuse, exact number3, shadow roots, widget teardown, mobile, chart/card form previews
+and Insights links. Fourteen restricted/Guest direct/list/config/row/claim checks
+pass without added grants. Zero unexpected browser JS/HTTP errors;45 financial/
+recovery/raw-Single/config hash groups remain exact. The wrong-container timeout
+and fixture-path typo are retained QA failures; no document creation is replayed.
+
+Two independent native DuckDB processes pass reader/import overlap: a native CSV
+import to an unused synthetic table waits through two observed seconds of reader
+ownership, completes after release and adds exactly10rows. Both exits0; existing
+10000rows/10labels and original CSV hashes stay exact. Native JSON/JSONL imports
+also each return exact10rows. Twenty-nine checks cover private-file ownership,
+restricted/Guest previews/import refusal and unsupported TXT rejection. Native
+content deduplication caused the initial TXT fixture to retain its JSON filename;
+the original failure stays, with a distinct retained TXT payload added on resume.
+No old table is reimported, old File metadata changed or assertion weakened.
+All45 preservation groups remain exact. XLSX imports and wider ETL remain open.
+
+
+The XLSX preflight finds no installed Excel extension. Native read-only source
+connections correctly deny extension-inventory filesystem access; an independent
+native in-memory inventory reports Excel absent and JSON statically linked.
+The official version/platform-specific Excel artifact request returns HTTP403;
+no extension is installed/loaded and native XLSX import remains unverified.
+DuckDB documents the format's extension dependency in its
+[versioned Excel guide](https://www.duckdb.org/docs/1.4/core_extensions/excel).
+
+Rollback-only native System Settings saves also pass snapshot registration for
+Daily, Weekly, Daily again and OFF. Exact native cron, next-execution dates and
+one-second due boundaries verify without enqueueing/executing synchronization.
+The private scheduler stays PAUSED. Full rollback preserves49 groups, including
+financial/recovery rows, all raw Singles/defaults, scheduler events/jobs, Error
+Logs and config. No database commit. This is registration/cadence evidence;
+enabled first-upgrade preservation and actual native snapshot sync remain open.
