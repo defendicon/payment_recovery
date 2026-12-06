@@ -393,3 +393,41 @@ All1120groups/general queues and native selector/source restore exactly;
 retained with exact rollback. The corrected process exits0. This does not validate
 the implicit disbursement accrual process's company forwarding, simultaneously
 active/Line-of-Credit schedules, moratorium accounting or settlement.
+
+### Private moratorium accounting and disbursement company gates
+
+New Principal and EMI moratorium accounting probes use the existing unadopted
+PRIVATE selector in owned memory, native financial/permission functions, actual
+submissions and synchronous reversals. Principal accrues 3.93 on Feb28/29/Mar1 2024
+against independent Decimal 12000×12%/366. EMI produces no accrual or accrual GL on
+four pre-end cutoffs, including leap day and the day before its May28 boundary;
+from that boundary three daily 3.93 entries total 11.79. Every cutoff is repeated
+without duplicates. Each passes 28 chart/eight GL checks; all 1120 database/configuration
+groups and general queue IDs restore exactly. Original selector/source hashes
+restore; 1394 Principal/1418 EMI callbacks are discarded. Both owner processes exit 0.
+No commit, real send or job executes; existing settings remain unchanged. This
+narrows daily posting/suppression only; capitalization and repayment remain open.
+
+A separate native second-disbursement gate FAILS with exact 1120 group/queue rollback:
+the automatically created accrual process inherits a different default company,
+so the first 6000 tranche receives no interest instead of independent Decimal 1.97.
+The PRIVATE selector is already active, distinguishing this failure from its
+known original date-boundary defect. No user/company default or permission changes.
+The original failure is retained. A separate PRIVATE one-keyword on_submit
+proposal forwards company=self.company, preserving the exact native method body
+otherwise. In owned process memory, combined with the private selector, it passes
+40 chart/eight GL checks: implicit first-tranche accrual 1.97 and native reversal,
+subsequent 12000-principal accrual 3.95/repeat/reversal and schedule cancellation/
+reactivation. All 1120 groups/queues/original functions/source hashes restore exactly;
+1402 callbacks discarded, process exit 0. Installed/shared source stays unchanged.
+
+Separate native permission coverage passes six refusals: the existing scoped
+reporter, recovery auditor and Guest each call the native process helper with and
+without explicit company. Native create/submit raises PermissionError and actual
+process/accrual/GL counts remain unchanged. No new grant or permission replacement;
+the internal helper is not whitelisted. The same private correction lifecycle also
+passes 40 chart/eight GL checks, all 1120 groups/queues/functions/sources restore,
+1402 callbacks discarded, process exit 0. This narrows those existing restricted
+actors only; it does not prove loan-operator roles, every native caller/HTTP route,
+capitalization/repayment, full installed-app security or production adoption.
+All new QA owners have ended. Phase10 remains 90%, NOT RELEASED.

@@ -2,11 +2,40 @@
 
 Progress `[█████████░] 90%`; Phases1–9 RELEASED; Phase10 NOT RELEASED.
 Product implementation **c8a5140** remains unchanged. QA isolation helpers
-**5724810** are committed; prior reviewed checkpoint **56e38b1** is synchronized
+**5724810** are committed; prior reviewed checkpoint **1eab541** is synchronized
 with origin/main. Version0.0.1;
 no stable tag. No production framework/package/schema/settings/accounting,
 service, cache, activation or external-message changes in this continuation.
 Private originals, failed checks, backups and source archives are retained.
+
+Current continuation: two new rollback-only moratorium accounting gates PASS using
+the existing unadopted PRIVATE selector. Principal moratorium accrues three daily
+Actual/Actual amounts of 3.93 across Feb28/29/Mar1 2024. EMI moratorium creates no
+accrual/GL rows on four pre-end cutoffs, then three daily 3.93 amounts from its
+May28 boundary. Both total 11.79, repeats create no duplicates, and native voucher
+cancellations reverse exactly. Each passes 28 chart/eight GL checks and restores
+all 1120 database/configuration groups, general queues, original selector/source
+hashes. Both owned processes exit 0. Existing settings remain unchanged; no
+capitalization/repayment, original-native-selector or production clearance.
+Native second-disbursement company-forwarding gate FAILS: its process inherits a
+different default company, creating no first-tranche interest instead of 1.97.
+All 1120 groups/general queues restore exactly; this failure remains OPEN. A separate
+PRIVATE one-keyword company=self.company correction PASS: implicit first-tranche
+interest 1.97, its native reversal, subsequent 12000-principal daily accrual 3.95,
+repeat/reversal and native schedule cancellation/reactivation. 40 chart/eight GL
+checks, all 1120 groups/queues and original hook/selector/source hashes exact;
+1402 callbacks discarded, process exit 0. No installed source mutation/adoption.
+A separate native authorization gate PASS: existing scoped reporter, recovery
+auditor and Guest each receive PermissionError on native process create/submit
+with and without explicit company (six refusals), unchanged process/accrual/GL
+counts, no grants or permission mocks. The internal helper is not whitelisted.
+The same accounting lifecycle passes, all 1120 groups/queues/functions/sources
+restore exactly, 1402 callbacks discarded, process exit 0. This does not certify
+loan-operator roles, every consumer/HTTP route or full installed-app security.
+All new QA owners have ended. Next: moratorium capitalization/repayment, multiple
+active/Line-of-Credit schedules, settlement and remaining native caller scope;
+retain all original failures and the separate dependency/upgrade/periodic/deploy
+gates below. No COMPLETE/NEEDS_INPUT marker; safe independent work remains.
 
 Latest continuation: persisted calendar selection PASS 408 comparisons on a native
 submitted leap-year term schedule, with original and PRIVATE proposed selectors,
@@ -25,8 +54,9 @@ clearance or proposal adoption. Native EMI and Principal
 moratorium selector gates each PASS472comparisons/28chart/two GL checks,14monthly
 rows and12000principal, with zero principal through the moratorium end and the
 respective zero-payment/interest-only rows. Each restores1120groups/general queues,
-1344callbacks discarded. Moratorium accrual posting/capitalization/repayment remain
-untested. Two native6000disbursements now PASS40chart/six GL checks: the first schedule
+1344callbacks discarded. The later daily posting/suppression coverage above does not clear
+moratorium capitalization or repayment. Two native6000disbursements now
+PASS40chart/six GL checks: the first schedule
 becomes Outdated, the second Active with12000principal, private selection excludes
 the old schedule, explicit native daily accrual/repeat/reversal passes and second
 cancellation reactivates the first schedule. All1120groups/queues/functions/sources
@@ -62,9 +92,9 @@ Static inventory reads 338 native Lending Python files, hashes 21 matching sourc
 and records 130 named calls. Ten non-test accrual-process calls include two explicit
 company keywords and eight without; static absence alone proves no other defect.
 
-All new QA owners have ended. NEXT: remaining moratorium accounting,
-capitalization/repayment, multiple active schedules/settlement and native consumer
-authorization/company forwarding.
+All new QA owners have ended. NEXT: remaining moratorium capitalization/repayment,
+multiple active schedules/settlement and native consumer authorization/company
+forwarding outside the bounded gates above.
 Persisted calendar/moratorium selector and sequential two-disbursement coverage
 above are now complete in their stated scope; do not replay them without new cause.
 Original native failures, dependency remediation, enabled first-upgrade snapshot
