@@ -2,11 +2,44 @@
 
 Progress `[█████████░] 90%`; Phases1–9 RELEASED; Phase10 NOT RELEASED.
 Product implementation **c8a5140** remains unchanged. QA isolation helpers
-**5724810** are committed; prior reviewed checkpoint **ca400d3** is synchronized
+**5724810** are committed; prior reviewed checkpoint **729e03e** is synchronized
 with origin/main. Version0.0.1;
 no stable tag. No production framework/package/schema/settings/accounting,
 service, cache, activation or external-message changes in this continuation.
 Private originals, failed checks, backups and source archives are retained.
+
+Latest continuation: native freeze-hook failure confirmed on a new synthetic
+company while using the PRIVATE boundary selector. Freeze cancels the existing
+3.95 accrual; its new accrual-process document inherits the user's different default
+company and selects no loans. Four failures/diagnostics remain immutable; each
+restores all 1120groups/general queues exactly. Actual call/return/query observation
+shows no selector execution in that path; no default or permission is altered.
+
+A separate PRIVATE two-line hook correction forwards company=self.company on
+freeze/unfreeze. Combined with the unadopted boundary selector, same-day lifecycle
+PASS 44 chart/six GL checks, native cancellation/recreation, frozen next-day cutoff,
+unfreeze/no-duplicate and two native freeze logs. All1120groups/general queues and
+both original functions/source hashes restore exactly;1389callbacks discarded.
+Installed sources remain unchanged; this is not adoption or native-path clearance.
+A separate yesterday-booked/frozen -> today-unfrozen catch-up gate PASS 44 chart/
+eight GL checks: exact additional 3.95 accrual, no duplicate on repeat and synchronous
+reversals. All1120groups/queues and native functions/sources restore exactly;
+1402 callbacks discarded. Its first pre-freeze fixture-cutoff error is retained
+with exact preservation.
+
+Native pure date/math helpers PASS 450 checks: 400 Gregorian years, Daily/Monthly
+breaks around leap/nonleap/century/month/year boundaries, explicit Actual365,
+Actual360 and ActualActual daily-rate Decimal comparisons. No DB connection or
+fixture; selector SQL and persisted interest across those dates remain untested.
+Static inventory reads 338 native Lending Python files, hashes 21 matching sources
+and records 130 named calls. Ten non-test accrual-process calls include two explicit
+company keywords and eight without; static absence alone proves no other defect.
+
+All new QA owners have ended. NEXT: remaining bounded moratorium/multiple-
+schedule/settlement/selector-calendar compatibility and consumer authorization.
+Original native failures, dependency remediation, enabled first-upgrade snapshot
+preservation, unattended periodic execution and final operational/version/deploy
+release gates remain OPEN. No COMPLETE/NEEDS_INPUT; safe work remains.
 
 Current continuation: private secured interest-bearing term-loan schedule gate
 PASS:12installments match an independent Decimal oracle,28chart checks and two

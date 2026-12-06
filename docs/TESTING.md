@@ -1006,3 +1006,33 @@ restore all1120groups and general queues exactly; the native selector is restore
 and installed source hashes stay exact. No installed source is patched. Original
 native failures remain open; this does not certify all dates, leap years, multiple
 schedules, freezes, moratoria, settlement, async jobs or production adoption.
+
+
+### Private accrual freeze company-boundary review
+
+The unchanged native Loan freeze hook, with the private accrual selector, fails
+on a synthetic company different from the user's default: it cancels the 3.95 daily
+accrual, then its new accrual process inherits the default company and selects no
+loan. Four retained failures/diagnostics restore all 1120database/configuration
+groups and native general queues exactly. Native call/return/query observation
+confirms the selector is never reached; defaults and permissions are unchanged.
+
+A separate unadopted two-line hook proposal passes company=self.company on
+freeze/unfreeze. Together with the earlier selector proposal, the same-day gate
+passes 44 chart/six native GL checks, cancellation/recreation, frozen next-day
+cutoff, unfreeze/repeat and two native freeze logs. All1120groups/queues restore
+exactly;1389after-commit callbacks are discarded. The original hook/selector and
+native source hashes restore exactly. No installed source changes or native
+failure clearance is claimed. Separate later-day unfreeze catch-up PASS 44 chart/
+eight GL checks verifies an additional 3.95 accrual and repeat/no-duplicate with
+all 1120groups/queues/functions/sources exact; 1402 callbacks discarded. Its initial
+fixture-cutoff error is retained with exact preservation. All new owners ended.
+
+Native pure helper coverage passes 450 checks over 400 Gregorian years, Daily/Monthly
+leap/month/year boundaries and explicit Actual365/Actual360/ActualActual daily
+rates against Decimal. It opens no DB connection and does not prove persisted
+selector/accounting behavior on those dates. Static inventory hashes 21 matching
+sources among 338 native Lending Python files and records 130 named calls; eight of
+ten non-test accrual-process calls omit an explicit company keyword. That static
+observation does not establish runtime defects in the other callers. Full native
+consumer authorization, multiple schedules, moratoria and settlement remain open.
