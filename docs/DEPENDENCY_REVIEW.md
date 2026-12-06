@@ -312,3 +312,44 @@ restoration to one row pass with zero unexpected page/HTTP errors. Earlier
 selector/render-timing failures are retained. This verifies that exercised
 boundary after applying the Reka patch with its recorded version warning; it
 does not make that patch universally compatible or resolve package advisories.
+
+The isolated compatible-range proposal subsequently installs with an unchanged
+frontend manifest and exact pinned Git dependency. The audit falls from57 to5
+unique advisories (6registry records;4moderate/1high);52 original URLs are no
+longer reported. The freshly selected Reka2.12.0 fails a non-mutating native-patch
+preflight. Retaining the previously tested native2.10.4 lock resolution within
+`^2.9.9` passes reinstallation and re-audit with the same5 findings. Both reviewed
+native patches then apply; the existing2.10.1->2.10.4 version warning is retained.
+Native manifests/lock/graphs remain untouched. Proposal build/runtime checks are
+separate gates, and no production change follows from this audit reduction.
+
+| Residual proposal path | Declared constraint | Reported remediation | Review boundary |
+|---|---|---|---|
+| vue-tsc → language-core → minimatch | `^9.0.3` |11.0.8 covers both remaining findings | Typechecking patterns; fixed major exceeds parent range. |
+| ESLint → flat-cache → rimraf → glob | `^7.1.3` |14.0.6 | File-cache cleanup; separate from Frappe fast-glob. |
+| frappe-ui → Tailwind typography → postcss-selector-parser | Exact6.0.10 |6.1.5 | Build-time typography selector processing; fixed patch exceeds exact pin. |
+| Socket.IO client → Engine.IO client → ws | `~8.21.0` |8.23.0 | Node WebSocket transport; Engine.IO maps browser imports to separate transports. |
+
+All five findings remain explicit. These parent-manifest checks explain why a
+compatible-range refresh stops here; they do not authorize forced replacements
+or clear other build inputs, Node clients or runtime configurations. The private
+browser guard blocks WebSockets, so it cannot certify live realtime behavior.
+
+The refreshed Insights proposal then passes its own SPA/two-island build. All202
+regular output files and the four island registrations verify, including exact
+HTML/template bytes. Three independent native populated query/chart/dashboard/nested-filter/
+mobile/unmount browser contexts pass with zero unexpected page/HTTP errors, using
+the proposal's modules and a private client manifest adapter for its island URLs.
+This adapter does not validate a deployed boot manifest. Editor/sanitizer
+workflows, all persisted placements, live realtime and combined framework Node
+proposal compatibility remain separate; the original frozen native runtime
+evidence must not be relabelled as refreshed-graph evidence.
+
+A further native editor flow passes authoring, saving and reloading rich text,
+including its rendered bold mark, then repeats the nested island path. Its one
+synthetic text block is retained; this is a display-path compatibility check, not
+universal sanitizer clearance. The combined eleven-app legacy Desk build using
+both private Node proposals is now running from separate source/output copies;
+its result and subsequent browser/runtime checks remain pending. Only disposable
+registry-cache directories born during this task were reclaimed to retain disk
+reserve; prior caches, installed graphs, lockfiles, outputs and logs remain.

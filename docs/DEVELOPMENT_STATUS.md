@@ -123,16 +123,49 @@ ProseMirror view and Socket.IO parser (12 of57 advisories). Map presence is code
 inclusion; absence does not clear Node/build/island paths. All registry-major
 ranges and dependency paths remain attached to each finding privately.
 
-RUNNING: separate private Insights Node proposal resolves the unchanged native
-manifest ranges with lifecycle scripts OFF, retaining the exact pinned Git
-resolution. The first full Git-clone attempt was stopped to preserve disk; its
-failed result is retained. The bounded retry keeps a private disk reserve.
-The exact frozen native graph,
-manifest and lock remain protected; no build/audit/runtime clearance is claimed
-until its actual results are inspected. Original sources and all failures remain.
+PRIVATE Insights Node proposal: unchanged manifest ranges plus exact native
+pinned Git dependency install PASS with lifecycle scripts OFF. Audit reports
+6 registry records/5 distinct advisories (4moderate,1high);52 of57 original URLs
+are no longer reported. A dry-run confirms the framework shadow-root patch is
+incompatible with freshly selected Reka2.12.0. Keeping the native2.10.4 lock
+resolution inside its original declared range passes install and re-audit with
+the same5 findings. Both reviewed native ECharts/Reka patches apply to that
+proposal; Reka's original2.10.1->2.10.4 warning remains. First Git-clone resource
+failure and patch preflight failure remain private. Native frozen graphs and
+production packages stay exact.
 
-NEXT SAFE WORK: inspect the private compatible-range dependency resolution,
-audit and test any successful proposal; finish residual frontend/core/Python
+Residual proposal pins: minimatch9 under vue-tsc (2findings), glob7 under ESLint,
+postcss-selector-parser6.0.10 under Tailwind typography and ws8.21 under the Node
+Socket.IO client. The reported fixed versions exceed each immediate parent's
+declared range. Browser transport mapping differs from the Node ws path; browser
+checks block WebSockets and do not certify a live realtime service. No forced
+transitive replacements or security acceptance occurred.
+
+The private proposal SPA/two-island build PASS with separate output bench and
+Redis invalidation suppressed. All202 regular build files read/hashed, all four
+island manifest keys and three HTML entry references verify; the generated HTML
+exactly matches its Frappe template. The same native query/chart/dashboard/nested
+filter/mobile/unmount browser gate passes in three independent contexts against
+the refreshed assets with zero unexpected page/HTTP errors. A private client manifest adapter selects its island
+URLs through the native loader; this is not production boot-manifest clearance.
+Native frozen artifacts/graphs remain separate and protected.
+
+The refreshed rich text editor also passes native author/save/reload/rendering
+with its bold mark preserved, followed by the nested island gate. One synthetic
+text block remains on the retained private dashboard; never replay its writer.
+This exercises the sanitized display path, without claiming universal XSS safety.
+Only243 task-born disposable registry-cache entries were reclaimed using recorded
+birth times; older cache, source, locks, installed graphs, outputs and logs stay.
+
+RUNNING: all eleven apps' legacy Desk build with both private Node proposals.
+App sources are copied to a separate bench; existing dependency graphs are reused
+through private links. It checks all11 source consumers before removing the
+legacy compiler, preserves new Insights islands and writes separate outputs with
+disk bounds. No new install, lifecycle builds or Redis invalidation runs.
+Inspect its exact result before claiming combined build/browser compatibility.
+
+NEXT SAFE WORK: inspect the combined proposal build, then verify its exact
+assets/browser/editor/realtime and full analytics compatibility; finish residual frontend/core/Python
 advisory reachability/remediation and full
 Insights workload/placement scope. Resolve exact populated upgrade/settings preservation before its
 repeat. Complete operations/manual/source/artifact/version gates. A production
