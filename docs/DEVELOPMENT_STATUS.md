@@ -1,168 +1,100 @@
 # Current execution checkpoint — Phase 10 final gates
 
-Progress `[█████████░] 90%`; Phases 1–9 RELEASED; Phase 10 NOT RELEASED.
-Implementation **c8a5140** is committed and synchronized with origin/main. Current
-source version0.0.1; no stable tag. Production framework/packages, migrations,
-build/cache/services, settings/accounting and feature activation remain unchanged.
-No real external message. Source/QA artifacts and original failures stay private.
+Progress `[█████████░] 90%`; Phases1–9 RELEASED; Phase10 NOT RELEASED.
+Product implementation **c8a5140** remains unchanged. QA isolation helpers
+**5724810** are committed and synchronized with origin/main. Version0.0.1;
+no stable tag. No production framework/package/schema/settings/accounting,
+service, cache, activation or external-message changes in this continuation.
+Private originals, failed checks, backups and source archives are retained.
 
-- 157 Python/39 Node PASS. Composed reference39-module gate PASS (first30 unchanged
-  backend modules plus corrected company browser and remaining8 tail modules).
-- Customer360 ledger/aging and Forecast performance use the server business day.
-  Browser-ahead calendar regression requires actual ledger HTTP200. Native chart
-  disposal releases observers/listeners before refresh/company/hide. A later live
-  SMIL SVG-swap/resize race is fixed through supported no-animation options.
-  Browser resizes three times during initial rendering; reference16.53 browser,
-  three revised-dependency named browsers/native editor, and FINAL exact16.63
-  candidate300ms mobile-delay/initial-resize checks PASS with zero errors.
-- Exact private16.63.1 candidate: fresh install/legitimate wizard,157 Python,
-  native/races/RQ27, HTTP8, browser3, native login/upload/image/PDF and four
-  same-version preservation migrations PASS. Separate actual16.53.0->16.63.1
-  upgrade plus repeat PASS47 original-table hashes, owner settings/User roles,
-  named journal1000/receipt75 statement925. Supported backup fully verified.
-  Native Flow adds ONLY one generated site-config key; every old value matches,
-  resulting config stable on repeat. Initial strict-byte failure preserved.
-- Private Node remediation: unchanged-manifest refresh/build70/browsers3/editor
-  PASS; audit62->55->18unique. A separate private proposal removes ONLY the unused
-  legacy Vue2 compiler dependency after a three-app source-consumer scan. Its
-  build70/browsers3/native editor PASS;8unique advisories remain (6moderate/1low/
-  1high). Exact-tag/shared/production copies are unchanged. Original pins are not
-  forced. Private patch/hash evidence is prepared; residual applicability and
-  separate framework authorization remain open. Server ws8.23.1 ack/upgrade/room
-  broadcast PASS; Node-client ws8.21.3 is still a separate finding.
-- READONLY site inventory found11 installed apps; native candidate coverage
-  spans3. Additional app sources are copied privately. Initial unconstrained
-  dry-run proposed the unrelated PyPI frappe0.0.1: REJECTED, no install. Explicit
-  trusted11-root solve then found a REAL pin conflict: Frappe16.63.1 requires
-  SQLGlot~30.22; current Insights requires<30.18. Original failure preserved;
-  the old environment waiter ended BEFORE creating/installing any environment.
-- Supported alternative Insights release v3.51.0 (pinned upstream SHA recorded
-  privately) declares SQLGlot~30.22. The explicit11-local-root solve PASS.
-  NEW private11-app editable environment INSTALL/PIP CHECK/157Python PASS;
-  all11 module/source/installed-report identities verify private trusted roots.
-  Its owner has ENDED. No site, DB migration, hook activation or real send was
-  queued. Private AST-only lifecycle inventory is recorded; full hook/call-graph
-  review remains required before native full-stack installation. Authoritative
-  `phase10-all-apps-supported-env-result.json` and identities manifest PASS.
-  Never overwrite/reinstall existing private namespaces. No live unrelated app
-  source/package was modified. That environment-install owner has ended.
+- Reference157 Python/39 Node and composed39-module gate PASS. The original
+  concurrency1020 and browser setup problems remain fixed. Server business-day
+  defaults, chart disposal and supported no-animation/initial-resize behavior
+  retain the previous reference and three-app candidate browser evidence.
+- Private supported eleven-app environment: dependency check/157Python, native
+  fresh installation/legitimate wizard/1,200 controller imports PASS. Old eleven-
+  app installation/wizard/1,183 imports also PASS. Private Redis capacity repair
+  and short native Flow socket alias are infrastructure fixes; no core bypass.
+- Full eleven-app recovery verification now PASS27 native/race/RQ modules,
+  including all8 forecasting races, commitment/communication/enforcement races,
+  real native job transactions, retention audit and financial invariants.
+  All8 restricted authenticated/guest HTTP modules PASS on owned loopback only.
+- Three maintained QA helpers accept an explicit simple `.invalid` site, its
+  own sites directory under the private root and exact per-role Redis DBs.
+  Defaults retain original sites/DB0 behavior. Candidate uses12/13/14 and PAUSED
+  scheduler. Private synthetic email spelling changes to `.test` satisfy native
+  validation; native validation/permissions stay enabled. Failed module-discovery,
+  email and old-browser-port attempts remain private. Final browser transport
+  guards cover API requests/pages and block WebSockets; no real messaging.
+- All5 populated browser gates PASS: multi-company Forecast/Customer360/Recovery/
+  Credit/Advanced/Assignment/Communication, named statement/export, sales review,
+  full Forecast save/history/evaluation/retention/mobile and communication consent/
+  draft/escalation/auditor flows. Zero unexpected JS/HTTP errors. Original private
+  port failure is retained; final run uses only its own forced site/server.
+  Full-stack owners have ENDED and stopped their own web server. No DB suite
+  is running; original QA services and the continuation runner remain intact.
 
-Native eleven-app fresh installation, legitimate setup wizard and all 1,200
-standard DocType controller imports PASS in a NEW private namespace. Zero import
-failures, Error Logs or Python network attempts; financial tables remain empty,
-all recovery flags OFF, scheduler PAUSED. Lifecycle review covers 32 source files;
-HRMS creates defaults/roles, while Insights can delete unshipped standard workbooks,
-which must be covered by populated upgrade preservation. No hook was bypassed.
-The long private bench path initially prevented native Flow's Unix socket startup;
-the original failure is preserved. A short private bench alias fixes the path and
-the unchanged native daemon now answers its health probe; no provider/model ran.
-Private MariaDB and independent Redis databases isolate this site completely.
+Full-stack upgrade remains a separate FAILED essential gate. A canonical clean
+supported old-site backup verifies complete SQL gzip,12financial+5Insights
+schemas, all archive members and exact config. Immutable baseline includes60
+original tables, raw Singles/config and named journal1000/receipt75/statement925.
+All30 new Insights patches plus targeted callees were reviewed before migration;
+legacy-v2 blocking was never bypassed. Native16.53.0->16.63.1/Insights3.15.1->3.51.0
+migration exits0. Independent preservation confirms financial/recovery contents,
+original User/Role Profile grants, named content and old config values, with only
+one native Flow secret added. Reviewed Insights transformations remove the empty
+chart cache/null retired columns, compact the dashboard and populate native limits.
 
-The actual eleven-app Python audit covers 240 PyPI distributions (13 local/VCS
-exclusions) and finds filelock 4.2.12 (30 advisory records), pdfkit and bootstrap
-setuptools. Filelock's reported 4.3.0 fix exceeds the framework pin. Reviewed native
-callers use synchronous Linux FileLock; transitive soft-lock fallbacks and actual
-directory ownership still require review. No package was forced/replaced.
+Preservation still FAILS on five groups:216 custom-field metadata rows, five
+property-setter timestamps, equivalent regenerated Page/Report role children plus
+new Flow workspace roles, factory Administrator/Guest timezone cleanup and native
+Singles changes including snapshot-report frequency Daily->Weekly. Fixture/
+customization and core-patch provenance is recorded privately. Do not blanket-
+exclude tables, rewrite original baselines, restore/reinstall or rerun the first
+migration. No repeat of that upgrade is queued; a reviewed owner-settings
+preservation procedure remains required before upgrade clearance.
 
-Old-version eleven-app native installation, wizard and 1,183 controller imports
-also PASS in a separate NEW private namespace. The initial wizard exhausted the
-private Redis 64 MB limit; only that socket-only instance was raised to 128 MB.
-Native rollback left setup incomplete/company count zero. The successful retry
-preserves the one original infrastructure Error Log byte-for-byte, with no new
-errors. All imported app sources are private; the reference Python environment
-is read-only. Neither namespace may be reinstalled.
+Separately, the populated NEW eleven-app regression namespace passes a clean
+supported backup and two SAME-VERSION migrations.53 preservation groups cover
+all financial/recovery records, owner settings, actors, user roles, encrypted Auth
+and config. Other raw Singles are exact except four source-reviewed core
+`modified` fields: Installed Applications, Navbar, Portal and System Settings.
+Native update_versions writes the same setup_complete back. Original strict
+verifier failures are retained. This does not replace old-to-new preservation.
 
-Committed synthetic full-stack upgrade fixtures now include journal 1,000,
-receipt 75, statement 925, assignment history/snapshot and user-owned Insights
-workbook/query/chart/dashboard/folder. A separate read-only process exits0 and
-verifies all 60 original table hashes, raw Singles, site config and statement.
-A clean native backup process exits0; complete gzip/12 financial+5 Insights
-schemas/all regular tar members/exact config bytes are verified privately.
+Dependency/runtime/build evidence and remaining scope:
 
-The original combined fixture/backup process exited-6 during Python shutdown;
-this failure is retained. Site-free probes reproduce it with DuckDB1.4.5 plus
-`gc.freeze()`, without any site or accounting operation. Frappe's default fork
-optimization reaches this boundary on BOTH reference and candidate versions.
-Stopping the owned Redis thread did not fix it. Clean separate backup ownership
-passes, and the documented private `FRAPPE_TUNE_GC=0` fork experiments exit0 on
-both versions. No production environment/core setting was changed. A subsequent
-private check passes on BOTH versions: three independent RQ horses each execute
-a real DuckDB query through native Frappe `execute_job`, then the owner exits0
-with `FRAPPE_TUNE_GC=0`. Raw Singles and Error Log counts remain unchanged. The
-first driver failed because a private helper's module was not an installed app;
-the corrected driver passes its callable through the supported native interface.
-Original logs remain private. The next candidate check also passes native
-`FrappeWorker`: scheduler thread owns its private bench lock, an explicit
-paused-site scheduler tick runs, three real DuckDB/native job horses finish,
-raw Singles/Error Logs remain unchanged and owner exits0. Gunicorn remains a
-separate runtime boundary; no production environment changed.
+- DuckDB1.4.5/Python3.14 plus gc.freeze reproduces fatal shutdown without a site,
+  on BOTH framework versions. Clean separate backup ownership passes. Private
+  supported FRAPPE_TUNE_GC=0 checks pass three native RQ horses on both versions,
+  and candidate FrappeWorker/scheduler-thread lock/paused tick/three horses, with
+  unchanged settings/Error Logs and clean owner exits. Production environment
+  stays unchanged; Gunicorn remains unverified.
+- Full eleven-app Python audit:240 PyPI distributions/13 exclusions; filelock
+  4.2.12/30 records, pdfkit and bootstrap setuptools remain. Reported filelock
+  4.3.0 exceeds the framework pin. Transitive soft-lock/cache-directory/group/ACL
+  applicability remains open; no forced package upgrades.
+- Earlier private framework Node proposal builds70/browsers/editor with8 residual
+  advisories after compatible-range refresh and unused legacy compiler removal.
+  This is a separately reviewed manifest proposal, with no production approval.
+- Insights frozen frontend install PASS, scripts OFF and manifests/lock exact.
+  Separate audit:72 registry records/57 distinct GHSA findings (1critical,
+  33high,18moderate,5low). Native SPA/two-island build PASS;276 regular output
+  files/entry/template/four registrations verify. Reka UI patch2.10.1 applies
+  to2.10.4 with a retained version warning; actual island runtime remains open.
+- Combined eleven-app legacy Desk build PASS80 manifest entries, preserving
+  Insights islands. HRMS small root graph installs frozen/scripts OFF. PWA,
+  roster and POS frontend lifecycle builds do not run. Offline build options
+  suppress Redis invalidation/publish; outputs and packages stay private.
 
-The Insights patch source review now covers all30 new entries, targeted callees,
-native config normalization, permission/share changes and lifecycle cleanup. Its
-scope is the existing private synthetic fixture: no legacy-v2 data, public content,
-alerts, variables, restrictions or cross-workbook sources. Expected native changes
-are recorded BEFORE migration: retire the chart-derived empty cache, drop two
-null permission-user columns, compact the empty dashboard, retire one Insights
-setting and populate native export/data-store defaults. Every other original
-value must preserve exactly. The immutable60-table baseline is reverified;
-an additional private original-row snapshot permits precise field comparisons.
-
-The supported eleven-app native migration EXITED0 with private sources/sockets,
-PAUSED scheduler, network audit guard, short Flow alias and private GC option.
-Independent preservation FAILS on five tables/groups: Custom Field, Has Role,
-Property Setter, User and Singles. All original financial/recovery contents,
-named source query/workbook/chart/dashboard/folder (with exact reviewed Insights
-transforms), original site-config values, Error Logs and statement925 pass.
-The first verifier's voucher assertion used today's date after the fixture's
-posting day; the corrected range includes the actual original posting date.
-Both failures and exact original/observed rows remain private. NEVER reinstall,
-restore, recreate this fixture or rerun the first migration to hide evidence.
-
-New findings:216 existing custom fields change only creation/modified/idx;
-five property setters change timestamps. Twelve standard Page/Report role-child
-rows are regenerated with equivalent grants, plus two new native Flow workspace
-roles; every original User/Role Profile grant remains semantically identical.
-Core patches clear the factory timezone only for Administrator/Guest, change
-native snapshot-report frequency Daily->Weekly, and populate classic dashboard/
-chart settings. Additional native Single timestamps and Flow search default
-change. This is NOT raw-settings preservation. Trace precise native provenance
-and decide a reviewed preservation procedure before any repeat or upgrade gate
-clearance; do not blanket-exclude these tables or rewrite original baselines.
-No production setting, timezone, role or framework changed.
-
-RUNNING independent work: existing fresh eleven-app namespace now hosts the
-27-module recovery/native/race/RQ gate, one tmux owner. Three maintained QA helper
-changes allow an explicit simple `.invalid` site, its own sites directory under
-the private root and exact private per-role Redis URLs. Defaults retain DB0 and
-the original sites path. The private source copy also substitutes synthetic test
-email spelling `.test` for `.invalid`, which the new native User validator rejects;
-no native validation or permission bypass. The first attempts exposed module
-discovery from another bench's `apps.txt`, then reserved email rejection. All
-failure logs stay private. Native module maps were rebuilt only in private Redis12.
-The corrected own-sites run passes precision4, legacy recovery2, company/scope/
-forecast/analytics/communication/outbox/ledger/aging modules and real account,
-configuration, company-job and forecasting races (including all8 forecast cases).
-Remaining communication/commitment races and RQ modules are RUNNING.
-Candidate uses12/13/14, PAUSED scheduler and a Python network
-audit inherited by spawned writers. Updated157 Python and private/default/invalid
-Redis guard probes PASS. No other DB suite runs; upgraded namespace is retained
-for read-only diagnosis. The independent frozen Insights frontend dependency
-install PASS with lifecycle scripts OFF and original lock/manifest hashes intact.
-Its separate audit reports72 registry records/57 unique advisories:1critical,
-33high,18moderate,5low. This is an additional graph, not clearance from the earlier
-framework graph's8 residual findings. Native private SPA build PASS; two-island
-build is RUNNING after reviewed patches. The native Reka UI patch applies with a
-2.10.1->2.10.4 version warning, retained as a runtime verification requirement.
-Build outputs stay private and the supported offline-build option suppresses
-Redis invalidation/publish. No production Node/package/source changed.
-Combined assets/HTTP/browser and long-lived runtime compatibility remain.
-Review residual advisory
-reachability/mitigation and complete
-operations/manual/artifact/source gates. Production framework/analytics-app/Node-manifest scope
-requires separate reviewed authorization; prepare complete evidence first. Only
-then CURRENT verified backup, selected safe deployment and full preservation/
-assets/workers checks; final version/tag only after essential release gates.
-No COMPLETE/NEEDS_INPUT: safe independent compatibility/release work remains.
+NEXT SAFE WORK: verify native Insights SPA/Desk-island runtime and patch warning;
+finish residual frontend/core/Python advisory reachability/remediation and GC/
+Gunicorn scope. Resolve exact populated upgrade/settings preservation before its
+repeat. Complete operations/manual/source/artifact/version gates. A production
+framework/Insights/Node/environment change requires separate concrete reviewed
+scope authorization; prepare complete evidence first. Only then current verified
+backup, selected safe deployment, full preservation/assets/graceful-worker checks
+and final release/version/tag. No COMPLETE/NEEDS_INPUT: safe independent work remains.
 
 --- Detailed phase history and preserved verification evidence ---
 

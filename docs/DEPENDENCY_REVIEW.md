@@ -257,4 +257,17 @@ browser/editor/parser, realtime and build-tool consumers still to review.
 No automatic remediation or production package change occurred. Native frontend
 patches apply privately; the framework's Reka UI patch reports2.10.1->2.10.4
 version mismatch despite successful application, requiring runtime verification.
-Build success alone will not clear that warning or the advisory gate.
+The native SPA and both Desk island builds pass;276 generated regular files,
+entry/template bytes and four island registrations verify privately. Build
+success does not clear that warning or the advisory gate. The eleven-app
+recovery suite now passes27 native/race/RQ modules plus8 restricted HTTP modules;
+combined browser and the separate failed upgrade-preservation gates remain.
+
+The combined eleven-app Desk build subsequently passes80 manifest entries while
+preserving the new Insights islands. Only HRMS's small root html2canvas graph is
+installed additionally, frozen with lifecycle scripts OFF; PWA/roster and POS
+frontend builds are not executed. Two populated same-version migrations preserve
+53 financial/recovery/settings/actor/auth groups and config, with only four
+source-reviewed core Single modification timestamps changing. These checks do
+not replace the failed old-to-new raw-settings gate or the residual dependency
+reviews. All five combined recovery browser gates now pass; actual Insights island runtime remains separate.
