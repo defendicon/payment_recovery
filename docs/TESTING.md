@@ -621,14 +621,23 @@ restricted/Guest previews/import refusal and unsupported TXT rejection. Native
 content deduplication caused the initial TXT fixture to retain its JSON filename;
 the original failure stays, with a distinct retained TXT payload added on resume.
 No old table is reimported, old File metadata changed or assertion weakened.
-All45 preservation groups remain exact. XLSX imports and wider ETL remain open.
+All45 preservation groups remain exact. Wider ETL remains a separate scope.
 
 
 The XLSX preflight finds no installed Excel extension. Native read-only source
 connections correctly deny extension-inventory filesystem access; an independent
 native in-memory inventory reports Excel absent and JSON statically linked.
-The official version/platform-specific Excel artifact request returns HTTP403;
-no extension is installed/loaded and native XLSX import remains unverified.
+The initial version/platform-specific artifact request returns HTTP403. A later
+request to the exact same official URL using DuckDB's user agent succeeds200;
+both observations remain private. The acquired1.4.5/linux_amd64 binary passes
+native LOAD with unsigned extensions and metadata mismatch disabled. Installation
+uses only the private site's own cache. Native XLSX preview/import returns exact
+10rows, and eight restricted auditor/Guest ownership, preflight, preview and import
+refusals pass. No denied target table or permission grant is created. All45
+preservation groups, prior input hashes and original10000row/10label counts stay
+exact. The initial fixture's incorrect unsuffixed-filename expectation is retained;
+resume verifies the installed binary and creates one private File/table. Never
+replay its creator or replace the retained table. Shared packages/cache are unchanged.
 DuckDB documents the format's extension dependency in its
 [versioned Excel guide](https://www.duckdb.org/docs/1.4/core_extensions/excel).
 
@@ -638,4 +647,66 @@ one-second due boundaries verify without enqueueing/executing synchronization.
 The private scheduler stays PAUSED. Full rollback preserves49 groups, including
 financial/recovery rows, all raw Singles/defaults, scheduler events/jobs, Error
 Logs and config. No database commit. This is registration/cadence evidence;
-enabled first-upgrade preservation and actual native snapshot sync remain open.
+enabled first-upgrade preservation and committed scheduler/RQ sync remain open.
+
+Native Workspace assembly subsequently passes in independent Administrator and
+restricted-auditor processes:37and34visible pages respectively, including native
+Link target existence. All57 captured financial/recovery/settings/config/Workspace/
+Dashboard/Error Log groups stay exact. This covers configuration/navigation
+assembly, not arbitrary installed-app workflows or chart execution.
+
+A separate retained native workbook/two-query chain combines existing XLSX/JSON
+tables through union, filter, mutation, saved-query reference and grouping. Exact
+five groups pass three executions (0.1897s/0.0663s/0.0623s); ten transformed detail
+rows, pagination and parsed native CSV/XLSX exports verify. Eight native execution/
+export API denials cover both queries for auditor/Guest. No source reimports,
+permission grants, scripts, telemetry or old query edits. All45preservation groups
+stay exact. Never replay the creator or overwrite the retained inputs/queries.
+
+A rollback-only native ToDo snapshot copy also passes native schema creation,
+Arrow streaming, latest-complete lookup/readback and no-pending-work repeat. All15
+rows×20columns match the native source exactly; output hash remains unchanged on
+repeat. Four restricted/Guest start/pending refusals pass. Full rollback restores
+52groups including settings/defaults/jobs/Error Logs/ToDos/sync rows and discards
+12native after-commit callbacks without queue execution. The new536576-byte private
+output file is retained explicitly; rollback does not remove filesystem effects.
+No commit or external connector, scheduler PAUSED throughout. This does not prove
+enabled first-upgrade preservation or committed scheduler/RQ snapshot execution.
+
+The broader Workspace browser subsequently reaches37desktop and six mobile pages,
+with zero JS errors and all57preservation groups exact. Its strict HTTP gate
+FAILS one native Bank Balance417: this synthetic site has no Bank account and
+the chart's filters are empty. The failure stays; this is not zero-error browser
+clearance. No accounting defaults or chart settings are changed. Earlier QA
+failures used the launcher without navigating, a save-only property instead of
+the rendered page and an incorrect canonical-route expectation; all are retained.
+
+Native missing-company and missing-bank refusals independently characterize that
+417. A separate diagnostic using chart_name/no_cache exposes a native Document
+argument-shape TypeError. A private decorator proposal converts a callable as_dict
+before the existing preview path;10bounded checks cover chart-name, serialized
+preview, native/plain mappings and normal cache input. Native source stays exact.
+Initial diagnostic/proposal observations remain. Successful chart data and other
+decorator consumers are not cleared by these empty-configuration checks.
+
+Committed snapshot RQ copy subsequently passes native submit, after-commit enqueue,
+copy and no-pending follow-up through two native jobs, with exact15×20source
+readback. All50preservation groups and original sync rows remain exact; one new
+submitted sync/item each and its private file are retained. Only native long-queue
+resolution is adapted to a dedicated private queue in parent/horse; native method,
+arguments and transactions stay active. General queue IDs remain exact, no settings
+mutation and scheduler stays PAUSED. Initial custom-queue validation failure
+preceded fixture creation. Enabled first-upgrade and unattended periodic report
+selection remain separate gates; do not replay the creator.
+
+The expanded private no-cache proposal also preserves caller filters/date inputs,
+which the native branch drops. All seven installed decorator consumers pass four
+input shapes (28checks), with exact native-body results and unchanged forwarded
+arguments. The account timeline uses an explicitly selected permitted Cash account;
+no bank/default changes. Fourteen authenticated HTTP results and seven Guest403
+refusals pass through native whitelist/type validation in an owned proposal server.
+All62preservation groups and native source hashes stay exact. The first raw-date
+fixture failure and the initial Guest probe's reused authenticated Request cookie
+are retained QA failures; the final Guest requests are newly constructed without
+cookies. Proposal code exists only in private artifacts/server memory. These are
+current synthetic/mostly-empty rows, not populated/all-role/normal-cache clearance.

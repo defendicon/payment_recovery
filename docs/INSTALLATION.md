@@ -9,6 +9,7 @@ A working Frappe Bench with ERPNext v16, a configured site, database backups, wo
 |---|---|---|
 | Reference deployment | Frappe16.53.0, ERPNext16.52.1, Python3.14.10, MariaDB11.8 | Phases1–9 released; Phase10 full regression and final deployment remain separate gates. |
 | Private supported-release candidate | Frappe16.63.1 at the reviewed upstream tag, copied ERPNext16.52.1, Python3.14.10 | Install/dependency checks,157 Python tests, core Desk assets, native fresh/owner setup,27 native/race/RQ modules,8 HTTP and3 browser modules pass. Native upload/image/PDF and an actual synthetic16.53.0->16.63.1 upgrade/repeat preserve financial/history/settings/roles. Runtime dependency remediation and selected production deployment remain open gates. |
+| Private eleven-app candidate | Frappe16.63.1, ERPNext16.52.1, Insights3.51.0, copied additional installed apps | Native install/setup, recovery native/HTTP/browser gates, bounded analytics/imports, worker lifecycle and navigation configuration pass within the scope in [current status](DEVELOPMENT_STATUS.md). Original populated-upgrade failure, residual advisories and production authorization remain open. Private Node/cache-source proposals are separate from upstream release compatibility. |
 | Other framework combinations or database engines | Unverified | Do not infer support from a matching major version or a successful package install. |
 
 This matrix records verified scope, not permission to change the production

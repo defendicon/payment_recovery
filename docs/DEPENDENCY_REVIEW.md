@@ -403,3 +403,27 @@ Auth/role/setting/Error Log/config groups exact. These use the supported private
 FRAPPE_TUNE_GC=0 option and retain the default fatal-shutdown evidence. They expand
 the earlier SELECT42 boundary to actual native analytics; other formats, arbitrary
 workloads, remaining advisories and production runtime settings stay in scope.
+
+Additional native compatibility evidence now covers signed version-pinned Excel
+extension acquisition/load with native signature/version checks enabled, private
+site-only installation, exact XLSX preview/import and restricted/Guest refusals.
+A saved mixed XLSX/JSON union/filter/mutate/reference/grouping pipeline, pagination
+and parsed native exports also pass with45preservation groups exact. These do not
+clear unrelated dependency findings. Native Workspace assembly passes37admin/
+34auditor pages with57groups exact; broader rendering reaches37desktop/six mobile
+pages but retains a Bank Balance417 caused by missing synthetic bank configuration.
+A separate native no-cache chart-name Document-shape defect has a private bounded
+patch proposal; native/shared source remains exact and other consumers/data paths
+are not cleared. Native bounded snapshot Arrow copy/readback/repeat passes rollback
+preservation, and committed native submit/copy/follow-up passes dedicated RQ with
+50groups/original sync rows exact and no settings mutation or general-queue drain.
+Enabled first-upgrade and unattended periodic selection remain separate gates.
+
+The expanded private decorator proposal additionally preserves filters/date inputs
+that the native no-cache branch discards. All seven installed consumers pass four
+input shapes with exact native results;14authenticated HTTP results and7Guest
+refusals also pass with native whitelist/type validation. All62preservation groups
+and native source hashes stay exact. It remains a separate private proposal,
+verified on current synthetic/mostly-empty rows; populated edge cases, other roles
+and normal-cache regression are not cleared. It does not remediate package
+advisories or authorize a framework fork/deployment.
