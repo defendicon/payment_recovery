@@ -929,3 +929,37 @@ preserves68groups per fixture request and62strict driver groups plus all other
 User columns. All owners ended; loopback HTTP is free. Neither native/shared
 sources nor production settings/packages/services change. Prior observations and
 failures are retained; no stable release or candidate adoption is inferred.
+
+The private loan-linked collateral continuation passes52 chart checks while native
+secured demand loans progress through sanction, pledge, disbursement, partial
+normal repayment, approved release and cancellation. Two companies use distinct
+fresh applicants/products; original rows in all1119database tables plus site
+configuration match after rollback. Six native after-commit job registrations
+remain unexecuted;129callbacks are discarded and general queue IDs stay exact.
+Native test/import flags remain false; permissions and validation stay active.
+The initial duplicate product-name fixture failure is retained with exact rollback.
+Loan accounting stays at its existing OFF state, so GL posting, interest-bearing/
+term loans, deferred job execution and complete lifecycle coverage remain open.
+No production setting change, source adoption or final-release clearance follows.
+
+A separate static filelock inventory reads24541Python sources across eleven app
+roots and site-packages. All62literal matches parse and hash-verify;13external
+filelock-named imports classify as11actual package imports (seven non-test/four
+test) plus two independent Whoosh modules. Native lowercase synchronization
+wrappers are included in the second inventory. All302Insights Python sources
+outside node_modules match the refreshed overlay; an initial comparison failure
+including a changed Node dependency's Python example is retained. No scanned
+module executes, no lock/model/network/package mutation occurs and no advisory
+count is reduced. Dynamic/indirect consumers and actual runtime paths stay open.
+
+A separate accounting-enabled private gate passes28chart checks and four native
+GL posting/reversal checks. ONE NEW transactional company enables loan accounting
+and synchronous reversals; existing company settings remain exact. Native100-unit
+disbursement and20-unit partial principal repayment balance per voucher/account;
+native cancellation adds opposite entries and returns both balances to zero.
+Collateral approval/cancellation and four restricted cross-company chart refusals
+also pass. All1119tables plus site configuration restore exactly after rollback,
+with general queue IDs unchanged and native test/import flags false. Commits,
+messages and actual queue writes are denied; native deferred callbacks are
+registered but discarded. No interest-bearing/term/multicurrency, async-reversal,
+executed deferred-job, HTTP or full installed-app clearance is inferred.

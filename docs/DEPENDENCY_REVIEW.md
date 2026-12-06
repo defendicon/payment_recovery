@@ -231,6 +231,28 @@ narrows current directory exposure; arbitrary caller-selected `local_dir` caches
 future group/ACL changes and same-user privileged writers remain outside that
 snapshot. It neither clears all30 records nor changes the framework pin.
 
+A broader read-only literal Python inventory now reads24,541sources across the
+private environment and eleven app roots. All62matching sources parse and retain
+exact hashes. Thirteen external filelock-named import files separate into eleven
+actual package consumers (seven non-test/four test) and two independent Whoosh
+lock modules. Direct imports contain synchronous FileLock/SoftFileLock and their
+base/timeout symbols; no literal external async or reader/writer import appears.
+Reviewed Frappe synchronization wrappers cover monitor, Flow, OAuth token cache,
+search, install/migrate/setup and the two Insights locking callers. Pip's cache
+accepts a caller-supplied lock class, which requires separate caller review.
+All302Insights Python sources outside node_modules match the refreshed overlay;
+the initial overbroad comparison's changed flatted Python example is retained as
+a harness failure, rather than evidence of a native Python change.
+
+This inventory cannot resolve dynamic imports, indirect aliases, external plugins,
+actual process/cache paths or fallback filesystems. HuggingFace's soft fallback
+remains a relevant boundary. Upstream separately describes
+[async release after executor submission failure](https://github.com/tox-dev/filelock/security/advisories/GHSA-8gxc-gmm5-cjc4)
+and [soft-lock liveness with a foreign procfs mount](https://github.com/tox-dev/filelock/security/advisories/GHSA-h4mc-mqxc-5vrm).
+No namespace manipulation, failure injection, model download or lock acquisition
+runs in this static scan. All30reported findings remain and the native pin stays
+unchanged; absence of a literal caller is not a vulnerability clearance.
+
 For the residual JavaScript findings, Frappe's reviewed asset builder calls
 `esbuild.build()` and uses `fast-glob`; the separately reported npm `glob` is a
 different dependency. The [esbuild advisory](https://github.com/advisories/GHSA-67mh-4wv8-2f99)
@@ -349,6 +371,19 @@ separate gates, and no production change follows from this audit reduction.
 | ESLint → flat-cache → rimraf → glob | `^7.1.3` |14.0.6 | File-cache cleanup; separate from Frappe fast-glob. |
 | frappe-ui → Tailwind typography → postcss-selector-parser | Exact6.0.10 |6.1.5 | Build-time typography selector processing; fixed patch exceeds exact pin. |
 | Socket.IO client → Engine.IO client → ws | `~8.21.0` |8.23.0 | Node WebSocket transport; Engine.IO maps browser imports to separate transports. |
+
+A later official-metadata follow-up distinguishes published artifacts from a
+moving development branch. The published
+[Engine.IO client6.6.8 release](https://github.com/socketio/socket.io/releases/tag/engine.io-client%406.6.8)
+and registry artifact still require ws~8.21.0. Its
+[development manifest](https://github.com/socketio/socket.io/blob/main/packages/engine.io-client/package.json)
+now requests^8.23.0 while still displaying6.6.8; that does not establish a
+published compatible replacement. Official registry/tag responses are retained
+with exact hashes. Static native/refreshed-framework resolution shows server
+Engine.IO6.6.13 already using ws8.23.1, while both framework client6.6.7 and
+Insights client6.6.8 resolve ws8.21.3. The server's fixed dependency does not clear
+the client edge. No package installs, lock changes or finding reductions occur.
+The latest Frappe release check still identifies16.63.1 with filelock~=4.2.4.
 
 All five findings remain explicit. These parent-manifest checks explain why a
 compatible-range refresh stops here; they do not authorize forced replacements

@@ -2,11 +2,68 @@
 
 Progress `[█████████░] 90%`; Phases1–9 RELEASED; Phase10 NOT RELEASED.
 Product implementation **c8a5140** remains unchanged. QA isolation helpers
-**5724810** are committed; prior reviewed checkpoint **30a5e15** is synchronized
+**5724810** are committed; prior reviewed checkpoint **ea17af3** is synchronized
 with origin/main. Version0.0.1;
 no stable tag. No production framework/package/schema/settings/accounting,
 service, cache, activation or external-message changes in this continuation.
 Private originals, failed checks, backups and source archives are retained.
+
+Latest native accounting gate PASS:28chart checks plus four exact native GL
+posting/reversal checks on a zero-interest secured demand loan in ONE NEW
+transactional company. Only this fresh company enables loan accounting and
+explicitly uses synchronous reversals; existing company settings remain unchanged.
+Native disbursement posts100principal/cash; partial normal repayment reduces
+principal by20,
+and native cancellation creates balanced opposite entries returning both voucher
+balances to zero. Collateral approval/release cancellation, Loan cancellation
+and four company-scoped reporter refusals also pass. All1119tables plus site
+configuration restore exactly;1348after-commit callbacks are discarded. General
+queue IDs remain exact and no commit,
+message or job execution occurs. Native test/import flags remain false. This
+narrows the earlier accounting-OFF limitation; interest-bearing/term/multicurrency,
+async reversal, executed deferred jobs and full installed-app clearance stay open.
+All new QA owners have ended. Phase10 remains90%, NOT RELEASED.
+
+Latest continuation: native loan-linked collateral lifecycle PASS52 on the PRIVATE
+v7 candidate. Two fresh secured demand loans use the two existing synthetic
+companies, with native sanction/pledge/disbursement/partial normal repayment,
+approved releases and release/repayment/disbursement/Loan cancellations. Four
+chart paths preserve exact company totals after each stage; native loan amounts
+and shared-security utilization also match. All1119database tables plus site
+configuration restore exactly (1120groups);129after-commit callbacks are discarded.
+Six native after-commit job registrations are retained as evidence; none executes,
+no commit/message/queue write occurs and native general queue IDs remain exact.
+Native flags in_test/in_import stay false, with no permission/validation replacement.
+Existing company loan-accounting flags remain OFF: this is neither GL posting,
+interest-bearing/term-loan, executed deferred-job nor full lifecycle certification.
+The first fixture's duplicate product-name failure is retained with exact rollback;
+the corrected fixture uses distinct product names. Native/shared sources unchanged.
+No production adoption or release clearance; Phase10 remains90%, NOT RELEASED.
+
+Static dependency-consumer inventory PASS:24541Python sources/261490752bytes
+read across the private environment and11app roots;62literal matching sources
+parse and reverify exactly. Of13external filelock-named import files,11use the
+actual package (seven non-test/four test) and two use Whoosh's independent locks.
+Reviewed direct imports use synchronous FileLock/SoftFileLock, BaseFileLock and
+Timeout; no literal external async/reader-writer import is found. Lowercase native
+synchronization wrappers include monitor, Flow, OAuth token cache, search,
+installation/migration/setup and both Insights locks. All302Insights Python files
+outside node_modules match the refreshed overlay. An initial overbroad comparison
+included the expected changed flatted Python example in the Node graph; that
+failure is retained and the reviewed comparison explicitly excludes node_modules.
+Pip permits caller-supplied lock_class and HuggingFace retains soft fallback.
+These are static paths, not whole-program/runtime reachability or vulnerability
+clearance. All30filelock findings and the native~=4.2.4pin remain; no packages,
+models, credentials, namespaces or production settings are touched.
+
+Official metadata follow-up: published Engine.IO client6.6.8 still requires
+ws~8.21.0; main's new^8.23.0dependency is not a published replacement. Native and
+refreshed framework server6.6.13 already resolve ws8.23.1, but their client6.6.7
+and Insights client6.6.8 resolve ws8.21.3. Exact registry/tag/main responses and
+static manifest/resolution hashes are retained; no packages/locks change or
+findings disappear. Latest Frappe remains16.63.1 with filelock~=4.2.4. An initial
+package.json export-resolution failure is retained; corrected read-only lookup
+uses the known manifest path and public ws entry without executing package code.
 
 Latest verified continuation: PRIVATE Lending v7 closes the actual5000-price
 boundary/cost gate after exposing a second v6budget miss.
