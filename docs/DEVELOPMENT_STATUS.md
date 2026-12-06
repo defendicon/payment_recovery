@@ -2,11 +2,38 @@
 
 Progress `[█████████░] 90%`; Phases1–9 RELEASED; Phase10 NOT RELEASED.
 Product implementation **c8a5140** remains unchanged. QA isolation helpers
-**5724810** are committed; prior reviewed checkpoint **729e03e** is synchronized
+**5724810** are committed; prior reviewed checkpoint **56e38b1** is synchronized
 with origin/main. Version0.0.1;
 no stable tag. No production framework/package/schema/settings/accounting,
 service, cache, activation or external-message changes in this continuation.
 Private originals, failed checks, backups and source archives are retained.
+
+Latest continuation: persisted calendar selection PASS 408 comparisons on a native
+submitted leap-year term schedule, with original and PRIVATE proposed selectors,
+Daily/Monthly cutoffs before/on/after installments and maturity, and optional
+specific-disbursement filtering. The independent date oracle matches each path;
+the known original same-day exclusion remains characterized, not repaired.
+28 chart checks/two native GL checks pass; all1120groups/general queues restore
+exactly,1344callbacks discarded, native selector/source restored unchanged.
+
+Separate PRIVATE selector accounting PASS: Feb28/29/Mar1 2024 native Actual/Actual
+accruals each3.93 match independent Decimal/366, sum11.79, with repeat/no-duplicate
+and synchronous cancellations. 28chart/eight GL checks; all1120groups/queues exact,
+1394callbacks discarded, original selector/source restored. Existing settings remain
+unchanged. This narrows persisted leap-day accounting only, with no native failure
+clearance or proposal adoption. Native EMI and Principal
+moratorium selector gates each PASS472comparisons/28chart/two GL checks,14monthly
+rows and12000principal, with zero principal through the moratorium end and the
+respective zero-payment/interest-only rows. Each restores1120groups/general queues,
+1344callbacks discarded. Moratorium accrual posting/capitalization/repayment remain
+untested. Two native6000disbursements now PASS40chart/six GL checks: the first schedule
+becomes Outdated, the second Active with12000principal, private selection excludes
+the old schedule, explicit native daily accrual/repeat/reversal passes and second
+cancellation reactivates the first schedule. All1120groups/queues/functions/sources
+restore exactly,1392callbacks discarded. The initial missing-Decimal-constant QA
+failure is retained with exact rollback. This does not clear the implicit native
+disbursement accrual path, multiple simultaneously active schedules or settlement.
+All new QA owners have ended.
 
 Latest continuation: native freeze-hook failure confirmed on a new synthetic
 company while using the PRIVATE boundary selector. Freeze cancels the existing
@@ -35,8 +62,11 @@ Static inventory reads 338 native Lending Python files, hashes 21 matching sourc
 and records 130 named calls. Ten non-test accrual-process calls include two explicit
 company keywords and eight without; static absence alone proves no other defect.
 
-All new QA owners have ended. NEXT: remaining bounded moratorium/multiple-
-schedule/settlement/selector-calendar compatibility and consumer authorization.
+All new QA owners have ended. NEXT: remaining moratorium accounting,
+capitalization/repayment, multiple active schedules/settlement and native consumer
+authorization/company forwarding.
+Persisted calendar/moratorium selector and sequential two-disbursement coverage
+above are now complete in their stated scope; do not replay them without new cause.
 Original native failures, dependency remediation, enabled first-upgrade snapshot
 preservation, unattended periodic execution and final operational/version/deploy
 release gates remain OPEN. No COMPLETE/NEEDS_INPUT; safe work remains.

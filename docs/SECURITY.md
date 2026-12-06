@@ -350,3 +350,46 @@ sources among 338 native Lending Python files and records 130 named calls; eight
 ten non-test accrual-process calls omit an explicit company keyword. That static
 observation does not establish runtime defects in the other callers. Full native
 consumer authorization, multiple schedules, moratoria and settlement remain open.
+
+### Private persisted calendar and moratorium boundaries
+
+A new submitted native leap-year schedule passes408exact selector comparisons
+against an independent date oracle: original native and unadopted PRIVATE selector,
+Daily/Monthly cutoffs before/on/after installments and maturity, with and without
+specific-disbursement filtering. 28chart/two GL checks pass; all1120database and
+configuration groups/general queues restore exactly,1344callbacks discarded.
+The original same-day exclusion is characterized and remains unresolved.
+
+Separate native Actual/Actual accruals for Feb28/29/Mar1 2024 each equal3.93,
+matching independent Decimal/366 and totaling11.79. Repeats create no duplicates;
+all three cancellations produce exact balanced native reversals. 28chart/eight GL
+checks pass, all1120groups/queues restore,1394callbacks discarded. A native fiscal
+year is added only inside the rollback transaction because historical coverage
+was absent. Existing settings and installed sources stay unchanged. This uses the
+PRIVATE selector and cannot clear the original native selector failure.
+
+Native two-month EMI and Principal moratorium schedules each pass472selector
+comparisons,28chart/two GL checks and exact1120group/queue rollback. Each has14
+monthly rows, zero principal through the specified moratorium end and total12000
+principal. EMI rows have zero payment/interest during that interval; Principal rows
+retain interest-only payment. The oracle distinguishes native EMI accrual-start
+and ordinary Principal start, including leap/installment/maturity boundaries.
+1344callbacks per process are discarded. This proves schedule/selector behavior,
+not moratorium accrual posting, capitalization, repayment or full lifecycle.
+
+All four owned processes exit0 and restore the original selector/source hashes.
+No proposal adoption, production change, complete native-app security clearance or
+Phase10 release is implied. Multiple disbursements/active schedules, settlement,
+asynchronous jobs and the previously recorded release gates remain separate.
+
+A separate sequential two-disbursement lifecycle passes40chart/six GL checks:
+two6000native disbursements create an Outdated first schedule and Active second
+schedule with12000principal. Private selection includes only the active schedule,
+refuses selection through the old disbursement filter, and explicit native daily
+accrual/repeat/reversal passes. Cancelling the second disbursement reactivates the
+first schedule; cancelling both restores zero principal through native reversals.
+All1120groups/general queues and native selector/source restore exactly;
+1392callbacks discarded. Initial missing-Decimal-constant harness failure remains
+retained with exact rollback. The corrected process exits0. This does not validate
+the implicit disbursement accrual process's company forwarding, simultaneously
+active/Line-of-Credit schedules, moratorium accounting or settlement.
