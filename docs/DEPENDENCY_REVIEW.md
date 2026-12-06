@@ -271,3 +271,6 @@ frontend builds are not executed. Two populated same-version migrations preserve
 source-reviewed core Single modification timestamps changing. These checks do
 not replace the failed old-to-new raw-settings gate or the residual dependency
 reviews. All five combined recovery browser gates now pass; actual Insights island runtime remains separate.
+The native Insights Workbooks SPA additionally boots on desktop/mobile without
+unexpected page/HTTP errors or workbook/settings writes. This limited read-only
+probe does not clear the shadow-DOM patch warning or wider Insights workflows.

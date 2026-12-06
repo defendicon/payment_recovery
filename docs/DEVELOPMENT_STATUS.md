@@ -82,12 +82,16 @@ Dependency/runtime/build evidence and remaining scope:
   33high,18moderate,5low). Native SPA/two-island build PASS;276 regular output
   files/entry/template/four registrations verify. Reka UI patch2.10.1 applies
   to2.10.4 with a retained version warning; actual island runtime remains open.
+  Native Insights Workbooks SPA bootstrap also PASS on desktop/mobile with zero
+  unexpected page/HTTP errors and no workbook creation or settings save. This
+  limited read-only probe does not clear full Insights workflows or islands.
 - Combined eleven-app legacy Desk build PASS80 manifest entries, preserving
   Insights islands. HRMS small root graph installs frozen/scripts OFF. PWA,
   roster and POS frontend lifecycle builds do not run. Offline build options
   suppress Redis invalidation/publish; outputs and packages stay private.
 
-NEXT SAFE WORK: verify native Insights SPA/Desk-island runtime and patch warning;
+NEXT SAFE WORK: extend native Insights workflow/Desk-island runtime verification
+and resolve the patch warning;
 finish residual frontend/core/Python advisory reachability/remediation and GC/
 Gunicorn scope. Resolve exact populated upgrade/settings preservation before its
 repeat. Complete operations/manual/source/artifact/version gates. A production
