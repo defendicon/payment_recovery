@@ -2,13 +2,55 @@
 
 Progress `[█████████░] 90%`; Phases1–9 RELEASED; Phase10 NOT RELEASED.
 Product implementation **c8a5140** remains unchanged. QA isolation helpers
-**5724810** are committed; prior reviewed checkpoint **3b29174** is synchronized
+**5724810** are committed; prior reviewed checkpoint **30a5e15** is synchronized
 with origin/main. Version0.0.1;
 no stable tag. No production framework/package/schema/settings/accounting,
 service, cache, activation or external-message changes in this continuation.
 Private originals, failed checks, backups and source archives are retained.
 
-Current active continuation: actual native scalar/table/child field restrictions,
+Latest verified continuation: PRIVATE Lending v7 closes the actual5000-price
+boundary/cost gate after exposing a second v6budget miss.
+V6 returns the correct result but uses5015SQL calls at5000prices (2.628seconds),
+exceeding the unchanged <5000query budget. V7 batches native permission-filtered
+price rows, reconstructs native Documents and retains every read check plus the
+valid_from/name ordering. Eight exact results use12–18SQL calls/0.362–4.422seconds;
+eight actual5001price refusals pass. All1119database tables plus configuration
+restore exactly;5005callbacks discarded. Native/shared sources stay exact. This
+is a separate price-boundary gate, not a replacement for retained v6child evidence.
+Final sequential v7 regression:20fullscope/partial-visibility checks,28native
+field/mask/owner refusals,27input/role checks,36submitted no-loan collateral checks
+and33scoped populated HTTP checks PASS; all five processes exit0. Per-request HTTP
+rollback preserves68groups; driver62strict groups/all other User columns exact,
+with native login metadata allowance only. Native-policy metadata restores exactly.
+Submitted collateral again preserves all1119tables plus configuration. All new QA
+owners ended and the owned HTTP loopback is free. No candidate adoption, broader
+installed-app security clearance or production change is authorized.
+
+Native submitted collateral lifecycle PASS36 on v6: draft/requested exclusion,
+assignment submission, submitted release approval, both cancellations and exact
+company-scoped totals across four paths. Two new synthetic applicants keep native
+sanctioned-limit updates separate from existing identities. Native original chart
+returns a combined-company value on these genuinely submitted documents. All1119
+database tables plus site configuration (1120groups) match after rollback;50
+callbacks discarded. No Loan, disbursement or repayment was introduced. This closes
+submitted no-loan collateral behavior only, not the complete lending lifecycle.
+
+The interrupted scoped-HTTP continuation is independently reviewed: PASS33
+checks, including six cross-company refusals for a native company-scoped reporter.
+The retained private identity/chart adds only native identity/grant/audit rows;
+all preexisting rows in71groups remain exact at creation. HTTP creates8native
+validated financial-source documents per qualifying request and rolls them back;
+21request transactions preserve68groups exactly. Driver preserves62strict groups
+and all User columns except reviewed native login metadata for three actors.
+Actual installed registry inventory covers11apps; all four Lending source types
+have no application permission hooks or permission-query scripts. Sixteen
+branch-integration checks use actual Company/Dashboard policies by extending ONLY
+the candidate source declaration, with77groups exact. This is not native Lending
+hook activation, wildcard coverage or adoption/security clearance. Initial actor
+harness failures remain retained; never replay its successful creator.
+
+Previous verified continuation:
+ actual native scalar/table/child field restrictions,
 three masks and owner-only source permissions PASS28negative checks across four
 paths. All75preservation groups and native effective metadata restore exactly;
 no existing setters/custom grants replaced. The original harness callback assertion
@@ -114,17 +156,18 @@ copy, not unattended periodic execution or enabled first-upgrade preservation.
 Resource guards remain unchanged; free disk about720MiB is below the existing
 800MiB fresh-installer gate. Safe independent review remains; no marker warranted.
 
-NEXT: final v6 now covers populated Administrator HTTP, actual native field/mask/
-owner and permission-script metadata refusals, plus the actual maximum-child
-boundary/cost. Next extend populated HTTP to a genuinely company-scoped nonAdmin
-actor and cover native app permission hooks without calling mocks native proof;
-review broader native consumer authorization. Residual
-Node/Python advisory applicability/remediation and enabled first-upgrade proof;
-keep the original populated-upgrade failure and missing old-layout evidence.
-Bounded report selection/copy is now covered; unattended periodic execution stays
-separate. Then finish ops/manual/final-source/artifact/version gates and prepare
-concrete reviewed production scope for authorization. No stable release/tag,
-activation, deployment or COMPLETE claim while essential gates remain open.
+NEXT: retain final v7 price-boundary and sequential regression evidence, the v6
+child-boundary evidence and all original failures. Continue wider native consumer
+scope and Loan/disbursement/repayment coverage where safe; current submitted proof
+is no-loan collateral only. Actual installed-hook inventory/branch integration
+does not certify wildcard policies. Review residual Node/Python applicability and
+supported remediation; preserve the original populated-upgrade failure and missing
+old-layout evidence. Enabled first-upgrade and unattended periodic execution remain
+separate from completed bounded selection/copy/RQ/cadence checks. Then finish
+ops/manual/final-source/artifact/version gates and prepare concrete reviewed
+production scope for authorization. No stable release/tag, activation, deployment
+or COMPLETE claim while essential gates remain open. Safe independent work remains;
+no NEEDS_INPUT marker is warranted.
 
 Latest XLSX gate PASS: exact official DuckDB1.4.5/linux_amd64 Excel binary loads
 with native signature/version validation enabled. Native preview/import returns

@@ -863,3 +863,69 @@ fixture transaction,62strict driver groups plus every other User column, and
 unchanged queues/sources. Native login audit metadata is the sole User allowance.
 All sequential processes exit0 and web ownership ends. Company-scoped nonAdmin
 populated HTTP, native app hooks and submitted lifecycle remain separate gates.
+
+### Scoped populated HTTP and submitted collateral follow-up
+
+The v6 private proposal now passes33HTTP checks:12exact populated results for
+Administrator and a native company-scoped Loan Reporter,12auditor/Guest403s,
+six scoped-reporter cross-company403s and three invalid chart/scope417s. Named
+saved charts and serialized saved previews cover no-cache, normal and refresh.
+The scoped actor has Company-only User Permission, native source roles and no
+System Manager role; requests restore that authenticated actor before candidate
+execution. Fixture preparation uses Administrator only inside the owned harness.
+All21qualifying request transactions roll back their eight native documents and
+preserve68groups. The driver preserves62strict groups, every other User column
+and general queue IDs. Native login metadata changes for three authenticated
+actors are explicitly reviewed, not blanket-excluded. One dedicated private
+identity/chart is retained for reuse: native insertion preserves all old rows in
+71groups, permits only enumerated new identity/grant/audit rows and discards nine
+callbacks. Never replay its creator. Initial Has Role/Comment harness failures
+remain retained; neither failed attempt committed.
+
+Read-only installed-policy inventory covers11apps and151actual hook entries with
+callable/source hashes. None of the four Lending source types currently declares
+an application permission hook or permission-query script. Sixteen separate
+branch-integration checks use the actual installed Company has_permission and
+Dashboard permission_query_conditions policies by adding those types ONLY to the
+private candidate's source declaration. Both actors/four paths refuse before
+Lending source queries;77groups restore exactly. The native registry, permission
+APIs and hook callables are unchanged. This is not actual Lending-hook activation
+or wildcard-hook certification.
+
+Native submitted no-loan collateral on v6 passes36checks through four paths:
+draft requested assignments are excluded; native submission pledges collateral;
+submitted requested releases are excluded; native approval reduces quantities;
+cancellation restores/excludes the expected amounts. Two new synthetic applicants
+keep sanctioned-limit changes independent of existing identities. The restricted
+reporter receives only its company's exact result. The unchanged native chart
+instead combines both companies even on genuinely submitted collateral. All1119
+database tables plus site configuration (1120groups) match after rollback;50
+callbacks are discarded. Commits, external email and enqueue are denied; native
+validation and permissions run. This covers no-loan collateral, not a submitted
+Loan/disbursement/repayment or HTTP lifecycle. Native/shared files stay exact.
+
+### Maximum price boundary and private v7
+
+The5000child test did not cover5000price records. A new native validated fixture
+uses5000nonoverlapping intervals for one security. V6 returns the correct latest
+price but performs5015SQL calls/2.628seconds, missing the existing <5000query
+budget. That observation is retained separately from the earlier child result.
+Private v7 extends the existing bounded native Document reconstruction to prices,
+retaining each read check and native valid_from-descending/name-ascending order.
+Eight exact results across two actors/four paths use12–18SQL calls and
+0.362–4.422seconds, within the unchanged query/time ceilings. Eight actual5001
+price-overflow refusals also pass. All1119database tables and site configuration
+restore exactly;5005callbacks are discarded. No commit, message, enqueue or
+native/shared source mutation occurs. These bounded QA ceilings are not a product
+SLA. Subsequent v7 regression results are recorded separately; this test alone
+is not adoption, full lifecycle or installed-app security clearance.
+
+Final sequential v7 regression passes20populated/partial-visibility checks,
+28native field/mask/owner checks,27empty/input/role checks,36submitted no-loan
+collateral checks and33scoped populated HTTP checks; all five process exits are0.
+The same native metadata, per-request rollback and bounded login allowances apply.
+Submitted collateral again preserves all1119tables plus configuration; HTTP
+preserves68groups per fixture request and62strict driver groups plus all other
+User columns. All owners ended; loopback HTTP is free. Neither native/shared
+sources nor production settings/packages/services change. Prior observations and
+failures are retained; no stable release or candidate adoption is inferred.

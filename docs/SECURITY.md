@@ -237,6 +237,21 @@ Administrator HTTP passes with per-request rollback and exact preservation.
 V6 also passes32native permission-script metadata refusals before execution and
 the actual5000child boundary/5001overflow checks; batched native reads reduce the
 maximum probe from10014–10018to17–21SQL calls while retaining per-document checks.
-Company-scoped nonAdmin populated HTTP, application permission hooks and submitted
-lending lifecycle remain gates. These
-proposals are not installed, and recovery permission tests do not certify all installed-app chart endpoints.
+Company-scoped nonAdmin populated HTTP now passes33checks including six actual
+cross-company refusals. Native submitted no-loan collateral transitions pass36
+checks with all database tables exact after rollback. Neither result certifies
+Loan/disbursement/repayment workflows. Actual installed hook inventory finds no
+hooks on the four Lending sources;16branch-integration checks use real policies
+on additional candidate-only source declarations. They do not simulate native
+Lending-hook activation or certify wildcard hooks. The retained private HTTP
+identity/chart is additive, with every preexisting captured row preserved; no
+production grant changes. These proposals remain uninstalled, and recovery
+permission tests do not certify all installed-app chart endpoints.
+
+Private v7 also bounds price loading through native permission-filtered lists
+and retains every reconstructed Document read check. Actual5000prices pass exact
+results and the original cost budget;5001prices refuse. The earlier v6price-query
+budget miss remains retained. V7 repeats the native field/mask/owner, partial-scope,
+role, submitted no-loan collateral and company-scoped HTTP checks successfully.
+These private results do not resolve residual dependency advisories or authorize
+production adoption.
