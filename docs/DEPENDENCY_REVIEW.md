@@ -377,3 +377,29 @@ and native permission-checked CSV/XLSX downloads parsed independently. All 45
 financial/recovery/raw-Single/config groups remain exact. This does not exercise
 full DuckDB/ETL workloads or clear arbitrary-volume and placement gates. Native
 permissions remain enabled; scripts and production configuration are unchanged.
+
+A separate private rehearsal now validates an owner-preservation procedure through
+actual old-to-new and same-version repeat migrations:60 original tables,45
+retained native field orders, frequency/factory timezones/defaults, grants, Auth
+and config pass with exact native transformations/audits recorded. It uses 45
+additive native field_order Property Setters, without rewriting custom-field idx
+or replacing old setters. Original strict failures remain. Six standard native
+User/Web Form field retirements are declared, including the removed list-sidebar
+preference UI with its old stored User value intact. The original populated
+upgrade remains separate evidence; this procedure does not grant production scope.
+
+Native private CSV imports now exercise the real file-backed DuckDB engine with
+10000 rows and a 10-label join, exact groups, three executions and independently
+parsed CSV/XLSX exports. All 45 preservation groups remain exact. Scripts and
+telemetry remain OFF. This is additional bounded workload evidence, not full
+preloaded-worker/ETL-format/placement or advisory clearance.
+
+The retained native file-backed query subsequently passes real authenticated
+Frappe RPC under preloaded Gunicorn, max-request recycling, HUP and graceful
+shutdown across four analytic worker generations. Three independent native
+FrappeWorker horses also execute it, including the private native scheduler lock
+and paused-site tick. Both owners exit0 with all 54 financial/recovery/identity/
+Auth/role/setting/Error Log/config groups exact. These use the supported private
+FRAPPE_TUNE_GC=0 option and retain the default fatal-shutdown evidence. They expand
+the earlier SELECT42 boundary to actual native analytics; other formats, arbitrary
+workloads, remaining advisories and production runtime settings stay in scope.

@@ -51,8 +51,9 @@ new Flow workspace roles, factory Administrator/Guest timezone cleanup and nativ
 Singles changes including snapshot-report frequency Daily->Weekly. Fixture/
 customization and core-patch provenance is recorded privately. Do not blanket-
 exclude tables, rewrite original baselines, restore/reinstall or rerun the first
-migration. No repeat of that upgrade is queued; a reviewed owner-settings
-preservation procedure remains required before upgrade clearance. A subsequent read-only native Meta
+migration. No repeat of that original upgrade is queued. The independent preservation
+procedure below has passed a new rehearsal; the original failure and its missing
+old effective-field evidence remain explicit. A subsequent read-only native Meta
 replay compares original/current custom rows under the candidate standard schema
 for eight affected DocTypes. Two replays change retained field positions (POS
 Profile and Sales Invoice). Original `idx` ties prevent reconstructing the exact
@@ -202,12 +203,61 @@ workbook/three query IDs and never replayed creation. No script activation or
 financial source rows were needed. This bounded SQL/Ibis check does not certify
 full DuckDB/ETL workloads, arbitrary volumes or all analytics placements.
 
-No QA owner remains running. Original QA services and continuation runner remain
-intact. Full analytics/placement, exact old-upgrade preservation, dependency and
-operational gates remain open. Progress90%; Phase10 NOT RELEASED.
+A NEW independent preservation rehearsal passes old eleven-app install,
+legitimate setup and 1,183 native controller imports with no Error Logs. Its
+immutable60-table/raw-setting/config/Auth/default baseline captures 45 customized
+native layouts three times each. Clean supported backups before and after
+additive native layout protection verify complete SQL gzip, archives and config.
+The native Customize Form field_order mechanism adds 45 Property Setters; every
+original row/index/layout/setting/Auth value remains exact before migration.
 
-NEXT SAFE WORK: complete remaining analytics/placement compatibility and precise
-owner-settings/effective-layout upgrade preservation; finish residual frontend/core/Python
+The supported native upgrade exits0. Original financial12, grants, Auth, recovery
+settings, config values and Error Logs pass. Strict old-field sequence checks
+initially FAIL for User/Web Form: exact source review identifies six retired
+standard fields, with retained fields still in exact relative order. Five retired
+Web Form fields are layout/HTML; User.list_sidebar's stored old column remains.
+The old settings UI exposed that preference; its retirement is declared, without
+claiming universal old UI behavior. The original failing observations stay intact.
+
+A narrow native per-field repair restores only original System Settings frequency
+and two factory-user timezones plus their native default rows. All other60-table
+contents, Singles, Auth and config remain exact to the native observations.
+Independent reviewed preservation then PASS 60 tables/45 retained layouts, with
+specific native metadata/default/audit transformations and six standard-field
+retirements explicit. Snapshot-report activation is0 in this rehearsal; enabled
+cadence is outside that repair's scope. No original baselines or timestamps were
+rewritten, no existing Property Setter replaced, and no custom-field idx restored.
+
+The same-version repeat migration and independent verifier both PASS, with
+frequency/timezones/defaults, financial contents, Auth, grants, config and all 45
+retained relative field orders preserved. Both owners exit0.
+The original populated upgrade's failure is retained; this separate rehearsal
+validates the scoped preservation procedure and does not replace its content
+history or certify every native UI/analytics path. Private reserve remains above
+500MiB; original QA services/runner and all other namespaces stay intact.
+The actual file-backed DuckDB pipeline also PASS: two native private CSV imports
+(10000 source rows plus10 labels), verified DuckDB backend/file, native derived
+join/count/sum, three exact-result runs (0.1234s/0.0566s/0.0516s) and independently
+parsed permission-checked CSV/XLSX exports. All 45 financial/recovery/raw-Single/
+config hash groups stay exact. Telemetry/scripts stay OFF; no table overwrite or
+fixture creation replay. Its first QA-driver method-name failure is retained;
+resume verifies the first retained file/table before adding only the missing input.
+
+The same retained file-backed query passes actual native authenticated RPC
+through preloaded Gunicorn, max-request recycling, HUP and graceful shutdown:
+four analytical worker generations, exact results and 54 unchanged financial/
+recovery/identity/Auth/role/setting/Error Log/config groups. Three independent
+native FrappeWorker horses also execute that query, with the native scheduler
+lock and explicit paused-site tick; owner exit0 and all 54 groups exact. Both
+probes use only the supported private FRAPPE_TUNE_GC=0 option. Default fatal
+shutdown evidence remains; production runtime configuration is unchanged.
+
+All new QA owners have ended; original services and continuation runner remain.
+Broader analytics/placement/formats, original populated-upgrade reconciliation,
+residual dependency review and operational/release gates remain open. Progress90%; Phase10 NOT RELEASED.
+
+NEXT SAFE WORK: complete remaining native analytics/placement/format compatibility and reconcile the original populated upgrade with the separately
+verified preservation procedure; finish residual frontend/core/Python
 advisory reachability/remediation and full
 Insights workload/placement scope. Resolve exact populated upgrade/settings preservation before its
 repeat. Complete operations/manual/source/artifact/version gates. A production

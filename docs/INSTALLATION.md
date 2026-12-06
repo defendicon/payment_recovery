@@ -279,3 +279,37 @@ full-stack upgrade can be proposed:
    supported backup. Production framework, Insights, Node and environment scope
    still requires its own concrete authorization; feature activation remains
    owner-controlled.
+
+A separate private rehearsal now provides a concrete layout-preservation option:
+
+1. On the old version, capture the actual native effective field sequence for
+   every customized DocType, not just Custom Field idx/insert_after. Repeated
+   native reads must agree; keep the original raw metadata/settings/defaults,
+   grants, encrypted Auth and config immutable.
+2. Where no owner field_order Property Setter exists, use the native Customize
+   Form field_order mechanism to add that captured sequence. Validate through
+   native Property Setter controllers and prove all original rows and effective
+   layouts remain unchanged. Preserve existing owner setters. Do not rewrite
+   custom-field indexes or audit timestamps.
+3. Make and fully verify a current supported backup after that additive
+   protection. Run the supported migration without skipping native patches or
+   the legacy analytics blocker. Verify retained field order, original financial
+   contents, settings, roles, Auth and config independently.
+4. If native patches changed specific owner settings, use a narrowly recorded
+   per-field operation only after exact current-value and metadata preconditions.
+   The private rehearsal restores report frequency and two factory-user timezone
+   fields/native defaults through supported APIs. It keeps native modification
+   audits. Snapshot reports are OFF in this case; an enabled configuration needs
+   a separate native cadence/scheduler check.
+5. Review native standard-field retirements explicitly. The candidate removes
+   User.list_sidebar from metadata while retaining its stored old User column,
+   and replaces five Web Form layout/HTML fields. Retained fields remain ordered;
+   this does not certify identical old UI behavior. Keep original failed checks.
+6. Repeat the supported migration and independent checks before clearing that
+   procedure. The original populated-upgrade evidence remains separate. Native
+   Insights limit/permission/default transformations and new Flow scope also
+   require the documented review and concrete production authorization.
+
+The private rehearsal's first and repeat preservation checks pass 60 original
+tables and 45 retained layouts under these explicit transformations.
+No production framework/settings/environment change follows from this evidence.

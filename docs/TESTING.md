@@ -569,3 +569,36 @@ through 199, and permission-checked CSV/XLSX outputs parse to the exact 10 group
 All 45 preservation groups remain exact. No financial rows or script activation
 are needed. This is a bounded SQL/Ibis workload, with full DuckDB/ETL, every Desk
 placement, exact old-upgrade preservation and operational release gates still open.
+
+An independent old-eleven-app rehearsal now captures all 45 customized native
+field sequences before migration, with three matching reads each. Old installation,
+setup and 1,183 controller imports pass; complete backups verify before/after
+45 additive native field_order Property Setters. All original rows/indexes/settings/
+Auth and layouts stay exact at that stage. Actual native upgrade exits0. Strict
+layout checks retain their initial User/Web Form failures; source review identifies
+six retired standard fields while all retained relative orders match. A narrow
+frequency/two-timezone/default repair passes exact other-field comparisons, followed
+by independent reviewed 60-table/45-layout preservation PASS both after the first
+migration and after its same-version repeat. The case has snapshot reports OFF, keeps all native
+patches/validation, never replays the original failed populated fixture and does not
+claim every old UI behavior or full analytics/production clearance.
+
+The real file-backed DuckDB pipeline subsequently passes two native private CSV
+imports (10000 source rows and10 labels), derived join/count/sum and three exact
+executions. Native backend/file identity verifies; permission-checked CSV/XLSX
+outputs parse to the exact groups. All 45 preservation groups remain exact, with
+telemetry/scripts OFF. A first QA method-name failure is retained. Resume verifies
+the existing file hash and imported row count, then adds only the missing input;
+it never reimports or overwrites that retained table. This adds native file/engine
+workload evidence; preload/worker lifecycle under that workload and other formats/
+placements are separate gates.
+
+The retained file-backed query also passes through real native authenticated
+RPC with CSRF validation under preloaded Gunicorn: four analytic worker
+generations, max-request recycling, HUP and graceful shutdown with exact results.
+A separate native FrappeWorker runs three independent horses on that same query,
+with its native scheduler lock/paused-site tick. Both owners exit0; all 54 financial,
+recovery, identity, Auth, role, setting, Error Log and config groups remain exact.
+Private FRAPPE_TUNE_GC=0 is the only runtime mitigation; production stays unchanged.
+This expands the earlier synthetic SELECT42 probe to real native file workload,
+without claiming every analytics format, placement or deployment configuration.
