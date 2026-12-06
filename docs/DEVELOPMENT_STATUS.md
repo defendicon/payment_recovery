@@ -52,7 +52,15 @@ Singles changes including snapshot-report frequency Daily->Weekly. Fixture/
 customization and core-patch provenance is recorded privately. Do not blanket-
 exclude tables, rewrite original baselines, restore/reinstall or rerun the first
 migration. No repeat of that upgrade is queued; a reviewed owner-settings
-preservation procedure remains required before upgrade clearance.
+preservation procedure remains required before upgrade clearance. A subsequent read-only native Meta
+replay compares original/current custom rows under the candidate standard schema
+for eight affected DocTypes. Two replays change retained field positions (POS
+Profile and Sales Invoice). Original `idx` ties prevent reconstructing the exact
+old SQL tie order, so this is characterization, not proof of the old live layout.
+It establishes that `idx` cannot be blanket-ignored: effective placement requires
+a precise preservation procedure and verification. All Custom Field original-
+column contents remain unchanged by the probe; its original projection failure
+is retained. No baseline rewrite, restoration or repeat upgrade occurred.
 
 Separately, the populated NEW eleven-app regression namespace passes a clean
 supported backup and two SAME-VERSION migrations.53 preservation groups cover
@@ -69,11 +77,22 @@ Dependency/runtime/build evidence and remaining scope:
   supported FRAPPE_TUNE_GC=0 checks pass three native RQ horses on both versions,
   and candidate FrappeWorker/scheduler-thread lock/paused tick/three horses, with
   unchanged settings/Error Logs and clean owner exits. Production environment
-  stays unchanged; Gunicorn remains unverified.
+  stays unchanged. Candidate preloaded Gunicorn also passes: four workers each
+  execute a real DuckDB query after native Frappe WSGI ping, request-count
+  recycling, HUP reload and graceful shutdown exit0. All54 financial/recovery/
+  raw-Single/identity/Auth/role/Error Log/config hash groups stay exact. Four
+  urllib3 IPv6 loopback availability binds were denied by the private transport
+  guard; this is not a zero-attempt network claim. Original strict-verifier and
+  TIME_WAIT preflight failures are retained. This covers the observed preload/
+  fork/shutdown boundary, not full analytics workload or production configuration.
 - Full eleven-app Python audit:240 PyPI distributions/13 exclusions; filelock
   4.2.12/30 records, pdfkit and bootstrap setuptools remain. Reported filelock
-  4.3.0 exceeds the framework pin. Transitive soft-lock/cache-directory/group/ACL
-  applicability remains open; no forced package upgrades.
+  4.3.0 exceeds the framework pin. Read-only review of20 current live/private/
+  default-cache directory entries finds no world-writable paths, access/default
+  ACLs or writable groups with other enumerated members. A private native
+  HuggingFace WeakFileLock probe uses UnixFileLock with mode664, without soft
+  fallback or model download. Shared-blob mode666/SoftFileLock fallback and
+  arbitrary/future local caches remain in scope; no forced package upgrades.
 - Earlier private framework Node proposal builds70/browsers/editor with8 residual
   advisories after compatible-range refresh and unused legacy compiler removal.
   This is a separately reviewed manifest proposal, with no production approval.
@@ -81,19 +100,41 @@ Dependency/runtime/build evidence and remaining scope:
   Separate audit:72 registry records/57 distinct GHSA findings (1critical,
   33high,18moderate,5low). Native SPA/two-island build PASS;276 regular output
   files/entry/template/four registrations verify. Reka UI patch2.10.1 applies
-  to2.10.4 with a retained version warning; actual island runtime remains open.
-  Native Insights Workbooks SPA bootstrap also PASS on desktop/mobile with zero
-  unexpected page/HTTP errors and no workbook creation or settings save. This
-  limited read-only probe does not clear full Insights workflows or islands.
+  to2.10.4 with a retained version warning. New native retained synthetic
+  workbook/query/chart/dashboard reads exactly3 tasks; raw Singles stay exact.
+  Populated SPA query/chart/dashboard navigation and native Desk island loader/
+  shadow-root chart/expand-dialog/mobile/unmount PASS with zero unexpected page/
+  HTTP errors. The native API mounts the island on a private Desk host; this
+  does not certify every persisted Desk placement. Three subsequent independent
+  browser runs pass the native nested expanded-chart/dialog/popover/combobox path:
+  exact Closed1/Open2 totals, one Closed drill row, filtering it out and clearing
+  the filter restores exactly that row; no unexpected JS/HTTP errors. Native
+  chart rendering is awaited before selecting a bar. Earlier locator/render-
+  timing failures are retained. This verifies the exercised Reka shadow-root
+  boundary despite the patch version warning; it is not universal UI clearance.
 - Combined eleven-app legacy Desk build PASS80 manifest entries, preserving
   Insights islands. HRMS small root graph installs frozen/scripts OFF. PWA,
   roster and POS frontend lifecycle builds do not run. Offline build options
   suppress Redis invalidation/publish; outputs and packages stay private.
 
-NEXT SAFE WORK: extend native Insights workflow/Desk-island runtime verification
-and resolve the patch warning;
-finish residual frontend/core/Python advisory reachability/remediation and GC/
-Gunicorn scope. Resolve exact populated upgrade/settings preservation before its
+NEW dependency scope: all124 generated SPA source maps read and hashed. Four
+advisory-bearing packages occur in browser output: Tiptap core, DOMPurify,
+ProseMirror view and Socket.IO parser (12 of57 advisories). Map presence is code
+inclusion; absence does not clear Node/build/island paths. All registry-major
+ranges and dependency paths remain attached to each finding privately.
+
+RUNNING: separate private Insights Node proposal resolves the unchanged native
+manifest ranges with lifecycle scripts OFF, retaining the exact pinned Git
+resolution. The first full Git-clone attempt was stopped to preserve disk; its
+failed result is retained. The bounded retry keeps a private disk reserve.
+The exact frozen native graph,
+manifest and lock remain protected; no build/audit/runtime clearance is claimed
+until its actual results are inspected. Original sources and all failures remain.
+
+NEXT SAFE WORK: inspect the private compatible-range dependency resolution,
+audit and test any successful proposal; finish residual frontend/core/Python
+advisory reachability/remediation and full
+Insights workload/placement scope. Resolve exact populated upgrade/settings preservation before its
 repeat. Complete operations/manual/source/artifact/version gates. A production
 framework/Insights/Node/environment change requires separate concrete reviewed
 scope authorization; prepare complete evidence first. Only then current verified

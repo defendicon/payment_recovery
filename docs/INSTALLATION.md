@@ -251,3 +251,31 @@ as artifact contents. Private Python3.14/DuckDB1.4.5 checks found a fatal shutdo
 after GC freezing in a mixed analytics/backup process. Keep the clean-process
 backup boundary; any framework GC environment change needs its own reviewed
 compatibility and worker checks. Existing production runtime settings stay as found.
+
+For the eleven-app candidate, native migration exit0 is followed by a failing
+independent preservation check. Keep that result separate from the passing
+three-app upgrade and eleven-app same-version migrations. Before a selected
+full-stack upgrade can be proposed:
+
+1. Capture raw owner Singles, factory-user timezones/defaults, user/role-profile
+   grants, all original custom-field/property-setter rows, and effective native
+   field order for customized DocTypes. Retain exact source/config/backup hashes.
+2. Review native value changes explicitly. The tested core patches change
+   snapshot-report frequency from Daily to Weekly and clear factory
+   Administrator/Guest timezones under their documented conditions. A native
+   default change does not authorize replacing an existing owner's value.
+3. Define a narrow supported settings-preservation procedure, with per-field
+   preconditions, expected audit changes and independent after-verification.
+   Do not restamp metadata, replace whole Singles tables or rewrite baselines
+   to turn a failed check green. New fields require an explicit reviewed meaning.
+4. Verify effective customization order as well as field definitions. Native
+   metadata loads custom fields by `idx`; preserved `insert_after` values alone
+   do not prove identical placement when insertion anchors are shared. A private
+   replay under the candidate schema changes POS Profile/Sales Invoice ordering;
+   original index ties limit reconstruction of the old effective order. No
+   blanket timestamp/index exclusion clears this boundary.
+5. Only after preservation is demonstrated, perform and independently verify a
+   repeat migration, full application/runtime/dependency gates and a current
+   supported backup. Production framework, Insights, Node and environment scope
+   still requires its own concrete authorization; feature activation remains
+   owner-controlled.

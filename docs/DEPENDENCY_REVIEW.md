@@ -201,6 +201,16 @@ ownership before accepting applicability or proposing a supported backport.
 The raw per-advisory descriptions, excluded sources and exact resolution remain
 private. No stable security clearance follows from the fresh-install gate.
 
+A subsequent read-only review covers20 current live/private/default-cache
+filesystem entries: no world-writable paths, POSIX access/default ACLs or writable
+groups with other enumerated members were observed. A retained private
+`WeakFileLock` probe acquires `UnixFileLock` in mode664 on the actual filesystem;
+no soft fallback or model download runs. Source review confirms HuggingFace's
+fallback to a separate `.soft` marker and its shared-blob lock mode666. This
+narrows current directory exposure; arbitrary caller-selected `local_dir` caches,
+future group/ACL changes and same-user privileged writers remain outside that
+snapshot. It neither clears all30 records nor changes the framework pin.
+
 For the residual JavaScript findings, Frappe's reviewed asset builder calls
 `esbuild.build()` and uses `fast-glob`; the separately reported npm `glob` is a
 different dependency. The [esbuild advisory](https://github.com/advisories/GHSA-67mh-4wv8-2f99)
@@ -241,7 +251,14 @@ framework versions: three independent RQ horses execute a real DuckDB query
 through native Frappe job transactions, with unchanged raw Singles and Error Logs
 and clean owner exits. The candidate's native FrappeWorker also passes with its
 scheduler thread holding the private bench lock and an explicit paused-site
-scheduler tick. Gunicorn remains a separate unverified boundary. The populated
+scheduler tick. A subsequent private preloaded Gunicorn check passes four workers
+running native WSGI ping plus a wrapper's real DuckDB query, request-count recycling,
+master HUP reload and graceful shutdown with exit0 and no frozen GC objects. All54
+financial/recovery/settings/identity/Auth/roles/Error Log/config hash groups remain
+exact. The network guard denied four urllib3 IPv6 loopback availability probes;
+original verifier failures remain retained. This narrows the fork/shutdown boundary
+with the native environment option; it does not certify full Insights workloads,
+authorize a live environment change or fix the default-GC fatal reproduction. The populated
 eleven-app native migration exits0, but independent preservation detects native
 metadata/role-row regeneration, factory user-timezone cleanup and native settings
 changes, including snapshot-report frequency. That preservation gate has NOT
@@ -274,3 +291,24 @@ reviews. All five combined recovery browser gates now pass; actual Insights isla
 The native Insights Workbooks SPA additionally boots on desktop/mobile without
 unexpected page/HTTP errors or workbook/settings writes. This limited read-only
 probe does not clear the shadow-DOM patch warning or wider Insights workflows.
+
+A read-only scope inventory reads and hashes all124 generated Insights SPA source
+maps. Four advisory-bearing modules occur in those maps: `@tiptap/core`,
+`dompurify`, `prosemirror-view` and `socket.io-parser`, covering12 of57 advisory
+URLs. The private report preserves each registry record's version/range and
+dependency paths alongside the deduplicated GHSA entry. Package inclusion does
+not prove vulnerable-function reachability; absence does not clear build tools,
+Node services or unscanned island code. Native Dashboard text calls DOMPurify
+with its default options; UI error messages do likewise and toasts specify
+allowed tags. These call-site observations do not clear every sanitizer mode or
+the separate editor/paste/parser findings. A separate private compatible-range
+lock refresh is running with the unchanged native manifest and scripts disabled;
+its audit, build and runtime results remain pending.
+
+The native Insights shadow-root runtime now passes three independent browser
+contexts through chart expansion, a segment's rows dialog, the nested filter
+popover and its combobox. Exact fixture totals, exclusion to zero rows and
+restoration to one row pass with zero unexpected page/HTTP errors. Earlier
+selector/render-timing failures are retained. This verifies that exercised
+boundary after applying the Reka patch with its recorded version warning; it
+does not make that patch universally compatible or resolve package advisories.
