@@ -279,3 +279,44 @@ with general queue IDs unchanged and native test/import flags false. Commits,
 messages and actual queue writes are denied; native deferred callbacks are
 registered but discarded. No interest-bearing/term/multicurrency, async-reversal,
 executed deferred-job, HTTP or full installed-app clearance is inferred.
+
+Separate interest-bearing term-loan evidence verifies a12installment native
+schedule against an independent Decimal oracle, disbursement/reversal GL entries
+and28chart checks, including four restricted-company refusals. All1119tables plus
+configuration restore exactly; accounting is enabled only for one new transient
+company. Existing grants/settings stay exact; native validation stays active.
+This narrows term schedule coverage only: posted accruals/term repayments, async
+reversals, multicurrency, deferred execution and full installed-app security remain
+separate gates. The initial oracle failure remains retained with exact rollback.
+
+A further native daily-accrual gate passes36chart checks and six GL checks. A new
+transient company uses Daily accrual/Actual365 and separate accrued-interest and
+income accounts. A loan booked yesterday generates two exact daily accruals;
+a repeated native single-loan process adds none. Native cancellations produce
+balanced opposite entries. All1119tables plus configuration restore exactly,
+with general queues unchanged and callbacks discarded. This is bounded synchronous
+accrual evidence; no term repayment or full installed-app clearance is inferred.
+Same-day schedule selection remains open: date-only and second-precision midnight
+cutoffs exclude the row, but microsecond midnight/end-of-day select it. Native SQL
+uses IFNULL(posting_date) with a bound comparison. No native source is modified;
+empty-accrual and diagnostic harness failures are retained with their exact scope.
+
+First-EMI automatic demand/accrual reconciliation remains an OPEN gate: the native
+first interest demand is118.36 while its month-end accrual is98.63;19.73 is absent.
+Both strict failed runs preserve all1120groups and general queues exactly. A
+separate explicit native accrual process completes that gap before repayment in
+another bounded probe:36chart checks/ten GL checks pass, including exact first-EMI
+principal947.64, interest118.36, full payment1066 and synchronous reversals. All
+1119tables plus configuration restore exactly. This is a manual-catch-up lifecycle
+proof, not a PASS for the original automatic path or later installments/settlement.
+
+An unadopted PRIVATE two-line selector proposal passes sequential daily and monthly
+checks:36chart/four GL checks for same-day accrual/repeat/future-schedule exclusion,
+and36chart/ten GL checks for first-EMI accrual/demand/repeat/payment/reversal without
+explicit catch-up. It uses a calendar-day upper bound on schedule posting and
+includes the next payment date whose native accrued-interest boundary is the
+current cutoff. Native financial calculations/permissions remain unchanged. Both
+restore all1120groups and general queues exactly; the native selector is restored
+and installed source hashes stay exact. No installed source is patched. Original
+native failures remain open; this does not certify all dates, leap years, multiple
+schedules, freezes, moratoria, settlement, async jobs or production adoption.

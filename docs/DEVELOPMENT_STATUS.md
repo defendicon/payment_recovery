@@ -2,11 +2,41 @@
 
 Progress `[█████████░] 90%`; Phases1–9 RELEASED; Phase10 NOT RELEASED.
 Product implementation **c8a5140** remains unchanged. QA isolation helpers
-**5724810** are committed; prior reviewed checkpoint **ea17af3** is synchronized
+**5724810** are committed; prior reviewed checkpoint **ca400d3** is synchronized
 with origin/main. Version0.0.1;
 no stable tag. No production framework/package/schema/settings/accounting,
 service, cache, activation or external-message changes in this continuation.
 Private originals, failed checks, backups and source archives are retained.
+
+Current continuation: private secured interest-bearing term-loan schedule gate
+PASS:12installments match an independent Decimal oracle,28chart checks and two
+native disbursement/reversal GL checks pass. All1119tables plus configuration
+restore exactly; the new company alone enables synchronous loan accounting.
+The oracle uses native actual-days/365 interest, whole-unit annuity EMI and final
+residual settlement. Its initial fixed-monthly-interest assumption failed and is
+retained with exact rollback. Separate native daily accrual PASS:36chart checks,
+six GL checks, two exact daily accruals and no duplicate on repeat; all1120groups
+and general queues restore exactly. Same-day schedule selection remains open:
+native date-only and second-precision midnight cutoffs exclude the row, whereas
+microsecond midnight/end-of-day select it. Actual SQL uses IFNULL(posting_date)
+with a bound comparison. The initial empty-accrual and harness failures remain
+retained; no source/permission/validation replacement occurs. Native first-EMI
+demand creation/repeat pass, but the automatic accrual reconciliation FAILS:
+first interest118.36, native month-end accrual98.63; the remaining19.73 is absent.
+Both failed attempts restore all1120groups/general queues exactly. A separate
+explicit native accrual catch-up then permits full first-EMI repayment/cancellation:
+36chart checks/ten GL checks PASS, principal947.64+interest118.36=payment1066,
+all1120groups exact. That cannot clear the original automatic-path gap. A PRIVATE
+two-line boundary proposal now passes sequential same-day daily36chart/four GL
+and first-EMI monthly36chart/ten GL gates without explicit catch-up. It selects
+schedule postings before the following day and includes the next payment date
+whose accrued-interest boundary is the current cutoff. Native financial helpers
+and permissions remain unchanged; future schedules are excluded in the daily
+probe. Both restore all1120groups, original selector/source and general queues
+exactly. This narrows the proposed correction only; native failures stay open,
+installed sources stay exact and no adoption is authorized.
+No existing fixture creator or completed broad suite is replayed, and no production
+change or release clearance is inferred.
 
 Latest native accounting gate PASS:28chart checks plus four exact native GL
 posting/reversal checks on a zero-interest secured demand loan in ONE NEW
@@ -214,9 +244,11 @@ Resource guards remain unchanged; free disk about720MiB is below the existing
 800MiB fresh-installer gate. Safe independent review remains; no marker warranted.
 
 NEXT: retain final v7 price-boundary and sequential regression evidence, the v6
-child-boundary evidence and all original failures. Continue wider native consumer
-scope and Loan/disbursement/repayment coverage where safe; current submitted proof
-is no-loan collateral only. Actual installed-hook inventory/branch integration
+child-boundary evidence and all original failures. Continue bounded native accrual
+boundary compatibility review; the original same-day selection and automatic month-end
+shortfall remain open. Native linked demand loans, synchronous GL, term schedules,
+daily accrual and explicit-catch-up first EMI are now covered separately, with no
+full lifecycle clearance. Actual installed-hook inventory/branch integration
 does not certify wildcard policies. Review residual Node/Python applicability and
 supported remediation; preserve the original populated-upgrade failure and missing
 old-layout evidence. Enabled first-upgrade and unattended periodic execution remain
