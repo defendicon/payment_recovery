@@ -7,6 +7,45 @@ no stable tag. No production framework/package/schema/settings/accounting,
 service, cache, activation or external-message changes in this continuation.
 Private originals, failed checks, backups and source archives are retained.
 
+Latest continuation: private cache-source v4 passes28no-cache input checks,
+42normal/refresh comparisons across seven consumers/three actors,36populated
+Count previews and14authenticated HTTP results/seven Guest refusals. Normal
+cache characterization exposed an inherited branch risk: a uniquely seeded
+chart-name-only payload returns before consumer permissions/filter/date handling.
+V4 recomputes through the unchanged native consumer, preserving its authorization
+and forwarding preview data. Seeded-key tests verify exact native results/denials;
+65preservation groups remain exact. The populated preview uses the existing15ToDo
+rows, two filters/two input shapes/three paths/three actors, with56groups exact.
+Native read_only suppresses only last-synced queue writes in normal-path probes.
+Native/shared framework files remain exact; no proposal adoption is authorized.
+Populated HTTP18PASS covers two filters/three paths/three actors, including a
+seeded stale payload that is never returned. All55strict groups stay exact;
+every User column is exact except source-reviewed native login metadata for the
+two authenticated actors. Initial preview-UUID/hash and strict login-metadata
+assertion failures remain retained. All new web owners ended. Lending's native
+securities consumer separately discards its company filter and uses raw aggregate
+queries. Actual unchanged SQL traces confirm the missing company predicate for
+Administrator and a role without assignment read, with61groups exact. Its gate
+remains open; empty current rows do not establish populated-data disclosure.
+
+Native report-driven snapshot selection/copy now PASS on current synthetic
+ledgers: six existing report references deduplicate to two sources,54rows total,
+every consumed column/value exact, native latest-complete and no-pending repeat
+verified. Full rollback restores58groups and discards11after-commit callbacks;
+general queue IDs unchanged. Two new private output files remain retained. No
+settings changes, scheduler activation or commit; this closes bounded selection/
+copy, not unattended periodic execution or enabled first-upgrade preservation.
+Resource guards remain unchanged; free disk about720MiB is below the existing
+800MiB fresh-installer gate. Safe independent review remains; no marker warranted.
+
+NEXT: finish Lending/native consumer authorization and scope review, residual
+Node/Python advisory applicability/remediation and enabled first-upgrade proof;
+keep the original populated-upgrade failure and missing old-layout evidence.
+Bounded report selection/copy is now covered; unattended periodic execution stays
+separate. Then finish ops/manual/final-source/artifact/version gates and prepare
+concrete reviewed production scope for authorization. No stable release/tag,
+activation, deployment or COMPLETE claim while essential gates remain open.
+
 Latest XLSX gate PASS: exact official DuckDB1.4.5/linux_amd64 Excel binary loads
 with native signature/version validation enabled. Native preview/import returns
 exact10rows; eight auditor/Guest ownership/preflight/preview/import refusals PASS.

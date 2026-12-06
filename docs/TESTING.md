@@ -710,3 +710,47 @@ fixture failure and the initial Guest probe's reused authenticated Request cooki
 are retained QA failures; the final Guest requests are newly constructed without
 cookies. Proposal code exists only in private artifacts/server memory. These are
 current synthetic/mostly-empty rows, not populated/all-role/normal-cache clearance.
+
+Subsequent normal-cache characterization compares42native/v3 outcomes across
+seven consumers/three actors and miss/refresh paths, with65groups exact. A seeded
+unique private cache key exposes an inherited branch risk: cached payloads return
+before native consumer permissions or filter/date inputs. The key is removed;
+no native cache writer or production exploit is established. The private v4
+proposal recomputes through native consumer bodies and forwards preview data.
+It passes28no-cache shapes,42normal/refresh comparisons and36populated native
+Count previews over existing15ToDo rows, two filters/two shapes/three paths/three
+actors. The populated preview preserves56groups;14authenticated HTTP results
+and seven Guest refusals also pass. Normal-path probes use native read_only to
+suppress last-synced queue writes, retaining native permissions. These remain
+private proposal checks. Lending's separate filter-reset/raw-aggregate source
+finding remains open; empty-data parity does not clear its company/role scope.
+
+The populated v4 HTTP gate then passes18requests: two filters and three paths
+for Administrator/auditor/Guest, with exact native body data or native whitelist
+denials. A uniquely seeded stale cache payload is never returned. Server memory
+alone applies v4 plus native read_only enqueue suppression; whitelist/type checks
+remain active. All55strict preservation groups are exact. Every User row/column
+also stays exact except source-reviewed login metadata (last_login/last_ip/
+last_active) for the two authenticated actors. General queue IDs are unchanged;
+seeded key removed and owned server stopped. Native Sessions.start commits login
+metadata; the QA driver does not commit. The initial preview-ID/hash mismatch
+and later strict full-User metadata failure are retained. The final verifier
+compares the exact current preview body and all User columns with a bounded,
+source-reviewed native metadata allowance; it does not exclude the User table.
+
+Separate native Lending traces confirm its securities chart executes two raw
+aggregates without a company predicate despite an explicit absent-company filter,
+for Administrator and a role without native assignment read. Native body and v4
+produce the same empty data;61groups remain exact. No fixtures/grants/commits.
+This is an OPEN scope gate, not a populated disclosure or permission PASS.
+
+Native report-driven snapshot selection/copy passes on the retained synthetic
+ledger fixture. Six real report references deduplicate to GL Entry and Payment
+Ledger Entry;54rows and every consumed column/value match. Native latest-complete
+lookup and no-pending repeat pass. Rollback restores58groups, including all source
+rows, sync rows and report-selection metadata;11after-commit callbacks are
+discarded and general queue IDs remain exact. Only a pre-write namespace/file
+guard wraps schema creation; native selection and copy code stay active. Two new
+private output files remain retained. No settings mutation, commit, queue work
+or scheduler activation; unattended periodic execution and enabled first-upgrade
+preservation are separate gates. Never replay this completed creator.

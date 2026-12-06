@@ -427,3 +427,42 @@ and native source hashes stay exact. It remains a separate private proposal,
 verified on current synthetic/mostly-empty rows; populated edge cases, other roles
 and normal-cache regression are not cleared. It does not remediate package
 advisories or authorize a framework fork/deployment.
+
+Normal-cache and role review subsequently compares42native/proposal outcomes
+across seven consumers, three actors and miss/refresh paths. A uniquely seeded
+private cache key characterizes an inherited risk: chart-name-only cached data
+returns before the native body checks permissions or filter/date scope. This
+does not establish a native cache writer or production exploit. The next private
+v4 proposal recomputes through the native consumer and forwards preview data on
+the normal path. It passes the28no-cache input checks,42normal-path comparisons,
+36populated task-count previews and14authenticated HTTP/seven Guest checks.
+Seeded cache hits now produce exact native body results or permission refusals;
+65preservation groups remain exact. Native read_only suppresses last-synced queue
+writes during normal-path probes. Framework/shared sources stay unchanged.
+This repairs the exercised inherited branch in a proposal; it is not package
+remediation, all-consumer authorization proof or production adoption approval.
+
+Source review also identifies a separate native Lending securities chart issue:
+the consumer resets its filters to an empty mapping before reading company and
+uses raw assignment/release aggregate queries. Empty-data native parity is not
+proof of company isolation or authorized populated access for that consumer.
+Its scope/permission behavior requires separate review before adoption. Actual
+unchanged SQL traces confirm two aggregates lack a company predicate for an
+explicit absent-company filter, both as Administrator and as a role without
+assignment read. All61preservation groups stay exact. Current rows are empty;
+this confirms the query boundary, not populated-data disclosure or security PASS.
+
+Populated HTTP18 subsequently passes two filters/three native paths for named
+Administrator/auditor and cookie-isolated Guest. A uniquely seeded stale payload
+is never returned. Native whitelist/type validation remains active; native
+read_only suppresses last-synced queue writes. All55strict preservation groups
+stay exact, with every User column preserved except the two authenticated actors'
+source-reviewed last_login/last_ip/last_active metadata. The native session layer
+commits those fields during login; this is not a no-HTTP-commit claim. Initial
+preview-UUID/hash and strict login-metadata assertion failures remain retained.
+
+The native report-driven snapshot workload additionally passes six existing
+report references selecting two synthetic ledger sources,54rows with every
+consumed value exact. Full rollback restores58groups and discards11after-commit
+callbacks without queue execution; new private files remain retained. This is
+bounded selection/copy evidence, not unattended periodic or enabled-upgrade proof.
