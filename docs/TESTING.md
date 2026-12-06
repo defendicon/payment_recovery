@@ -545,3 +545,27 @@ candidate. Its NEW private editable environment installs, passes `pip check` and
 11-app installation/upgrade/hook/financial preservation and wider application
 compatibility remain UNVERIFIED. This adds package-level evidence, not production
 framework authorization or full-stack release approval.
+
+### Phase10 combined dependency proposal checks (unreleased)
+
+A separate private eleven-app build with both Node proposals produces80 verified
+manifest entries. Strict browser checks pass the combined Desk boot/preload URLs,
+refreshed Insights SPA and islands, exact chart totals/nested filters, mobile and
+unmount. Five recovery browser modules pass against those same assets. A retained
+editor block opens, changes locally, cancels and reloads with every persisted
+field exact; its original writer is not replayed. Initial stale-preload404s and
+QA driver failures remain retained. No errors are waived to obtain PASS.
+
+Live native Python realtime passes two combined Desk clients plus the refreshed
+SPA's own socket: actual authentication, polling-to-WebSocket upgrade, ping/pong,
+Redis user-room payload, Desk reconnect and invalid namespace rejection. Native
+server supported stop exits0. All 45 financial/recovery/raw-Single/config groups
+stay exact. Private Unix socket/loopback-only endpoints and browser boot port
+adapters do not change production/site configuration or clear Node ws findings.
+
+A retained bounded analytics fixture generates 10,000 SQL rows plus10 lookup rows.
+Native derived join/count/sum results pass three executions; page 2 returns IDs 100
+through 199, and permission-checked CSV/XLSX outputs parse to the exact 10 groups.
+All 45 preservation groups remain exact. No financial rows or script activation
+are needed. This is a bounded SQL/Ibis workload, with full DuckDB/ETL, every Desk
+placement, exact old-upgrade preservation and operational release gates still open.

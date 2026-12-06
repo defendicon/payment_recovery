@@ -112,7 +112,7 @@ Dependency/runtime/build evidence and remaining scope:
   chart rendering is awaited before selecting a bar. Earlier locator/render-
   timing failures are retained. This verifies the exercised Reka shadow-root
   boundary despite the patch version warning; it is not universal UI clearance.
-- Combined eleven-app legacy Desk build PASS80 manifest entries, preserving
+- Combined eleven-app legacy Desk build PASS 80 manifest entries, preserving
   Insights islands. HRMS small root graph installs frozen/scripts OFF. PWA,
   roster and POS frontend lifecycle builds do not run. Offline build options
   suppress Redis invalidation/publish; outputs and packages stay private.
@@ -157,15 +157,57 @@ This exercises the sanitized display path, without claiming universal XSS safety
 Only243 task-born disposable registry-cache entries were reclaimed using recorded
 birth times; older cache, source, locks, installed graphs, outputs and logs stay.
 
-RUNNING: all eleven apps' legacy Desk build with both private Node proposals.
-App sources are copied to a separate bench; existing dependency graphs are reused
-through private links. It checks all11 source consumers before removing the
-legacy compiler, preserves new Insights islands and writes separate outputs with
-disk bounds. No new install, lifecycle builds or Redis invalidation runs.
-Inspect its exact result before claiming combined build/browser compatibility.
+Combined proposal legacy Desk build PASS 80 manifest entries, preserving the
+refreshed Insights islands. Sources are copied to a separate bench and existing
+dependency graphs reused through private links. The initial source-copy omission
+of Frappe public/node_modules failed; restoring that private link yields a passing
+second build. Both original failure and exact output hashes remain. A separate
+4493-file all11 scan finds no legacy compiler consumers. No package install,
+unrelated frontend lifecycle builds or Redis invalidation runs.
 
-NEXT SAFE WORK: inspect the combined proposal build, then verify its exact
-assets/browser/editor/realtime and full analytics compatibility; finish residual frontend/core/Python
+Combined browser v1/v2/v3 failures are retained:11 older hashed Desk URLs
+returned404. CDP initiators identify browser preloads, while captured HTML/JSON
+contain no corresponding old paths. Native response construction emits separate
+HTTP Link preloads. Extending only the private response adapter to map those URLs
+passes the strict v4 browser gate. Exact combined manifest/preload/Desk JS and
+refreshed island requests verify; native SPA/query/chart/dashboard, shadow-root
+nested dialog/popover/combobox filtering, exact Closed1/Open2 data, mobile/unmount
+all PASS with zero unexpected JS/HTTP errors. No native cache/boot/manifest changed;
+this remains private proposal compatibility evidence, not deployment clearance.
+
+All five recovery browser gates PASS on that same combined server: multi-company
+centers, named Customer360/exports, sales review, forecasting and communication.
+The retained text editor opens, accepts a local edit, cancels and reloads with
+all persisted dashboard fields exact; its one-time writer was not replayed.
+
+Live realtime PASS on the combined Desk and refreshed Insights SPA graphs:
+two Desk clients and the SPA's own provided socket authenticate, ping/pong,
+upgrade polling to WebSocket and receive the exact native Redis user-room event.
+Desk reconnect and invalid namespace rejection PASS. The native Python realtime
+server uses its supported configuration/embedding/stop APIs, a private Unix socket
+and an owned loopback proxy. Native server exit 0; 45 financial/recovery/raw-Single/
+config hash groups exact. Only private browser boot port/asset adapters change;
+no native source/settings or real transport messages. Original signal-termination
+run and subsequent clean-lifecycle runs remain distinct. This checks browser
+transport to the Python server; Node server/client ws findings and universal
+realtime authorization are not cleared.
+
+The bounded native Insights workload PASS:10000 generated SQL rows, a separate
+10-label query, native derived join/count/sum, three exact-result executions
+(0.2881s/0.0674s/0.077s), second-page IDs 100–199 and parsed CSV/XLSX exports.
+All 45 preservation groups stay exact. Two QA driver failures remain recorded:
+reloaded operations require JSON decoding, and permission-checked query downloads
+use download_results rather than Document.export. Resume reused the retained
+workbook/three query IDs and never replayed creation. No script activation or
+financial source rows were needed. This bounded SQL/Ibis check does not certify
+full DuckDB/ETL workloads, arbitrary volumes or all analytics placements.
+
+No QA owner remains running. Original QA services and continuation runner remain
+intact. Full analytics/placement, exact old-upgrade preservation, dependency and
+operational gates remain open. Progress90%; Phase10 NOT RELEASED.
+
+NEXT SAFE WORK: complete remaining analytics/placement compatibility and precise
+owner-settings/effective-layout upgrade preservation; finish residual frontend/core/Python
 advisory reachability/remediation and full
 Insights workload/placement scope. Resolve exact populated upgrade/settings preservation before its
 repeat. Complete operations/manual/source/artifact/version gates. A production

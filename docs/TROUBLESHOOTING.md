@@ -258,3 +258,14 @@ not load analytics controllers exits normally; closing Redis's owned listener
 alone does not fix the mixed-process failure. The documented GC tuning option
 passes limited private fork probes, but requires review before any live worker
 configuration change. See [runtime evidence and limits](DEPENDENCY_REVIEW.md).
+
+### Hashed asset404 despite matching page source
+
+Inspect HTTP Link preload URLs as well as HTML, boot JSON and the asset manifest.
+A browser can request a stale preload even when the script/link tags select the
+current build. The isolated combined-build probe found 11 such requests; CDP
+initiators, response asset paths and native response construction identified the
+separate preload headers. Preserve failed evidence and verify actual requested
+bytes against the intended manifest. A private response adapter is QA tooling;
+production still requires the normal reviewed build/cache/reload and served-byte
+gate. Do not suppress 404s to make a browser check pass.

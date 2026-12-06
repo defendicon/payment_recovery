@@ -280,7 +280,7 @@ success does not clear that warning or the advisory gate. The eleven-app
 recovery suite now passes27 native/race/RQ modules plus8 restricted HTTP modules;
 combined browser and the separate failed upgrade-preservation gates remain.
 
-The combined eleven-app Desk build subsequently passes80 manifest entries while
+The combined eleven-app Desk build subsequently passes 80 manifest entries while
 preserving the new Insights islands. Only HRMS's small root html2canvas graph is
 installed additionally, frozen with lifecycle scripts OFF; PWA/roster and POS
 frontend builds are not executed. Two populated same-version migrations preserve
@@ -349,7 +349,31 @@ A further native editor flow passes authoring, saving and reloading rich text,
 including its rendered bold mark, then repeats the nested island path. Its one
 synthetic text block is retained; this is a display-path compatibility check, not
 universal sanitizer clearance. The combined eleven-app legacy Desk build using
-both private Node proposals is now running from separate source/output copies;
-its result and subsequent browser/runtime checks remain pending. Only disposable
+both private Node proposals passes 80 manifest entries from separate source/output
+copies. The subsequent strict combined SPA/island/nested-filter/mobile gate,
+all five recovery browser gates and retained-editor open/change/cancel/reload
+checks PASS. An initial 11 stale-asset404 failure came from native HTTP Link
+preloads left outside the private HTML/JSON adapter. Mapping only those private
+response URLs to the exact combined manifest passes without ignoring failures.
+Native boot/cache/manifest files stay unchanged; deployed boot configuration is
+still a separate gate. Only disposable
 registry-cache directories born during this task were reclaimed to retain disk
 reserve; prior caches, installed graphs, lockfiles, outputs and logs remain.
+
+Live realtime is now exercised separately with the combined Desk graph and the
+refreshed Insights SPA's own native socket. Two Desk clients and one SPA client
+pass actual authentication, ping/pong, polling-to-WebSocket upgrade and exact
+native Redis user-room payload delivery; Desk reconnect and invalid namespace
+rejection also pass. The native Python server runs on a private Unix socket,
+using supported configuration/embedding/stop APIs and an owned loopback proxy.
+It exits 0; 45 financial/recovery/raw-Single/config groups stay exact. Private
+client port adaptation does not change site settings. This browser/Python-server
+boundary does not clear Node ws pins, every authorization case or a production
+realtime configuration. Earlier WebSocket-blocked browser evidence stays separate.
+
+The separate bounded native SQL/Ibis workload also passes 10,000 generated rows,
+a 10-row lookup, derived join/count/sum, three executions, exact second-page IDs
+and native permission-checked CSV/XLSX downloads parsed independently. All 45
+financial/recovery/raw-Single/config groups remain exact. This does not exercise
+full DuckDB/ETL workloads or clear arbitrary-volume and placement gates. Native
+permissions remain enabled; scripts and production configuration are unchanged.
