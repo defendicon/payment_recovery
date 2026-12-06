@@ -803,3 +803,63 @@ These draft status-shaped rows do not test submitted loans or the maximum5000row
 boundary. The30second/5000query probe ceilings are explicit QA budgets, not a
 production SLA. No native/shared files, original grants or production settings
 change; every prior candidate/result remains retained privately.
+
+
+### Native Lending policy negatives and populated HTTP
+
+The final private v5 candidate now passes28actual native policy refusals: scalar,
+table and child permlevel restrictions, three field masks and owner-only source
+read, each through body/no-cache/normal/refresh. All refuse before source queries;
+normal native access succeeds before and after the changes. Rollback restores all
+75groups (including native metadata, setters, permissions and financials) and exact
+effective metadata. New Property Setters require no matching existing row; new
+Custom DocPerm rows require no existing custom grants. Existing definitions are
+never replaced. No permission mock, commit, submitted workflow or deployment.
+Initial callback-count failure remains preserved with exact rollback: native cache
+rollback hooks can add new after-commit cache hooks. The final harness records and
+discards those callbacks, including50from restoration, without executing jobs.
+
+A separate owned HTTP run passes21checks with native validated fixtures created
+inside each Administrator GET transaction, then rolled back before response. Six
+exact populated results cover saved name/serialized saved preview across three
+paths; the second company's larger quantity is excluded. Twelve auditor/Guest
+refusals and three invalid chart/scope refusals also pass. All nine Admin request
+transactions preserve68groups exactly and discard fixture callbacks. The driver
+preserves62strict groups plus every User column except source-reviewed native
+login metadata for the two authenticated actors; general queue IDs and native
+sources remain exact. This proves populated Administrator HTTP, not populated
+company-scoped nonAdmin HTTP. All owners ended. Source permission hooks/scripts,
+submitted lending lifecycle and wider installed-app authorization remain open.
+
+
+### Lending maximum boundary and batched candidate
+
+The original private v5 returns all eight exact results at5000parents/5000children
+and refuses a5001st child through four paths, preserving68groups. Its10014–10018
+SQL calls exceed the existing <5000query budget;2.708–4.376seconds remain below the
+30second ceiling. This is retained as correctness/overflow evidence and a query
+budget miss, not a performance pass.
+
+A separate private v6 batches native permission-filtered parent and child lists,
+limits children to those authorized parent names/type/field, reconstructs native
+Documents and retains each Document.check_permission. It uses no elevated list,
+raw child SQL or native/shared source changes. V6 passes20populated/partial-scope
+and28native field/mask/owner checks after changing the load path. The actual
+maximum test passes eight exact results using17–21SQL calls/0.418–1.591seconds
+across two actors/four paths, plus four actual5001child overflow refusals. All
+68groups restore exactly;5013fixture callbacks are discarded without execution.
+These are native validated draft status-shaped fixtures, not submitted loans or
+a production SLA. All original failures and prior proposals remain retained.
+
+
+Final v6 follow-ons PASS32actual native Permission Query metadata refusals across
+four sources/two actors/four paths,27empty/input/role checks and21populated HTTP
+checks. Native validated temporary Server Script rows are recognized by the native
+script map; refusal precedes script execution/source queries. No script executes
+and no configuration enables scripting. All77groups and the original script map
+restore exactly. This covers permission-script metadata policy, not application
+permission-hook behavior. Final HTTP again preserves68groups for every populated
+fixture transaction,62strict driver groups plus every other User column, and
+unchanged queues/sources. Native login audit metadata is the sole User allowance.
+All sequential processes exit0 and web ownership ends. Company-scoped nonAdmin
+populated HTTP, native app hooks and submitted lifecycle remain separate gates.

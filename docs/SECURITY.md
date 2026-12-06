@@ -231,6 +231,12 @@ Permissions, owner-only source read and source permission hooks/query scripts
 before data queries. It retains native list/document checks, validates saved
 chart ACL/source even for previews, checks consumed field access/masks and caps
 cumulative child rows. Company-only scoped native readers remain supported.
-This conservative policy may refuse harmless restrictions; runtime negative
-field/mask/hook coverage, populated HTTP and maximum-row cost remain gates. These
+This conservative policy may refuse harmless restrictions; actual native
+field/mask/owner negative checks now pass28paths, and populated
+Administrator HTTP passes with per-request rollback and exact preservation.
+V6 also passes32native permission-script metadata refusals before execution and
+the actual5000child boundary/5001overflow checks; batched native reads reduce the
+maximum probe from10014–10018to17–21SQL calls while retaining per-document checks.
+Company-scoped nonAdmin populated HTTP, application permission hooks and submitted
+lending lifecycle remain gates. These
 proposals are not installed, and recovery permission tests do not certify all installed-app chart endpoints.

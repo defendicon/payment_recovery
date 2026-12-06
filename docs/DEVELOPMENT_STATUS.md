@@ -2,13 +2,43 @@
 
 Progress `[█████████░] 90%`; Phases1–9 RELEASED; Phase10 NOT RELEASED.
 Product implementation **c8a5140** remains unchanged. QA isolation helpers
-**5724810** are committed; latest reviewed checkpoint **7fcc5d0** is synchronized
+**5724810** are committed; prior reviewed checkpoint **3b29174** is synchronized
 with origin/main. Version0.0.1;
 no stable tag. No production framework/package/schema/settings/accounting,
 service, cache, activation or external-message changes in this continuation.
 Private originals, failed checks, backups and source archives are retained.
 
-Current continuation: the PRIVATE Lending complete-scope candidate now passes
+Current active continuation: actual native scalar/table/child field restrictions,
+three masks and owner-only source permissions PASS28negative checks across four
+paths. All75preservation groups and native effective metadata restore exactly;
+no existing setters/custom grants replaced. The original harness callback assertion
+failure is retained; native rollback cache callbacks register more cache callbacks,
+which the corrected harness explicitly discards without executing jobs.
+Populated HTTP PASS21checks: six exact Admin results exclude the other synthetic
+company,12auditor/Guest refusals and three invalid chart/scope refusals. Each of
+nine Admin requests creates native validated fixtures only inside its transaction,
+rolls them back before responding and preserves68groups exactly. Driver preserves
+62strict groups plus every User column except reviewed native login metadata.
+No source/shared patch, permission mock, grant persistence or production change.
+Actual v5 maximum5000parent/5000child correctness and5001overflow checks PASS12,
+but10014–10018SQL calls miss the unchanged <5000query budget (2.708–4.376seconds).
+That v5 budget miss is retained. A separate private v6 batches
+native permission-filtered parent/child reads, reconstructs native Documents and
+retains each check_permission. V6 passes20populated/partial-scope and28actual
+native field/mask/owner checks. Its maximum-size gate now PASS12: eight exact
+results at5000parents/5000children use17–21SQL calls/0.418–1.591seconds, with four
+actual5001child refusals. All68groups restore exactly;5013fixture callbacks are
+discarded. Native per-document permissions remain active. The sequential tail
+PASS32actual native Permission Query metadata refusals (four sources/two actors/
+four paths),27empty/input/role checks and21populated HTTP checks on v6. Script
+refusals precede script execution/data queries;77groups and the native script
+map restore exactly, with no configuration activation. HTTP preserves68groups
+per fixture request and62strict driver groups plus native login metadata only.
+All new owners ended; owned HTTP stopped. No adoption or all-installed-app
+clearance is claimed. Company-scoped nonAdmin populated HTTP, native application
+hooks and submitted loan lifecycle remain distinct open coverage. Original1020/browser fixes stand.
+
+Previous continuation: the PRIVATE Lending complete-scope candidate now passes
 20native populated comparisons/refusals,27empty/input/role checks and21HTTP
 checks. Partial price, assignment and release views reproduce misleading v1 totals;
 final v5 refuses them before source queries. Administrator and company-scoped
@@ -84,9 +114,11 @@ copy, not unattended periodic execution or enabled first-upgrade preservation.
 Resource guards remain unchanged; free disk about720MiB is below the existing
 800MiB fresh-installer gate. Safe independent review remains; no marker warranted.
 
-NEXT: exercise final Lending populated HTTP and actual restricted-field/mask/
-owner/query-hook refusals, review maximum-row cost and wider native consumer
-authorization; residual
+NEXT: final v6 now covers populated Administrator HTTP, actual native field/mask/
+owner and permission-script metadata refusals, plus the actual maximum-child
+boundary/cost. Next extend populated HTTP to a genuinely company-scoped nonAdmin
+actor and cover native app permission hooks without calling mocks native proof;
+review broader native consumer authorization. Residual
 Node/Python advisory applicability/remediation and enabled first-upgrade proof;
 keep the original populated-upgrade failure and missing old-layout evidence.
 Bounded report selection/copy is now covered; unattended periodic execution stays
