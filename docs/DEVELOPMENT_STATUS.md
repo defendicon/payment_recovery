@@ -2,11 +2,28 @@
 
 Progress `[█████████░] 90%`; Phases1–9 RELEASED; Phase10 NOT RELEASED.
 Product implementation **c8a5140** remains unchanged. QA isolation helpers
-**5724810** are committed; latest reviewed checkpoint **ca57c4b** is synchronized
+**5724810** are committed; latest reviewed checkpoint **7fcc5d0** is synchronized
 with origin/main. Version0.0.1;
 no stable tag. No production framework/package/schema/settings/accounting,
 service, cache, activation or external-message changes in this continuation.
 Private originals, failed checks, backups and source archives are retained.
+
+Current continuation: the PRIVATE Lending complete-scope candidate now passes
+20native populated comparisons/refusals,27empty/input/role checks and21HTTP
+checks. Partial price, assignment and release views reproduce misleading v1 totals;
+final v5 refuses them before source queries. Administrator and company-scoped
+Loan Reporter still receive the exact full-company value. All68native groups
+restore on rollback. HTTP uses saved-chart ACL/source validation for named and
+serialized preview paths;63groups preserve with only reviewed native login
+metadata differences. Final v5 checks consumed scalar/table field permissions
+and masks using native semantics. Initial field-preflight failure is retained;
+native Administrator exemption and table-field semantics are corrected explicitly.
+No permission mock, native/shared source patch or production adoption. A new
+rollback-only scale probe passes eight exact results across two actors/four paths
+with256parents and256children:526–530SQL calls,0.144–0.237seconds per call; all
+68groups restore and268after-commit callbacks are discarded. These are bounded
+observations, not maximum-row or submitted-workflow certification. All new owners
+have ended; the HTTP loopback is stopped.
 
 Latest native Lending review: a PRIVATE candidate requires an explicit company,
 native source/Company/chart permissions, permission-filtered parent lists and
@@ -22,9 +39,9 @@ Native validated draft status-shaped fixtures are NOT a submitted loan workflow.
 No commit or after-commit callback runs; all new fixtures/grants/chart roll back.
 Initial fixture permission/mandatory-field and callback-counter failures remain
 retained; their final verifier is corrected without weakening native checks.
-Native/shared source is unchanged. Candidate HTTP, scale, partial price visibility
-and asymmetric assignment/release visibility still need review; no adoption or
-broader installed-app security clearance is claimed.
+Native/shared source is unchanged. Those initial v1 HTTP/scale/partial-visibility
+gaps are narrowed by the separately versioned v5 evidence above. Maximum-row scale, submitted lending lifecycle and
+broader installed-app security remain open; no adoption clearance is claimed.
 
 Residual Insights source review narrows three build-time edges without clearing
 the five findings: Vue language-core calls minimatch directly for compiler
@@ -67,8 +84,9 @@ copy, not unattended periodic execution or enabled first-upgrade preservation.
 Resource guards remain unchanged; free disk about720MiB is below the existing
 800MiB fresh-installer gate. Safe independent review remains; no marker warranted.
 
-NEXT: finish Lending candidate HTTP/partial-visibility/scale review and wider
-native consumer authorization; residual
+NEXT: exercise final Lending populated HTTP and actual restricted-field/mask/
+owner/query-hook refusals, review maximum-row cost and wider native consumer
+authorization; residual
 Node/Python advisory applicability/remediation and enabled first-upgrade proof;
 keep the original populated-upgrade failure and missing old-layout evidence.
 Bounded report selection/copy is now covered; unattended periodic execution stays

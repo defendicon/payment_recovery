@@ -224,7 +224,13 @@ chart-name cache can return before consumer authorization, and Lending's pledged
 securities consumer discards its company filter and uses unrestricted aggregates.
 Private proposals recompute through consumers and replace that Lending path with
 explicit company/native list/document permissions. Synthetic populated results
-and restricted company denials pass; native sources remain unchanged. Partial
-visibility of prices or different assignment/release subsets can also change
-financial meaning and remains a review gate. These proposals are not installed,
-and recovery permission tests do not certify all installed-app chart endpoints.
+and restricted company denials pass; native sources remain unchanged. Native partial
+price/assignment/release visibility is now reproduced as misleading totals in
+the initial proposal. A later private candidate refuses non-company User
+Permissions, owner-only source read and source permission hooks/query scripts
+before data queries. It retains native list/document checks, validates saved
+chart ACL/source even for previews, checks consumed field access/masks and caps
+cumulative child rows. Company-only scoped native readers remain supported.
+This conservative policy may refuse harmless restrictions; runtime negative
+field/mask/hook coverage, populated HTTP and maximum-row cost remain gates. These
+proposals are not installed, and recovery permission tests do not certify all installed-app chart endpoints.

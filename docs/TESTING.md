@@ -757,8 +757,8 @@ All fixture documents use native insert validation and roll back; draft rows
 with chart-consumed statuses do not certify a submitted lending workflow.
 Initial fixture/native-permission/mandatory-field and QA callback-counter failures
 are retained. No native/shared source changes or deployment authorization.
-HTTP, large scopes, price visibility and asymmetric parent visibility remain
-unverified; this candidate is not a full Lending security clearance.
+These were initial v1 observations. Subsequent complete-scope checks below narrow
+HTTP, bounded scale and partial-visibility gaps without full Lending clearance.
 
 Native report-driven snapshot selection/copy passes on the retained synthetic
 ledger fixture. Six real report references deduplicate to GL Entry and Payment
@@ -770,3 +770,36 @@ guard wraps schema creation; native selection and copy code stay active. Two new
 private output files remain retained. No settings mutation, commit, queue work
 or scheduler activation; unattended periodic execution and enabled first-upgrade
 preservation are separate gates. Never replay this completed creator.
+
+
+### Private Lending complete-scope candidate follow-up
+
+Final private v5 passes27empty/input/role checks and20populated comparisons or
+refusals. Actual native User Permissions on price, assignment and release records
+make the original v1 candidate report125,105 or196 instead of the complete175.
+V5 refuses each partial scope before source data queries; Administrator and a
+company-scoped Loan Reporter return175 through all four paths. All68preservation
+groups restore exactly, including Auth/users/grants/financials/settings. Its
+conservative policy permits company-only User Permissions, requires unconditional
+source read and refuses source permission hooks/query scripts. It also checks
+consumed scalar/table fields and masks with native permission metadata. The
+initial preflight failure is retained: Frappe exempts Administrator and separates
+table fields from its scalar field list; the final candidate follows those rules.
+This does not constitute negative runtime coverage for every field/mask/hook rule.
+
+Owned HTTP passes21checks: saved chart or serialized saved preview, no-cache/
+normal/refresh, Administrator/auditor/cookie-isolated Guest and three invalid
+chart/scope refusals. Saved chart ACL and source validation stay active. All62
+strict groups preserve; all User columns preserve except reviewed native login
+metadata for two authenticated actors. General queue IDs and native sources are
+unchanged. Native login commits audit metadata; the QA driver does not commit.
+HTTP data is empty; populated HTTP is a separate remaining gate.
+
+A new native rollback fixture with256parents/256children passes eight exact
+results across two actors/four paths:526–530SQL calls,0.144–0.237seconds per call.
+All68groups restore and268after-commit callbacks are discarded. Native insert
+validation remains active, commits are denied and all new records roll back.
+These draft status-shaped rows do not test submitted loans or the maximum5000row
+boundary. The30second/5000query probe ceilings are explicit QA budgets, not a
+production SLA. No native/shared files, original grants or production settings
+change; every prior candidate/result remains retained privately.
