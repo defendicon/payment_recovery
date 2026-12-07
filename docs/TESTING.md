@@ -1,4 +1,37 @@
 # Testing and verification
+New native split-accrual rounding gate OPEN: a December 7 first installment demands
+118.36, while native November 7–30 and December 1–6 monthly accruals are 94.68 and
+23.67, total 118.35. An independent Decimal oracle confirms each segment and the
+whole 30-day schedule; difference 0.01. Failure restores all 1120 groups/general
+queues and occurs before settlement helper execution. Uses the PRIVATE selector;
+no financial rounding correction or original native clearance is adopted.
+
+
+Native Partial Settlement isolated PASS: supported Interest/Principal offset on a
+NEW rollback-only product allocates 100 to interest, then 966 to 18.36 interest and
+947.64 principal. Exact demand balances and both cancellation steps pass, with
+36 chart/12 GL checks and all 1120 database/configuration groups/general queues/
+native sources restored. No waiver or write-off documents. Uses the PRIVATE
+unadopted selector; does not clear original native accrual failures or full async
+settlement. Both earlier native fixture validation failures remain retained with
+exact rollback. No production or installed-source changes.
+
+Separate native direct-helper gate PASS on explicit synthetic December 6 dates:
+post_write_off_settlements creates exactly one 11052.36 remaining-principal write-off
+(12000 minus 947.64 paid principal), with balanced expense/principal GL. Native
+cancel_linked_repayments_and_write_off cancels it and reverses GL; written-off
+amount returns to zero. 36 chart/12 GL checks, all 1120 groups/general queues/native
+sources/original selector exact; in_test/in_import false. Helpers are called
+DIRECTLY in the owned rollback transaction. Registered callbacks are discarded;
+no RQ worker or callback executes. This does not clear the December 7 rounding
+failure, async settlement, all roles or production release.
+
+Full Settlement callback boundary also PASS: 36 chart/10 GL checks, native
+Settled/Disbursed transitions, expected submit/cancel callbacks REGISTERED ONLY,
+no write-off/waiver execution,1120 groups/queues/native sources restored exactly.
+The initial stale disbursement cleanup failure remains retained; native reload
+before cancellation fixes the harness. Static AST review hashes six repayment
+methods and confirms deferred execution remains a separate accounting gate.
 
 Latest isolated Phase 10 evidence: EMI moratorium capitalization's full 14-row
 contractual schedule matches an independent Decimal oracle, including 362.96

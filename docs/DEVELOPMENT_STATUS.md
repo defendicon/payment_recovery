@@ -1,8 +1,44 @@
 # Current execution checkpoint — Phase 10 final gates
 
+New native split-accrual rounding gate OPEN: a December 7 first installment demands
+118.36, while native November 7–30 and December 1–6 monthly accruals are 94.68 and
+23.67, total 118.35. An independent Decimal oracle confirms each segment and the
+whole 30-day schedule; difference 0.01. Failure restores all 1120 groups/general
+queues and occurs before settlement helper execution. Uses the PRIVATE selector;
+no financial rounding correction or original native clearance is adopted.
+
 Progress `[█████████░] 90%`; Phases 1–9 RELEASED; Phase 10 NOT RELEASED.
+Current continuation: native Partial Settlement PASS on a NEW rollback-only
+company/product with supported Interest/Principal settlement offset order. An
+independent Decimal oracle verifies payment 100 as interest only, then 966 as
+18.36 interest + 947.64 principal. Demand balances, aggregate paid amounts and
+sequential cancellation restore the partial and then unpaid states exactly.
+36 chart/12 GL checks pass; all 1120 database/configuration groups, general queues,
+native sources and original selector restore exactly. No waiver/write-off created.
+The unadopted PRIVATE selector remains required; original accounting failures stay
+open. Initial invalid offset and missing settlement-order fixture failures are
+retained, each with exact rollback/queues; assertions were not weakened.
+Full Settlement submit/cancel callback boundary PASS: 36 chart/10 GL checks,
+Settled/Disbursed transitions, native write-off/cancellation callbacks registered
+only and discarded, all 1120 groups/general queues/native sources exact. No
+waiver/write-off documents in that boundary gate. First attempt's stale native
+disbursement timestamp cleanup failure is retained with exact rollback; final
+probe reloads that document before cancellation. Static review hashes six native
+repayment methods and confirms normal-mode deferred helpers differ from in_test
+execution. Separate native direct-helper gate PASS on explicit synthetic December 6 dates:
+post_write_off_settlements creates exactly one 11052.36 remaining-principal write-off
+(12000 minus 947.64 paid principal), with balanced expense/principal GL. Native
+cancel_linked_repayments_and_write_off cancels it and reverses GL; written-off
+amount returns to zero. 36 chart/12 GL checks, all 1120 groups/general queues/native
+sources/original selector exact; in_test/in_import false. Helpers are called
+DIRECTLY in the owned rollback transaction. Registered callbacks are discarded;
+no RQ worker or callback executes. This does not clear the December 7 rounding
+failure, async settlement, all roles or production release.
+No installed source, production settings/accounting changes. Original concurrency/
+browser fixes are complete. Safe work remains; no COMPLETE/NEEDS_INPUT marker.
+
 Product implementation **c8a5140** remains unchanged. QA isolation helpers
-**5724810** are committed; prior reviewed checkpoint **de01962** is synchronized
+**5724810** are committed; prior reviewed checkpoint **9812997** is synchronized
 with origin/main. Version 0.0.1;
 no stable tag. No production framework/package/schema/settings/accounting,
 service, cache, activation or external-message changes in this continuation.
