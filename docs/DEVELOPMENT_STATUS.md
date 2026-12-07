@@ -8,6 +8,22 @@ queues and occurs before settlement helper execution. Uses the PRIVATE selector;
 no financial rounding correction or original native clearance is adopted.
 
 Progress `[█████████░] 90%`; Phases 1–9 RELEASED; Phase 10 NOT RELEASED.
+Native direct settlement helper authorization PASS for an own-company Loan
+Manager/Accounts User without System Manager. Reporter, recovery auditor and Guest
+receive PermissionError on both helpers, with exact counts/full Loan state; all
+1120 groups/queues/native sources restore. Other-company operator creation gate
+FAILS: post-write-off helper raises PermissionError after inserting one draft
+11052.36 Loan Write Off (docstatus 0). No GL or Loan change; entire rollback/queues
+exact. Failure and diagnostic remain immutable. Methods have no whitelist decorator;
+native run_doc_method checks whitelisting. No HTTP exploit/exposure or posted
+accounting is claimed. Caught-error per-call atomicity remains an OPEN gate.
+Separate native cancellation company gate PASS: an other-company Loan Manager/
+Accounts User receives PermissionError before counts or Loan state change, while
+the own-company operator cancels the valid write-off. Seven refused helper calls
+and two authorized calls,36 chart/12 GL checks, all 1120 groups/queues/native
+sources exact. This separate gate does not invoke or clear the failed
+other-company post-write-off creation path. No RQ/HTTP/every-role clearance.
+
 Current continuation: native Partial Settlement PASS on a NEW rollback-only
 company/product with supported Interest/Principal settlement offset order. An
 independent Decimal oracle verifies payment 100 as interest only, then 966 as
@@ -38,7 +54,7 @@ No installed source, production settings/accounting changes. Original concurrenc
 browser fixes are complete. Safe work remains; no COMPLETE/NEEDS_INPUT marker.
 
 Product implementation **c8a5140** remains unchanged. QA isolation helpers
-**5724810** are committed; prior reviewed checkpoint **9812997** is synchronized
+**5724810** are committed; prior reviewed checkpoint **8d1cbd7** is synchronized
 with origin/main. Version 0.0.1;
 no stable tag. No production framework/package/schema/settings/accounting,
 service, cache, activation or external-message changes in this continuation.

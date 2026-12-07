@@ -1,4 +1,21 @@
 # Testing and verification
+Native direct settlement helper authorization PASS for an own-company Loan
+Manager/Accounts User without System Manager. Reporter, recovery auditor and Guest
+receive PermissionError on both helpers, with exact counts/full Loan state; all
+1120 groups/queues/native sources restore. Other-company operator creation gate
+FAILS: post-write-off helper raises PermissionError after inserting one draft
+11052.36 Loan Write Off (docstatus 0). No GL or Loan change; entire rollback/queues
+exact. Failure and diagnostic remain immutable. Methods have no whitelist decorator;
+native run_doc_method checks whitelisting. No HTTP exploit/exposure or posted
+accounting is claimed. Caught-error per-call atomicity remains an OPEN gate.
+
+Separate native cancellation company gate PASS: an other-company Loan Manager/
+Accounts User receives PermissionError before counts or Loan state change, while
+the own-company operator cancels the valid write-off. Seven refused helper calls
+and two authorized calls,36 chart/12 GL checks, all 1120 groups/queues/native
+sources exact. This separate gate does not invoke or clear the failed
+other-company post-write-off creation path. No RQ/HTTP/every-role clearance.
+
 New native split-accrual rounding gate OPEN: a December 7 first installment demands
 118.36, while native November 7–30 and December 1–6 monthly accruals are 94.68 and
 23.67, total 118.35. An independent Decimal oracle confirms each segment and the
