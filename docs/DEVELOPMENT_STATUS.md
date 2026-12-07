@@ -1,5 +1,38 @@
 # Current execution checkpoint — Phase 10 final gates
 
+Caller-owned native savepoint containment PASS for eight refused settlement
+helper calls: EACH restores all 1120 database/configuration groups and full Loan
+state. The other-company post helper still inserts one draft before PermissionError;
+its after-commit callback count increases by one and remains after savepoint
+rollback. Callbacks are never executed; outer full rollback discards them. 36 chart/
+12 GL checks and final full rollback/queues/source restoration PASS, process 0.
+This is database-only caller recovery; native helper atomicity remains OPEN.
+
+Static exact-source review reads 6925 Python files and finds four literal helper
+references: normal-mode deferred enqueue and test-mode direct invocation for both
+helpers. Native enqueue captures user; async worker restores it. Ordinary uncaught
+worker exception rolls back before error logging/monitoring and error-log commit,
+then re-raises; success commits. Finally hooks/callbacks remain a separate scope.
+Five reviewed native source hashes are exact. No worker execution or HTTP clearance.
+Initial AST review selected a class execute_job with the same name and failed
+before any DB connection; retained. Corrected module-level selector passes.
+
+Private early native submit-permission candidate PASS: prepend only
+self.check_permission("submit") before post_write_off_settlements; the remaining
+native helper body AST is exact. Eight refused calls preserve all 1120 groups
+and callback counts, including the other-company operator. Own-company native Loan
+Manager/Accounts User still posts/cancels the independent 11052.36 write-off;
+36 chart/12 GL checks, outer rollback/general queues/source hashes exact,1446
+callbacks discarded, process 0. Native method restored; no source adoption.
+This proposal does not clear the original native failure, actual RQ lifecycle,
+HTTP/all-role scope, accounting rounding/moratorium failures or production release.
+
+NEXT: identify the retained callback and remaining native worker/hook boundaries;
+actual deferred settlement/classification/cancellation, dependency remediation,
+enabled first-upgrade preservation, unattended periodic snapshot and operational/
+final semantic source/version/deployment gates remain. No finished gate replay
+without new coverage cause. Phase 10 stays 90%, NOT RELEASED. Safe work remains.
+
 New native split-accrual rounding gate OPEN: a December 7 first installment demands
 118.36, while native November 7–30 and December 1–6 monthly accruals are 94.68 and
 23.67, total 118.35. An independent Decimal oracle confirms each segment and the
@@ -54,7 +87,7 @@ No installed source, production settings/accounting changes. Original concurrenc
 browser fixes are complete. Safe work remains; no COMPLETE/NEEDS_INPUT marker.
 
 Product implementation **c8a5140** remains unchanged. QA isolation helpers
-**5724810** are committed; prior reviewed checkpoint **8d1cbd7** is synchronized
+**5724810** are committed; prior reviewed checkpoint **ffbb125** is synchronized
 with origin/main. Version 0.0.1;
 no stable tag. No production framework/package/schema/settings/accounting,
 service, cache, activation or external-message changes in this continuation.

@@ -1,4 +1,32 @@
 # Security and permissions
+
+Private early native submit-permission candidate PASS: prepend only
+self.check_permission("submit") before post_write_off_settlements; the remaining
+native helper body AST is exact. Eight refused calls preserve all 1120 groups
+and callback counts, including the other-company operator. Own-company native Loan
+Manager/Accounts User still posts/cancels the independent 11052.36 write-off;
+36 chart/12 GL checks, outer rollback/general queues/source hashes exact,1446
+callbacks discarded, process 0. Native method restored; no source adoption.
+This proposal does not clear the original native failure, actual RQ lifecycle,
+HTTP/all-role scope, accounting rounding/moratorium failures or production release.
+
+Caller-owned native savepoint containment PASS for eight refused settlement
+helper calls: EACH restores all 1120 database/configuration groups and full Loan
+state. The other-company post helper still inserts one draft before PermissionError;
+its after-commit callback count increases by one and remains after savepoint
+rollback. Callbacks are never executed; outer full rollback discards them. 36 chart/
+12 GL checks and final full rollback/queues/source restoration PASS, process 0.
+This is database-only caller recovery; native helper atomicity remains OPEN.
+
+Static exact-source review reads 6925 Python files and finds four literal helper
+references: normal-mode deferred enqueue and test-mode direct invocation for both
+helpers. Native enqueue captures user; async worker restores it. Ordinary uncaught
+worker exception rolls back before error logging/monitoring and error-log commit,
+then re-raises; success commits. Finally hooks/callbacks remain a separate scope.
+Five reviewed native source hashes are exact. No worker execution or HTTP clearance.
+Initial AST review selected a class execute_job with the same name and failed
+before any DB connection; retained. Corrected module-level selector passes.
+
 Native direct settlement helper authorization PASS for an own-company Loan
 Manager/Accounts User without System Manager. Reporter, recovery auditor and Guest
 receive PermissionError on both helpers, with exact counts/full Loan state; all
