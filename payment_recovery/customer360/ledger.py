@@ -463,9 +463,9 @@ def load_statement(customer, from_date, to_date):
 
     settings = authorize(customer)
 
-    start, end = validate_period(
-        from_date, to_date
-    )
+    # An omitted start requests all history. Resolve it only after verifying
+    # the same GL rows used to calculate the statement.
+    start, end = validate_period(to_date if from_date is None else from_date, to_date)
 
     company = settings.company
 
@@ -613,6 +613,9 @@ def load_statement(customer, from_date, to_date):
             customer,
             voucher_cache,
         )
+
+    if from_date is None:
+        start = min((getdate(row.posting_date) for row in rows), default=end)
 
     statement = calculate_statement(
         rows,

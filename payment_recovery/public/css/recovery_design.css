@@ -7,14 +7,14 @@
     color: var(--text-color);
 }
 .pr-ui-surface { min-width: 0; font-size: 13px; line-height: 1.5; }
-.pr-ui-surface :is(.pr360-panel,.pra-metric,.pr-primary-metric,.pr-secondary-metrics,.pr-risk-panel,.pr-profile-section,.pr-card,.pr-ui-metric) {
+.pr-ui-surface :is(.pr-card,.pr-ui-metric) {
     border: 1px solid var(--pr-ui-line) !important;
     border-radius: var(--pr-ui-radius) !important;
     background: var(--pr-ui-bg);
     min-width: 0;
     box-shadow: none;
 }
-.pr-ui-surface :is(.pr360-value,.pra-value,.pr-value,.pr-secondary-value,.pr-ui-metric-value) {
+.pr-ui-surface :is(.pr-value,.pr-secondary-value,.pr-ui-metric-value) {
     font-variant-numeric: tabular-nums;
     font-weight: 650;
     letter-spacing: -.25px;
@@ -31,20 +31,8 @@
     outline: 2px solid var(--primary, #2563eb) !important;
     outline-offset: 2px;
 }
-.pr-ui-surface :is(.pr360-tabs,.pr-tabs,.pra-controls,.pr-toolbar,.pr-actions,.pr-links) { gap: 8px; flex-wrap: wrap; }
-.pr-ui-surface .pr-ui-main-tabs {
-    border-radius: 10px;
-    padding: 6px;
-    gap: 6px;
-}
-.pr-ui-surface .pr-ui-subtabs {
-    background: transparent;
-    border: 0;
-    padding: 0 0 9px;
-    border-bottom: 1px solid var(--pr-ui-line);
-    border-radius: 0;
-}
-.pr-ui-surface :is(.table-responsive,.pra-table,.pr-table-wrap) {
+.pr-ui-surface :is(.pr-toolbar,.pr-actions,.pr-links) { gap: 8px; flex-wrap: wrap; }
+.pr-ui-surface :is(.table-responsive,.pr-table-wrap) {
     border: 1px solid var(--pr-ui-line);
     border-radius: var(--pr-ui-radius);
     max-width: 100%;
@@ -63,8 +51,7 @@
     vertical-align: middle;
 }
 .pr-ui-surface .indicator-pill { white-space: nowrap; font-size: 11px; font-weight: 550; }
-.pr-ui-surface :is(.pra-empty,.pr-empty) { padding: 28px 12px; color: var(--pr-ui-muted); text-align: center; }
-.pr-ui-surface .pr-customer-picker .pr-picker-shell { border-radius: 8px; }
+.pr-ui-surface :is(.pr-empty) { padding: 28px 12px; color: var(--pr-ui-muted); text-align: center; }
 /* Native single checkmark; preserve radio buttons, switches and disabled state. */
 :is(.pr-ui-surface,.pr-ui-dialog) input[type="checkbox"]:not([role="switch"]):not(.switch-input):not(.form-check-input[role="switch"]) {
     appearance: auto !important;
@@ -95,155 +82,122 @@
 .pr-ui-dialog .control-label { font-weight: 550; }
 .pr-ui-dialog .table { font-size: 12px; }
 @media(max-width: 700px) {
-    .pr-ui-surface :is(.pr360-tabs,.pr-tabs,.pra-controls,.pr-toolbar) { gap: 6px; }
-    .pr-ui-surface .pr-customer-picker { flex-basis: 100%; }
-    .pr-ui-surface .pr360-tabs .btn { flex: 0 1 auto; }
+    .pr-ui-surface :is(.pr-toolbar) { gap: 6px; }
     .pr-ui-dialog .modal-body { padding: 12px; }
 }
 
 
-/* Phase 5 Forecast Center */
 
-.pr-forecast-center {
-    padding: 14px 0;
-}
-
-.pr-forecast-center .pr-fc-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+.pr-dashboard .pr-meta { color: var(--pr-ui-muted); margin-bottom: 12px; }
+/* Keep controls together even when the site theme defaults to block inputs. */
+.pr-ui-surface.pr-dashboard .pr-links, .pr-ui-surface .pr-toolbar {
+    display: flex !important;
+    flex-flow: row wrap;
     gap: 8px;
-    margin-bottom: 12px;
+    align-items: center;
 }
-
-.pr-forecast-center .pr-fc-horizon {
-    width: 140px;
+.pr-ui-surface.pr-dashboard .pr-toolbar > select.form-control {
+    flex: 0 1 190px;
+    width: 190px !important;
+    max-width: 100%;
 }
-
-.pr-forecast-center .pr-fc-status {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-bottom: 12px;
+@media (max-width: 600px) {
+    .pr-ui-surface.pr-dashboard .pr-toolbar > select.form-control {
+        flex: 1 1 130px;
+        min-width: 0;
+    }
 }
-
-.pr-forecast-center .pr-fc-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    border-bottom: 1px solid var(--border-color);
-    margin-bottom: 16px;
-}
-
-.pr-forecast-center .pr-fc-tab {
-    background: transparent;
-    border: 0;
-    padding: 10px 15px;
-    color: var(--text-muted);
-    border-bottom: 2px solid transparent;
-    cursor: pointer;
-}
-
-.pr-forecast-center .pr-fc-tab.active {
-    color: var(--text-color);
-    border-bottom-color: var(--primary);
-    font-weight: 600;
-}
-
-.pr-forecast-center .pr-fc-period {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-bottom: 12px;
-}
-
-.pr-forecast-center .pr-fc-metrics {
+.pr-ui-surface .pr-toolbar { margin:12px 0; align-items:center; }
+.pr-ui-surface .pr-toolbar select { max-width:190px; }
+.pr-ui-surface .pr-toolbar input { max-width:190px; }
+.pr-ui-surface .pr-missed { color:var(--red-600,#b83c28); }
+.pr-ui-surface .pr-ledger { overflow:auto; max-height:360px; }
+.pr-ui-surface .pr-ledger td { white-space:nowrap; }
+.pr-ui-surface .pr-summary { display:flex; gap:12px; flex-wrap:wrap; margin:12px 0; }
+.pr-ui-surface .pr-summary > div { padding:14px; border:1px solid var(--pr-ui-line); border-radius:10px; flex:1 1 155px; }
+.pr-ui-surface .pr-summary strong { display:block; font-size:19px; }
+/* Daily recovery queue and inline conversation editor */
+.pr-dashboard > .pr-links:first-child { margin-bottom: 10px; }
+.pr-simple {
     display: grid;
-    grid-template-columns: repeat(
-        auto-fit, minmax(205px, 1fr)
-    );
-    gap: 12px;
-    margin-bottom: 18px;
+    grid-template-columns: minmax(235px, 30%) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
 }
-
-.pr-forecast-center .pr-fc-metric,
-.pr-forecast-center .pr-fc-panel {
-    background: var(--card-bg, var(--bg-color));
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    padding: 16px;
+.pr-simple :is(.prs-queue, .prs-detail) {
+    border: 1px solid var(--pr-ui-line);
+    background: var(--pr-ui-bg);
+    border-radius: 12px;
+    overflow-wrap: anywhere;
 }
-
-.pr-forecast-center .pr-fc-label {
-    color: var(--text-muted);
-    font-size: 12px;
-}
-
-.pr-forecast-center .pr-fc-value {
-    font-size: 22px;
-    font-weight: 650;
-    margin-top: 7px;
+.pr-simple .prs-queue { position: relative; max-height: 68vh; overflow: auto; }
+.pr-simple .prs-account {
+    display: grid;
+    text-align: left;
+    width: 100%;
+    padding: 12px 15px;
+    gap: 3px;
+    border: 0;
+    border-bottom: 1px solid var(--pr-ui-line);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
     font-variant-numeric: tabular-nums;
 }
-
-.pr-forecast-center .pr-fc-description {
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-top: 5px;
+.pr-simple .prs-account:hover { background: var(--control-bg); }
+.pr-simple [aria-pressed="true"] {
+    background: rgba(13, 148, 136, .12) !important;
+    box-shadow: inset 0 0 0 1px #0d9488 !important;
+    color: var(--text-color) !important;
+}
+.pr-simple .prs-account[aria-pressed="true"] { box-shadow: inset 4px 0 #0d9488 !important; }
+.pr-simple .prs-detail { padding: 18px; display: grid; gap: 12px; grid-template-columns: minmax(0,1fr); }
+.pr-simple :empty:is(small,div:not(.prs-queue)) { display: none; }
+.pr-simple .prs-row, .pr-simple .prs-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+}
+.pr-simple .prs-choices { justify-content: flex-start; }
+.pr-simple .prs-total { display: block; font-size: 21px; font-variant-numeric: tabular-nums; }
+.pr-simple small:not(.pr-missed) { font-size: 12px; color: var(--pr-ui-muted); }
+.pr-simple h4 { margin: 0 0 4px; }
+.pr-simple select.form-control { width: auto; }
+.pr-simple .prs-field { flex: 1 1 220px; min-width: 0; }
+.pr-simple .prs-field label { display: block; }
+.pr-simple .prs-field .btn { margin: 4px 4px 0 0; font-size: 12px; }
+.pr-simple .prs-history > div { border-top: 1px solid var(--pr-ui-line); padding: 8px 0; }
+.pr-simple .prs-promise { background: var(--control-bg); padding: 8px; border-radius: 6px; }
+@media (max-width: 760px) {
+    .pr-simple { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .pr-simple .prs-queue { max-height: 150px; }
+    .pr-simple .prs-detail { padding: 12px; }
+    .pr-simple .prs-account { padding: 8px 12px; }
 }
 
-.pr-forecast-center .pr-fc-panel {
-    margin-bottom: 14px;
+.pr-simple .pr-statement { max-height: 60vh; margin-top: 12px; border: 1px solid var(--pr-ui-line); }
+.pr-simple .pr-statement table { margin: 0; min-width: 100%; font-variant-numeric: tabular-nums; }
+.pr-simple .pr-statement th { position: sticky; top: 0; white-space: nowrap; background: var(--card-bg, white); }
+.pr-simple .pr-statement tr > :nth-last-child(-n+3) { text-align: right; }
+.pr-simple .pr-statement td:last-child { font-weight: 600; }
+.pr-simple .pr-statement tbody tr:nth-child(even) { background: var(--control-bg); }
+.pr-simple iframe { display:block; width:100%; height:65vh; border:0; margin-top:8px; }
+.pr-simple .pr-summary > div { min-width:0; padding:10px; }
+.pr-simple .pr-summary strong { font-size:16px; }
+.pr-simple .pr-toolbar label { margin:0; }
+.pr-simple .pr-toolbar { align-items:flex-end; }
+
+.pr-simple .prs-projection details {
+    background: var(--control-bg, #f4f6f8);
+    border-radius: 8px;
+    padding: 10px 12px;
 }
-
-.pr-forecast-center .pr-fc-panel h5 {
-    margin-bottom: 14px;
-    font-weight: 600;
-}
-
-.pr-forecast-center .pr-fc-table-wrap {
-    overflow-x: auto;
-}
-
-.pr-forecast-center .pr-fc-table {
-    font-size: 12px;
-    margin-bottom: 0;
-}
-
-.pr-forecast-center .pr-fc-table th {
-    white-space: nowrap;
-    background: var(--subtle-fg);
-}
-
-.pr-forecast-center .pr-fc-table td {
-    vertical-align: middle;
-}
-
-.pr-forecast-center .pr-fc-search {
-    width: 280px;
-    max-width: 100%;
-    margin-bottom: 12px;
-}
-
-.pr-forecast-center .pr-fc-empty {
-    color: var(--text-muted);
-    text-align: center;
-    padding: 30px 12px;
-}
-
-/* Phase 5 Customer Forecast Panel */
-
-.pr-customer-forecast {
-    margin-top: 24px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border-color);
-}
-
-.pr-customer-forecast > h5 {
-    font-size: 15px;
-    font-weight: 600;
-    margin-bottom: 14px;
-}
-
-.pr-customer-forecast .pr-fc-metrics {
-    grid-template-columns:
-        repeat(auto-fit, minmax(170px, 1fr));
+.pr-simple .prs-projection summary { cursor: pointer; }
+.pr-simple .prs-projection summary > strong { margin-inline-start: 8px; }
+.pr-simple .prs-projection summary span + strong + span { margin-inline-start: 20px; }
+.pr-simple .prs-projection span strong { display: inline; margin-inline-start: 8px; }
+.pr-simple .prs-projection .prs-row { margin: 8px 0; border-top: 1px solid var(--pr-ui-line); padding-top: 8px; }
+@media (max-width: 600px) {
+    .pr-simple .prs-projection summary span + strong + span { display:block; margin: 6px 0 0; }
 }

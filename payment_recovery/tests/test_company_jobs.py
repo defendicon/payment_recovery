@@ -77,7 +77,7 @@ class CompanyJobTests(TestCase):
     def test_fresh_site_without_configured_company_is_disabled(self):
         with patch.object(jobs, 'configured_companies', return_value=[]), patch.object(
                 jobs, 'default_company', return_value=None), patch.object(frappe, 'get_attr') as method:
-            self.assertEqual(jobs.scheduled_forecast_cycle(), {'status': 'DISABLED'})
+            self.assertEqual(jobs.scheduled_recovery_cycle(), {'status': 'DISABLED'})
         method.assert_not_called()
         self.db.commit.assert_not_called()
 

@@ -65,16 +65,6 @@ CAPABILITIES = {
         RECOVERY_ADMIN,
     },
 
-    "reschedule_commitment": {
-        RECOVERY_MANAGER,
-        RECOVERY_ADMIN,
-    },
-
-    "approve_credit": {
-        RECOVERY_MANAGER,
-        RECOVERY_ADMIN,
-    },
-
     "view_audit": {
         RECOVERY_MANAGER,
         RECOVERY_AUDITOR,

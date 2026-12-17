@@ -8,8 +8,26 @@ from frappe.model.document import Document
 from payment_recovery.configuration.access import allowed, deny
 from payment_recovery.configuration.policy import company_name, validate_account_binding
 from payment_recovery.configuration.registry import default_company
-from payment_recovery.credit.aging_risk import get_config
-from payment_recovery.forecasting.settings import _integer, validate_forecasting_settings
+
+
+def _integer(value, label, minimum, maximum):
+    try:
+        number = Decimal(str(value))
+    except (InvalidOperation, ValueError, TypeError):
+        number = Decimal("NaN")
+    if (
+        isinstance(value, bool)
+        or not number.is_finite()
+        or number != number.to_integral_value()
+        or not minimum <= number <= maximum
+    ):
+        frappe.throw(
+            _("{0} must be a whole number between {1} and {2}.").format(
+                _(label), minimum, maximum
+            )
+        )
+    return int(number)
+
 
 
 class CompanySettings(Document):
@@ -52,13 +70,9 @@ class CompanySettings(Document):
                 frappe.throw(_('Recovery thresholds must be finite nonnegative amounts.'))
         for field in ('default_interval', 'high_priority_interval'):
             _integer(self.get(field), field, 1, 3650)
-        get_config(self)
-        validate_forecasting_settings(self)
-        for field in ('default_recovery_user', 'installment_scheduler_user',
-                      'advanced_matching_scheduler_user'):
-            user = self.get(field)
-            if user and not frappe.db.get_value('User', user, 'enabled'):
-                frappe.throw(_('Recovery configuration users must be enabled.'))
+        user = self.default_recovery_user
+        if user and not frappe.db.get_value('User', user, 'enabled'):
+            frappe.throw(_('Recovery configuration users must be enabled.'))
 
     def on_trash(self):
         frappe.throw(_('Company configuration must be retained for recovery history. Disable its automation instead.'))

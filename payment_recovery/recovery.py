@@ -26,9 +26,14 @@ def get_settings(company=None):
     return settings
 
 
-def get_customer_balances(settings):
+def get_customer_balances(settings, customer=None):
+    values = [settings.company, settings.receivable_account, today()]
+    party_filter = ""
+    if customer is not None:
+        party_filter = "AND p.party = %s"
+        values.append(customer)
 
-    return frappe.db.sql("""
+    return frappe.db.sql(f"""
         SELECT
             p.party AS customer,
             c.customer_name,
@@ -44,6 +49,7 @@ def get_customer_balances(settings):
             AND p.party_type = 'Customer'
             AND p.delinked = 0
             AND p.posting_date <= %s
+            {party_filter}
         GROUP BY
             p.party,
             c.customer_name,
@@ -51,11 +57,7 @@ def get_customer_balances(settings):
             c.is_internal_customer,
             c.disabled
         ORDER BY outstanding DESC
-    """, (
-        settings.company,
-        settings.receivable_account,
-        today(),
-    ), as_dict=True)
+    """, tuple(values), as_dict=True)
 
 
 

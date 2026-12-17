@@ -11,15 +11,7 @@ class RecoveryPaymentAllocation(Document):
 
         settings = get_settings(self.company)
 
-        if settings.enable_purpose_matching:
-
-            from payment_recovery.commitments.allocation import (
-                validate_document,
-            )
-
-            validate_document(self)
-
-        elif not settings.enable_payment_matching:
+        if not settings.enable_payment_matching:
 
             frappe.throw(
                 "Payment allocation is disabled.",

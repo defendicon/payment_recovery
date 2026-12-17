@@ -1,4 +1,4 @@
-"""Execution-local scope memo for read-only analytics/forecast APIs, never a shared cache.
+"""Execution-local scope memo for read-only reports, never a shared cache.
 
 Only allowed account/company identities, account bindings and legacy-share presence
 are memoized. Native source/document permissions

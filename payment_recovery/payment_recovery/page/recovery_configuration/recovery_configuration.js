@@ -14,15 +14,18 @@ frappe.pages['recovery-configuration'].on_page_load = function(wrapper) {
     const initialize = $('<button>').attr('type', 'button').addClass('btn btn-primary btn-sm')
         .text(__('Configure Default Recovery Company')).hide().appendTo(root)
         .on('click', () => {if (active) frappe.set_route('Form', 'Payment Recovery Settings');});
+    if (frappe.model.can_read("User")) {
+        $("<button>").attr("type", "button").addClass("btn btn-default btn-sm")
+            .text(__("Users")).appendTo(root)
+            .on("click", () => frappe.set_route("List", "User"));
+    }
+    root.addClass("pr-links").css({display:"flex", alignItems:"center"});
     wrapper.pr_configuration_picker = window.payment_recovery_ui.companySelector({
         parent: $('<div>').prependTo(root),
         onMetadata: metadata => initialize.toggle(Boolean(metadata.can_initialize_default)),
         onChange: (row, rows) => {
             selected = row;
             button.prop('disabled', !row);
-            // Preserve direct single-company Settings navigation. Multiple
-            // permitted companies require an explicit visible selection.
-            if (row && rows.length === 1) open();
         }
     });
     wrapper.pr_configuration_reload = () => {

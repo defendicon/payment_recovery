@@ -5,10 +5,13 @@ The ledger reads non-cancelled GL Entries for one customer and the configured co
 ## Calculation
 Opening = debit minus credit before From Date. In-period movement includes opening invoices posted within the period. Closing = opening + period debit - period credit. Running balance follows posting date, creation and GL identity. Negative balances represent customer credit. Future entries are excluded even if marked opening.
 
-## Filters and export
-Choose dates, voucher type, opening/regular entries, search and page size (10–100 in UI). Filters change only visible transactions and filtered totals, not full-period balances. A fingerprint detects statement changes between page requests and exports; reload on change. It is not an immutable accounting snapshot.
-
-Print Statement opens PDF preview; Download PDF and Export Excel include the entire selected period, ignoring voucher filters and pagination. PDF is A4 landscape with repeated table headers and page numbering; XLSX uses numeric amounts, frozen panes and filters. Browser downloads use authenticated Fetch/Blob and file-signature checks. No company letterhead integration yet. Limits: 20,000 historical ledger rows, 10,000 export rows.
+## In the recovery screen
+Choose Ledger to view all verified entries through today. For a shorter period, change
+the dates and select Apply. All dates restores full history. The scrollable table and exports
+use the same period, opening, totals and closing balance. Preview PDF opens an inline preview.
+Download PDF and Download Excel generate files after a fresh permission and fingerprint check.
+The existing ledger safety limit is 20,000 source rows. Exceeding it stops the request without
+returning a partial statement. PDF rendering uses wkhtmltopdf or WeasyPrint when the binary is missing.
 
 ## Native reconciliation
 Administrator-only internal diagnostics compare native GL totals and transaction identities. Native opening entries may appear after the selected end date; a verified source adjustment is reported separately, preserving original totals. Statuses: RECONCILED, RECONCILED_WITH_DATE_ADJUSTMENT, REVIEW_REQUIRED. No accounting entry is modified. Historical output reflects current ledger state (including later backdated changes), not a frozen historical snapshot.

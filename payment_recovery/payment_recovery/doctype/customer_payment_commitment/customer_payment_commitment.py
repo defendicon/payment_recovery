@@ -18,5 +18,4 @@ class CustomerPaymentCommitment(Document):
 
         frappe.throw(
             "Commitment history cannot be deleted. "
-            "Use the authorized lifecycle service."
         )

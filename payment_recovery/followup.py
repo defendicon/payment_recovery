@@ -183,21 +183,6 @@ def record_followup(
                 "Follow-up must not be later than promised date."
             )
 
-        from payment_recovery.commitments.agreements import (
-            reserved_agreements,
-        )
-
-        agreements = reserved_agreements(
-            account,
-            lock=True,
-        )
-
-        if agreements:
-            frappe.throw(
-                "An existing recurring agreement requires "
-                "the advanced commitment service."
-            )
-
         from payment_recovery.commitments.service import (
             get_active_commitments,
         )

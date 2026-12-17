@@ -213,19 +213,6 @@ def assignment_log_query(user=None):
         "Recovery Assignment Log", user
     )
 
-def review_query(user=None):
-    return query_condition("Recovery Financial Review", user)
-
-def agreement_query(user=None):
-    return query_condition("Recurring Payment Agreement", user)
-
-def instruction_query(user=None):
-    return query_condition("Recovery Payment Instruction", user)
-
-def lifecycle_query(user=None):
-    return query_condition("Recovery Lifecycle Request", user)
-
-
 def deny_access():
     frappe.throw("Recovery document scope access denied.", frappe.PermissionError)
 

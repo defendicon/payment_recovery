@@ -17,31 +17,14 @@ SOURCE_AMOUNTS = {
     'Payment Entry': ('base_received_amount', 'base_paid_amount'),
     'Journal Entry Account': ('debit', 'credit'),
     'Sales Invoice': ('base_grand_total', 'outstanding_amount'),
-    'Sales Order': ('base_grand_total',),
-    'Delivery Note': ('base_grand_total', 'base_net_total'),
-    'Delivery Note Item': ('amount',),
-    'Sales Invoice Item': ('amount',),
 }
 RECOVERY_AMOUNTS = {
     'Customer Recovery Account': ('outstanding_balance', 'invoice_overdue', 'last_payment_amount'),
     'Payment Recovery Follow-up': ('promised_amount',),
     'Customer Payment Commitment': ('promised_amount', 'received_amount', 'remaining_amount'),
     'Recovery Payment Allocation': ('allocated_amount',),
-    'Recurring Payment Agreement': ('installment_amount', 'agreement_amount', 'expected_total'),
-    'Recovery Payment Instruction': ('confirmed_amount',),
-    'Credit Limit Request': ('financial_outstanding', 'sales_order_exposure', 'delivery_exposure', 'total_exposure', 'native_credit_limit', 'previous_approved_limit', 'requested_limit', 'exposure_at_decision'),
-    'Temporary Credit Request': ('permanent_limit', 'native_credit_limit', 'additional_limit', 'effective_limit', 'exposure_at_request', 'exposure_at_decision'),
-    'Credit Hold Request': ('financial_outstanding', 'exposure_at_request', 'exposure_at_decision'),
-    'Credit Risk Register': ('credit_exposure', 'effective_approved_limit', 'risk_amount'),
-    'Recovery Target': ('target_amount',),
-    'Recovery Forecast Snapshot': ('committed_amount', 'scheduled_amount', 'estimated_amount', 'projected_amount', 'overdue_amount'),
-    'Recovery Sales Policy': ('overdue_threshold', 'broken_threshold'),
-    'Recovery Sales Exception': ('maximum_exposure',),
-    'Recovery Sales Decision': ('exposure', 'approved_limit'),
-    'Payment Recovery Settings': ('minimum_balance', 'high_priority_balance', 'aging_overdue_threshold', 'aging_30_threshold', 'aging_60_threshold', 'aging_90_threshold', 'aging_credit_threshold'),
-    'Recovery Company Settings': ('minimum_balance', 'high_priority_balance', 'aging_overdue_threshold', 'aging_30_threshold', 'aging_60_threshold', 'aging_90_threshold', 'aging_credit_threshold'),
-    'Recovery Communication Rule': ('min_outstanding',),
-    'Recovery Escalation Rule': ('min_outstanding',),
+    'Payment Recovery Settings': ('minimum_balance', 'high_priority_balance'),
+    'Recovery Company Settings': ('minimum_balance', 'high_priority_balance'),
 }
 
 
@@ -68,5 +51,5 @@ def require_supported_precision(company, *, account_currency=None):
                     if field.precision else native_precision) != 2):
             frappe.throw(_('Payment Recovery supports two-decimal monetary precision only. '
                 'The native currency or amount-field precision requires a compatibility review. '
-                'Keep affected recovery automation and sales policies OFF; do not change accounting settings to bypass this check.'))
+                'Keep affected recovery automation OFF; do not change accounting settings to bypass this check.'))
     return currency
