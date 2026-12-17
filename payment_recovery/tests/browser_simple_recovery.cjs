@@ -34,14 +34,17 @@ function fixture() {
                     items:[{name:"SO-1",date:dashboard.date,billed:25,remaining:7500}]} : null;
                 if (window.delaySummary) { window.delayed = () => req.callback({message}); return; }
             } else if (req.method.endsWith(".transactions")) {
-                message = {records:[{posting_date:dashboard.date, voucher_no:a.kind + "-" + a.customer, amount:8000}]};
+                message = {has_next:a.page < 3, records:[{posting_date:dashboard.date,
+                    voucher_no:a.kind + "-" + a.customer + "-" + a.page, amount:8000}]};
             } else if (req.method.endsWith(".get_full_statement")) {
                 window.lastLedger = a;
+                const opening = a.from_date ? 500 : 0;
                 message = {customer:a.customer,company:a.company,currency:"PKR",
                     from_date:a.from_date || "2024-01-01",to_date:a.to_date,statement_fingerprint:"a".repeat(64),
                     records:Array.from({length:205}, (_, i) => ({posting_date:dashboard.date, voucher_no:"GL-"+(i+1),
-                        voucher_type:"Sales Invoice",account:"Receivables",debit:10,credit:0,balance:(i+1)*10})),
-                    summary:{opening_balance:0, total_debit:2050,total_credit:0,closing_balance:2050}};
+                        voucher_type:"Sales Invoice",account:"Receivables",debit:i===0?20:i===1?0:10,credit:i===0?0:i===1?4:2,
+                        balance:opening+(i===0?20:(i+1)*8)})),
+                    summary:{opening_balance:opening, total_debit:2050,total_credit:410,closing_balance:opening+1640}};
             } else if (req.method.endsWith(".get_summary")) {
                 message = {currency:"PKR", can_pay:true, can_promise:true,
                     activity:[{officer:"Officer 1", followups:3, promises:1}],
@@ -120,13 +123,34 @@ async function test() {
         await projection.locator("summary").click();
         assert.match(await projection.innerText(), /25% billed/);
         assert.match(await projection.innerText(), /7,500/);
-        await click("Invoices");
-        assert.match(await page.locator(".pr-ledger").innerText(), /invoices-C0/);
-        await click("Payments");
-        assert.match(await page.locator(".pr-ledger").innerText(), /payments-C0/);
+        for (const tab of ["Invoices", "Payments"]) {
+            await click(tab);
+            const nav = page.locator(".prs-pages button");
+            for (const number of [1,2,3]) {
+                assert.deepEqual(await nav.allTextContents(), ["Next","Previous","Close"]);
+                assert.equal(await nav.nth(0).isDisabled(), number === 3);
+                assert.equal(await nav.nth(1).isDisabled(), number === 1);
+                assert.ok((await page.locator(".pr-ledger").innerText()).includes(tab.toLowerCase()+"-C0-"+number));
+                if (number === 3) break;
+                await click("Next");
+            }
+            await click("Previous");
+            await click("Previous");
+            assert.ok(await nav.nth(1).isDisabled());
+            await click("Close");
+            assert.equal(await page.locator(".pr-ledger").count(), 0);
+        }
         await click("Ledger");
         await page.getByText("GL-205", {exact:true}).waitFor();
         assert.equal(await page.locator(".pr-ledger tbody tr").count(), 205);
+        assert.deepEqual(await page.locator(".pr-ledger tfoot td").allTextContents(),
+            ["PKR 2,050", "PKR 410", "PKR 1,640"]);
+        const ledgerRows = page.locator(".pr-ledger tbody tr");
+        assert.equal(await ledgerRows.nth(0).locator(".prs-side").innerText(), "Dr");
+        assert.equal(await ledgerRows.nth(1).locator(".prs-side").innerText(), "Cr");
+        assert.equal(await ledgerRows.nth(0).locator("td.prs-debit").innerText(), "PKR 20");
+        assert.equal(await ledgerRows.nth(1).locator("td.prs-credit").innerText(), "PKR 4");
+        assert.equal(await ledgerRows.nth(2).locator(".prs-side").count(), 2);
         assert.equal(await page.evaluate(() => window.lastLedger.from_date), undefined);
         const exports = [];
         await page.route("**/api/method/payment_recovery.customer360.ledger_export.export_statement?*", route => {
@@ -147,6 +171,8 @@ async function test() {
         await page.getByLabel("From date").fill("2026-01-01");
         await click("Apply");
         assert.equal(await page.evaluate(() => window.lastLedger.from_date), "2026-01-01");
+        assert.deepEqual(await page.locator(".pr-ledger tfoot td").allTextContents(),
+            ["PKR 2,050", "PKR 410", "PKR 2,140"]);
         await click("All dates");
         assert.equal(await page.getByLabel("From date").inputValue(), "2024-01-01");
         await click("Close");

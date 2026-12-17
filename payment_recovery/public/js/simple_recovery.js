@@ -102,6 +102,14 @@ window.payment_recovery_ui.simpleRecovery = function({
                 args.to_date = to.val();
             } else Object.assign(args, {kind, page});
             const result = add(records, "div", __("Loading…"));
+            let nextPage;
+            if (!ledger) {
+                const nav = add(records, "div", "", "pr-links prs-pages");
+                nextPage = button(nav, "Next", () => view(kind, page + 1)).prop("disabled", true);
+                button(nav, "Previous", () => view(kind, page - 1)).prop("disabled", page === 1);
+                button(nav, "Close", () => view(null));
+                add(nav, "small", __("Page") + " " + page);
+            }
             panelCall({
                 method: ledger ? "payment_recovery.customer360.ledger_api.get_full_statement"
                     : "payment_recovery.summary.transactions",
@@ -135,9 +143,7 @@ window.payment_recovery_ui.simpleRecovery = function({
                         add(tr, "td", money(entry.amount));
                     }
                     if (!message.records.length) add(result, "p", __("No visible entries."));
-                    if (page > 1) button(result, "Previous", () => view(kind, page-1));
-                    if (message.has_next) button(result, "Next", () => view(kind, page+1));
-                    button(result, "Close", () => view(null));
+                    nextPage.prop("disabled", !message.has_next);
                 },
                 error() {
                     if (revision === version && request === sequence) result.text(__("Could not load transactions."));
@@ -283,6 +289,11 @@ window.payment_recovery_ui.simpleRecovery = function({
             add(head, "th", __(label));
         }
         const body = add(table, "tbody");
+        const footer = add(add(table, "tfoot"), "tr");
+        add(footer, "th", __("Period totals / Closing balance")).attr({scope:"row", colspan:5});
+        for (const amount of [summary.total_debit, summary.total_credit, summary.closing_balance]) {
+            add(footer, "td", money(amount));
+        }
         let index = 0;
         function batch() {
             if (!current()) return;
@@ -291,10 +302,27 @@ window.payment_recovery_ui.simpleRecovery = function({
             for (; index < stop; index++) {
                 const r = records[index];
                 const tr = document.createElement("tr");
-                for (const value of [date(r.posting_date), r.voucher_type, r.voucher_no, r.account,
-                    r.is_opening === "Yes" ? __("Opening") : __("Regular"), money(r.debit), money(r.credit), money(r.balance)]) {
+                const posting = tr.insertCell();
+                posting.textContent = date(r.posting_date);
+                for (const value of [r.voucher_type, r.voucher_no, r.account,
+                    r.is_opening === "Yes" ? __("Opening") : __("Regular")]) {
                     tr.insertCell().textContent = value;
                 }
+                for (const [side, label] of [["debit", "Dr"], ["credit", "Cr"]]) {
+                    const cell = tr.insertCell();
+                    if (Number(r[side]) === 0) {
+                        cell.textContent = "—";
+                        continue;
+                    }
+                    const badge = document.createElement("span");
+                    badge.className = "prs-side prs-" + side;
+                    badge.textContent = label;
+                    badge.title = side === "debit" ? __("Debit") : __("Credit");
+                    posting.appendChild(badge);
+                    cell.className = "prs-" + side;
+                    cell.textContent = money(r[side]);
+                }
+                tr.insertCell().textContent = money(r.balance);
                 fragment.appendChild(tr);
             }
             body[0].appendChild(fragment);

@@ -287,6 +287,8 @@ def build_html(statement):
     </table>
 
     <div class="closing">
+        Total Debit: {currency} {money(summary["total_debit"])} &nbsp; · &nbsp;
+        Total Credit: {currency} {money(summary["total_credit"])} &nbsp; · &nbsp;
         Closing Balance: {currency}
         {money(summary["closing_balance"])}
     </div>
