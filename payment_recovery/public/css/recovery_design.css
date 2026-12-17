@@ -187,3 +187,17 @@
 .pr-simple .pr-summary strong { font-size:16px; }
 .pr-simple .pr-toolbar label { margin:0; }
 .pr-simple .pr-toolbar { align-items:flex-end; }
+
+.pr-simple .prs-projection details {
+    background: var(--control-bg, #f4f6f8);
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+.pr-simple .prs-projection summary { cursor: pointer; }
+.pr-simple .prs-projection summary > strong { margin-inline-start: 8px; }
+.pr-simple .prs-projection summary span + strong + span { margin-inline-start: 20px; }
+.pr-simple .prs-projection span strong { display: inline; margin-inline-start: 8px; }
+.pr-simple .prs-projection .prs-row { margin: 8px 0; border-top: 1px solid var(--pr-ui-line); padding-top: 8px; }
+@media (max-width: 600px) {
+    .pr-simple .prs-projection summary span + strong + span { display:block; margin: 6px 0 0; }
+}

@@ -10,6 +10,14 @@ last payment, the active promise and five recent conversations.
 Call a displayed mobile number or open WhatsApp to review a reminder.
 Opening a contact option does not record a follow-up.
 
+Expand Pending Sales Orders to see order dates, billed percentages and remaining amounts.
+Expected balance adds the unbilled share of submitted, non-closed orders in company currency
+to the current receivable balance at selection time. The queue uses the last sync.
+Incomplete order access hides the estimate. Pending orders do not change the ledger or promise limit.
+
+Cancel resets the selected customer's unsaved follow-up to the default method and date.
+It leaves saved records and other customer drafts untouched.
+
 Choose an outcome and save. Phone Call and tomorrow are the defaults.
 For Promise to Pay, enter the amount or choose Full balance. One date
 sets both the promise and next follow-up. Other requires a note. For all

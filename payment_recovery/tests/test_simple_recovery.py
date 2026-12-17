@@ -141,3 +141,27 @@ class SimpleRecoveryTests(TestCase):
             self.assertEqual(promise.remaining_amount, 100)
             self.assertEqual(promise.commitment_status, "Due Today")
             db.commit.assert_not_called()
+
+    def test_pending_orders_use_unbilled_company_amount_and_live_balance(self):
+        from payment_recovery import dashboard
+        account = frappe._dict(company="Demo", customer="C", outstanding_balance=999)
+        settings = frappe._dict(company="Demo", receivable_account="AR")
+        orders = [frappe._dict(name="SO1", transaction_date="2026-01-01", base_grand_total=10000, per_billed=25),
+                  frappe._dict(name="SO2", transaction_date="2026-01-02", base_grand_total=2000, per_billed=0)]
+        with (patch.object(frappe, "has_permission", return_value=True) as permitted,
+              patch.object(frappe, "get_list", return_value=orders) as visible,
+              patch.object(frappe, "get_all", return_value=["SO1", "SO2"]) as names,
+              patch.object(dashboard, "get_customer_balances", return_value=[frappe._dict(outstanding=45000)]) as live):
+            projection = dashboard._pending_orders(account, settings)
+            live.assert_called_once_with(settings, customer="C")
+            self.assertEqual(visible.call_args.kwargs["filters"], {"company":"Demo","customer":"C",
+                "docstatus":1,"status":["!=","Closed"],"per_billed":["<",100]})
+            self.assertEqual(projection["items"][0]["remaining"], 7500)
+            self.assertEqual(projection["pending"], 9500)
+            self.assertEqual(projection["expected"], 54500)
+            visible.return_value = []
+            self.assertIsNone(dashboard._pending_orders(account, settings))
+            names.return_value = []
+            self.assertEqual(dashboard._pending_orders(account, settings)["expected"], 45000)
+            permitted.return_value = False
+            self.assertIsNone(dashboard._pending_orders(account, settings))

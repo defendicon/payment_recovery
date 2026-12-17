@@ -30,6 +30,8 @@ function fixture() {
             if (req.method.endsWith(".get_dashboard")) message = dashboard;
             else if (req.method.endsWith(".get_account_summary")) {
                 message = {numbers: [], invoices:true, payments:true, ledger:true, history: history[index].slice(0,5), promises: promises[index]};
+                message.orders = index === 0 ? {current:45000, pending:7500, expected:52500,
+                    items:[{name:"SO-1",date:dashboard.date,billed:25,remaining:7500}]} : null;
                 if (window.delaySummary) { window.delayed = () => req.callback({message}); return; }
             } else if (req.method.endsWith(".transactions")) {
                 message = {records:[{posting_date:dashboard.date, voucher_no:a.kind + "-" + a.customer, amount:8000}]};
@@ -113,6 +115,11 @@ async function test() {
         const click = name => page.getByRole("button", {name, exact: true}).click();
         const account = i => page.locator(".prs-account").nth(i).click();
         const notes = page.locator("textarea");
+        const projection = page.locator(".prs-projection");
+        assert.match(await projection.innerText(), /52,500/);
+        await projection.locator("summary").click();
+        assert.match(await projection.innerText(), /25% billed/);
+        assert.match(await projection.innerText(), /7,500/);
         await click("Invoices");
         assert.match(await page.locator(".pr-ledger").innerText(), /invoices-C0/);
         await click("Payments");
@@ -152,11 +159,25 @@ async function test() {
         await page.evaluate(() => {window.delaySummary = true;});
         await account(1);
         assert.equal(await notes.inputValue(), "");
+        await notes.fill("discard this");
+        await click("Cancel");
+        assert.equal(await notes.inputValue(), "");
+        await click("Promise to Pay");
+        await click("Full balance");
+        await click("Today");
+        await page.getByLabel("Contact method").selectOption("Visit");
+        await click("Cancel");
+        assert.equal(await page.getByLabel("Contact method").inputValue(), "Phone Call");
+        assert.equal(await page.locator(".prs-field input[type=date]").inputValue(), "2026-12-18");
+        assert.equal(await page.locator(".prs-field input[type=number]").inputValue(), "");
+        assert.ok(await page.getByRole("button", {name:"Save",exact:true}).isDisabled());
+        assert.equal(await page.evaluate(() => posts.length), 0);
         await page.evaluate(() => {window.delaySummary = false;});
         await account(0);
         await page.evaluate(() => window.delayed());
         assert.equal(await page.locator(".prs-history strong").count(), 1);
         assert.equal(await notes.inputValue(), "Friday");
+        assert.match(await projection.innerText(), /52,500/);
         await click("Save & next");
         const first = await page.evaluate(() => posts[0]);
         assert.equal(first.company, "Demo Company");

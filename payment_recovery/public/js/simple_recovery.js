@@ -63,7 +63,8 @@ window.payment_recovery_ui.simpleRecovery = function({
             date(row.next_followup_date)].join(" · "));
         const balance = add(header, "div");
         add(balance, "small", __("Outstanding"));
-        add(balance, "strong", money(row.outstanding_balance), "prs-total");
+        const outstanding = add(balance, "strong", money(row.outstanding_balance), "prs-total");
+        const projection = add(detail, "div", "", "prs-projection");
         if (row.last_payment_date) {
             add(detail, "small", __("Last payment") + " · " + money(row.last_payment_amount)
                 + " · " + date(row.last_payment_date));
@@ -153,6 +154,30 @@ window.payment_recovery_ui.simpleRecovery = function({
                 args: {recovery_account: row.name},
                 callback({message}) {
                     if (version !== revision || !message) return;
+                    const orders = message.orders;
+                    if (orders) {
+                        outstanding.text(money(orders.current));
+                        detail.find('input[type="number"]').attr("max", orders.current);
+                        const breakdown = add(projection, "details");
+                        const line = add(breakdown, "summary");
+                        add(line, "span", __("Pending Sales Orders") + " (" + orders.items.length + ")");
+                        add(line, "strong", money(orders.pending));
+                        const estimate = add(line, "span", __("Expected balance"));
+                        add(estimate, "strong", money(orders.expected));
+                        for (const item of orders.items) {
+                            const entry = add(breakdown, "div", "", "prs-row");
+                            add(entry, "a", item.name).attr({
+                                href: "/desk/sales-order/" + encodeURIComponent(item.name),
+                                target: "_blank", rel: "noopener noreferrer"
+                            });
+                            add(entry, "span", date(item.date));
+                            add(entry, "span", Number(item.billed) + "% " + __("billed"));
+                            add(entry, "strong", money(item.remaining));
+                        }
+                        add(breakdown, "small", __("Expected balance = current outstanding + unbilled orders. This estimate is not posted to the ledger."));
+                    } else {
+                        add(projection, "small", __("Pending Sales Orders and expected balance unavailable."));
+                    }
                     for (const [kind, label] of [["invoices","Invoices"],["payments","Payments"],["ledger","Ledger"]]) {
                         if (message[kind]) button(tabs, label, () => view(kind));
                     }
@@ -280,14 +305,16 @@ window.payment_recovery_ui.simpleRecovery = function({
     }
 
     function editor(row, version, contact) {
-        const draft = drafts.get(row.name) || {
+        const defaults = {
             method: "Phone Call", next: frappe.datetime.add_days(data.date, 1),
             notes: "", amount: "", outcome: ""
         };
+        const draft = drafts.get(row.name) || {...defaults};
         function bind(control, key) {
             return control.val(draft[key]).on("input change", () => {
                 draft[key] = control.val();
                 drafts.set(row.name, draft);
+                cancel.prop("disabled", saving);
             });
         }
         const method = add(contact, "select", "", "form-control").attr("aria-label", __("Contact method"));
@@ -314,7 +341,7 @@ window.payment_recovery_ui.simpleRecovery = function({
         amount.caption.text(__("Promised amount"));
         amount.control.attr({min: "0.01", step: "0.01", max: row.outstanding_balance});
         button(amount.wrap, "Full balance", () =>
-            amount.control.val(row.outstanding_balance).trigger("input"));
+            amount.control.val(amount.control.attr("max")).trigger("input"));
         const next = input("date", "next");
         next.control.attr("min", data.date);
         for (const [label, days] of [["Today", 0], ["Tomorrow", 1], ["+7 days", 7]]) {
@@ -329,6 +356,16 @@ window.payment_recovery_ui.simpleRecovery = function({
         button(actions, "Save", () => submit(false));
         const advance = button(actions, "Save & next", () => submit(true))
             .removeClass("btn-default").addClass("btn-primary");
+        const cancel = button(actions, "Cancel", () => {
+            if (saving || revision !== version) return;
+            drafts.delete(row.name);
+            Object.assign(draft, defaults);
+            method.val(defaults.method);
+            amount.control.val("");
+            next.control.val(defaults.next);
+            notes.val("");
+            update();
+        });
         const outcomes = ["No Response", "Call Again Later", "Promise to Pay",
             "Payment Received", "Payment Dispute", "Payment Refused", "Other"];
         const buttons = new Map();
@@ -350,6 +387,7 @@ window.payment_recovery_ui.simpleRecovery = function({
             hint.text(draft.outcome === "Payment Received"
                 ? __("Reported only. Verify the Payment Entry in ERPNext. This does not post a receipt.") : "");
             actions.find("button").prop("disabled", saving || !buttons.has(draft.outcome));
+            cancel.prop("disabled", saving || !drafts.has(row.name));
             advance.toggle(rows.length > 1);
         };
         update();

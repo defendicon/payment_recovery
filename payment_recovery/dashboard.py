@@ -1,9 +1,12 @@
+from decimal import Decimal, ROUND_HALF_UP
+
 from payment_recovery.security.policies import can, require, can_access_company, require_account
 from payment_recovery.configuration.scope import company_endpoint
 import frappe
 from frappe.utils import flt, today, getdate
 from payment_recovery.recovery import (
     get_settings,
+    get_customer_balances,
     sync_customer_balances,
 )
 
@@ -125,6 +128,40 @@ def get_dashboard(company=None):
     }
 
 
+def _pending_orders(account, settings):
+    """Use the unbilled share of submitted orders, in company currency."""
+    if not frappe.has_permission("Sales Order", "read", ignore_share_permissions=True):
+        return None
+    filters = {
+        "company": account.company, "customer": account.customer,
+        "docstatus": 1, "status": ["!=", "Closed"], "per_billed": ["<", 100],
+    }
+    fields = ["name", "transaction_date", "base_grand_total", "per_billed"]
+    orders = frappe.get_list("Sales Order", filters=filters.copy(), fields=fields,
+                             order_by="transaction_date desc, name desc", limit_page_length=0)
+    # Never present a restricted subset as the complete customer exposure.
+    expected = frappe.get_all("Sales Order", filters=filters, pluck="name", limit_page_length=0)
+    if {r.name for r in orders} != set(expected):
+        return None
+
+    pending = Decimal("0")
+    items = []
+    cent = Decimal("0.01")
+    for order in orders:
+        if any(order.get(field) is None for field in fields):
+            return None
+        percent = Decimal(str(order.per_billed))
+        amount = Decimal(str(order.base_grand_total)) * (100 - percent) / 100
+        pending += amount
+        items.append({"name": order.name, "date": order.transaction_date,
+                      "billed": percent, "remaining": amount.quantize(cent, rounding=ROUND_HALF_UP)})
+    pending = pending.quantize(cent, rounding=ROUND_HALF_UP)
+    # A newly posted invoice can reduce the unbilled share before the next queue sync.
+    balances = get_customer_balances(settings, customer=account.customer)
+    current = Decimal(str(balances[0].outstanding if balances else 0))
+    return {"current": current, "pending": pending, "expected": current + pending, "items": items}
+
+
 @frappe.whitelist(methods=["GET"])
 @company_endpoint()
 def get_account_summary(recovery_account: str, company=None):
@@ -136,7 +173,8 @@ def get_account_summary(recovery_account: str, company=None):
     account = frappe.get_doc("Customer Recovery Account", recovery_account)
     require_account(account, "view_dashboard")
     account.check_permission("read")
-    if account.company != get_settings().company or account.recovery_status != "Active":
+    settings = get_settings()
+    if account.company != settings.company or account.recovery_status != "Active":
         frappe.throw("Recovery account unavailable.", frappe.PermissionError)
 
     filters = {
@@ -174,6 +212,7 @@ def get_account_summary(recovery_account: str, company=None):
                 numbers.append(mobile)
 
     return {"history": history, "promises": promises, "numbers": numbers,
+            "orders": _pending_orders(account, settings),
             "invoices": bool(frappe.has_permission("Sales Invoice", "read", ignore_share_permissions=True)),
             "payments": bool(frappe.has_permission("Payment Entry", "read", ignore_share_permissions=True)),
             "ledger": all(frappe.has_permission(dt, "read", ignore_share_permissions=True)
