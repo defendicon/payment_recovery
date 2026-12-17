@@ -73,6 +73,62 @@ window.payment_recovery_ui.simpleRecovery = function({
         const blockPromise = data.can_create_followup ? editor(row, version, contact) : null;
         if (!data.can_create_followup && data.can_whatsapp) button(contact, "WhatsApp", () => openWhatsApp(row));
 
+        const tabs = add(detail, "div", "", "pr-links");
+        const records = add(detail, "div");
+        let sequence = 0;
+        function view(kind, page = 1, period = null) {
+            const request = ++sequence;
+            records.empty();
+            if (!kind) return;
+            const ledger = kind === "ledger";
+            const args = {customer: row.customer, page};
+            if (ledger) {
+                const controls = add(records, "div", "", "pr-toolbar");
+                const field = (label, value) => add(controls, "input", "", "form-control")
+                    .attr({type:"date", max:data.date, "aria-label":__(label)}).val(value);
+                const from = field("From date", period?.from_date || frappe.datetime.add_days(data.date, -30));
+                const to = field("To date", period?.to_date || data.date);
+                button(controls, "Apply", () => view(kind, 1, {from_date:from.val(), to_date:to.val()}));
+                args.from_date = from.val();
+                args.to_date = to.val();
+                if (period?.fingerprint) args.expected_fingerprint = period.fingerprint;
+            } else args.kind = kind;
+            const result = add(records, "div", __("Loading…"));
+            panelCall({
+                method: ledger ? "payment_recovery.customer360.ledger_api.get_statement"
+                    : "payment_recovery.summary.transactions",
+                type: "GET", args,
+                callback({message}) {
+                    if (revision !== version || request !== sequence) return;
+                    result.empty();
+                    if (!message?.records) return result.text(__("Statement unavailable. Reload to try again."));
+                    if (ledger) add(result, "strong", __("Opening") + " " + money(message.summary.opening_balance)
+                        + " · " + __("Closing") + " " + money(message.summary.closing_balance));
+                    const table = add(add(result, "div", "", "pr-ledger"), "table", "", "table");
+                    const head = add(add(table, "thead"), "tr");
+                    const columns = ledger ? ["Date","Voucher","Debit","Credit","Balance"] : ["Date","Voucher","Amount"];
+                    for (const title of columns) add(head, "th", __(title));
+                    const body = add(table, "tbody");
+                    for (const entry of message.records) {
+                        const tr = add(body, "tr");
+                        add(tr, "td", date(entry.posting_date));
+                        add(tr, "td", entry.voucher_no);
+                        for (const n of ledger ? [entry.debit,entry.credit,entry.balance] : [entry.amount]) {
+                            add(tr, "td", money(n));
+                        }
+                    }
+                    if (!message.records.length) add(result, "p", __("No visible entries."));
+                    const dates = {from_date:args.from_date, to_date:args.to_date, fingerprint:message.statement_fingerprint};
+                    if (page > 1) button(result, "Previous", () => view(kind, page-1, dates));
+                    if (message.has_next) button(result, "Next", () => view(kind, page+1, dates));
+                    button(result, "Close", () => view(null));
+                },
+                error() {
+                    if (revision === version && request === sequence) result.text(__("Could not load transactions."));
+                }
+            });
+        }
+
         const history = add(detail, "div", "", "prs-history");
         function load() {
             history.text(__("Loading recent conversations…"));
@@ -82,6 +138,9 @@ window.payment_recovery_ui.simpleRecovery = function({
                 args: {recovery_account: row.name},
                 callback({message}) {
                     if (version !== revision || !message) return;
+                    for (const [kind, label] of [["invoices","Invoices"],["payments","Payments"],["ledger","Ledger"]]) {
+                        if (message[kind]) button(tabs, label, () => view(kind));
+                    }
                     for (const number of message.numbers) {
                         if (/^923\d{9}$/.test(number)) {
                             add(contact, "a", __("Call") + " +" + number, "btn btn-sm btn-default")
@@ -198,7 +257,7 @@ window.payment_recovery_ui.simpleRecovery = function({
             promise.prop("disabled", true).attr("title", __("Existing promise on file"));
             if (draft.outcome === "Promise to Pay") draft.outcome = "";
             update();
-            add(choices, "small", __("Use Advanced Recovery for additional promises."));
+            add(choices, "small", __("An active promise is already on file."));
         };
 
         function submit(move) {

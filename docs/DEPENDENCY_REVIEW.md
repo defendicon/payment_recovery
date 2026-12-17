@@ -1,3 +1,5 @@
+> Historical engineering notes from the previous release. See the README for the current feature set.
+
 # Phase 10 dependency review
 
 Final release remains pending. The reference bench is managed by Frappe; the app

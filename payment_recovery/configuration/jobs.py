@@ -105,27 +105,3 @@ def bound_company_job(doctype, argument):
 
 def scheduled_recovery_cycle(company=None):
     return run_companies('payment_recovery.scheduler.run_recovery_cycle', company)
-
-
-def scheduled_credit_cycle(company=None):
-    return run_companies('payment_recovery.credit.scheduler.scheduled_credit_cycle', company)
-
-
-def scheduled_installment_cycle(company=None):
-    return run_companies('payment_recovery.commitments.generation.scheduled_installment_cycle', company)
-
-
-def scheduled_matching_cycle(company=None):
-    return run_companies('payment_recovery.commitments.matching_scheduler.scheduled_matching_cycle', company)
-
-
-def scheduled_forecast_cycle(company=None):
-    return run_companies('payment_recovery.forecasting.scheduler.scheduled_forecast_cycle', company)
-
-
-def scheduled_retention_cycle(company=None):
-    return run_companies('payment_recovery.forecasting.retention.scheduled_retention_cycle', company)
-
-
-def scheduled_communication_cycle(company=None):
-    return run_companies('payment_recovery.communication.automation.scheduled_communication_cycle', company)

@@ -9,7 +9,7 @@ from unittest.mock import Mock, patch
 import frappe
 
 from payment_recovery import assignment, assignment_log
-from payment_recovery.forecasting import baseline
+
 from payment_recovery.payment_recovery.doctype.recovery_assignment_log import recovery_assignment_log as controller
 from payment_recovery.payment_recovery.doctype.recovery_assignment_log.recovery_assignment_log import (
     RecoveryAssignmentLog,
@@ -168,26 +168,6 @@ class AssignmentLogTests(unittest.TestCase):
         doc.run_method = lambda method: getattr(doc, method)()
         with self.assertRaises(frappe.PermissionError):
             doc.run_before_save_methods()
-
-    def test_baseline_preview_apply_and_existing_history(self):
-        settings = frappe._dict(company=self.account.company)
-        self.db.sql.side_effect = [[self.account], []]
-        self.db.exists.return_value = False
-        with (
-            patch.object(baseline, "get_settings", return_value=settings),
-            patch.object(baseline, "require_full_company"),
-            patch.object(baseline, "permitted_accounts", return_value=[self.account]),
-            patch.object(baseline, "insert_assignment_log") as writer,
-        ):
-            self.assertEqual(baseline.establish_assignment_baseline()["created"], 0)
-            writer.assert_not_called()
-            self.assertEqual(baseline.establish_assignment_baseline(False)["created"], 1)
-            values = writer.call_args.args[0]
-            self.assertEqual(values["previous_officer"], values["new_officer"])
-            self.assertNotIn("assigned_on", values)
-            self.db.sql.side_effect = [[self.account], [("EXISTING",)]]
-            self.assertEqual(baseline.establish_assignment_baseline(False)["created"], 0)
-            self.assertEqual(writer.call_count, 1)
 
     def test_assignment_conflict_survives_destroyed_savepoint(self):
         self.db.sql.side_effect = frappe.QueryDeadlockError('synthetic deadlock')

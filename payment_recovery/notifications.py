@@ -201,7 +201,7 @@ def send_reminder(settings, preview, dry_run=True):
         "</p><ul>"
         + "".join(lines)
         + "</ul>"
-        '<p><a href="/app/payment-recovery-center">'
+        '<p><a href="/desk/payment-recovery/payment-recovery-center">'
         'Open Payment Recovery Center</a></p>'
     )
 
@@ -212,7 +212,7 @@ def send_reminder(settings, preview, dry_run=True):
         "email_content": message,
         "for_user": user,
         "from_user": "Administrator",
-        "link": "/app/payment-recovery-center",
+        "link": "/desk/payment-recovery/payment-recovery-center",
         "read": 0,
     }).insert(ignore_permissions=True)
 

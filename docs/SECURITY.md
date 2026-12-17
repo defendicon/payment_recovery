@@ -1,3 +1,5 @@
+> Historical engineering notes from the previous release. See the README for the current feature set.
+
 # Security and permissions
 
 Private early native submit-permission candidate PASS: prepend only

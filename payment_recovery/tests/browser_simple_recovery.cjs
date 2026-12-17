@@ -29,8 +29,18 @@ function fixture() {
             let message;
             if (req.method.endsWith(".get_dashboard")) message = dashboard;
             else if (req.method.endsWith(".get_account_summary")) {
-                message = {numbers: [], history: history[index].slice(0,5), promises: promises[index]};
+                message = {numbers: [], invoices:true, payments:true, ledger:true, history: history[index].slice(0,5), promises: promises[index]};
                 if (window.delaySummary) { window.delayed = () => req.callback({message}); return; }
+            } else if (req.method.endsWith(".transactions")) {
+                message = {records:[{posting_date:dashboard.date, voucher_no:a.kind + "-" + a.customer, amount:8000}]};
+            } else if (req.method.endsWith(".get_statement")) {
+                message = {records:[{posting_date:dashboard.date, voucher_no:"GL-01", debit:8000, credit:0, balance:8000}],
+                    summary:{opening_balance:0, closing_balance:8000}};
+            } else if (req.method.endsWith(".get_summary")) {
+                message = {currency:"PKR", can_pay:true, can_promise:true,
+                    activity:[{officer:"Officer 1", followups:3, promises:1}],
+                    rows:customers.map((c,i) => ({...c, name:c.customer_name, officer:"Officer " + (i+1),
+                        outstanding:c.outstanding_balance, promised:1000, received:500, missed:i===0}))};
             } else if (req.method.endsWith(".record_followup")) {
                 window.posts.push(a);
                 if (window.failSave) { req.error(); req.always(); return; }
@@ -71,6 +81,13 @@ async function test() {
         const click = name => page.getByRole("button", {name, exact: true}).click();
         const account = i => page.locator(".prs-account").nth(i).click();
         const notes = page.locator("textarea");
+        await click("Invoices");
+        assert.match(await page.locator(".pr-ledger").innerText(), /invoices-C0/);
+        await click("Payments");
+        assert.match(await page.locator(".pr-ledger").innerText(), /payments-C0/);
+        await click("Ledger");
+        assert.match(await page.locator(".pr-ledger").innerText(), /GL-01/);
+        await click("Close");
         await click("Promise to Pay");
         await click("Save");
         assert.equal(await page.evaluate(() => posts.length), 0);
@@ -101,15 +118,33 @@ async function test() {
         assert.equal(await page.evaluate(() => posts[2].remarks), "No Response");
         await click("Payment Received");
         assert.match(await page.locator(".prs-detail").innerText(), /does not post/);
-        await click("Full Dashboard");
-        assert.ok(await page.locator(".pr-table").isVisible());
-        await click("Simple Recovery");
+        assert.equal(await page.getByText("Full Dashboard").count(), 0);
         await page.locator(".prs-account").filter({hasText: "Amber Stores"}).click();
         assert.ok(await page.getByRole("button", {name: "Promise to Pay"}).isDisabled());
         await page.setViewportSize({width: 375, height: 812});
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         await page.evaluate(() => {dashboard.can_create_followup = false; controller.reload();});
         assert.equal(await notes.count(), 0);
+        await page.evaluate(() => {
+            frappe.pages = {"recovery-summary":{}};
+            frappe.datetime.get_today = () => dashboard.date;
+            frappe.ui = {make_app_page: () => ({main: $("#main").empty()})};
+            window.payment_recovery_ui.mountCompanyPage = ({page, mount}) =>
+                mount({page,company:dashboard.company,isCurrent:()=>true});
+        });
+        await page.addScriptTag({path:path.resolve(__dirname,
+            "../payment_recovery/page/recovery_summary/recovery_summary.js")});
+        await page.evaluate(() => {
+            const summary = frappe.pages["recovery-summary"];
+            const wrapper = {};
+            summary.on_page_load(wrapper);
+            summary.on_page_show(wrapper);
+        });
+        assert.match(await page.locator(".pr-summary").innerText(), /99,000/);
+        await page.locator("select").selectOption("Officer 1");
+        assert.equal(await page.locator("tbody tr").count(), 1);
+        assert.match(await page.locator("#main").innerText(), /3 follow-ups/);
+        assert.match(await page.locator(".pr-summary").innerText(), /45,000/);
         assert.deepEqual(errors, []);
         console.log("Simple Recovery browser checks passed");
     } finally { await browser.close(); }

@@ -173,7 +173,11 @@ def get_account_summary(recovery_account: str, company=None):
             if mobile and mobile not in numbers:
                 numbers.append(mobile)
 
-    return {"history": history, "promises": promises, "numbers": numbers}
+    return {"history": history, "promises": promises, "numbers": numbers,
+            "invoices": bool(frappe.has_permission("Sales Invoice", "read", ignore_share_permissions=True)),
+            "payments": bool(frappe.has_permission("Payment Entry", "read", ignore_share_permissions=True)),
+            "ledger": all(frappe.has_permission(dt, "read", ignore_share_permissions=True)
+                          for dt in ("Account", "GL Entry"))}
 
 
 @frappe.whitelist(methods=["POST"])

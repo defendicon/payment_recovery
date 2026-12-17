@@ -3,7 +3,7 @@ name = "payment_recovery"
 authors = [
     { name = "Farooq Chemical Works", email = "robin001100110@gmail.com"}
 ]
-description = "Advanced Customer Payment Recovery Management for ERPNext"
+description = "Customer Payment Recovery Management for ERPNext"
 requires-python = ">=3.14"
 readme = "README.md"
 dynamic = ["version"]

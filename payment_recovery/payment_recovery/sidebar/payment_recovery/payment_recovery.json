@@ -7,147 +7,51 @@
   "standard": 1,
   "items": [
     {
-      "label": "Overview",
-      "type": "Section Break",
-      "child": 0
-    },
-    {
-      "label": "Home",
-      "type": "Link",
-      "link_type": "Page",
-      "link_to": "payment-recovery-center",
-      "is_default_module": 1,
-      "child": 1
-    },
-    {
-      "label": "Customers",
-      "type": "Section Break",
-      "child": 0
-    },
-    {
-      "type": "Link",
-      "label": "Customers",
-      "link_type": "Page",
-      "link_to": "customer-360",
-      "child": 1
-    },
-    {
       "label": "Recovery",
       "type": "Section Break",
       "child": 0
     },
     {
-      "label": "Advanced",
+      "label": "Recovery",
       "type": "Link",
       "link_type": "Page",
-      "link_to": "advanced-recovery-center",
-      "child": 1
+      "link_to": "payment-recovery-center",
+      "child": 1,
+      "is_default_module": 1
     },
     {
-      "label": "Accounts",
-      "type": "Link",
-      "link_type": "DocType",
-      "link_to": "Customer Recovery Account",
-      "child": 1
-    },
-    {
-      "label": "Commitments",
-      "type": "Link",
-      "link_type": "DocType",
-      "link_to": "Customer Payment Commitment",
-      "child": 1
-    },
-    {
-      "label": "Communications",
-      "type": "Link",
-      "link_type": "Page",
-      "link_to": "recovery-communication-center",
-      "child": 1
-    },
-    {
-      "label": "Credit",
+      "label": "Reports",
       "type": "Section Break",
       "child": 0
     },
     {
-      "label": "Credit Center",
+      "label": "Recovery Summary",
       "type": "Link",
       "link_type": "Page",
-      "link_to": "credit-management-center",
-      "child": 1
-    },
-    {
-      "label": "Permanent Limits",
-      "type": "Link",
-      "link_type": "DocType",
-      "link_to": "Credit Limit Request",
-      "child": 1
-    },
-    {
-      "label": "Temporary Limits",
-      "type": "Link",
-      "link_type": "DocType",
-      "link_to": "Temporary Credit Request",
-      "child": 1
-    },
-    {
-      "label": "Hold & Release",
-      "type": "Link",
-      "link_type": "DocType",
-      "link_to": "Credit Hold Request",
-      "child": 1
-    },
-    {
-      "label": "Reports & History",
-      "type": "Section Break",
-      "child": 0
-    },
-    {
-      "type": "Link",
-      "label": "Forecast",
-      "link_type": "Page",
-      "link_to": "recovery-forecast-center",
-      "child": 1
-    },
-    {
-      "label": "Follow-ups",
-      "type": "Link",
-      "link_type": "DocType",
-      "link_to": "Payment Recovery Follow-up",
-      "child": 1
-    },
-    {
-      "label": "Allocations",
-      "type": "Link",
-      "link_type": "DocType",
-      "link_to": "Recovery Payment Allocation",
-      "child": 1
-    },
-    {
-      "label": "Assignment Log",
-      "type": "Link",
-      "link_type": "DocType",
-      "link_to": "Recovery Assignment Log",
-      "child": 1
-    },
-    {
-      "label": "Administration",
-      "type": "Section Break",
-      "child": 0
-    },
-    {
-      "label": "Assignments",
-      "type": "Link",
-      "link_type": "Page",
-      "link_to": "recovery-assignment-manager",
-      "child": 1
+      "link_to": "recovery-summary",
+      "child": 1,
+      "is_default_module": 0
     },
     {
       "label": "Settings",
+      "type": "Section Break",
+      "child": 0
+    },
+    {
+      "label": "Company Settings",
       "type": "Link",
       "link_type": "Page",
       "link_to": "recovery-configuration",
-      "child": 1
+      "child": 1,
+      "is_default_module": 0
+    },
+    {
+      "label": "Officer Assignments",
+      "type": "Link",
+      "link_type": "Page",
+      "link_to": "recovery-assignment-manager",
+      "child": 1,
+      "is_default_module": 0
     }
   ]
 }

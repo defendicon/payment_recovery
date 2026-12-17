@@ -366,12 +366,8 @@ def process_commitment(name, settings, dry_run=True):
 
     if not dry_run:
 
-        commitment.update(values)
-        commitment.last_checked = now_datetime()
-
-        commitment.save(
-            ignore_permissions=True
-        )
+        from payment_recovery.commitments.service import save_financial_update
+        save_financial_update(commitment, {**values, "last_checked": now_datetime()})
 
     return {
         "commitment": commitment.name,
