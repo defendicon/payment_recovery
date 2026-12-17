@@ -89,7 +89,24 @@
 
 
 .pr-dashboard .pr-meta { color: var(--pr-ui-muted); margin-bottom: 12px; }
-.pr-dashboard .pr-links, .pr-ui-surface .pr-toolbar { display:flex; flex-wrap:wrap; gap:8px; }
+/* Keep controls together even when the site theme defaults to block inputs. */
+.pr-ui-surface.pr-dashboard .pr-links, .pr-ui-surface .pr-toolbar {
+    display: flex !important;
+    flex-flow: row wrap;
+    gap: 8px;
+    align-items: center;
+}
+.pr-ui-surface.pr-dashboard .pr-toolbar > select.form-control {
+    flex: 0 1 190px;
+    width: 190px !important;
+    max-width: 100%;
+}
+@media (max-width: 600px) {
+    .pr-ui-surface.pr-dashboard .pr-toolbar > select.form-control {
+        flex: 1 1 130px;
+        min-width: 0;
+    }
+}
 .pr-ui-surface .pr-toolbar { margin:12px 0; align-items:center; }
 .pr-ui-surface .pr-toolbar select { max-width:190px; }
 .pr-ui-surface .pr-toolbar input { max-width:190px; }

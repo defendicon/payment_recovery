@@ -72,12 +72,40 @@ async function test() {
         page.setDefaultTimeout(3000);
         const errors = [];
         page.on("pageerror", error => errors.push(error.message));
-        await page.setContent('<div id="notice"></div><div id="main"></div>');
+        const home = "https://desk.invalid/desk/payment-recovery";
+        const center = home + "/payment-recovery-center";
+        const selector = path.resolve(__dirname, "../public/js/customer_selector.js");
+        await page.route("https://desk.invalid/**", route =>
+            route.fulfill({contentType:"text/html", body:'<div id="notice"></div><div id="main"></div>'}));
+        await page.goto(home + "?company=Demo");
+        await page.addScriptTag({path:selector});
+        await page.waitForURL(center + "?company=Demo");
+        await page.evaluate(() => {
+            window.frappe = {
+                router: {on(event, fn) { if (event === "change") window.onRoute = fn; }},
+                set_route(url) {
+                    if (!frappe.route_flags.replace_route) throw Error("Blank history entry");
+                    history.replaceState(null, "", url);
+                    window.onRoute();
+                }
+            };
+        });
+        await page.addScriptTag({path:selector});
+        for (const suffix of ["/recovery-summary", "/recovery-configuration", "/", "", "/other"]) {
+            await page.evaluate(url => { history.pushState(null, "", url); window.onRoute(); }, home + suffix);
+            await page.waitForURL(suffix === "/" || !suffix ? center : home + suffix);
+        }
+        await page.addStyleTag({content:".form-control{width:100%} .pr-toolbar,.pr-links{display:block!important}"});
         await page.addStyleTag({path: path.resolve(__dirname, "../public/css/recovery_design.css")});
         for (const file of [require.resolve("jquery"), "../public/js/simple_recovery.js", "../public/js/workspace_panels.js"]) {
             await page.addScriptTag({path: path.resolve(__dirname, file)});
         }
         await page.evaluate(fixture);
+        assert.ok(await page.evaluate(() => {
+            const filters = [...document.querySelectorAll(".pr-toolbar select")];
+            return filters.length === 2 && filters[0].offsetTop === filters[1].offsetTop &&
+                filters[0].offsetWidth <= 190 && filters[0].offsetLeft < filters[1].offsetLeft;
+        }));
         const click = name => page.getByRole("button", {name, exact: true}).click();
         const account = i => page.locator(".prs-account").nth(i).click();
         const notes = page.locator("textarea");

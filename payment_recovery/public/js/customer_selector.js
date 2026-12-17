@@ -1,3 +1,30 @@
+// Desk may open the bare workspace URL even when the sidebar default is a Page.
+(function installRecoveryHome() {
+    const home = "/desk/payment-recovery";
+    const center = home + "/payment-recovery-center";
+    const atHome = () => window.location.pathname.replace(/\/$/, "") === home;
+
+    function openCenter() {
+        if (!atHome()) return;
+        frappe.route_flags = frappe.route_flags || {};
+        frappe.route_flags.replace_route = true;
+        frappe.set_route(center);
+    }
+
+    // A direct visit can precede Desk boot. Keep URL parameters and avoid a
+    // blank workspace entry in history. In Desk, use its normal router.
+    if (atHome()) {
+        window.location.replace(center + window.location.search + window.location.hash);
+        return;
+    }
+    function listen() {
+        frappe.router.on("change", () => queueMicrotask(openCenter));
+        openCenter();
+    }
+    if (window.frappe?.router?.on) listen();
+    else $(document).one("app_ready", listen);
+})();
+
 
 /* Reusable permission-aware customer autocomplete. */
 
