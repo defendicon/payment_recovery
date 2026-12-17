@@ -83,6 +83,7 @@ fixtures and other database engines remain unverified.
 The shared frontend assets are registered through application hooks:
 
 - public/js/customer_selector.js
+- public/js/simple_recovery.js
 - public/js/workspace_panels.js
 - public/css/recovery_design.css
 

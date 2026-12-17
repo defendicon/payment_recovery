@@ -14,16 +14,9 @@
     {
       "label": "Home",
       "type": "Link",
-      "link_type": "Workspace",
-      "link_to": "Payment Recovery",
-      "is_default_module": 1,
-      "child": 1
-    },
-    {
-      "label": "Command Center",
-      "type": "Link",
       "link_type": "Page",
       "link_to": "payment-recovery-center",
+      "is_default_module": 1,
       "child": 1
     },
     {

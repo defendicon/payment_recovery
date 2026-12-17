@@ -77,6 +77,11 @@ def main():
                 doc = frappe.get_doc('Report', report)
                 assert doc.report_type == 'Script Report' and not doc.prepared_report and not doc.add_total_row
             workspace = frappe.get_doc('Workspace', 'Payment Recovery')
+            assert (workspace.type, workspace.link_type, workspace.link_to) == (
+                'Link', 'Page', 'payment-recovery-center')
+            sidebar = frappe.get_doc('Sidebar', 'Payment Recovery')
+            assert [(row.link_type, row.link_to) for row in sidebar.items if row.is_default_module] == [
+                ('Page', 'payment-recovery-center')]
             assert any(row.link_to == 'Recovery Consolidated Analytics' for row in workspace.shortcuts)
             for target in ('Recovery Sales Decisions','Recovery Sales Policy','Recovery Sales Exception'):
                 assert any(row.link_to == target for row in workspace.shortcuts), target

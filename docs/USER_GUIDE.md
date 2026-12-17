@@ -1,6 +1,6 @@
 # User guide
 
-Open the Payment Recovery workspace from Desk. Available pages depend on role and document permissions.
+Open Payment Recovery from Desk or choose Overview → Home to go directly to Simple Recovery. Available pages depend on role and document permissions.
 
 ## Simple Recovery
 
@@ -36,7 +36,7 @@ Do not interpret a recovery promise as an accounting receipt. Check the actual E
 <!-- PHASE4_V2_DOCUMENTATION -->
 ## Advanced recovery workflow
 
-Open Advanced Recovery Center from the Payment Recovery workspace.
+Choose Recovery → Advanced to open Advanced Recovery Center.
 
 Select a customer recovery account to inspect customer-specific
 commitments, recurring agreements, instructions, allocations,

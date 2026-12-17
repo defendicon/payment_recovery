@@ -308,7 +308,7 @@ add_to_apps_screen.append({
     "name": "payment_recovery",
     "logo": "/assets/payment_recovery/images/payment_recovery.svg",
     "title": "Payment Recovery",
-    "route": "/app/payment-recovery-center",
+    "route": "/desk/payment-recovery/payment-recovery-center",
     "has_permission": "payment_recovery.launcher.has_app_permission",
 })
 
