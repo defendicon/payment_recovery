@@ -247,3 +247,63 @@
     grid-template-columns:
         repeat(auto-fit, minmax(170px, 1fr));
 }
+
+/* Daily recovery queue and inline conversation editor */
+.pr-dashboard > .pr-links:first-child { margin-bottom: 10px; }
+.pr-simple {
+    display: grid;
+    grid-template-columns: minmax(235px, 30%) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+.pr-simple :is(.prs-queue, .prs-detail) {
+    border: 1px solid var(--pr-ui-line);
+    background: var(--pr-ui-bg);
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+.pr-simple .prs-queue { position: relative; max-height: 68vh; overflow: auto; }
+.pr-simple .prs-account {
+    display: grid;
+    text-align: left;
+    width: 100%;
+    padding: 12px 15px;
+    gap: 3px;
+    border: 0;
+    border-bottom: 1px solid var(--pr-ui-line);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+}
+.pr-simple .prs-account:hover { background: var(--control-bg); }
+.pr-simple [aria-pressed="true"] {
+    background: rgba(13, 148, 136, .12) !important;
+    box-shadow: inset 0 0 0 1px #0d9488 !important;
+    color: var(--text-color) !important;
+}
+.pr-simple .prs-account[aria-pressed="true"] { box-shadow: inset 4px 0 #0d9488 !important; }
+.pr-simple .prs-detail { padding: 18px; display: grid; gap: 12px; grid-template-columns: minmax(0,1fr); }
+.pr-simple :empty:is(small,div:not(.prs-queue)) { display: none; }
+.pr-simple .prs-row, .pr-simple .prs-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+}
+.pr-simple .prs-choices { justify-content: flex-start; }
+.pr-simple .prs-total { display: block; font-size: 21px; font-variant-numeric: tabular-nums; }
+.pr-simple small:not(.pr-missed) { font-size: 12px; color: var(--pr-ui-muted); }
+.pr-simple h4 { margin: 0 0 4px; }
+.pr-simple select.form-control { width: auto; }
+.pr-simple .prs-field { flex: 1 1 220px; min-width: 0; }
+.pr-simple .prs-field label { display: block; }
+.pr-simple .prs-field .btn { margin: 4px 4px 0 0; font-size: 12px; }
+.pr-simple .prs-history > div { border-top: 1px solid var(--pr-ui-line); padding: 8px 0; }
+.pr-simple .prs-promise { background: var(--control-bg); padding: 8px; border-radius: 6px; }
+@media (max-width: 760px) {
+    .pr-simple { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .pr-simple .prs-queue { max-height: 150px; }
+    .pr-simple .prs-detail { padding: 12px; }
+    .pr-simple .prs-account { padding: 8px 12px; }
+}

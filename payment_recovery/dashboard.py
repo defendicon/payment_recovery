@@ -1,4 +1,4 @@
-from payment_recovery.security.policies import can, require, can_access_company
+from payment_recovery.security.policies import can, require, can_access_company, require_account
 from payment_recovery.configuration.scope import company_endpoint
 import frappe
 from frappe.utils import flt, today, getdate
@@ -123,6 +123,57 @@ def get_dashboard(company=None):
         "can_whatsapp": can("whatsapp_reminder"),
         "can_manage_settings": can("manage_settings"),
     }
+
+
+@frappe.whitelist(methods=["GET"])
+@company_endpoint()
+def get_account_summary(recovery_account: str, company=None):
+    """Read one selected account using the same company and assignment checks."""
+    from payment_recovery.followup import ACTIVE_STATUSES
+    from payment_recovery.whatsapp import normalize_mobile
+
+    check_access()
+    account = frappe.get_doc("Customer Recovery Account", recovery_account)
+    require_account(account, "view_dashboard")
+    account.check_permission("read")
+    if account.company != get_settings().company or account.recovery_status != "Active":
+        frappe.throw("Recovery account unavailable.", frappe.PermissionError)
+
+    filters = {
+        "company": account.company,
+        "customer": account.customer,
+        "recovery_account": account.name,
+    }
+    history = None
+    if frappe.has_permission("Payment Recovery Follow-up", "read"):
+        history = frappe.get_list(
+            "Payment Recovery Follow-up",
+            filters=filters.copy(),
+            fields=["followup_datetime", "contact_method", "outcome", "remarks"],
+            order_by="followup_datetime desc, creation desc",
+            limit_page_length=5,
+        )
+
+    promises = None
+    if frappe.has_permission("Customer Payment Commitment", "read"):
+        promises = frappe.get_list(
+            "Customer Payment Commitment",
+            filters={**filters, "commitment_status": ["in", list(ACTIVE_STATUSES)]},
+            fields=["promised_date", "remaining_amount", "commitment_status"],
+            order_by="promised_date asc",
+            limit_page_length=3,
+        )
+
+    numbers = []
+    if can("whatsapp_reminder"):
+        customer = frappe.get_doc("Customer", account.customer)
+        customer.check_permission("read")
+        for field in ("mobile_no", "custom_secondary_mobile_number"):
+            mobile = normalize_mobile(customer.get(field))
+            if mobile and mobile not in numbers:
+                numbers.append(mobile)
+
+    return {"history": history, "promises": promises, "numbers": numbers}
 
 
 @frappe.whitelist(methods=["POST"])

@@ -91,6 +91,14 @@ class CompanyScopeHTTPTests(unittest.TestCase):
         result = response.json()['message']
         self.assertEqual((result['company'], result['currency']), (self.other, 'USD'))
 
+    def test_simple_recovery_summary_respects_selected_company(self):
+        path = '/api/method/payment_recovery.dashboard.get_account_summary'
+        params = dict(recovery_account=self.other_account, company=self.other)
+        self.assertEqual(self.request('default', path, params=params).status_code, 403)
+        # Even with access to both companies, the default context cannot read the other account.
+        self.assertEqual(self.request('both', path, params=dict(
+            recovery_account=self.other_account)).status_code, 403)
+
     def test_native_account_same_customer_two_company_direct_and_lists(self):
         path = '/api/resource/' + quote('Customer Recovery Account', safe='')
         self.assertEqual(self.request('additional', path + '/' + quote(self.other_account, safe='')).status_code, 200)

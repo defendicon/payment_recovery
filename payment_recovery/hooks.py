@@ -549,6 +549,7 @@ if _pr_selector_asset not in app_include_js:
     app_include_js.append(_pr_selector_asset)
 
 # Shared workspace controllers
+app_include_js.append("/assets/payment_recovery/js/simple_recovery.js")
 app_include_js.append("/assets/payment_recovery/js/workspace_panels.js")
 
 

@@ -5881,6 +5881,7 @@ window.payment_recovery_ui.mountRecovery = function(options) {
         .pr-links {display: flex; gap: 8px; flex-wrap: wrap;}
     `).appendTo(document.head);
 
+    const modes = $("<div>").addClass("pr-links").prependTo(root).toggle(!embedded);
     const meta = $("<div>").addClass("pr-meta").appendTo(root);
     const cards = $("<div>").addClass("pr-grid").appendTo(root);
     const links = $("<div>").addClass("pr-links").appendTo(root);
@@ -5945,6 +5946,22 @@ window.payment_recovery_ui.mountRecovery = function(options) {
             type: "button",
             class: "btn btn-default btn-sm"
         }).text(label).on("click", callback).appendTo(parent);
+    }
+
+    let simple = !embedded;
+    const quick = embedded ? null : window.payment_recovery_ui.simpleRecovery({
+        root, panelCall, openWhatsApp, money, date, reload: loadDashboard
+    });
+    const basic = button(modes, __("Simple Recovery"), () => setMode(true));
+    const full = button(modes, __("Full Dashboard"), () => setMode(false));
+
+    function setMode(enabled) {
+        simple = enabled;
+        basic.attr("aria-pressed", enabled).toggleClass("btn-primary", enabled).toggleClass("btn-default", !enabled);
+        full.attr("aria-pressed", !enabled).toggleClass("btn-primary", !enabled).toggleClass("btn-default", enabled);
+        root.children("button").add(cards).add(links).add(tableWrap).toggle(!enabled);
+        quick.host.toggle(enabled);
+        renderTable();
     }
 
     function shortcut(label, doctype) {
@@ -6089,6 +6106,11 @@ window.payment_recovery_ui.mountRecovery = function(options) {
             rows.length + " of " +
             data.customers.length + " customers"
         );
+
+        if (simple) {
+            quick.render(rows, data);
+            return;
+        }
 
         if (!rows.length) {
 
@@ -6603,8 +6625,9 @@ window.payment_recovery_ui.mountRecovery = function(options) {
                     );
                 }
 
+                quick.invalidate();
                 renderCards();
-                renderTable();
+                setMode(simple);
             }
         });
     }
@@ -6643,6 +6666,7 @@ window.payment_recovery_ui.mountRecovery = function(options) {
         .css("margin-bottom", "12px");
 
     }
+    if (!embedded) setMode(true);
     // PHASE 5 CUSTOMER FORECAST INTEGRATION
 
     if (

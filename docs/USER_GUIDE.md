@@ -2,6 +2,26 @@
 
 Open the Payment Recovery workspace from Desk. Available pages depend on role and document permissions.
 
+## Simple Recovery
+
+Payment Recovery Center opens in Simple Recovery. Search or filter the queue,
+then choose a customer. Missed follow-ups appear first. Review the balance,
+last payment, up to three active promises and five recent conversations.
+Call a displayed mobile number or open WhatsApp to review a reminder.
+Opening a contact option does not record a follow-up.
+
+Choose an outcome and save. Phone Call and tomorrow are the defaults.
+For Promise to Pay, enter the amount or choose Full balance. One date
+sets both the promise and next follow-up. Other requires a note. For all
+other outcomes the selected response supplies the default remarks.
+Save & next moves to the next customer in the filtered queue, wrapping
+at the end. Unsaved notes stay with their account while switching customers
+on this page. They are lost when leaving the page or changing companies.
+
+Payment Received records a report only. Verify the Payment Entry in ERPNext.
+Use Full Dashboard for separate follow-up and promise dates or Advanced
+Recovery for additional commitments and recurring arrangements.
+
 ## Daily workflow
 1. Open the Recovery Command Center and review due or missed follow-ups, balances and priorities.
 2. Open a recovery account and inspect the customer history. Assign an eligible officer through Recovery Assignment Manager if authorized.
