@@ -6,8 +6,8 @@ from frappe import _
 from frappe.model.document import Document
 
 from payment_recovery.configuration.access import allowed, deny
-from payment_recovery.configuration.policy import company_name, validate_account_binding
-from payment_recovery.configuration.registry import default_company
+from payment_recovery.configuration.policy import company_name
+from payment_recovery.configuration.registry import default_company, resolve_receivable
 
 
 def _integer(value, label, minimum, maximum):
@@ -49,15 +49,7 @@ class CompanySettings(Document):
         old = self.get_doc_before_save()
         if old and old.company != self.company:
             frappe.throw(_('The configuration company cannot be changed.'))
-        account = frappe.db.get_value('Account', self.receivable_account,
-            ['company', 'account_type', 'is_group', 'account_currency'], as_dict=True)
-        try:
-            validate_account_binding(self.company, account)
-        except ValueError as exc:
-            frappe.throw(_(str(exc)))
-        self.company_currency = frappe.db.get_value('Company', self.company, 'default_currency')
-        if not self.company_currency or account.account_currency != self.company_currency:
-            frappe.throw(_('Recovery receivable account must use the company currency.'))
+        self.company_currency = resolve_receivable(self, self.company).account_currency
         for field in self.meta.fields:
             if field.fieldtype == 'Check':
                 _integer(self.get(field.fieldname) or 0, field.label, 0, 1)
