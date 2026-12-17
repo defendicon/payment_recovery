@@ -1,5 +1,6 @@
 from html import escape
 from io import BytesIO
+from shutil import which
 
 from payment_recovery.configuration.scope import company_endpoint
 import frappe
@@ -22,7 +23,7 @@ from payment_recovery.customer360 import (
 )
 
 
-MAX_EXPORT_ROWS = 10000
+MAX_EXPORT_ROWS = ledger.MAX_LEDGER_ROWS
 
 HEADERS = [
     "Posting Date",
@@ -600,6 +601,21 @@ def build_excel(statement):
 
 
 def build_pdf(statement):
+    if not which("wkhtmltopdf"):
+        # Some v16 benches ship WeasyPrint without the wkhtmltopdf binary.
+        from weasyprint import CSS, HTML
+
+        def deny_resource(*args, **kwargs):
+            raise ValueError("Ledger PDF does not load external resources.")
+
+        layout = CSS(string="""
+            @page {
+                size: A4 landscape; margin: 12mm 10mm;
+                @bottom-right { content: counter(page) " / " counter(pages); font-size: 8pt; }
+            }
+            .ledger td { overflow-wrap: anywhere; }
+        """)
+        return HTML(string=build_html(statement), url_fetcher=deny_resource).write_pdf(stylesheets=[layout])
 
     return get_pdf(
         build_html(statement),

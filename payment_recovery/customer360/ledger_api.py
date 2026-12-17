@@ -348,3 +348,15 @@ def get_statement(
         page_size,
         fingerprint,
     )
+
+
+@frappe.whitelist(methods=["GET"])
+@company_endpoint()
+def get_full_statement(customer, from_date=None, to_date=None, company=None):
+    """Return one verified snapshot for the scrollable Recovery Center ledger."""
+    statement = ledger.load_statement(customer, from_date or None, to_date or today())
+    return {
+        **{key: statement[key] for key in ("company", "customer", "currency", "from_date",
+                                          "to_date", "summary", "records")},
+        "statement_fingerprint": statement_fingerprint(statement),
+    }

@@ -33,9 +33,13 @@ function fixture() {
                 if (window.delaySummary) { window.delayed = () => req.callback({message}); return; }
             } else if (req.method.endsWith(".transactions")) {
                 message = {records:[{posting_date:dashboard.date, voucher_no:a.kind + "-" + a.customer, amount:8000}]};
-            } else if (req.method.endsWith(".get_statement")) {
-                message = {records:[{posting_date:dashboard.date, voucher_no:"GL-01", debit:8000, credit:0, balance:8000}],
-                    summary:{opening_balance:0, closing_balance:8000}};
+            } else if (req.method.endsWith(".get_full_statement")) {
+                window.lastLedger = a;
+                message = {customer:a.customer,company:a.company,currency:"PKR",
+                    from_date:a.from_date || "2024-01-01",to_date:a.to_date,statement_fingerprint:"a".repeat(64),
+                    records:Array.from({length:205}, (_, i) => ({posting_date:dashboard.date, voucher_no:"GL-"+(i+1),
+                        voucher_type:"Sales Invoice",account:"Receivables",debit:10,credit:0,balance:(i+1)*10})),
+                    summary:{opening_balance:0, total_debit:2050,total_credit:0,closing_balance:2050}};
             } else if (req.method.endsWith(".get_summary")) {
                 message = {currency:"PKR", can_pay:true, can_promise:true,
                     activity:[{officer:"Officer 1", followups:3, promises:1}],
@@ -114,7 +118,30 @@ async function test() {
         await click("Payments");
         assert.match(await page.locator(".pr-ledger").innerText(), /payments-C0/);
         await click("Ledger");
-        assert.match(await page.locator(".pr-ledger").innerText(), /GL-01/);
+        await page.getByText("GL-205", {exact:true}).waitFor();
+        assert.equal(await page.locator(".pr-ledger tbody tr").count(), 205);
+        assert.equal(await page.evaluate(() => window.lastLedger.from_date), undefined);
+        const exports = [];
+        await page.route("**/api/method/payment_recovery.customer360.ledger_export.export_statement?*", route => {
+            const args = Object.fromEntries(new URL(route.request().url()).searchParams);
+            exports.push(args);
+            return route.fulfill({contentType:"application/octet-stream",
+                body:args.export_format === "xlsx" ? "PKfixture" : "%PDF-fixture"});
+        });
+        for (const [label, ext] of [["Download PDF","pdf"],["Download Excel","xlsx"]]) {
+            const [file] = await Promise.all([page.waitForEvent("download"), click(label)]);
+            assert.equal(file.suggestedFilename(), "Ledger_C0_2024-01-01_2026-12-17." + ext);
+            assert.equal(exports.at(-1).company, "Demo Company");
+            assert.equal(exports.at(-1).expected_fingerprint, "a".repeat(64));
+        }
+        await click("Preview PDF");
+        await page.locator("iframe").waitFor();
+        await click("Close preview");
+        await page.getByLabel("From date").fill("2026-01-01");
+        await click("Apply");
+        assert.equal(await page.evaluate(() => window.lastLedger.from_date), "2026-01-01");
+        await click("All dates");
+        assert.equal(await page.getByLabel("From date").inputValue(), "2024-01-01");
         await click("Close");
         await click("Promise to Pay");
         await click("Save");

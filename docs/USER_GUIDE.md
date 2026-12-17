@@ -23,7 +23,9 @@ Payment Received records a report only. Verify the Payment Entry in ERPNext.
 
 Use Invoices, Payments and Ledger below the form to review visible documents without leaving the queue.
 Access depends on native permissions. Invoices show submitted amounts in company currency. Payments show
-submitted non-opening customer receipts. The ledger starts with the last 30 days and supports custom dates.
+submitted non-opening customer receipts. Ledger shows all verified entries from the earliest posting through today. Apply changes the
+period and All dates resets it. Use Preview PDF, Download PDF or Download Excel for the entire
+displayed period. Exports recheck permissions and statement contents. Refresh if the ledger changed.
 
 ## Reports
 

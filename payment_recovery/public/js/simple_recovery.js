@@ -81,46 +81,61 @@ window.payment_recovery_ui.simpleRecovery = function({
             records.empty();
             if (!kind) return;
             const ledger = kind === "ledger";
-            const args = {customer: row.customer, page};
+            const args = {customer: row.customer};
+            let from, to;
             if (ledger) {
                 const controls = add(records, "div", "", "pr-toolbar");
-                const field = (label, value) => add(controls, "input", "", "form-control")
-                    .attr({type:"date", max:data.date, "aria-label":__(label)}).val(value);
-                const from = field("From date", period?.from_date || frappe.datetime.add_days(data.date, -30));
-                const to = field("To date", period?.to_date || data.date);
-                button(controls, "Apply", () => view(kind, 1, {from_date:from.val(), to_date:to.val()}));
-                args.from_date = from.val();
+                const field = (label, value) => add(add(controls, "label", __(label)), "input", "", "form-control")
+                    .attr({type:"date", max:data.date}).val(value);
+                from = field("From date", period?.from_date || "");
+                to = field("To date", period?.to_date || data.date);
+                button(controls, "Apply", () => {
+                    if (!to.val() || from.val() > to.val() || to.val() > data.date) {
+                        return frappe.msgprint(__("Choose a valid period ending today or earlier."));
+                    }
+                    view(kind, 1, {from_date:from.val(), to_date:to.val()});
+                });
+                button(controls, "All dates", () => view(kind));
+                button(controls, "Close", () => view(null));
+                if (period?.from_date) args.from_date = period.from_date;
                 args.to_date = to.val();
-                if (period?.fingerprint) args.expected_fingerprint = period.fingerprint;
-            } else args.kind = kind;
+            } else Object.assign(args, {kind, page});
             const result = add(records, "div", __("Loading…"));
             panelCall({
-                method: ledger ? "payment_recovery.customer360.ledger_api.get_statement"
+                method: ledger ? "payment_recovery.customer360.ledger_api.get_full_statement"
                     : "payment_recovery.summary.transactions",
                 type: "GET", args,
                 callback({message}) {
                     if (revision !== version || request !== sequence) return;
                     result.empty();
                     if (!message?.records) return result.text(__("Statement unavailable. Reload to try again."));
-                    if (ledger) add(result, "strong", __("Opening") + " " + money(message.summary.opening_balance)
-                        + " · " + __("Closing") + " " + money(message.summary.closing_balance));
+                    if (ledger) {
+                        if (message.customer !== row.customer || message.company !== data.company) {
+                            return result.text(__("Account changed. Reload the ledger."));
+                        }
+                        from.val(message.from_date);
+                        to.val(message.to_date);
+                        renderLedger(result, message, () => revision === version && request === sequence
+                            && document.documentElement.contains(result[0]));
+                        from.add(to).on("change", () => {
+                            ++sequence;
+                            result.text(__("Select Apply to load the new dates."));
+                        });
+                        return;
+                    }
                     const table = add(add(result, "div", "", "pr-ledger"), "table", "", "table");
                     const head = add(add(table, "thead"), "tr");
-                    const columns = ledger ? ["Date","Voucher","Debit","Credit","Balance"] : ["Date","Voucher","Amount"];
-                    for (const title of columns) add(head, "th", __(title));
+                    for (const title of ["Date","Voucher","Amount"]) add(head, "th", __(title));
                     const body = add(table, "tbody");
                     for (const entry of message.records) {
                         const tr = add(body, "tr");
                         add(tr, "td", date(entry.posting_date));
                         add(tr, "td", entry.voucher_no);
-                        for (const n of ledger ? [entry.debit,entry.credit,entry.balance] : [entry.amount]) {
-                            add(tr, "td", money(n));
-                        }
+                        add(tr, "td", money(entry.amount));
                     }
                     if (!message.records.length) add(result, "p", __("No visible entries."));
-                    const dates = {from_date:args.from_date, to_date:args.to_date, fingerprint:message.statement_fingerprint};
-                    if (page > 1) button(result, "Previous", () => view(kind, page-1, dates));
-                    if (message.has_next) button(result, "Next", () => view(kind, page+1, dates));
+                    if (page > 1) button(result, "Previous", () => view(kind, page-1));
+                    if (message.has_next) button(result, "Next", () => view(kind, page+1));
                     button(result, "Close", () => view(null));
                 },
                 error() {
@@ -173,6 +188,95 @@ window.payment_recovery_ui.simpleRecovery = function({
             });
         }
         load();
+    }
+
+    function renderLedger(parent, statement, current) {
+        const {summary, records, currency, company, customer, from_date, to_date} = statement;
+        add(parent, "strong", __("Customer ledger") + " · " + currency + " · " +
+            date(from_date) + " – " + date(to_date) + " · " + records.length + " " + __("entries"));
+        const totals = add(parent, "div", "", "pr-summary");
+        for (const [label, amount] of [["Opening", summary.opening_balance], ["Debit", summary.total_debit],
+            ["Credit", summary.total_credit], ["Closing", summary.closing_balance]]) {
+            add(add(totals, "div", __(label)), "strong", money(amount));
+        }
+        const actions = add(parent, "div", "", "pr-links");
+        const preview = add(parent, "div");
+        const notice = add(parent, "div").attr("role", "status");
+        let previewUrl, observer;
+        function closePreview() {
+            observer?.disconnect();
+            preview.empty();
+            if (previewUrl) URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+        }
+        async function download(format) {
+            if (!current()) return;
+            const pdf = format !== "xlsx";
+            const query = new URLSearchParams({company, customer, from_date, to_date,
+                expected_fingerprint: statement.statement_fingerprint, export_format: format});
+            actions.find("button").prop("disabled", true);
+            notice.text(__("Preparing statement…"));
+            try {
+                const response = await fetch("/api/method/payment_recovery.customer360.ledger_export.export_statement?" + query,
+                    {credentials:"same-origin", cache:"no-store"});
+                if (!response.ok) throw Error();
+                const blob = await response.blob();
+                const signature = await blob.slice(0, pdf ? 5 : 2).text();
+                if (signature !== (pdf ? "%PDF-" : "PK")) throw Error();
+                if (!current()) return;
+                const url = URL.createObjectURL(blob);
+                notice.empty();
+                if (format === "print") {
+                    closePreview();
+                    previewUrl = url;
+                    observer = new MutationObserver(() => {
+                        if (!preview[0].isConnected) closePreview();
+                    });
+                    observer.observe(document.body, {childList:true, subtree:true});
+                    button(preview, "Close preview", closePreview);
+                    add(preview, "iframe").attr({src:url, title:__("Statement PDF")});
+                    return;
+                }
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = ["Ledger", customer.replace(/[^a-z0-9_-]/gi, "_"), from_date, to_date].join("_") + "." + format;
+                link.click();
+                setTimeout(() => URL.revokeObjectURL(url), 60000);
+            } catch {
+                if (current()) notice.text(__("Export failed. Apply the dates again to refresh the statement and retry."));
+            } finally {
+                if (current()) actions.find("button").prop("disabled", false);
+            }
+        }
+        button(actions, "Preview PDF", () => download("print"));
+        button(actions, "Download PDF", () => download("pdf"));
+        button(actions, "Download Excel", () => download("xlsx"));
+        const wrap = add(parent, "div", "", "pr-ledger pr-statement").attr("tabindex", 0);
+        const table = add(wrap, "table", "", "table");
+        const head = add(add(table, "thead"), "tr");
+        for (const label of ["Date", "Voucher type", "Voucher", "Account", "Entry", "Debit", "Credit", "Balance"]) {
+            add(head, "th", __(label));
+        }
+        const body = add(table, "tbody");
+        let index = 0;
+        function batch() {
+            if (!current()) return;
+            const stop = Math.min(index + 200, records.length);
+            const fragment = document.createDocumentFragment();
+            for (; index < stop; index++) {
+                const r = records[index];
+                const tr = document.createElement("tr");
+                for (const value of [date(r.posting_date), r.voucher_type, r.voucher_no, r.account,
+                    r.is_opening === "Yes" ? __("Opening") : __("Regular"), money(r.debit), money(r.credit), money(r.balance)]) {
+                    tr.insertCell().textContent = value;
+                }
+                fragment.appendChild(tr);
+            }
+            body[0].appendChild(fragment);
+            if (index < records.length) requestAnimationFrame(batch);
+        }
+        batch();
+        if (!records.length) add(parent, "p", __("No entries in this period."));
     }
 
     function editor(row, version, contact) {

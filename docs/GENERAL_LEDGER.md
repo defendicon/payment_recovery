@@ -6,9 +6,12 @@ The ledger reads non-cancelled GL Entries for one customer and the configured co
 Opening = debit minus credit before From Date. In-period movement includes opening invoices posted within the period. Closing = opening + period debit - period credit. Running balance follows posting date, creation and GL identity. Negative balances represent customer credit. Future entries are excluded even if marked opening.
 
 ## In the recovery screen
-Choose Ledger, set the period and select Apply. The statement shows opening and closing balances
-and paged entries. If the statement changes while paging, apply the dates again. Server-side PDF
-and spreadsheet exports remain available to authorized clients through the ledger export endpoint.
+Choose Ledger to view all verified entries through today. For a shorter period, change
+the dates and select Apply. All dates restores full history. The scrollable table and exports
+use the same period, opening, totals and closing balance. Preview PDF opens an inline preview.
+Download PDF and Download Excel generate files after a fresh permission and fingerprint check.
+The existing ledger safety limit is 20,000 source rows. Exceeding it stops the request without
+returning a partial statement. PDF rendering uses wkhtmltopdf or WeasyPrint when the binary is missing.
 
 ## Native reconciliation
 Administrator-only internal diagnostics compare native GL totals and transaction identities. Native opening entries may appear after the selected end date; a verified source adjustment is reported separately, preserving original totals. Statuses: RECONCILED, RECONCILED_WITH_DATE_ADJUSTMENT, REVIEW_REQUIRED. No accounting entry is modified. Historical output reflects current ledger state (including later backdated changes), not a frozen historical snapshot.

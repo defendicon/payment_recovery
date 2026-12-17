@@ -175,3 +175,15 @@
     .pr-simple .prs-detail { padding: 12px; }
     .pr-simple .prs-account { padding: 8px 12px; }
 }
+
+.pr-simple .pr-statement { max-height: 60vh; margin-top: 12px; border: 1px solid var(--pr-ui-line); }
+.pr-simple .pr-statement table { margin: 0; min-width: 100%; font-variant-numeric: tabular-nums; }
+.pr-simple .pr-statement th { position: sticky; top: 0; white-space: nowrap; background: var(--card-bg, white); }
+.pr-simple .pr-statement tr > :nth-last-child(-n+3) { text-align: right; }
+.pr-simple .pr-statement td:last-child { font-weight: 600; }
+.pr-simple .pr-statement tbody tr:nth-child(even) { background: var(--control-bg); }
+.pr-simple iframe { display:block; width:100%; height:65vh; border:0; margin-top:8px; }
+.pr-simple .pr-summary > div { min-width:0; padding:10px; }
+.pr-simple .pr-summary strong { font-size:16px; }
+.pr-simple .pr-toolbar label { margin:0; }
+.pr-simple .pr-toolbar { align-items:flex-end; }
