@@ -161,5 +161,5 @@ def _asset(path):
 
 
 app_include_js = [_asset("js/" + script + ".js") for script in
-                  ("customer_selector", "simple_recovery", "workspace_panels")]
+                  ("customer_selector", "simple_recovery", "workspace_panels", "receivable_defaults")]
 app_include_css = [_asset("css/recovery_design.css")]

@@ -33,6 +33,29 @@ def configured_companies():
     return sorted(set(companies) | ({default} if default else set()))
 
 
+def resolve_receivable(settings, company):
+    """Resolve only a blank link. Callers check company access before this lookup."""
+    if not company or settings.company != company:
+        frappe.throw(_('Select a valid recovery company first.'))
+    if not settings.receivable_account:
+        settings.receivable_account = frappe.db.get_value('Company', company, 'default_receivable_account')
+    if not settings.receivable_account:
+        frappe.throw(_('Set a Default Receivable Account for {0} or select a Receivable Account in Recovery Settings.').format(company))
+
+    account = frappe.db.get_value('Account', settings.receivable_account,
+        ['company', 'account_type', 'is_group', 'account_currency', 'disabled'], as_dict=True)
+    try:
+        validate_account_binding(company, account)
+    except ValueError as exc:
+        frappe.throw(_(str(exc)))
+    if account.get('disabled'):
+        frappe.throw(_('Select an enabled receivable account in Recovery Settings.'))
+    currency = frappe.db.get_value('Company', company, 'default_currency')
+    if not currency or account.account_currency != currency:
+        frappe.throw(_('Recovery receivable account must use the company currency.'))
+    return account
+
+
 def read_settings(company=None):
     """Resolve exact internal settings; callers retain their capability checks."""
     default = default_company()
@@ -52,17 +75,9 @@ def read_settings(company=None):
         if not name:
             frappe.throw(_('Recovery company is not configured.'), frappe.PermissionError)
         settings = frappe.get_doc(COMPANY_SETTINGS, name)
-    account = frappe.db.get_value('Account', settings.receivable_account,
-        ['company', 'account_type', 'is_group', 'account_currency'], as_dict=True)
-    try:
-        validate_account_binding(selected, account)
-    except ValueError as exc:
-        frappe.throw(_(str(exc)))
-    if settings.doctype == COMPANY_SETTINGS:
-        currency = frappe.db.get_value('Company', selected, 'default_currency')
-        if (not currency or account.account_currency != currency
-                or settings.company_currency != currency):
-            frappe.throw(_('Recovery company currency configuration requires review.'))
+    account = resolve_receivable(settings, selected)
+    if settings.doctype == COMPANY_SETTINGS and settings.company_currency != account.account_currency:
+        frappe.throw(_('Recovery company currency configuration requires review.'))
     from payment_recovery.configuration.precision import require_supported_precision
     require_supported_precision(selected, account_currency=account.account_currency)
     return settings

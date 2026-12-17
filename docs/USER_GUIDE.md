@@ -45,6 +45,11 @@ A dash for receipts or promises means the relevant data is unavailable. Totals r
 
 ## Settings
 
+When the receivable account is blank, Recovery uses the selected company's Default
+Receivable Account. Opening settings fills the field. Save to persist the choice.
+An explicit account takes precedence. Changing company clears the old selection.
+Use an enabled, non-group Receivable account in that company's currency.
+
 Use Company Settings for the receivable account, thresholds, intervals, default officer, exclusions,
 reminders, ToDos and optional matching. Use Officer Assignments for individual or bulk reassignment.
 The Users shortcut opens the native User list for authorized administrators. Company-specific access,
