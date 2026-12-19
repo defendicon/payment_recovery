@@ -39,7 +39,7 @@ function fixture() {
             } else if (req.method.endsWith(".get_full_statement")) {
                 window.lastLedger = a;
                 const opening = a.from_date ? 500 : 0;
-                message = {customer:a.customer,company:a.company,currency:"PKR",
+                message = {customer:a.customer,company:a.company,currency:"PKR",payment_view:a.payment_view,
                     from_date:a.from_date || "2024-01-01",to_date:a.to_date,statement_fingerprint:"a".repeat(64),
                     records:Array.from({length:205}, (_, i) => ({posting_date:dashboard.date, voucher_no:"GL-"+(i+1),
                         voucher_type:"Sales Invoice",account:"Receivables",debit:i===0?20:i===1?0:10,credit:i===0?0:i===1?4:2,
@@ -152,6 +152,10 @@ async function test() {
         assert.equal(await ledgerRows.nth(1).locator("td.prs-credit").innerText(), "PKR 4");
         assert.equal(await ledgerRows.nth(2).locator(".prs-side").count(), 2);
         assert.equal(await page.evaluate(() => window.lastLedger.from_date), undefined);
+        assert.equal(await page.evaluate(() => window.lastLedger.payment_view), "consolidated");
+        const mode = page.getByRole("combobox", {name:"Payments"});
+        await mode.selectOption("detailed");
+        assert.equal(await page.evaluate(() => window.lastLedger.payment_view), "detailed");
         const exports = [];
         await page.route("**/api/method/payment_recovery.customer360.ledger_export.export_statement?*", route => {
             const args = Object.fromEntries(new URL(route.request().url()).searchParams);
@@ -163,6 +167,7 @@ async function test() {
             const [file] = await Promise.all([page.waitForEvent("download"), click(label)]);
             assert.equal(file.suggestedFilename(), "Ledger_C0_2024-01-01_2026-12-17." + ext);
             assert.equal(exports.at(-1).company, "Demo Company");
+            assert.equal(exports.at(-1).payment_view, "detailed");
             assert.equal(exports.at(-1).expected_fingerprint, "a".repeat(64));
         }
         await click("Preview PDF");
@@ -174,6 +179,9 @@ async function test() {
         assert.deepEqual(await page.locator(".pr-ledger tfoot td").allTextContents(),
             ["PKR 2,050", "PKR 410", "PKR 2,140"]);
         await click("All dates");
+        assert.equal(await mode.inputValue(), "detailed");
+        await mode.selectOption("consolidated");
+        assert.equal(await page.evaluate(() => window.lastLedger.payment_view), "consolidated");
         assert.equal(await page.getByLabel("From date").inputValue(), "2024-01-01");
         await click("Close");
         await click("Promise to Pay");

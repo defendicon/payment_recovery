@@ -77,6 +77,7 @@ window.payment_recovery_ui.simpleRecovery = function({
         const tabs = add(detail, "div", "", "pr-links");
         const records = add(detail, "div");
         let sequence = 0;
+        let paymentView = "consolidated";
         function view(kind, page = 1, period = null) {
             const request = ++sequence;
             records.empty();
@@ -90,12 +91,20 @@ window.payment_recovery_ui.simpleRecovery = function({
                     .attr({type:"date", max:data.date}).val(value);
                 from = field("From date", period?.from_date || "");
                 to = field("To date", period?.to_date || data.date);
-                button(controls, "Apply", () => {
+                const mode = add(add(controls, "label", __("Payments")), "select", "", "form-control");
+                add(mode, "option", __("Consolidated")).val("consolidated");
+                add(mode, "option", __("Invoice-wise")).val("detailed");
+                function applyPeriod() {
                     if (!to.val() || from.val() > to.val() || to.val() > data.date) {
+                        mode.val(paymentView);
                         return frappe.msgprint(__("Choose a valid period ending today or earlier."));
                     }
+                    paymentView = mode.val();
                     view(kind, 1, {from_date:from.val(), to_date:to.val()});
-                });
+                }
+                mode.val(paymentView).on("change", applyPeriod);
+                args.payment_view = paymentView;
+                button(controls, "Apply", applyPeriod);
                 button(controls, "All dates", () => view(kind));
                 button(controls, "Close", () => view(null));
                 if (period?.from_date) args.from_date = period.from_date;
@@ -244,6 +253,7 @@ window.payment_recovery_ui.simpleRecovery = function({
             if (!current()) return;
             const pdf = format !== "xlsx";
             const query = new URLSearchParams({company, customer, from_date, to_date,
+                payment_view: statement.payment_view,
                 expected_fingerprint: statement.statement_fingerprint, export_format: format});
             actions.find("button").prop("disabled", true);
             notice.text(__("Preparing statement…"));

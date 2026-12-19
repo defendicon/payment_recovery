@@ -9,6 +9,44 @@ from payment_recovery.customer360 import ledger_export as export
 
 
 class LedgerExportSecurity(TestCase):
+    def test_payment_views_and_exports(self):
+        from inspect import unwrap
+        from payment_recovery.customer360 import ledger, ledger_api
+
+        day = "2024-01-01"
+        payment = dict(posting_date=day, voucher_type="Payment Entry", voucher_no="PE-1",
+                       account="AR", is_opening="No", debit=0, credit=2300)
+        rows = [
+            dict(payment, name="G0", creation=0, posting_date="2023-12-31",
+                 voucher_type="Sales Invoice", voucher_no="INV-1", debit=6000, credit=0),
+            dict(payment, name="G1", creation=1),
+            dict(payment, name="G2", creation=2, voucher_no="PE-2", credit=100),
+            dict(payment, name="G3", creation=3, credit=2700),
+        ]
+
+        def load(customer, start, end, payment_view="detailed"):
+            return dict(company="Demo", customer=customer, currency="PKR", finance_book="",
+                        from_date=start, to_date=end,
+                        **ledger.calculate_statement(rows, start, end, payment_view))
+
+        with patch.object(ledger, "load_statement", side_effect=load):
+            get = unwrap(ledger_api.get_full_statement)
+            for options, credits, balances in [
+                ({}, [5000, 100], [1000, 900]),
+                ({"payment_view": "detailed"}, [2300, 100, 2700], [3700, 3600, 900]),
+            ]:
+                statement = get("C", day, day, **options)
+                self.assertEqual([r["credit"] for r in statement["records"]], credits)
+                self.assertEqual([r["balance"] for r in statement["records"]], balances)
+                self.assertEqual(statement["summary"]["transaction_rows"], len(credits))
+                self.assertEqual(statement["summary"]["total_credit"], 5100)
+                self.assertEqual(statement["summary"]["closing_balance"], 900)
+                result = export.load_export_statement("C", day, day, statement["statement_fingerprint"], **options)
+                self.assertEqual(result["records"], statement["records"])
+                sheet = load_workbook(BytesIO(export.build_excel(result))).active
+                self.assertEqual([sheet.cell(13+i, 7).value for i in range(len(credits))], credits)
+                self.assertEqual(export.build_html(result).count("PE-1"), len(credits)-1)
+
     def statement(self, label):
         return dict(company=label, customer=label, currency='PKR',
             from_date='2026-12-01', to_date='2026-12-05',

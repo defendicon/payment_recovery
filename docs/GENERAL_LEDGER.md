@@ -6,7 +6,11 @@ The ledger reads non-cancelled GL Entries for one customer and the configured co
 Opening = debit minus credit before From Date. In-period movement includes opening invoices posted within the period. Closing = opening + period debit - period credit. Running balance follows posting date, creation and GL identity. Negative balances represent customer credit. Future entries are excluded even if marked opening.
 
 ## In the recovery screen
-Choose Ledger to view all verified entries through today. For a shorter period, change
+Choose Ledger to view all verified entries through today. Payments default to Consolidated.
+Splits of one Payment Entry with the same date, account and opening status appear at the
+first split, with running balances recalculated. Choose Invoice-wise for the original GL
+lines, including any unallocated amount. PDF preview and exports follow the selected view.
+For a shorter period, change
 the dates and select Apply. All dates restores full history. The scrollable table and exports
 use the same period, opening, totals and closing balance. Preview PDF opens an inline preview.
 Download PDF and Download Excel generate files after a fresh permission and fingerprint check.

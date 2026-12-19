@@ -52,6 +52,7 @@ def load_export_statement(
     from_date,
     to_date,
     expected_fingerprint,
+    payment_view="consolidated",
 ):
 
     fingerprint = (
@@ -70,6 +71,7 @@ def load_export_statement(
         customer,
         from_date,
         to_date,
+        payment_view,
     )
 
     actual = ledger_api.statement_fingerprint(
@@ -645,6 +647,7 @@ def export_statement(
     expected_fingerprint,
     export_format="pdf",
     company=None,
+    payment_view="consolidated",
 ):
 
     if export_format not in (
@@ -660,6 +663,7 @@ def export_statement(
         from_date,
         to_date,
         expected_fingerprint,
+        payment_view,
     )
 
     filename = (

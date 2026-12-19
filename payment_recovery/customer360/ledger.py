@@ -349,7 +349,31 @@ def check_voucher_access(row, company, customer, cache):
             api.deny()
 
 
-def calculate_statement(rows, from_date, to_date):
+def consolidate_payments(rows):
+    """Combine verified splits at the first occurrence of each payment."""
+    payments = {}
+    result = []
+    for row in rows:
+        if row["voucher_type"] != "Payment Entry":
+            result.append(row)
+            continue
+
+        key = (row["voucher_no"], row["posting_date"], row["account"], row["is_opening"])
+        if key not in payments:
+            payments[key] = row
+            result.append(row)
+            continue
+
+        payment = payments[key]
+        payment["debit"] += row["debit"]
+        payment["credit"] += row["credit"]
+        # Retain all source identities for the statement fingerprint.
+        payment.setdefault("gl_entries", [payment["gl_entry"]]).append(row["gl_entry"])
+
+    return result
+
+
+def calculate_statement(rows, from_date, to_date, payment_view="detailed"):
 
     start, end = validate_period(
         from_date, to_date
@@ -426,6 +450,11 @@ def calculate_statement(rows, from_date, to_date):
         )
     )
 
+    if payment_view == "consolidated":
+        period = consolidate_payments(period)
+    elif payment_view != "detailed":
+        frappe.throw("Invalid payment view.")
+
     balance = opening
 
     for row in period:
@@ -459,7 +488,7 @@ def calculate_statement(rows, from_date, to_date):
     }
 
 
-def load_statement(customer, from_date, to_date):
+def load_statement(customer, from_date, to_date, payment_view="detailed"):
 
     settings = authorize(customer)
 
@@ -621,6 +650,7 @@ def load_statement(customer, from_date, to_date):
         rows,
         start,
         end,
+        payment_view,
     )
 
     return {
